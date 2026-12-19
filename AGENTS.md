@@ -1,6 +1,6 @@
 # WedStory development guide
 
-Work at this repository root. Keep the demo usable without accounts, cloud credentials or payment keys. Make local edits only unless the user separately asks to publish.
+Work at this repository root and on the `main` branch. Keep the demo usable without accounts, cloud credentials or payment keys. After checks pass, commit and push completed changes to `origin/main` so GitHub Pages can deploy them. This is the project owner's standing instruction.
 
 - Use Node 24 and npm. Install with `npm ci` and `npx playwright install chromium`. Run `npm run dev` for development.
 - Follow App Router conventions, keep server components by default, and add client boundaries only for browser state and interactions. Use strict TypeScript. Keep catalogue metadata serialisable and validate every record with Zod.
