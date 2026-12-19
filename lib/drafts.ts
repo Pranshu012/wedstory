@@ -31,6 +31,7 @@ export interface DraftRepository {
   all(): Promise<Draft[]>;
   find(id: string): Promise<Draft | undefined>;
   save(value: Draft): Promise<void>;
+  saveWithCopy(original: Draft, copy: Draft): Promise<void>;
   remove(id: string): Promise<void>;
 }
 let connection: Promise<IDBDatabase> | undefined;
@@ -76,6 +77,15 @@ export const drafts: DraftRepository = {
   async save(value) {
     const checked = draftSchema.parse(value);
     await transact("readwrite", (s) => s.put(checked));
+  },
+  async saveWithCopy(original, copy) {
+    const current = draftSchema.parse(original);
+    const next = draftSchema.parse(copy);
+    // Keep both snapshots or abort the transaction on storage errors.
+    await transact("readwrite", (store) => {
+      store.put(current);
+      return store.add(next);
+    });
   },
   async remove(id) {
     await transact("readwrite", (s) => s.delete(id));

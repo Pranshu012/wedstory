@@ -56,22 +56,27 @@ export function Dashboard() {
         </Link>
       </div>
       <p>
-        Drafts live in this browser only. Clearing site data will erase them.
+        Saved on this device in this browser. Clearing site data erases your
+        drafts.
       </p>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
-      <p role="status">{feedback}</p>
+      <p role="status" className="feedback">
+        {feedback}
+      </p>
       {!list && !error && <div className="loading">Opening your projects…</div>}
       {list?.length === 0 ? (
-        <div className="empty">
-          <h2>Your first invitation awaits.</h2>
-          <p>Choose a design to start a draft.</p>
-          <Link className="btn" href="/templates">
-            Explore invitations <MoveRight size={20} />
-          </Link>
+        <div className="empty emptyDesk">
+          <div>
+            <h2>Your first invitation awaits.</h2>
+            <p>Choose a design and add your names to begin.</p>
+            <Link className="btn" href="/templates">
+              Explore invitations <MoveRight size={20} />
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="drafts">
@@ -79,20 +84,25 @@ export function Dashboard() {
             const design = getDesign(d.slug)!;
             return (
               <article key={d.id}>
-                <div className="draftArt">
+                <Link
+                  className="draftArt"
+                  href={"/preview/" + d.slug + "?draft=" + d.id}
+                >
                   <Cover design={design} data={d.data} />
-                </div>
+                </Link>
                 <div className="draftCopy">
                   <div className="eyebrow">Draft · {design.name}</div>
                   <h2>
                     {d.data.partner1.name} &amp; {d.data.partner2.name}
                   </h2>
                   <p>
-                    Saved{" "}
-                    {new Date(d.updated).toLocaleString("en-IN", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
+                    <time dateTime={new Date(d.updated).toISOString()}>
+                      Last saved{" "}
+                      {new Date(d.updated).toLocaleString("en-IN", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
+                    </time>
                   </p>
                   <div className="actions">
                     <Link
@@ -117,7 +127,7 @@ export function Dashboard() {
                     aria-label="Duplicate project"
                     onClick={() => change(d, true)}
                   >
-                    <Copy size={18} />
+                    <Copy size={17} /> <span>Duplicate</span>
                   </button>
                   <button
                     disabled={busy}
@@ -126,7 +136,7 @@ export function Dashboard() {
                     aria-label="Delete project"
                     onClick={() => confirm(d)}
                   >
-                    <Trash2 size={18} />
+                    <Trash2 size={17} /> <span>Delete</span>
                   </button>
                 </div>
               </article>

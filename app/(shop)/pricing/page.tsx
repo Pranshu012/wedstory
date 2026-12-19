@@ -9,8 +9,8 @@ export default function Page() {
   return (
     <>
       <Intro
-        title="One celebration, one price."
-        sub="Explore our planned packages. Try any available design for free."
+        title="Invitation pricing"
+        sub="Compare our planned one-time prices. For now, explore every design and save drafts for free."
       />
       <div className="wrap section noTop">
         <Prices />

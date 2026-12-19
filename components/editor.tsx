@@ -20,6 +20,8 @@ import {
   FolderHeart,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { DesignPicker } from "./design-picker";
 import Image from "@/components/site-image";
 import { Project } from "./project";
 import { Device } from "./invitation/viewer";
@@ -32,8 +34,9 @@ import {
   zones,
   type WeddingContent,
 } from "@/lib/content";
-import { drafts, type Draft } from "@/lib/drafts";
+import { drafts, createDraft, type Draft } from "@/lib/drafts";
 type Path = FieldPath<WeddingContent>;
+const stepLabels = ["Couple", "Date", "Events", "Photos", "Style", "Review"];
 const steps: [string, Path[]][] = [
   ["Couple details", ["partner1", "partner2", "contact"]],
   ["Date & invitation", ["date", "message", "blessing", "timezone"]],
@@ -75,7 +78,12 @@ export function Editor({ design }: { design: Design }) {
   return (
     <Project design={design}>
       {(draft, existing) => (
-        <Form draft={draft} design={design} existing={existing} />
+        <Form
+          key={draft.id}
+          draft={draft}
+          design={design}
+          existing={existing}
+        />
       )}
     </Project>
   );
@@ -89,6 +97,10 @@ function Form({
   design: Design;
   existing: boolean;
 }) {
+  const router = useRouter();
+  const [picking, setPicking] = useState(false);
+  const [uploadStatus, reportUpload] = useState("");
+  const [ordering, announce] = useState("");
   const {
     register,
     control,
@@ -119,6 +131,12 @@ function Form({
     [invalid, alert] = useState("");
   const revision = useRef(0),
     title = useRef<HTMLHeadingElement>(null);
+  useEffect(
+    () => () => {
+      revision.current++;
+    },
+    [],
+  );
   const persist = useCallback(
     async (manual = false) => {
       const ticket = ++revision.current;
@@ -138,7 +156,8 @@ function Form({
         }
         return true;
       } catch {
-        feedback("Save failed · check site storage");
+        if (ticket === revision.current)
+          feedback("Save failed · check site storage");
         return false;
       }
     },
@@ -186,6 +205,30 @@ function Form({
     if (i >= 0) go(i);
     alert(errors?.issues[0].message || "Check the highlighted fields.");
   }
+  async function switchDesign(next: Design) {
+    const content = weddingSchema.parse(getValues());
+    const copy = createDraft(next, content);
+    await drafts.saveWithCopy(
+      { ...draft, data: content, updated: Date.now() },
+      copy,
+    );
+    revision.current++;
+    if (!new URLSearchParams(location.search).has("draft")) {
+      history.replaceState(null, "", "?draft=" + draft.id);
+    }
+    router.push("/create/" + next.slug + "?draft=" + copy.id);
+  }
+  function reorder(from: number, to: number) {
+    const name = getValues(`events.${from}.title`) || "Ceremony";
+    move(from, to);
+    announce(
+      name + " moved to position " + (to + 1) + " of " + fields.length + ".",
+    );
+    requestAnimationFrame(() => {
+      const event = document.querySelectorAll(".event")[to];
+      event?.scrollIntoView({ block: "nearest" });
+    });
+  }
   const field = (
     path: Path,
     label: string,
@@ -194,10 +237,18 @@ function Form({
     placeholder = "",
   ) => {
     const error = getFieldState(path, formState).error;
+    const optional =
+      path.endsWith(".map") ||
+      path.endsWith(".family") ||
+      path === "contact" ||
+      path === "blessing" ||
+      path === "rsvp.deadline" ||
+      (path === "story" && !data.enabled.story);
     const props = {
       ...register(path),
       maxLength: max,
       placeholder,
+      required: !optional,
       "aria-invalid": !!error,
       "aria-describedby": error ? "error-" + path : undefined,
     };
@@ -219,9 +270,13 @@ function Form({
   };
   async function addPhoto(file: File, portrait = false) {
     photoFail("");
+    reportUpload("Reading photo…");
     upload(true);
     try {
       const result = await picture(file);
+      reportUpload(
+        portrait ? "Cover portrait added." : "Photo added to your gallery.",
+      );
       if (portrait) setValue("portrait", result, { shouldValidate: true });
       else {
         setValue("gallery", [...getValues("gallery"), result], {
@@ -230,6 +285,7 @@ function Form({
         setValue("enabled.gallery", true, { shouldValidate: true });
       }
     } catch {
+      reportUpload("");
       photoFail("Choose a valid JPEG, PNG or WebP image up to 2 MB.");
     } finally {
       upload(false);
@@ -295,7 +351,20 @@ function Form({
         >
           <div className="stepLine">
             <span>Step {step + 1} of 6</span>
-            <span>{design.name}</span>
+            <button
+              type="button"
+              className="changeDesign"
+              disabled={uploading}
+              onClick={async () => {
+                if (!weddingSchema.safeParse(getValues()).success) {
+                  await save();
+                  return;
+                }
+                setPicking(true);
+              }}
+            >
+              {design.name} <span>Change design</span>
+            </button>
             <button
               className="link mobilePreview"
               type="button"
@@ -308,13 +377,18 @@ function Form({
             {steps.map(([name], i) => (
               <button
                 key={name}
-                aria-label={name}
+                aria-label={
+                  name.toLowerCase().includes(stepLabels[i].toLowerCase())
+                    ? name
+                    : stepLabels[i] + " · " + name
+                }
                 type="button"
                 aria-current={step === i ? "step" : undefined}
                 title={name}
                 onClick={() => navigate(i)}
               >
                 <span className={i <= step ? "filled" : ""} />
+                <small>{stepLabels[i]}</small>
               </button>
             ))}
           </nav>
@@ -324,7 +398,10 @@ function Form({
           <div className="fields">
             {step === 0 && (
               <>
-                <p>Start with the two names you’d like your guests to see.</p>
+                <p>
+                  Enter your names as you’d like them to appear on the
+                  invitation.
+                </p>
                 {field("partner1.name", "First partner’s name", "text", 35)}
                 {field("partner2.name", "Second partner’s name", "text", 35)}
                 <details>
@@ -367,18 +444,24 @@ function Form({
             {step === 2 && (
               <>
                 <p>
-                  Arrange your celebrations in the order guests should see them.
+                  Use the arrows to arrange ceremonies in the order guests will
+                  see them.
                 </p>
+                <span className="sr-only" aria-live="polite">
+                  {ordering}
+                </span>
                 {fields.map((f, i) => (
                   <fieldset className="event" key={f.id}>
-                    <legend>Ceremony {i + 1}</legend>
+                    <legend>
+                      Ceremony {i + 1} <span>{data.events[i]?.title}</span>
+                    </legend>
                     <div className="row">
                       <button
                         type="button"
                         className="icon"
                         aria-label="Move up"
                         disabled={!i}
-                        onClick={() => move(i, i - 1)}
+                        onClick={() => reorder(i, i - 1)}
                       >
                         <ArrowUp size={16} />
                       </button>
@@ -387,7 +470,7 @@ function Form({
                         className="icon"
                         aria-label="Move down"
                         disabled={i === fields.length - 1}
-                        onClick={() => move(i, i + 1)}
+                        onClick={() => reorder(i, i + 1)}
                       >
                         <ArrowDown size={16} />
                       </button>
@@ -456,12 +539,21 @@ function Form({
                       <button
                         type="button"
                         className="link"
-                        onClick={() => setValue("portrait", undefined)}
+                        onClick={() => {
+                          setValue("portrait", undefined);
+                          reportUpload("Sample portrait restored.");
+                        }}
                       >
                         Restore sample portrait
                       </button>
                     )}
                   </>
+                )}
+                <p className="note" aria-live="polite">
+                  {uploadStatus}
+                </p>
+                {!data.gallery.length && (
+                  <p>The gallery is hidden until you add a photo.</p>
                 )}
                 <div className="thumbs">
                   {data.gallery.map((src, i) => (
@@ -478,6 +570,7 @@ function Form({
                         className="icon"
                         aria-label={"Remove photo " + (i + 1)}
                         onClick={() => {
+                          reportUpload("Photo removed.");
                           if (data.gallery.length === 1)
                             setValue("enabled.gallery", false);
                           setValue(
@@ -492,7 +585,13 @@ function Form({
                     </div>
                   ))}
                 </div>
-                {data.gallery.length < 6 && fileInput(false)}
+                {data.gallery.length < 6 ? (
+                  fileInput(false)
+                ) : (
+                  <p className="note">
+                    All six photos are in place. Remove one to add another.
+                  </p>
+                )}
                 {photoError && (
                   <span role="alert" className="error">
                     {photoError}
@@ -540,6 +639,12 @@ function Form({
                     </label>
                   ))}
                 </fieldset>
+                {(!data.story.trim() || !data.gallery.length) && (
+                  <p className="note">
+                    Add a story or photos in step 4 to enable the corresponding
+                    section.
+                  </p>
+                )}
                 {data.enabled.rsvp && (
                   <>
                     {field("rsvp.deadline", "Reply by · optional", "date")}
@@ -623,10 +728,18 @@ function Form({
         </form>
         <aside aria-label="Live preview">{device}</aside>
       </div>
+      {picking && (
+        <DesignPicker
+          current={design}
+          data={data}
+          close={() => setPicking(false)}
+          copy={switchDesign}
+        />
+      )}
       {mobile && (
         <Modal
           label="Live preview"
-          style="demoModal"
+          style="demoModal mobileStudio"
           close={() => preview(false)}
         >
           {device}

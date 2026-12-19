@@ -2,37 +2,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "@/components/site-image";
-import {
-  MoveRight,
-  Play,
-  ChevronLeft,
-  ChevronRight,
-  ArrowUpRight,
-} from "lucide-react";
-import { catalogue, sample } from "@/lib/catalogue";
+import { MoveRight, Play, ChevronLeft, ChevronRight } from "lucide-react";
+import { featured, sample } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
-import dynamic from "next/dynamic";
-import { Modal } from "./dialog";
-const Device = dynamic(
-  () => import("./invitation/viewer").then((mod) => mod.Device),
-  {
-    loading: () => (
-      <div className="loading" role="status">
-        Opening invitation…
-      </div>
-    ),
-  },
-);
-const picks = catalogue.filter((d) => d.featured).slice(0, 3);
+import { Demo } from "./demo";
+
 export function Hero() {
-  const [index, select] = useState(0),
-    [demo, show] = useState(false);
-  const design = picks[index],
-    data = sample(design);
+  const [index, select] = useState(0);
+  const [demo, show] = useState(false);
+  const design = featured[index];
+  const move = (direction: number) =>
+    select((index + direction + featured.length) % featured.length);
   return (
-    <section className="hero">
+    <section className={"hero scene-" + design.renderer}>
       <Image
-        src="/art/lake.webp"
+        key={design.id}
+        src={design.assets[1] ?? design.thumbnail}
         sizes="(max-width: 740px) 1150px, 100vw"
         alt=""
         className="lake"
@@ -43,21 +28,17 @@ export function Hero() {
       <div className="wrap heroGrid">
         <div className="pitch">
           <div className="eyebrow">
-            <span className="rule" /> Digital wedding invitations
+            <span className="rule" />
+            Digital wedding invitations
           </div>
           <h1>
-            Beautiful beginnings
+            Your love story,
             <br />
-            deserve{" "}
-            <i>
-              beautiful
-              <br />
-              invitations.
-            </i>
+            <i>beautifully invited.</i>
           </h1>
           <p>
-            Thoughtfully crafted digital wedding invitations, personalised for
-            your celebration.
+            Discover digital wedding invitations as extraordinary as your
+            celebration.
           </p>
           <div className="actions">
             <Link className="btn" href="/templates">
@@ -66,7 +47,7 @@ export function Hero() {
             <button className="play" onClick={() => show(true)}>
               <span>
                 <Play size={13} fill="currentColor" />
-              </span>{" "}
+              </span>
               Experience a live demo
             </button>
           </div>
@@ -75,55 +56,68 @@ export function Hero() {
           <button className="heroPhone phone" onClick={() => show(true)}>
             <span className="sr-only">Experience {design.name} live demo</span>
             <div className="artScreen" key={design.id}>
-              <Cover data={data} design={design} priority />
+              <Cover data={sample(design)} design={design} priority />
             </div>
           </button>
+          <span className="annotation" aria-hidden="true">
+            Tap to open
+            <svg
+              viewBox="0 0 105 45"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 6Q24 47 94 14m-14-3 15 3-10 12" />
+            </svg>
+          </span>
+        </div>
+        {featured.length > 1 && (
           <div
-            className="slider"
+            className="switcher"
             role="group"
             aria-label="Featured invitations"
           >
+            <div className="swatches">
+              {featured.map((item, i) => (
+                <button
+                  key={item.id}
+                  onClick={() => select(i)}
+                  aria-label={item.name}
+                  title={item.name}
+                  aria-pressed={index === i}
+                >
+                  <Image
+                    src={item.swatch ?? item.thumbnail}
+                    alt=""
+                    width={48}
+                    height={48}
+                  />
+                </button>
+              ))}
+            </div>
+            <span className="selectedDesign" aria-live="polite">
+              {design.name}
+            </span>
             <button
+              className="icon"
               aria-label="Previous design"
-              onClick={() => select((index + picks.length - 1) % picks.length)}
+              onClick={() => move(-1)}
             >
               <ChevronLeft size={18} />
             </button>
-            {picks.map((p, i) => (
-              <button
-                aria-label={p.name}
-                key={p.id}
-                aria-pressed={i === index}
-                onClick={() => select(i)}
-              >
-                <span />
-              </button>
-            ))}
             <button
+              className="icon"
               aria-label="Next design"
-              onClick={() => select((index + 1) % picks.length)}
+              onClick={() => move(1)}
             >
               <ChevronRight size={18} />
             </button>
           </div>
-        </div>
+        )}
       </div>
-      {demo && (
-        <Modal
-          label="Live invitation demo"
-          close={() => show(false)}
-          style="demoModal"
-        >
-          <div className="demoHead">
-            <h2>{design.name}</h2>
-            <p>Fictional wedding · Interactive demo</p>
-          </div>
-          <Device design={design} data={data} />
-          <Link className="link" href={"/create/" + design.slug}>
-            Personalise this design <ArrowUpRight size={16} />
-          </Link>
-        </Modal>
-      )}
+      {demo && <Demo design={design} close={() => show(false)} />}
     </section>
   );
 }

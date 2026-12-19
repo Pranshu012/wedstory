@@ -7,6 +7,13 @@
 3. Select two palettes with ink, paper and accent, supported languages, optional sections, customisation labels and an opening name and duration in seconds. The first language is the default. Type checks and Zod validate the record. Match the enabled controls to the renderer.
 4. Reuse an existing renderer for a new artwork edition. The `royal` layout needs an illustrated cover and a wide landscape in that order. The `bloom` layout needs floral art. The `editorial` layout needs a photograph and supports a replacement portrait. The homepage, catalogue, editor and static route lists read the registry automatically.
 
+## Add a collection or product
+
+1. Add a tuple to `collections` in `lib/catalogue.ts` with its public name, art filename without the extension, and a short description. Put the matching WebP in `public/art`. Use a unique name and artwork key. Assign the exact name to a design’s `collections` array. The first entry labels the product card.
+2. `activeCollections` includes only groups with a visible design. Its first three entries form the homepage gallery. The Explore menu, homepage switcher and featured row use up to three featured records in registry order. For an efficient switcher, supply an optional 96 px square `swatch`. The full thumbnail remains the fallback. Check the crop in `.display` and the hero backdrop, which uses the second asset when present.
+3. Tags, language, opening, tradition, medium and collection choices come from visible records. Add an optional `shortcuts` tuple with the visible label, filter key and exact filter value. It appears only when that value is available. Exercise the new design via a shared filter URL, keyboard and mobile drawer.
+4. Additional product types in the schema reserve names only. Keep a new type in draft until its renderer, pricing, supported content, editor and routes are implemented. Add its navigation only when a working product is published. Never repurpose an existing ID or assume a different type can read an existing wedding draft.
+
 ## Design an independent layout
 
 For a new art direction, extend the renderer enum in `templateSchema`. Register the same key in the `covers` map in `components/invitation/covers.tsx` and the `interiors` map in `components/invitation/inside.tsx`. Compose the typed InviteProps with the shared letter, ceremonies, story and gallery. Keep business logic, RSVP and closing behaviour in the shared components. Add scoped styles in `app/invitation.css`. Use container units so the layout works in cards, the editor and full screen.

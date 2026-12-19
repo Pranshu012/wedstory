@@ -1,8 +1,9 @@
 import { Hero } from "@/components/hero";
 import { Collections, Heading, Cards } from "@/components/cards";
-import { Steps, Benefits, Prices, Finale } from "@/components/sections";
+import { Steps, Prices, Finale } from "@/components/sections";
 import { brand } from "@/lib/brand";
-import { catalogue } from "@/lib/catalogue";
+import { Tour } from "@/components/tour";
+import { featured } from "@/lib/catalogue";
 import { seo, jsonLd } from "@/lib/seo";
 export const metadata = seo(
   "Digital Wedding Invitations & Wedding Websites",
@@ -32,16 +33,16 @@ export default function Home() {
         />
         <Collections home />
       </section>
-      <Steps />
+      <Tour />
       <section className="wrap section">
         <Heading
           title="Featured invitations"
           link="/templates"
           action="View all invitations"
         />
-        <Cards items={catalogue.filter((d) => d.featured).slice(0, 3)} />
+        <Cards items={featured} />
       </section>
-      <Benefits />
+      <Steps />
       <section className="wrap section">
         <Heading
           title="One-time pricing"

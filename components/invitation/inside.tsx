@@ -105,7 +105,13 @@ function Letter({ data }: { data: WeddingContent }) {
   return (
     <div className="letter">
       {data.blessing && <p>{data.blessing}</p>}
-      <h2>
+      <h2
+        className={
+          /[\u0900-\u097F]/.test(data.partner1.name + data.partner2.name)
+            ? "indicNames"
+            : undefined
+        }
+      >
         <Names data={data} />
       </h2>
       {(data.partner1.family || data.partner2.family) && (

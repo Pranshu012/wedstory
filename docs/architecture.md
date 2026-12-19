@@ -17,7 +17,7 @@
 
 ## Rendering and data flow
 
-Next.js App Router pre-renders the public route shells and per-design pages. Server components pass serialisable design records into interactive client components. The renderer key selects a cover and interior from the component maps. All storefront surfaces render the same invitation. The homepage loads the interactive device viewer when requested. Next Image serves locally stored WebP assets. Self-hosted fonts come from Fontsource packages. Shared CSS tokens live in `app/globals.css`, with viewer and editor styles in adjacent files. Tailwind supplies utilities.
+Next.js App Router pre-renders the public route shells and per-design pages. Server components pass serialisable design records into interactive client components. The renderer key selects a cover and interior from the component maps. All storefront surfaces render the same invitation. The hero swaps the featured design and its matching backdrop together. ProductCard uses the cover artwork directly. Its quick view and the hero demo mount the shared Device only while open. Tour loads the same viewer near the homepage viewport or immediately on product detail pages. Section shortcuts target the live schedule, story, last venue and RSVP inside the viewer. Restarting or returning to the cover clears that target. Next Image serves locally stored WebP assets. Self-hosted fonts come from Fontsource packages. Shared CSS tokens live in `app/globals.css`, with viewer and editor styles in adjacent files. Tailwind supplies utilities.
 
 Discovery synchronises the search, sort, page and filter keys with browser history. The client currently queries a small typed local array, shows twelve results at a time and preserves featured order. For a larger inventory, accept these query keys in a server-side catalogue adapter, return paginated summaries and fetch only the chosen full record for rendering. Do not send unreleased commercial assets to browsers. The local record status is for editorial visibility only.
 
@@ -28,6 +28,10 @@ Discovery synchronises the search, sort, page and filter keys with browser histo
 3. A successful save puts the local identifier in the URL. It contains no wedding content. The dashboard reads validated records ordered by last edit time. Copies have fresh IDs. Confirmed deletion removes only the chosen ID.
 4. Direct links require the matching origin, design and supported version. A missing or incompatible project displays an unavailable message. The dashboard skips incompatible records without deleting them. Migrate records before changing versions.
 5. Image files stay in IndexedDB as validated data URLs. RSVP state lives only in the rendered invitation. Draft, editor and preview routes carry noindex metadata and are omitted from the sitemap.
+
+## Switching designs
+
+The editor validates the current fields before showing DesignPicker. Only designs of the same type are offered and language-incompatible choices are disabled. When confirmed, `saveWithCopy` validates both records and performs a put for the source and an add for the new UUID in one IndexedDB transaction. Navigation happens after completion. The copy retains the original wording, event order, uploads, section toggles and palette index. A portrait remains stored even under an illustrated cover. The existing store, schema version and original project URL stay available.
 
 ## Future integrations
 

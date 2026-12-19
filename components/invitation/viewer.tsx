@@ -15,10 +15,12 @@ export function Invitation({
   design,
   data,
   startOpen = false,
+  target,
   step,
   onPage,
 }: {
   startOpen?: boolean;
+  target?: string;
   step?: number;
   onPage?: (details: boolean) => void;
 } & InviteProps) {
@@ -29,14 +31,18 @@ export function Invitation({
     reader = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = reader.current;
-    if (!el || phase !== "open" || step === undefined) return;
+    if (!el || phase !== "open") return;
     const section =
-      step === 2 ? ".schedule" : step === 3 ? ".story, .gallery" : null;
+      target ||
+      (step === 2 ? ".schedule" : step === 3 ? ".story, .gallery" : null);
     const to = section ? el.querySelector(section) : null;
     if (to)
       el.scrollTop =
-        to.getBoundingClientRect().top - el.getBoundingClientRect().top;
-  }, [step, phase]);
+        el.scrollTop +
+        ((to.getBoundingClientRect().top - el.getBoundingClientRect().top) *
+          el.offsetHeight) /
+          el.getBoundingClientRect().height;
+  }, [step, phase, target]);
   const hi = data.language === "Hindi";
   const open = () => {
     change("open");
@@ -115,7 +121,14 @@ export function Invitation({
                   <Cover design={design} data={data} />
                 </motion.div>
               ))}
-              <button className="openLabel" type="button" onClick={open}>
+              <button
+                ref={(button) => {
+                  button?.focus({ preventScroll: true });
+                }}
+                className="openLabel"
+                type="button"
+                onClick={open}
+              >
                 {hi ? "आगे बढ़ें" : "Skip opening"}
               </button>
             </>
@@ -130,11 +143,21 @@ export function Device({
   data,
   editor = false,
   draft,
+  revision = 0,
   step,
-}: { editor?: boolean; draft?: string; step?: number } & InviteProps) {
+  target,
+  onReturn,
+}: {
+  revision?: number;
+  target?: string;
+  onReturn?: () => void;
+  editor?: boolean;
+  draft?: string;
+  step?: number;
+} & InviteProps) {
   const [desktop, wide] = useState(false),
     [key, restart] = useState(0),
-    [detail, setDetail] = useState(editor && step !== 5);
+    [detail, setDetail] = useState(!!target || (editor && step !== 5));
   return (
     <div className="device">
       <div className="deviceTools">
@@ -173,6 +196,7 @@ export function Device({
           aria-label="Restart opening"
           onClick={() => {
             setDetail(false);
+            onReturn?.();
             restart(key + 1);
           }}
         >
@@ -190,12 +214,16 @@ export function Device({
       </div>
       <div className={"screen " + (desktop ? "wide" : "phone")}>
         <Invitation
-          key={key}
+          key={key + "-" + revision}
           design={design}
           data={data}
-          startOpen={detail}
+          startOpen={editor ? detail : !!target}
           step={step}
-          onPage={setDetail}
+          target={target}
+          onPage={(open) => {
+            setDetail(open);
+            if (!open) onReturn?.();
+          }}
         />
       </div>
     </div>

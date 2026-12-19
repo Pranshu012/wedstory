@@ -1,3 +1,5 @@
+import { featured, shortcuts, filters } from "../lib/catalogue";
+import { packages } from "../lib/brand";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -70,4 +72,21 @@ test("Midnight respects local offset and daylight saving", () => {
     midnight("2028-07-01", "America/New_York"),
     Date.parse("2028-07-01T04:00Z"),
   );
+});
+test("Storefront shortcuts and package links point to available designs", () => {
+  for (const d of featured) {
+    assert.ok(catalogue.includes(d));
+    if (d.swatch) assert.ok(existsSync("public" + d.swatch));
+  }
+  for (const [, key, value] of shortcuts) {
+    if (!filters[key][1].some((option) => option === value)) continue;
+    assert.ok(discover(new URLSearchParams({ [key]: value })).length > 0);
+  }
+  for (const tier of packages) {
+    assert.ok(existsSync("public" + tier.art));
+    assert.ok(
+      discover(new URL(tier.url, "https://example.org").searchParams).length >
+        0,
+    );
+  }
 });

@@ -4,14 +4,15 @@ import { Menu, X, ChevronDown, FolderHeart, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./ornament";
-import { catalogue } from "@/lib/catalogue";
+import Image from "./site-image";
+import { featured } from "@/lib/catalogue";
 export function Header() {
   const [menu, setMenu] = useState(false),
     [explore, setExplore] = useState(false);
   const ref = useRef<HTMLElement>(null),
     toggle = useRef<HTMLButtonElement>(null),
     explorer = useRef<HTMLButtonElement>(null);
-  const path = usePathname();
+  const path = usePathname().replace(/\/$/, "");
   function close() {
     setMenu(false);
     setExplore(false);
@@ -65,6 +66,7 @@ export function Header() {
           <div className="explore">
             <button
               ref={explorer}
+              aria-current={path.startsWith("/templates") ? "page" : undefined}
               aria-expanded={explore}
               onClick={() => setExplore(!explore)}
             >
@@ -75,14 +77,20 @@ export function Header() {
                 <Link href="/templates">
                   All wedding websites <ArrowUpRight size={16} />
                 </Link>
-                {catalogue
-                  .filter((d) => d.featured)
-                  .slice(0, 3)
-                  .map((d) => (
-                    <Link href={"/templates/" + d.slug} key={d.id}>
+                {featured.map((d) => (
+                  <Link href={"/templates/" + d.slug} key={d.id}>
+                    <Image
+                      src={d.swatch ?? d.thumbnail}
+                      width={44}
+                      height={44}
+                      alt=""
+                    />
+                    <span>
                       {d.name}
-                    </Link>
-                  ))}
+                      <small>{d.collections[0]}</small>
+                    </span>
+                  </Link>
+                ))}
               </div>
             )}
           </div>
@@ -98,7 +106,11 @@ export function Header() {
               </Link>
             );
           })}
-          <Link className="projects" href="/dashboard">
+          <Link
+            className="projects"
+            aria-current={path === "/dashboard" ? "page" : undefined}
+            href="/dashboard"
+          >
             <FolderHeart size={19} strokeWidth={1.55} />
             My Projects
           </Link>

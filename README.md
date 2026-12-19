@@ -28,7 +28,18 @@ npm run test:e2e
 
 The browser suite starts and stops a production server on 127.0.0.1 port 3220. Build after changing the application. Set `SCREENSHOTS` to an absolute path outside the repository to capture the review set. Use `npm start` to inspect the production build separately. GitHub Actions runs the checks on pushes and pull requests. Review retained traces locally since they may contain form values.
 
-## Deployment
+## GitHub Pages
+
+The existing Pages workflow exports `out/` on pushes to `main` or a manual workflow run. It uses the repository base path and origin from Configure Pages. To verify this project locally with Chromium, run these commands after the regular browser suite.
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/wedstory NEXT_PUBLIC_SITE_URL=https://pranshu012.github.io npm run build
+node tests/pages.mjs
+```
+
+The check maps only exported files beneath `/wedstory/` in a fresh browser context. It exercises product selection, the viewer, autosave and reopening. It does not deploy anything. Run a plain `npm run build` again before using `npm start` or `npm run test:e2e`.
+
+## Alternative deployment on Vercel
 
 1. After the code has been approved and pushed to GitHub, import that project in Vercel, select the repository root and use the [Next.js preset](https://vercel.com/docs/frameworks/full-stack/nextjs). Choose Node 24. Use the lockfile, standard `npm run build` and automatic output settings.
 2. Configure `NEXT_PUBLIC_SITE_URL` with the intended production origin and optionally set `NEXT_PUBLIC_BRAND_NAME` in [project environment variables](https://vercel.com/docs/projects/environment-variables). Redeploy after changing public configuration.

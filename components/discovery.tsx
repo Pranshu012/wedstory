@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { filters, discover } from "@/lib/catalogue";
+import { filters, discover, shortcuts } from "@/lib/catalogue";
 import { rupees, packages } from "@/lib/brand";
 import { Cards } from "./cards";
 import { Modal } from "./dialog";
@@ -11,7 +11,7 @@ export function Discovery() {
   const [show, toggle] = useState(false);
   const params = new URLSearchParams(search);
   const items = discover(params),
-    limit = 12 * (Number(params.get("page")) || 1);
+    limit = 12 * Math.max(1, Math.floor(Number(params.get("page")) || 1));
   const update = (key?: string, value?: string) => {
     const next = key
       ? new URLSearchParams(window.location.search)
@@ -97,12 +97,31 @@ export function Discovery() {
           </button>
         </Modal>
       )}
+      <div className="shortcuts" role="group" aria-label="Popular styles">
+        {shortcuts.map(([name, key, value]) => {
+          if (!filters[key][1].some((option) => option === value)) return null;
+          const selected = params.get(key) === value;
+          return (
+            <button
+              key={name}
+              aria-pressed={selected}
+              onClick={() => update(key, selected ? "" : value)}
+            >
+              {name}
+            </button>
+          );
+        })}
+      </div>
       <div className="results">
         <span role="status">
           {items.length} {items.length === 1 ? "design" : "designs"}
         </span>
         {active.map((k) => (
-          <button key={k} onClick={() => update(k)}>
+          <button
+            key={k}
+            aria-label={"Remove " + params.get(k)}
+            onClick={() => update(k)}
+          >
             {params.get(k)} <X size={13} />
           </button>
         ))}

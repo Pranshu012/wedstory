@@ -2,7 +2,13 @@
 import Link from "next/link";
 import { useState, useEffect, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, RotateCcw, MoveRight } from "lucide-react";
+import {
+  ArrowLeft,
+  RotateCcw,
+  MoveRight,
+  Monitor,
+  Smartphone,
+} from "lucide-react";
 import { type Design, sample } from "@/lib/catalogue";
 import { createDraft, drafts, type Draft } from "@/lib/drafts";
 import { Invitation } from "./invitation/viewer";
@@ -58,10 +64,11 @@ export function Project({
 }
 export function Preview({ design }: { design: Design }) {
   const [key, restart] = useState(0);
+  const [mobile, setMobile] = useState(false);
   return (
     <Project design={design}>
       {(draft, existing) => (
-        <main className="fullPreview">
+        <main className={mobile ? "fullPreview narrowView" : "fullPreview"}>
           <div className="previewNav">
             <div>
               <Link
@@ -79,9 +86,27 @@ export function Preview({ design }: { design: Design }) {
                 <RotateCcw size={18} />
               </button>
             </div>
-            <p>
-              {existing ? "Local draft" : "Fictional wedding"} · {design.name}
-            </p>
+            <div className="previewSize">
+              <p>
+                {design.name} · {existing ? "Local draft" : "Sample wedding"}
+              </p>
+              <button
+                className="icon"
+                aria-label="Mobile preview"
+                aria-pressed={mobile}
+                onClick={() => setMobile(true)}
+              >
+                <Smartphone size={17} />
+              </button>
+              <button
+                className="icon"
+                aria-label="Desktop preview"
+                aria-pressed={!mobile}
+                onClick={() => setMobile(false)}
+              >
+                <Monitor size={18} />
+              </button>
+            </div>
             <Link
               className="btn small"
               href={

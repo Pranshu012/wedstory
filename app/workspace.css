@@ -247,18 +247,8 @@
 .drafts {
   margin-top: 34px;
 }
-.drafts article {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  border-top: 1px solid var(--line);
-  padding: 32px 0;
-  position: relative;
-}
 .draftArt {
-  width: 115px;
   aspect-ratio: 0.48;
-  flex-shrink: 0;
   box-shadow: 0 4px 12px #361c1917;
 }
 .draftCopy {
@@ -270,14 +260,6 @@
 }
 .draftCopy p {
   font-size: 13px;
-}
-.draftCopy .actions {
-  margin-top: 24px;
-}
-.draftTools {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
 }
 @media (max-width: 940px) {
   .workspace {
@@ -361,31 +343,13 @@
     padding-inline: 7px;
     white-space: nowrap;
   }
-  .drafts article {
-    align-items: start;
-    gap: 15px;
-    padding-top: 56px;
-  }
-  .draftArt {
-    width: 82px;
-  }
-  .draftCopy .actions {
-    gap: 14px;
-  }
-  .draftCopy h2 {
-    font-size: 29px;
-  }
-  .draftTools {
-    position: absolute;
-    top: 10px;
-    right: 0;
-  }
   .draftCopy .btn.small {
     min-height: 40px;
     padding-inline: 13px;
   }
   .draftCopy .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
   }
   .optional {
     gap: 12px;
@@ -393,5 +357,390 @@
   }
   .workspace .fields p {
     font-size: 14px;
+  }
+}
+/* Editor navigation */
+.studioBar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.workspace > form {
+  padding-top: clamp(24px, 2.8vw, 48px);
+}
+.workspace > aside {
+  top: 76px;
+  background: var(--cream);
+}
+.workspace .device {
+  background: transparent;
+}
+.workspace .fields input,
+.workspace .fields textarea,
+.workspace .event {
+  scroll-margin-block: 120px;
+}
+.workspace .fields h2,
+.event legend {
+  overflow-wrap: anywhere;
+}
+.field:has([required]) {
+  position: relative;
+}
+.field:has([required])::before {
+  content: "Required";
+  position: absolute;
+  right: 0;
+  top: 1px;
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.stepLine {
+  gap: 12px;
+}
+.changeDesign {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brown);
+  min-height: 42px;
+}
+.changeDesign span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--wine);
+}
+.progress button {
+  min-width: 0;
+  text-align: left;
+  color: var(--sub);
+}
+.progress button[aria-current="step"] {
+  color: var(--wine);
+}
+.progress small {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+}
+.progress button[aria-current="step"] small {
+  font-weight: 800;
+}
+.event legend {
+  max-width: 100%;
+  line-height: 1.6;
+}
+.event legend span {
+  font: italic 500 23px var(--serif);
+  color: var(--wine);
+  margin-left: 10px;
+}
+.event .icon,
+.thumbs .icon,
+.deviceTools button.icon,
+.picker .icon {
+  width: 42px;
+  height: 42px;
+}
+.fields .note:empty,
+.thumbs:empty {
+  display: none;
+}
+.fields details summary,
+.checkbox {
+  min-height: 38px;
+}
+.editBottom {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.editBottom button {
+  min-height: 44px;
+}
+.picker {
+  max-width: min(96vw, 610px);
+}
+.picker h2 {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+.designChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 22px 0;
+}
+.designChoices button {
+  padding: 15px 8px;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-weight: 650;
+}
+.designChoices button[aria-pressed="true"] {
+  border-color: var(--wine);
+  background: #f5e7df;
+}
+.designChoices button:disabled {
+  opacity: 0.76;
+}
+.miniCover {
+  display: block;
+  width: clamp(90px, 22vw, 116px);
+  aspect-ratio: 0.49;
+  box-shadow: 0 3px 10px #30272321;
+}
+.picker .actions {
+  margin-top: 22px;
+}
+@media (max-width: 1100px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .studioBar {
+    padding-block: 10px;
+    row-gap: 5px;
+  }
+  .studioBar span {
+    font-size: 12px;
+  }
+  .workspace > form {
+    padding-top: 12px;
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 86px);
+  }
+  .workspace .fields {
+    flex: 1;
+    align-content: start;
+  }
+  .stepLine {
+    gap: 8px;
+  }
+  .changeDesign {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .stepLine .mobilePreview {
+    min-height: 44px;
+  }
+  .progress {
+    margin: 0 0 14px;
+    gap: 4px;
+  }
+  .progress button {
+    padding: 6px 0 10px;
+    min-height: 44px;
+  }
+  .progress small {
+    font-size: 11px;
+  }
+  .editBottom {
+    margin-top: 18px;
+  }
+  .studioBar .btn.small {
+    min-height: 42px;
+  }
+  .mobileStudio .device .screen.phone {
+    height: min(77dvh, 178vw);
+    box-shadow: none;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  .mobileStudio .screen.phone:before,
+  .mobileStudio .screen.phone:after {
+    display: none;
+  }
+  .mobileStudio .device .screen.phone .invitation {
+    border-radius: 3px;
+  }
+  .mobileStudio .device .deviceTools .icon {
+    width: 36px;
+  }
+  .mobileStudio .device {
+    gap: 12px;
+  }
+  .mobileStudio .modalContent {
+    padding: 8px;
+  }
+  .mobileStudio .close {
+    top: 18px;
+    right: 7px;
+  }
+}
+@media (max-width: 390px) {
+  .stepLine .changeDesign {
+    font-size: 0;
+    gap: 0;
+  }
+  .stepLine .changeDesign span {
+    font-size: 13px;
+  }
+  .field:has([required])::before {
+    font-size: 11px;
+  }
+  .picker .modalContent {
+    padding: 22px 16px;
+  }
+}
+@media (max-height: 540px) and (max-width: 740px) {
+  .studioBar {
+    position: static;
+  }
+  .workspace form:focus-within .editBottom {
+    position: static;
+  }
+}
+/* Local invitation workspace */
+.dashboard {
+  padding-block: clamp(35px, 5vw, 85px);
+}
+.dashboard .sectionHeading {
+  margin-bottom: 12px;
+}
+.dashboard h1 {
+  font-size: clamp(42px, 4.1vw, 70px);
+}
+.dashboard .emptyDesk {
+  margin: 32px 0 0;
+  padding: clamp(42px, 7vw, 100px) 6%;
+  text-align: left;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, #fdf9f2fa 2%, #fcf8f0e6 34%, transparent 75%),
+    var(--art-lake) right center/cover;
+}
+.emptyDesk > div {
+  max-width: 450px;
+}
+.dashboard .feedback:not(:empty) {
+  margin-top: 14px;
+  font-weight: 650;
+  color: var(--wine);
+}
+.drafts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 490px), 1fr));
+  gap: 28px;
+}
+.drafts article {
+  display: grid;
+  grid-template-columns: clamp(125px, 11vw, 168px) 1fr;
+  align-items: center;
+  gap: 14px 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 28px;
+  background: #fffdf9;
+}
+.draftArt {
+  display: block;
+  width: 100%;
+  grid-row: span 2;
+}
+.draftCopy {
+  align-self: end;
+}
+.draftCopy h2 {
+  font-size: clamp(32px, 3vw, 52px);
+}
+.draftTools {
+  display: flex;
+  align-self: start;
+  margin: 0;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.draftTools .icon {
+  border: none;
+  width: auto;
+  height: 44px;
+  border-radius: 2px;
+  font-size: 13px;
+  gap: 7px;
+  color: var(--sub);
+}
+.draftTools .icon:hover {
+  background: none;
+  color: var(--wine);
+}
+.draftCopy .actions {
+  gap: 16px;
+  margin: 18px 0 4px;
+}
+.draftCopy .actions .link {
+  min-height: 40px;
+}
+@media (min-width: 1080px) {
+  .drafts article:only-child {
+    grid-template-columns: 160px 1fr auto;
+    padding: 30px 4%;
+  }
+  .drafts article:only-child .draftArt {
+    grid-row: 1;
+  }
+  .drafts article:only-child .draftCopy {
+    align-self: center;
+  }
+  .drafts article:only-child .draftTools {
+    border-top: 0;
+  }
+}
+@media (max-width: 740px) {
+  .dashboard .sectionHeading {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .dashboard .sectionHeading .btn {
+    font-size: 12px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .dashboard .sectionHeading h1 {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+  .dashboard > p {
+    font-size: 14px;
+  }
+  .dashboard .emptyDesk {
+    background:
+      linear-gradient(#fcf8f0f5 38%, transparent 94%),
+      var(--art-lake) 80% bottom/cover;
+    padding: 40px 7% 175px;
+  }
+  .drafts article {
+    grid-template-columns: 32% 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+  .draftArt {
+    grid-row: 1;
+  }
+  .draftTools {
+    grid-column: 1/-1;
+    justify-content: space-around;
+  }
+  .draftCopy h2 {
+    font-size: 28px;
+  }
+  .draftCopy .actions {
+    gap: 5px;
+    margin: 14px 0 0;
+  }
+  .draftCopy .actions .btn {
+    min-height: 44px;
+  }
+  .draftCopy .actions .link {
+    min-height: 38px;
   }
 }

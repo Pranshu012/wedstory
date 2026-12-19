@@ -18,22 +18,22 @@ export function Steps() {
         <div>
           <div className="eyebrow">How it works</div>
           <h2>
-            From the first glance
+            From your first look
             <br />
-            to the <i>big day.</i>
+            to the <i>last dance.</i>
           </h2>
           {[
             [
               "Discover your design",
-              "Try the opening and explore each invitation as a guest.",
+              "Try the opening on your phone, from a pair of palace doors to a drift of petals.",
             ],
             [
               "Make it yours",
-              "Add your names, photos and ceremonies. Save a private draft in this browser.",
+              "Add your photos, words and ceremony details. See each change as you type.",
             ],
             [
               "Publish & invite",
-              "Coming at launch. Send one link on WhatsApp and collect your guests’ replies.",
+              "At launch, you’ll be able to share one link on WhatsApp and collect replies in one place.",
             ],
           ].map(([title, text], i) => (
             <div className="step" key={title}>
@@ -86,10 +86,20 @@ export function Prices({ compact = false }: { compact?: boolean }) {
       <div className="prices">
         {packages.map((p) => (
           <article key={p.name}>
+            {!compact && (
+              <div className="packageArt">
+                <Image
+                  src={p.art}
+                  fill
+                  sizes="(max-width:740px) 90vw, 360px"
+                  alt=""
+                />
+              </div>
+            )}
             <h3>{p.name}</h3>
             <div className="amount">
               {rupees(p.price)}
-              <small>{"from" in p ? " onwards" : " once"}</small>
+              <small>{"from" in p ? " onwards" : " one-time"}</small>
             </div>
             <p>{p.description}</p>
             {!compact && (
@@ -109,8 +119,8 @@ export function Prices({ compact = false }: { compact?: boolean }) {
         ))}
       </div>
       <p className="notice">
-        Provisional one-time prices. Demos and local drafts are free. Purchases
-        and publishing are unavailable.
+        Prices are provisional. Demos and drafts are free. Checkout, publishing
+        and bespoke commissions are planned for launch.
       </p>
     </>
   );
@@ -120,7 +130,7 @@ export function Finale() {
     <section className="finale">
       <Lotus />
       <h2>
-        How will you <i>invite them?</i>
+        Invite them into <i>your story.</i>
       </h2>
       <Link href="/templates" className="btn">
         Explore invitations <MoveRight size={20} />

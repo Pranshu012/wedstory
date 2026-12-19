@@ -1,6 +1,6 @@
 import { publicPath } from "@/lib/assets";
 import type { CSSProperties } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/noto-sans-devanagari";
 import "@fontsource/cormorant-garamond/500.css";
@@ -12,6 +12,7 @@ import "./globals.css";
 import "./invitation.css";
 import "./workspace.css";
 import { brand } from "@/lib/brand";
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
   title: { default: brand.name, template: "%s | " + brand.name },

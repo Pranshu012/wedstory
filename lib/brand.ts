@@ -14,7 +14,8 @@ export const packages = [
   {
     name: "Essential",
     price: 699,
-    description: "A wedding website with the details your guests need.",
+    art: "/art/arches.webp",
+    description: "For a wedding website built around your favourite portrait.",
     features: [
       "Personalised invitation",
       "Ceremonies and directions",
@@ -26,7 +27,9 @@ export const packages = [
   {
     name: "Signature",
     price: 1499,
-    description: "An immersive invitation with a custom opening sequence.",
+    art: "/art/palace.webp",
+    description:
+      "For an illustrated invitation with a little theatre in the opening.",
     features: [
       "Everything in Essential",
       "Illustrated opening sequence",
@@ -38,6 +41,7 @@ export const packages = [
   {
     name: "Bespoke Studio",
     price: 4999,
+    art: "/art/hands.webp",
     description:
       "A design created around your celebration, from the first sketch.",
     features: [
@@ -45,7 +49,7 @@ export const packages = [
       "Bespoke illustrations",
       "Matching stationery design",
     ],
-    action: "Try a design",
+    action: "Explore existing designs",
     url: "/templates",
     from: true,
   },

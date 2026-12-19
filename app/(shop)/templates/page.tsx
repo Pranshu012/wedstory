@@ -10,15 +10,15 @@ export const metadata = seo(
 export default function Page() {
   return (
     <>
-      <Intro
-        title="Wedding invitations"
-        sub="Explore a design, open the invitation and make it yours."
-      />
+      <div className="shopTitle">
+        <Intro title="Wedding invitations" />
+      </div>
       <Suspense fallback={<p className="loading">Loading invitations…</p>}>
         <Discovery />
       </Suspense>
       <p className="notice wrap pb-12">
-        Preview pricing only. Purchases and publishing are coming later.
+        Try every design for free. Prices are provisional, with checkout and
+        publishing planned for launch.
       </p>
     </>
   );

@@ -3,7 +3,7 @@ import { Intro, Finale } from "@/components/sections";
 import { seo } from "@/lib/seo";
 export const metadata = seo(
   "Wedding collections",
-  "Explore six Indian wedding design collections, from Royal Heritage to Destination Weddings.",
+  "Browse Indian wedding invitation collections by style, from palace illustrations to portrait photography.",
   "/collections",
 );
 export default function Page() {
@@ -11,7 +11,7 @@ export default function Page() {
     <>
       <Intro
         title="The collections"
-        sub="Find a wedding invitation that feels like the two of you."
+        sub="Choose a mood and discover the invitations in each collection."
       />
       <section className="wrap section noTop">
         <Collections />

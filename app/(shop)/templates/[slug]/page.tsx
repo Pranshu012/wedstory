@@ -7,8 +7,8 @@ import {
   jsonLd,
 } from "@/lib/seo";
 import { brand, rupees } from "@/lib/brand";
-import { catalogue, sample } from "@/lib/catalogue";
-import { Device } from "@/components/invitation/viewer";
+import { catalogue } from "@/lib/catalogue";
+import { Tour } from "@/components/tour";
 import { FAQ } from "@/components/sections";
 import { Heading, Cards } from "@/components/cards";
 import { ArrowLeft, MoveRight, Play, Check } from "lucide-react";
@@ -45,24 +45,26 @@ export default async function Detail(props: ProductProps) {
         <ArrowLeft size={16} /> All invitations
       </Link>
       <section className="product">
-        <Device design={d} data={sample(d)} />
+        <Tour product={d} />
         <div className="productCopy">
           <div className="eyebrow">{d.collections[0]}</div>
           <h1>{d.name}</h1>
-          <p>{d.description}</p>
+
           <div className="amount">
-            {rupees(d.price)} <small>one-time · preview pricing</small>
+            {rupees(d.price)} <small>one-time · provisional</small>
           </div>
           <div className="actions">
             <Link className="btn" href={"/create/" + d.slug}>
-              Personalise <MoveRight size={18} />
+              Personalise this design <MoveRight size={18} />
             </Link>
             <Link className="btn outline" href={"/preview/" + d.slug}>
               <Play size={15} /> Live preview
             </Link>
           </div>
+          <p className="description">{d.description}</p>
           <p className="notice">
-            Free to try. Purchasing and publishing are unavailable.
+            Try it free and save a draft in this browser. Checkout and
+            publishing are planned for launch.
           </p>
           <h3>Inside this design</h3>
           <ul>
@@ -85,6 +87,14 @@ export default async function Detail(props: ProductProps) {
             ))}
           </ul>
           <h3>Make it yours</h3>
+          <div className="paletteOptions">
+            {d.palettes.map((p) => (
+              <span key={p.name}>
+                <i style={{ background: p.ink }} />
+                {p.name}
+              </span>
+            ))}
+          </div>
           <p>{d.customisation.join(" · ")}</p>
         </div>
       </section>
@@ -95,7 +105,7 @@ export default async function Detail(props: ProductProps) {
               "Can I change the colours?",
               "Choose " +
                 d.palettes.map((p) => p.name).join(" or ") +
-                " in the appearance step. The original artwork stays the same.",
+                " in step 5. The original artwork stays the same.",
             ],
             [
               "Can I use my own photographs?",
@@ -110,7 +120,7 @@ export default async function Detail(props: ProductProps) {
           ]}
         />
       </section>
-      <section className="section noTop">
+      <section className="section noTop related">
         <Heading title="You may also love" />
         <Cards items={catalogue.filter((t) => t.id !== d.id).slice(0, 3)} />
       </section>

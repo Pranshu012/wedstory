@@ -6,7 +6,28 @@ import { Flourish, Lotus } from "../ornament";
 export type InviteProps = { design: Design; data: WeddingContent };
 export function theme({ design, data }: InviteProps) {
   const palette = design.palettes[data.palette] || design.palettes[0];
+  const names = [data.partner1.name, data.partner2.name];
+  const longest = Math.max(
+    ...names.flatMap((name) =>
+      name.split(/\s+/).map((part) => Array.from(part).length),
+    ),
+    1,
+  );
+  const indic = /[\u0900-\u097F]/.test(names.join(""));
+  // Fit individual words before shrinking multi-part names. Allow wrapping at spaces.
+  const [max, width] = {
+    royal: [17, 115],
+    bloom: [18, 125],
+    editorial: [15, 105],
+  }[design.renderer];
+  const coverSize = Math.min(
+    indic ? 10 : max,
+    (indic ? 95 : width) / longest,
+    195 / Math.max(...names.map((n) => n.length), 1),
+  );
   return {
+    "--cover-size": Math.max(4.5, coverSize) + "cqw",
+    "--letter-size": Math.min(12, 102 / longest) + "cqw",
     "--ink": palette.ink,
     "--paper": palette.paper,
     "--accent": palette.accent,
@@ -42,20 +63,12 @@ export function Names({ data }: { data: WeddingContent }) {
   );
 }
 function Royal({ data }: InviteProps) {
-  const longest = Math.max(
-    6,
-    data.partner1.name.length,
-    data.partner2.name.length,
-  );
   const hi = data.language === "Hindi";
   return (
     <div className="inscription">
       <Lotus />
       <span className="inviteLabel">{hi ? "शुभ विवाह" : "The wedding of"}</span>
-      <span
-        className="coverNames"
-        style={{ fontSize: Math.max(4.5, Math.min(17, 115 / longest)) + "cqw" }}
-      >
+      <span className="coverNames">
         <Names data={data} />
       </span>
       <span className="coverDate">{displayDate(data.date, hi)}</span>
@@ -70,24 +83,7 @@ function Bloom({ data }: InviteProps) {
       <span className="inviteLabel">
         {hi ? "हमारा शुभ विवाह" : "Together in love"}
       </span>
-      <span
-        className="coverNames"
-        style={{
-          fontSize:
-            Math.max(
-              5,
-              Math.min(
-                18,
-                125 /
-                  Math.max(
-                    1,
-                    data.partner1.name.length,
-                    data.partner2.name.length,
-                  ),
-              ),
-            ) + "cqw",
-        }}
-      >
+      <span className="coverNames">
         <Names data={data} />
       </span>
       <Flourish />
@@ -99,24 +95,7 @@ function Editorial({ data }: InviteProps) {
   return (
     <div className="inscription">
       <span className="inviteLabel">We’re getting married</span>
-      <span
-        className="coverNames"
-        style={{
-          fontSize:
-            Math.max(
-              5,
-              Math.min(
-                15,
-                105 /
-                  Math.max(
-                    1,
-                    data.partner1.name.length,
-                    data.partner2.name.length,
-                  ),
-              ),
-            ) + "cqw",
-        }}
-      >
+      <span className="coverNames">
         <Names data={data} />
       </span>
       <span className="coverDate">{displayDate(data.date)}</span>
@@ -134,7 +113,13 @@ export function Cover({
     <div
       lang={data.language === "Hindi" ? "hi" : "en"}
       style={theme({ design, data })}
-      className={"cover " + design.renderer}
+      className={
+        "cover " +
+        design.renderer +
+        (/[\u0900-\u097F]/.test(data.partner1.name + data.partner2.name)
+          ? " indicNames"
+          : "")
+      }
     >
       <Photo
         src={

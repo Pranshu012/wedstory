@@ -2,6 +2,10 @@
 
 The built-in OpenAI image generation tool produced six original inputs during development. The repository stores the selected outputs in WebP, with the two sheets split into individual illustrations and photographs. No customer photos are bundled. All depicted people and sample celebrations are fictional. Before commercial release, review cultural details, approve final art and usage rights, and replace these demonstration assets with the commissioned collection. Keep their aspect ratios or adapt the corresponding cover typography.
 
+## Storefront swatches
+
+`palace-swatch.webp`, `flowers-swatch.webp` and `arches-swatch.webp` are 96 × 96 centre crops of the corresponding WebP files. These small derivatives appear in the design switcher and Explore menu on static hosts. Refresh them alongside the source artwork.
+
 ## lake
 
 `public/art/lake.webp`

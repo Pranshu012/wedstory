@@ -37,12 +37,15 @@ export const templateSchema = z.object({
     "Engagement",
     "Animated invitation",
     "Stationery",
+    "Anniversary invitation",
+    "Wedding memory book",
   ]),
   tags: z.array(z.string()).nonempty(),
   tradition: z.enum(["Traditional", "Modern"]),
   medium: z.enum(["Photo", "Illustration"]),
   price: z.number().int().positive(),
   thumbnail: asset,
+  swatch: asset.optional(),
   assets: z.array(asset).nonempty(),
   palettes: z.tuple([palette, palette]),
   languages: z.array(z.enum(["English", "Hindi"])).nonempty(),
@@ -89,6 +92,7 @@ const records = z.array(templateSchema).parse([
     medium: "Illustration",
     price: packages[1].price,
     thumbnail: "/art/palace.webp",
+    swatch: "/art/palace-swatch.webp",
     assets: ["/art/royal.webp", "/art/lake.webp"],
     palettes: [
       { name: "Burgundy", ink: "#6d1c2b", paper: "#fff7e6", accent: "#ae8148" },
@@ -112,6 +116,7 @@ const records = z.array(templateSchema).parse([
     medium: "Illustration",
     price: packages[1].price,
     thumbnail: "/art/flowers.webp",
+    swatch: "/art/flowers-swatch.webp",
     assets: ["/art/bloom.webp"],
     palettes: [
       { name: "Sage", ink: "#374f3e", paper: "#fcf5ef", accent: "#b67e70" },
@@ -135,6 +140,7 @@ const records = z.array(templateSchema).parse([
     medium: "Photo",
     price: packages[0].price,
     thumbnail: "/art/arches.webp",
+    swatch: "/art/arches-swatch.webp",
     assets: ["/art/editorial.webp"],
     palettes: [
       { name: "Charcoal", ink: "#22221f", paper: "#faf9f5", accent: "#96816e" },
@@ -157,6 +163,11 @@ export const catalogue = records.filter(
     item.status === "published" ||
     (item.status === "draft" && item.slug === localPreview),
 );
+const selection = catalogue.filter((d) => d.featured);
+export const featured = (selection.length ? selection : catalogue).slice(0, 3);
+export const activeCollections = collections.filter(([name]) =>
+  catalogue.some((d) => d.collections.includes(name)),
+);
 export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
@@ -170,20 +181,40 @@ export function sample(d: Design): WeddingContent {
 const unique = (xs: string[]) => Array.from(new Set(xs));
 export const filters = {
   style: ["Style", unique(catalogue.flatMap((d) => d.tags))],
-  collection: ["Collection", collections.map((c) => c[0])],
+  collection: ["Collection", activeCollections.map((c) => c[0])],
   price: ["Price range", ["Essential", "Signature"]],
   tradition: ["Design", unique(catalogue.map((d) => d.tradition))],
   medium: ["Imagery", unique(catalogue.map((d) => d.medium))],
   language: ["Language", unique(catalogue.flatMap((d) => d.languages))],
   opening: ["Opening experience", unique(catalogue.map((d) => d.opening.name))],
 } satisfies Record<string, [string, string[]]>;
+export const shortcuts = [
+  ["Royal", "style", "Regal"],
+  ["Floral", "style", "Botanical"],
+  ["Minimal", "style", "Minimal"],
+  ["Editorial", "collection", "Modern Editorial"],
+  ["Traditional", "tradition", "Traditional"],
+  ["Illustrated", "medium", "Illustration"],
+  ["Destination", "collection", "Destination Weddings"],
+] as const;
+
 export function discover(params: URLSearchParams) {
   const matches = (key: string, values: string[]) =>
     !params.get(key) || values.includes(params.get(key)!);
   const q = params.get("q")?.trim().toLowerCase() || "";
   const result = catalogue.filter(
     (d) =>
-      [d.name, ...d.tags, ...d.collections, d.type, d.description]
+      [
+        d.name,
+        ...d.tags,
+        ...d.collections,
+        d.type,
+        d.description,
+        d.tradition,
+        d.medium,
+        d.opening.name,
+        ...d.languages,
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q) &&

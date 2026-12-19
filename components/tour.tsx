@@ -1,0 +1,150 @@
+"use client";
+import { useState, useRef, useEffect } from "react";
+import dynamic from "next/dynamic";
+import {
+  MoveRight,
+  MailOpen,
+  CalendarDays,
+  MapPin,
+  BookHeart,
+  MailCheck,
+} from "lucide-react";
+import Link from "next/link";
+import { featured, sample, type Design } from "@/lib/catalogue";
+
+const Device = dynamic(
+  () => import("./invitation/viewer").then((mod) => mod.Device),
+  {
+    loading: () => (
+      <div className="device loading" role="status">
+        Opening preview…
+      </div>
+    ),
+  },
+);
+
+const views = [
+  { label: "Cover", title: "Open the invitation", target: "", icon: MailOpen },
+  {
+    label: "Events",
+    title: "Follow the ceremonies",
+    target: ".schedule",
+    icon: CalendarDays,
+  },
+  {
+    label: "Story",
+    title: "Read the couple’s story",
+    target: ".story",
+    icon: BookHeart,
+  },
+  {
+    label: "Venue",
+    title: "Find the venue",
+    target: ".schedule article:last-of-type",
+    icon: MapPin,
+  },
+  {
+    label: "RSVP",
+    title: "Try the RSVP form",
+    target: ".rsvp",
+    icon: MailCheck,
+  },
+];
+
+export function Tour({ product }: { product?: Design }) {
+  const design = product ?? featured[0];
+  const [view, choose] = useState(product ? views[0] : views[1]);
+  const [revision, reset] = useState(0);
+  const container = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(!!product);
+  useEffect(() => {
+    const node = container.current;
+    if (!node || ready) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setReady(true);
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ready]);
+  const data = sample(design);
+  const controls = (
+    <div
+      className="tourOptions"
+      role="group"
+      aria-label="Explore invitation sections"
+    >
+      {views
+        .filter((v) => v.target !== ".story" || data.enabled.story)
+        .filter((v) => v.target !== ".rsvp" || data.enabled.rsvp)
+        .map((v) => (
+          <button
+            key={v.label}
+            aria-pressed={view === v}
+            onClick={() => {
+              setReady(true);
+              choose(v);
+              reset(revision + 1);
+            }}
+          >
+            {!product && <v.icon size={19} strokeWidth={1.5} />}
+            {product ? (
+              v.label
+            ) : (
+              <>
+                <span className="longLabel">{v.title}</span>
+                <span className="shortLabel">{v.label}</span>
+              </>
+            )}
+            {!product && <MoveRight size={18} />}
+          </button>
+        ))}
+    </div>
+  );
+  const media = (
+    <Device
+      revision={revision}
+      design={design}
+      data={data}
+      target={view.target}
+      onReturn={() => choose(views[0])}
+    />
+  );
+  if (product)
+    return (
+      <div className={"productMedia media-" + design.renderer}>
+        {media}
+        {controls}
+      </div>
+    );
+  return (
+    <section className="tour">
+      <div className="wrap">
+        <div className="tourCopy">
+          <div className="eyebrow">Interactive invitation</div>
+          <h2>
+            See it through <br />
+            <i>your guests’ eyes.</i>
+          </h2>
+          <p>
+            Step inside {design.names.join(" and ")}’s sample wedding. Choose a
+            moment to see it in the invitation.
+          </p>
+          {controls}
+          <Link href={"/preview/" + design.slug} className="link">
+            Open full preview <MoveRight size={20} />
+          </Link>
+        </div>
+        <div ref={container} className={"tourMedia media-" + design.renderer}>
+          {ready ? (
+            media
+          ) : (
+            <div className="device loading" aria-hidden="true" />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

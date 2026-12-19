@@ -15,7 +15,7 @@ export default function Shop({ children }: { children: React.ReactNode }) {
           <div className="footerTop">
             <div>
               <Logo />
-              <p>Digital invitations for Indian weddings.</p>
+              <p>Wedding invitations, made personal.</p>
             </div>
             <div>
               <Link href="/templates">Invitations</Link>
@@ -41,7 +41,7 @@ export default function Shop({ children }: { children: React.ReactNode }) {
           </div>
           <div className="footerBase">
             <span>© {brand.name}</span>
-            <span>Privacy & terms · Coming before launch</span>
+            <span>Privacy & terms · Coming soon</span>
           </div>
         </div>
       </footer>
