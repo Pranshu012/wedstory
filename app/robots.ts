@@ -1,0 +1,13 @@
+import { publicPath } from "@/lib/assets";
+import { brand } from "@/lib/brand";
+export const dynamic = "force-static";
+export default function robots() {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/dashboard", "/create/", "/preview/"].map(publicPath),
+    },
+    sitemap: brand.url + publicPath("/sitemap.xml"),
+  };
+}

@@ -1,0 +1,102 @@
+"use client";
+import Link from "next/link";
+import { useState, useEffect, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { ArrowLeft, RotateCcw, MoveRight } from "lucide-react";
+import { type Design, sample } from "@/lib/catalogue";
+import { createDraft, drafts, type Draft } from "@/lib/drafts";
+import { Invitation } from "./invitation/viewer";
+export function Project({
+  design,
+  children,
+}: {
+  design: Design;
+  children: (d: Draft, existing: boolean) => ReactNode;
+}) {
+  const query = useSearchParams();
+  const [id] = useState(query.get("draft"));
+  const [draft, loaded] = useState<Draft>(),
+    [failed, fail] = useState(false);
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const record = id
+          ? await drafts.find(id)
+          : createDraft(design, sample(design));
+        if (!record || record.slug !== design.slug) throw Error();
+        if (active) loaded(record);
+      } catch {
+        if (active) fail(true);
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+    };
+  }, [design, id]);
+  if (failed)
+    return (
+      <div className="empty">
+        <h1>Draft unavailable</h1>
+        <p>
+          Check your browser storage or reopen the project on the device where
+          you saved it.
+        </p>
+        <Link className="btn" href="/dashboard">
+          My Projects
+        </Link>
+      </div>
+    );
+  return draft ? (
+    children(draft, !!id)
+  ) : (
+    <div role="status" className="loading">
+      Preparing your invitation…
+    </div>
+  );
+}
+export function Preview({ design }: { design: Design }) {
+  const [key, restart] = useState(0);
+  return (
+    <Project design={design}>
+      {(draft, existing) => (
+        <main className="fullPreview">
+          <div className="previewNav">
+            <div>
+              <Link
+                className="link"
+                href={existing ? "/dashboard" : "/templates/" + design.slug}
+              >
+                <ArrowLeft size={16} /> Exit preview
+              </Link>
+              <button
+                className="icon"
+                aria-label="Restart opening"
+                title="Restart opening"
+                onClick={() => restart(key + 1)}
+              >
+                <RotateCcw size={18} />
+              </button>
+            </div>
+            <p>
+              {existing ? "Local draft" : "Fictional wedding"} · {design.name}
+            </p>
+            <Link
+              className="btn small"
+              href={
+                "/create/" +
+                design.slug +
+                (existing ? "?draft=" + draft.id : "")
+              }
+            >
+              {existing ? "Continue editing" : "Personalise"}{" "}
+              <MoveRight size={17} />
+            </Link>
+          </div>
+          <Invitation design={design} data={draft.data} key={key} />
+        </main>
+      )}
+    </Project>
+  );
+}

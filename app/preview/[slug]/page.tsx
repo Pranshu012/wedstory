@@ -1,0 +1,21 @@
+import { paths, resolveDesign, seo, type ProductProps } from "@/lib/seo";
+import { Preview } from "@/components/project";
+import { Suspense } from "react";
+export const generateStaticParams = paths;
+export async function generateMetadata(props: ProductProps) {
+  const d = await resolveDesign(props);
+  return seo(
+    "Preview " + d.name,
+    "Open a full-screen interactive wedding invitation demo.",
+    "/preview/" + d.slug,
+    d.assets[0],
+    true,
+  );
+}
+export default async function Page(props: ProductProps) {
+  return (
+    <Suspense fallback={<div className="loading">Loading preview…</div>}>
+      <Preview design={await resolveDesign(props)} />
+    </Suspense>
+  );
+}

@@ -1,0 +1,210 @@
+import { z } from "zod";
+import { packages } from "./brand";
+import { sections, demo, type WeddingContent } from "./content";
+export const collections = [
+  [
+    "Royal Heritage",
+    "palace",
+    "Jewelled arches, lakeside palaces and gilded details.",
+  ],
+  ["Modern Editorial", "arches", "Fashion photography and bold typography."],
+  ["Romantic Florals", "flowers", "Soft garden roses in delicate watercolour."],
+  [
+    "Traditional Elegance",
+    "peacock",
+    "A celebration of Indian craft and ceremony.",
+  ],
+  ["Illustrated Love Stories", "scooter", "Hand-painted worlds for two."],
+  ["Destination Weddings", "beach", "Gather loved ones for a weekend away."],
+] as const;
+const palette = z.object({
+  name: z.string(),
+  ink: z.string(),
+  paper: z.string(),
+  accent: z.string(),
+});
+const asset = z.string().regex(/^\/art\/[a-z-]+\.webp$/);
+export const templateSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  version: z.number().int().positive(),
+  name: z.string().min(1),
+  description: z.string().min(1),
+  collections: z.array(z.enum(collections.map((c) => c[0]))).nonempty(),
+  type: z.enum([
+    "Wedding website",
+    "Save the date",
+    "Engagement",
+    "Animated invitation",
+    "Stationery",
+  ]),
+  tags: z.array(z.string()).nonempty(),
+  tradition: z.enum(["Traditional", "Modern"]),
+  medium: z.enum(["Photo", "Illustration"]),
+  price: z.number().int().positive(),
+  thumbnail: asset,
+  assets: z.array(asset).nonempty(),
+  palettes: z.tuple([palette, palette]),
+  languages: z.array(z.enum(["English", "Hindi"])).nonempty(),
+  sections: z.array(z.enum(sections)),
+  customisation: z.array(z.string()),
+  opening: z.object({ name: z.string(), duration: z.number().positive() }),
+  status: z.enum(["published", "draft", "archived"]),
+  renderer: z.enum(["royal", "bloom", "editorial"]),
+  featured: z.boolean(),
+  names: z.tuple([z.string(), z.string()]),
+});
+export type Design = z.infer<typeof templateSchema>;
+const shared = {
+  version: 1,
+  type: "Wedding website",
+  sections,
+  customisation: [
+    "Names and families",
+    "Date and wording",
+    "Ceremonies and maps",
+    "Photos and story",
+    "Palette and sections",
+  ],
+  status: "published",
+  featured: true,
+};
+const records = z.array(templateSchema).parse([
+  {
+    ...shared,
+    id: "w1",
+    slug: "royal-affair",
+    name: "Royal Affair",
+    names: ["Aarav", "Meera"],
+    description:
+      "An illustrated palace on Lake Pichola sets the scene for a regal Indian wedding invitation. Gilded arches part to reveal a weekend of celebrations.",
+    collections: [
+      "Royal Heritage",
+      "Traditional Elegance",
+      "Illustrated Love Stories",
+      "Destination Weddings",
+    ],
+    tags: ["Regal", "Heritage"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/palace.webp",
+    assets: ["/art/royal.webp", "/art/lake.webp"],
+    palettes: [
+      { name: "Burgundy", ink: "#6d1c2b", paper: "#fff7e6", accent: "#ae8148" },
+      { name: "Emerald", ink: "#164e42", paper: "#fbf9e8", accent: "#9c803c" },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Palace doors", duration: 1.1 },
+    renderer: "royal",
+  },
+  {
+    ...shared,
+    id: "w2",
+    slug: "in-full-bloom",
+    name: "In Full Bloom",
+    names: ["Ishaan", "Anaya"],
+    description:
+      "A garden wedding website framed by watercolour roses. Petals drift away to reveal your story and a floral programme of events.",
+    collections: ["Romantic Florals", "Illustrated Love Stories"],
+    tags: ["Romantic", "Botanical"],
+    tradition: "Modern",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/flowers.webp",
+    assets: ["/art/bloom.webp"],
+    palettes: [
+      { name: "Sage", ink: "#374f3e", paper: "#fcf5ef", accent: "#b67e70" },
+      { name: "Rose", ink: "#873953", paper: "#fff3f5", accent: "#cd8374" },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Petal drift", duration: 1.2 },
+    renderer: "bloom",
+  },
+  {
+    ...shared,
+    id: "w3",
+    slug: "the-editorial",
+    name: "The Editorial",
+    names: ["Kabir", "Tara"],
+    description:
+      "Your favourite portrait takes the cover of this fashion-inspired invitation. Oversized type and a monochrome photo essay tell the story of your day.",
+    collections: ["Modern Editorial", "Destination Weddings"],
+    tags: ["Minimal", "Contemporary"],
+    tradition: "Modern",
+    medium: "Photo",
+    price: packages[0].price,
+    thumbnail: "/art/arches.webp",
+    assets: ["/art/editorial.webp"],
+    palettes: [
+      { name: "Charcoal", ink: "#22221f", paper: "#faf9f5", accent: "#96816e" },
+      { name: "Cocoa", ink: "#603726", paper: "#f6eade", accent: "#ae6d52" },
+    ],
+    languages: ["English"],
+    opening: { name: "Cover reveal", duration: 0.85 },
+    renderer: "editorial",
+  },
+]);
+for (const key of ["id", "slug"] as const)
+  if (new Set(records.map((d) => d[key])).size !== records.length)
+    throw Error("Duplicate template " + key);
+const localPreview =
+  process.env.NODE_ENV === "development"
+    ? process.env.NEXT_PUBLIC_PREVIEW_TEMPLATE
+    : undefined;
+export const catalogue = records.filter(
+  (item) =>
+    item.status === "published" ||
+    (item.status === "draft" && item.slug === localPreview),
+);
+export const getDesign = (slug: string) =>
+  catalogue.find((d) => d.slug === slug);
+export function sample(d: Design): WeddingContent {
+  const data = structuredClone(demo);
+  data.partner1.name = d.names[0];
+  data.partner2.name = d.names[1];
+  data.language = d.languages[0];
+  for (const key of sections) data.enabled[key] = d.sections.includes(key);
+  return data;
+}
+const unique = (xs: string[]) => Array.from(new Set(xs));
+export const filters = {
+  style: ["Style", unique(catalogue.flatMap((d) => d.tags))],
+  collection: ["Collection", collections.map((c) => c[0])],
+  price: ["Price range", ["Essential", "Signature"]],
+  tradition: ["Design", unique(catalogue.map((d) => d.tradition))],
+  medium: ["Imagery", unique(catalogue.map((d) => d.medium))],
+  language: ["Language", unique(catalogue.flatMap((d) => d.languages))],
+  opening: ["Opening experience", unique(catalogue.map((d) => d.opening.name))],
+} satisfies Record<string, [string, string[]]>;
+export function discover(params: URLSearchParams) {
+  const matches = (key: string, values: string[]) =>
+    !params.get(key) || values.includes(params.get(key)!);
+  const q = params.get("q")?.trim().toLowerCase() || "";
+  const result = catalogue.filter(
+    (d) =>
+      [d.name, ...d.tags, ...d.collections, d.type, d.description]
+        .join(" ")
+        .toLowerCase()
+        .includes(q) &&
+      matches("style", d.tags) &&
+      matches("collection", d.collections) &&
+      matches("price", [
+        d.price <= packages[0].price ? "Essential" : "Signature",
+      ]) &&
+      matches("tradition", [d.tradition]) &&
+      matches("medium", [d.medium]) &&
+      matches("language", d.languages) &&
+      matches("opening", [d.opening.name]),
+  );
+  switch (params.get("sort")) {
+    case "asc":
+      return result.sort((a, b) => a.price - b.price);
+    case "desc":
+      return result.sort((a, b) => b.price - a.price);
+    case "name":
+      return result.sort((a, b) => a.name.localeCompare(b.name));
+    default:
+      return result.sort((a, b) => Number(b.featured) - Number(a.featured));
+  }
+}

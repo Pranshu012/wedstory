@@ -1,0 +1,39 @@
+import { publicPath } from "@/lib/assets";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/noto-sans-devanagari";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/great-vibes/400.css";
+import "@fontsource/bodoni-moda/400.css";
+import "./globals.css";
+import "./invitation.css";
+import "./workspace.css";
+import { brand } from "@/lib/brand";
+export const metadata: Metadata = {
+  metadataBase: new URL(brand.url),
+  title: { default: brand.name, template: "%s | " + brand.name },
+  description: brand.description,
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body
+        style={
+          {
+            "--art-lake": "url(" + publicPath("/art/lake.webp") + ")",
+            "--art-flowers": "url(" + publicPath("/art/flowers.webp") + ")",
+          } as CSSProperties
+        }
+      >
+        {children}
+      </body>
+    </html>
+  );
+}

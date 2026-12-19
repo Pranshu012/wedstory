@@ -1,0 +1,160 @@
+"use client";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { Copy, Trash2, MoveRight, Plus } from "lucide-react";
+import { drafts, type Draft, createDraft } from "@/lib/drafts";
+import { getDesign } from "@/lib/catalogue";
+import { Cover } from "./invitation/covers";
+import { Modal } from "./dialog";
+export function Dashboard() {
+  const [list, setList] = useState<Draft[]>(),
+    [error, fail] = useState(""),
+    [remove, confirm] = useState<Draft>(),
+    [busy, wait] = useState(false),
+    [feedback, notify] = useState("");
+  useEffect(() => {
+    let active = true;
+    drafts
+      .all()
+      .then((all) => {
+        if (active) setList(all);
+      })
+      .catch(() => {
+        if (active)
+          fail(
+            "Could not open drafts. Check site storage permissions and design versions.",
+          );
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  async function change(d: Draft, duplicate: boolean) {
+    fail("");
+    notify("");
+    wait(true);
+    try {
+      if (duplicate) await drafts.save(createDraft(getDesign(d.slug)!, d.data));
+      else await drafts.remove(d.id);
+      confirm(undefined);
+      setList(await drafts.all());
+      notify(duplicate ? "Draft duplicated." : "Draft deleted.");
+    } catch {
+      confirm(undefined);
+      fail("Could not update your projects. Check available browser storage.");
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <div className="wrap dashboard section">
+      <div className="sectionHeading">
+        <h1>My invitations</h1>
+        <Link href="/templates" className="btn small">
+          <Plus size={17} />
+          New invitation
+        </Link>
+      </div>
+      <p>
+        Drafts live in this browser only. Clearing site data will erase them.
+      </p>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      <p role="status">{feedback}</p>
+      {!list && !error && <div className="loading">Opening your projects…</div>}
+      {list?.length === 0 ? (
+        <div className="empty">
+          <h2>Your first invitation awaits.</h2>
+          <p>Choose a design to start a draft.</p>
+          <Link className="btn" href="/templates">
+            Explore invitations <MoveRight size={20} />
+          </Link>
+        </div>
+      ) : (
+        <div className="drafts">
+          {list?.map((d) => {
+            const design = getDesign(d.slug)!;
+            return (
+              <article key={d.id}>
+                <div className="draftArt">
+                  <Cover design={design} data={d.data} />
+                </div>
+                <div className="draftCopy">
+                  <div className="eyebrow">Draft · {design.name}</div>
+                  <h2>
+                    {d.data.partner1.name} &amp; {d.data.partner2.name}
+                  </h2>
+                  <p>
+                    Saved{" "}
+                    {new Date(d.updated).toLocaleString("en-IN", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
+                  </p>
+                  <div className="actions">
+                    <Link
+                      className="btn small"
+                      href={"/create/" + d.slug + "?draft=" + d.id}
+                    >
+                      Continue editing
+                    </Link>
+                    <Link
+                      className="link"
+                      href={"/preview/" + d.slug + "?draft=" + d.id}
+                    >
+                      Open preview
+                    </Link>
+                  </div>
+                </div>
+                <div className="draftTools">
+                  <button
+                    disabled={busy}
+                    className="icon"
+                    title="Duplicate project"
+                    aria-label="Duplicate project"
+                    onClick={() => change(d, true)}
+                  >
+                    <Copy size={18} />
+                  </button>
+                  <button
+                    disabled={busy}
+                    className="icon"
+                    title="Delete project"
+                    aria-label="Delete project"
+                    onClick={() => confirm(d)}
+                  >
+                    <Trash2 size={18} />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+      {remove && (
+        <Modal label="Delete project" close={() => confirm(undefined)}>
+          <h2>Delete this draft?</h2>
+          <p className="my-5">
+            This will permanently remove {remove.data.partner1.name} &amp;{" "}
+            {remove.data.partner2.name} from this browser.
+          </p>
+          <div className="actions">
+            <button
+              className="btn"
+              disabled={busy}
+              onClick={() => change(remove, false)}
+            >
+              Delete draft
+            </button>
+            <button className="link" onClick={() => confirm(undefined)}>
+              Cancel
+            </button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,51 @@
+# Demonstration artwork
+
+The built-in OpenAI image generation tool produced six original inputs during development. The repository stores the selected outputs in WebP, with the two sheets split into individual illustrations and photographs. No customer photos are bundled. All depicted people and sample celebrations are fictional. Before commercial release, review cultural details, approve final art and usage rights, and replace these demonstration assets with the commissioned collection. Keep their aspect ratios or adapt the corresponding cover typography.
+
+## lake
+
+`public/art/lake.webp`
+
+Generation prompt
+
+> An original ultra wide 2.35:1 panoramic watercolor painting for the backdrop of a luxury Indian wedding stationery website. Full bleed. Exquisitely detailed very refined hand painted vintage Indian landscape on warm pale ivory grainy paper. On the FAR RIGHT at the lake's edge a grand ornate blush peach sandstone Rajasthani Udaipur lake palace with multi-level domed chhatris, arched windows, steps down to water's edge. Its large main tower is at x=91% and halfway up page, reaching upper third. Romantic, luminous lake reflections in pale sage-blue green and dusty gold hues across the lower third. Tiny traditional covered wooden boat near x=52% and y=76%, flock of 4 tiny dark birds above misty distant aravalli hills at x=50%, x=60%. Realistic intricate flowering branch of pink bougainvillea with soft olive green leaves framing the UPPER RIGHT corner from off canvas, and lush pink blossoms, foliage on lower right. The LEFT 43% is entirely quiet, subtly textured pale warm IVORY paper fading naturally into very soft misty shapes of lake and mountains only at bottom edge. Sky is vast, creamy warm bright near-white negative space. Particularly important keep the left half as light, empty ivory space even top left. Distinct warm peach and blush pinks, sage and blue grey pigments, translucent layered watercolor washes and architectural pen detailing, sophisticated luminous Indian destination wedding card artwork. No writing, no borders, no mockup, no devices, no letters, no typography or logos.
+
+## royal
+
+`public/art/royal.webp`
+
+Generation prompt
+
+> A very tall narrow 1:2.15 portrait ratio Indian luxury wedding invitation artwork, a sumptuous hand painted Rajasthani miniature gouache and watercolor illustration printed on warm cream paper, full bleed. Symmetrical framing. Through a large ornate scalloped Mughal cusped arch with delicate pale antique gold detailing, deep rich red, pink and orange flowers with forest green leaves growing lushly across the top edges and side corners. Thin ornate arch columns at the very sides. Within arch center a LARGE EMPTY VANILLA IVORY SKY for overlaying wedding information later, from y=16% to y=55%. Bottom half: at the central bottom, rear view of one beautiful Indian wedding couple standing close side by side holding hands on a marble terrace facing a glowing sunrise over lake Pichola. She on LEFT with dark hair, ornate bright crimson red and antique gold embroidered bridal lehenga with very long flowing detailed red dupatta veil with intricate gold embroidery. He on RIGHT in ivory sherwani, red sash and cream and gold turban. Regal, romantic. Both visible FULL LENGTH heads at y=60%, feet y=92%, quite prominent, occupying about 48% width. Pale pink detailed Udaipur palace domes in background beyond a marble railing. Red roses and foliage on either side at bottom. Premium, lush, richly detailed, painterly, refined Indian miniature style, NOT cartoon, not 3D. No text at all, no typography, no numbers or symbols, no mockup, just the flat art. Maintain the big empty bright area in the upper middle.
+
+## bloom
+
+`public/art/bloom.webp`
+
+Generation prompt
+
+> A luxurious full bleed floral watercolor art print, vertical 1:2 ratio for Indian wedding stationery. An exquisite contemporary botanical composition of large multi petal dusty blush, soft warm coral, light pink and pale buttercream garden roses, ivory peonies, wispy stems of tiny white flowers, sage and eucalyptus leaves, graceful olive branches. Detailed realistic hand painting with delicate pigments, gorgeous airy texture and fine details. Profuse clusters in upper left and lower right corner of canvas spilling around edges asymmetrically. The entire middle 50 percent is empty warm cream blush tinted background, lightly textured paper for adding type later, lush foliage and flowers overlapping the edges, refined romantic feminine atelier stationery. No text, no graphics, no border, no mockup.
+
+## editorial
+
+`public/art/editorial.webp`
+
+Generation prompt
+
+> Photograph for a very high end Indian bridal fashion editorial, vertical portrait, 2:3 aspect ratio. A candid romantic intimate moment between a gorgeous smiling young adult Indian bride with eyes closed and a tall handsome Indian groom with short styled dark hair and trimmed beard, touching foreheads and laughing in profile on a sunlit beige limestone arched terrace in Jaipur. Couple is elegantly dressed in a modern matching ivory embroidered Indian lehenga and ivory silk sherwani. She wears delicately embroidered sheer ivory veil in the breeze, polki bridal jewellery and earrings, hair in sleek low bun. Framed waist up, faces in the middle third, emphasis on authentic, beautiful Indian faces, hazy golden sunlight catching veil. Quiet luxury, soft natural warm color grading with a bit of film grain, natural skin detail, fashion magazine realism, lifestyle wedding photographer, elegant shadow and light. No text, no graphic elements.
+
+## art
+
+`public/art/palace.webp`, `public/art/flowers.webp`, `public/art/scooter.webp`, `public/art/peacock.webp`
+
+Generation prompt
+
+> Make a perfectly aligned 2 by 2 grid contact sheet, square canvas, exactly four equal square independent luxury Indian wedding collection illustrations with absolutely no gutters or borders, each quarter fills its full quadrant. No text, lettering, symbols or graphics. 1. Upper left square: an opulent Indian miniature close view of a richly decorated Mughal scalloped arch in dark burgundy with ornate fine gold vines and flowers, through which a warm cream colored Rajasthan lake palace can be seen under an apricot sunset sky. 2. Upper right square: lush botanical vintage European pink and peach roses, peonies and eucalyptus blooming watercolor print all over on pale blush paper, detailed fine art. 3. Lower left square: contemporary whimsical gouache illustration of an Indian couple, man in sage green kurta, woman in rose-pink sari, on a mint green vintage scooter, both smiling on a winding road in the green hills with trees and wildflowers. 4. Lower right square: a majestic blue and green peacock with gold feathers against a warm terracotta Indian block printed background with lotus flowers, vines, in traditional Rajasthani pichwai style. Exquisite painterly details, premium upscale Indian wedding invitation aesthetics. Each quadrant is its own COMPLETELY separate art, edge to edge.
+
+## album
+
+`public/art/arches.webp`, `public/art/beach.webp`, `public/art/hands.webp`, `public/art/night.webp`
+
+Generation prompt
+
+> Square 2x2 photo contact sheet with four equal perfectly square edge-to-edge photographs, no margins or dividers, NO typography. High-end Indian wedding photojournalism for a luxury editorial magazine, golden hour light, cinematic fine film, warmly color graded. 1 top left: Romantic black and white candid photograph of young adult Indian bride wearing a flowing ivory bridal lehenga and veil and groom in ivory sherwani walking hand-in-hand away from camera under dramatic stone arches, emphasize scale and architectural shadows. 2 top right: seaside destination wedding at sunset, romantic white draped open wedding mandap with peach and pale pink floral arrangements on a sandy beach, palm fronds overhead and pale teal blue sea. 3 bottom left: close shot of Indian bride henna decorated hands with gold bangles touching groom's hand, lush creamy and red Indian embroidered textiles behind, sunlight. 4 bottom right: Romantic night time wide shot across water of an Udaipur palace illuminated by glowing gold lights under a dusky blue sky with floral garlands of jasmine hanging from the top of the foreground. Every quadrant a completely separate beautiful ultra-realistic photo. No text or graphic design.

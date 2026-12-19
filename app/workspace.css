@@ -1,0 +1,397 @@
+.studioBar,
+.stepLine,
+.editBottom,
+.row,
+.reviewRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.studioBar {
+  min-height: 76px;
+  padding: 10px 4%;
+  border-bottom: 1px solid var(--line);
+  gap: 26px;
+  background: #fffcf7;
+}
+.studioBar .logo {
+  margin-right: auto;
+  font-size: 39px;
+}
+.studioBar .logo .lotus {
+  width: 34px;
+}
+.studioBar span,
+.note {
+  font-size: 13px;
+  color: var(--sub);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: start;
+  min-height: calc(100dvh - 76px);
+}
+.workspace > form {
+  padding: clamp(35px, 4vw, 72px) 10% 0;
+  min-width: 0;
+  max-width: 740px;
+  width: 100%;
+  margin: auto;
+  margin-top: 0;
+}
+.workspace > aside {
+  background: #ede5da;
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  min-height: calc(100dvh - 76px);
+  display: grid;
+  place-items: center;
+}
+.workspace .device {
+  width: 100%;
+  gap: 22px;
+  padding: 24px;
+}
+.workspace .screen {
+  height: min(74dvh, 700px, 77vw);
+}
+.workspace .screen.wide {
+  max-height: min(36vw, 560px);
+}
+.deviceTools > button:first-child:not(.icon) {
+  padding: 7px 13px;
+  border-radius: 4px;
+  margin-right: 8px;
+  color: var(--wine);
+  background: var(--ivory);
+  border: 1px solid #c5b4a1;
+}
+.stepLine {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wine);
+}
+.progress {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 20px;
+}
+.progress button {
+  flex: 1;
+  padding: 12px 0;
+}
+.progress span {
+  display: block;
+  background: #e7dfd2;
+  height: 3px;
+}
+.progress .filled,
+.progress button:hover span {
+  background: var(--wine);
+}
+.workspace h1 {
+  font-size: clamp(38px, 3.6vw, 56px);
+  margin-bottom: 20px;
+  outline: none;
+}
+.fields {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.field {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.field textarea {
+  resize: vertical;
+}
+.field [aria-invalid="true"] {
+  border-color: #a81f28;
+}
+.fields summary {
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 650;
+}
+.fields summary span {
+  font-size: 12px;
+  color: var(--sub);
+  margin-left: 5px;
+  font-weight: 500;
+}
+.fields details label {
+  margin-top: 14px;
+}
+.editBottom {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  background: #fcfaf6;
+  margin-top: 30px;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.mobilePreview {
+  display: none;
+}
+.event {
+  min-width: 0;
+  padding: 12px 20px 20px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.event legend,
+.optional legend {
+  font-size: 17px;
+  font-weight: 650;
+  padding-right: 10px;
+}
+.event .row {
+  justify-content: end;
+  gap: 4px;
+  margin-top: -10px;
+}
+.event .icon,
+.draftTools .icon {
+  border: 1px solid var(--line);
+  color: var(--wine);
+  width: 36px;
+  height: 36px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 12px;
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.checkbox input {
+  accent-color: var(--wine);
+  width: 17px;
+  height: 17px;
+}
+.optional {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  font-size: 14px;
+}
+.optional legend {
+  margin-bottom: 12px;
+}
+.fileButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px dashed #a99585;
+  border-radius: 6px;
+  padding: 16px;
+  color: var(--wine);
+  font-weight: 650;
+  cursor: pointer;
+}
+.fileButton:focus-within {
+  outline: 2px solid var(--wine);
+}
+.fileButton input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.thumbs > div {
+  aspect-ratio: 1;
+  position: relative;
+}
+.thumbs .icon {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 32px;
+  height: 32px;
+  background: var(--ivory);
+}
+.error,
+.studioBar .error {
+  color: #a21524;
+  font-size: 14px;
+}
+.reviewRow {
+  justify-content: start;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.reviewRow span {
+  margin-left: auto;
+  color: var(--wine);
+}
+.drafts {
+  margin-top: 34px;
+}
+.drafts article {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  position: relative;
+}
+.draftArt {
+  width: 115px;
+  aspect-ratio: 0.48;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px #361c1917;
+}
+.draftCopy {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.draftCopy h2 {
+  margin: 12px 0;
+}
+.draftCopy p {
+  font-size: 13px;
+}
+.draftCopy .actions {
+  margin-top: 24px;
+}
+.draftTools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+@media (max-width: 940px) {
+  .workspace {
+    grid-template-columns: 53% 47%;
+  }
+  .workspace > form {
+    padding-inline: 6%;
+  }
+  .workspace .device {
+    padding-inline: 8px;
+  }
+  .workspace .screen {
+    height: min(68dvh, 68vw);
+  }
+  .studioBar {
+    gap: 16px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .studioBar {
+    min-height: 70px;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 5% 6px;
+  }
+  .studioBar .logo {
+    font-size: 31px;
+  }
+  .studioBar .logo .lotus {
+    width: 26px;
+  }
+  .studioBar .btn.small {
+    padding-inline: 10px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .studioBar .link {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .studioBar span {
+    order: 4;
+    width: 100%;
+    text-align: right;
+    font-size: 11px;
+  }
+  .workspace {
+    display: block;
+  }
+  .workspace > aside {
+    display: none;
+  }
+  .workspace > form {
+    padding: 20px 5% 0;
+  }
+  .mobilePreview {
+    display: flex;
+    font-size: 13px;
+  }
+  .stepLine {
+    font-size: 12px;
+  }
+  .progress {
+    margin-bottom: 10px;
+  }
+  .editBottom {
+    padding: 13px 0;
+  }
+  .fields {
+    gap: 17px;
+  }
+  .demoModal:has(.device:first-of-type) .deviceTools {
+    margin-right: 34px;
+    gap: 0;
+  }
+  .demoModal .deviceTools button:first-child:not(.icon) {
+    font-size: 12px;
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
+  .drafts article {
+    align-items: start;
+    gap: 15px;
+    padding-top: 56px;
+  }
+  .draftArt {
+    width: 82px;
+  }
+  .draftCopy .actions {
+    gap: 14px;
+  }
+  .draftCopy h2 {
+    font-size: 29px;
+  }
+  .draftTools {
+    position: absolute;
+    top: 10px;
+    right: 0;
+  }
+  .draftCopy .btn.small {
+    min-height: 40px;
+    padding-inline: 13px;
+  }
+  .draftCopy .eyebrow {
+    font-size: 9px;
+  }
+  .optional {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .workspace .fields p {
+    font-size: 14px;
+  }
+}

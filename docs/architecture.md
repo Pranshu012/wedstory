@@ -1,0 +1,36 @@
+# Architecture
+
+## Boundaries
+
+| Location                                        | Responsibility                                                                                                                |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `app/(shop)`                                    | Storefront, collections, discovery, product details, help, pricing and local dashboard. The route group owns site navigation. |
+| `app/preview/[slug]` and `app/create/[slug]`    | Immersive viewer and guided personalisation. Both sit outside the store header.                                               |
+| `lib/brand.ts`                                  | Public identity, origin, packages and currency formatting.                                                                    |
+| `lib/catalogue.ts`                              | Zod-validated records, display order, discovery query, asset paths, sample creation and lookup by slug.                       |
+| `lib/content.ts`                                | WeddingContent, ceremony constraints, sample data, local calendar formatting and time-zone-aware countdown.                   |
+| `components/invitation`                         | Typed cover and interior maps, interactive opening, device switcher, responsive container styles and shared wedding sections. |
+| `components/project.tsx`, `lib/drafts.ts`       | Draft resolution, validation, version checks and a replaceable IndexedDB repository.                                          |
+| `components/editor.tsx`                         | Six React Hook Form steps and field arrays. Changes flow to the viewer via useWatch.                                          |
+| `lib/seo.ts`, `app/robots.ts`, `app/sitemap.ts` | Canonicals, Open Graph and public indexing. Product markup omits offers and reviews.                                          |
+| `lib/services.ts`                               | Type contracts for future account, order, guest and catalogue adapters. No live services are connected.                       |
+
+## Rendering and data flow
+
+Next.js App Router pre-renders the public route shells and per-design pages. Server components pass serialisable design records into interactive client components. The renderer key selects a cover and interior from the component maps. All storefront surfaces render the same invitation. The homepage loads the interactive device viewer when requested. Next Image serves locally stored WebP assets. Self-hosted fonts come from Fontsource packages. Shared CSS tokens live in `app/globals.css`, with viewer and editor styles in adjacent files. Tailwind supplies utilities.
+
+Discovery synchronises the search, sort, page and filter keys with browser history. The client currently queries a small typed local array, shows twelve results at a time and preserves featured order. For a larger inventory, accept these query keys in a server-side catalogue adapter, return paginated summaries and fetch only the chosen full record for rendering. Do not send unreleased commercial assets to browsers. The local record status is for editorial visibility only.
+
+## Draft lifecycle
+
+1. A new project begins with a fresh sample and a UUID. No record is created simply by visiting the editor.
+2. Valid changes and manual saves write one complete draft to the `drafts` store in IndexedDB database `wedstory-projects`. A revision counter keeps outdated save responses from replacing newer feedback. Invalid edits remain visible in the form until corrected. Reloading returns the last valid snapshot.
+3. A successful save puts the local identifier in the URL. It contains no wedding content. The dashboard reads validated records ordered by last edit time. Copies have fresh IDs. Confirmed deletion removes only the chosen ID.
+4. Direct links require the matching origin, design and supported version. A missing or incompatible project displays an unavailable message. The dashboard skips incompatible records without deleting them. Migrate records before changing versions.
+5. Image files stay in IndexedDB as validated data URLs. RSVP state lives only in the rendered invitation. Draft, editor and preview routes carry noindex metadata and are omitted from the sitemap.
+
+## Future integrations
+
+Keep the local adapter for offline prototypes. Add a server boundary with verified account ownership before using a remote implementation of DraftRepository. Supabase Auth and PostgreSQL can back the customer services, scoped guest lists and versioned invitation snapshots. Use private Cloudflare R2 storage and expiring upload access for approved photos. Store typed asset identifiers in future snapshots and resolve them through an image adapter.
+
+Checkout should reference an owned draft and a server-side price. Create Razorpay orders on the server, verify provider events there, record idempotent order transitions and expose read-only order summaries to the dashboard. Publish a versioned snapshot only when explicitly authorised. Invite URLs, access rules, deletion, guest replies and order retention need dedicated review. Keep catalogue management separate from customer permissions. Introduce additional product types only after each has a matching editor, preview and fulfilment path.

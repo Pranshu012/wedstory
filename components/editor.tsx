@@ -1,0 +1,637 @@
+"use client";
+import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useForm,
+  useFieldArray,
+  useWatch,
+  type FieldPath,
+} from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  Trash2,
+  Plus,
+  Check,
+  Upload,
+  FolderHeart,
+} from "lucide-react";
+import Link from "next/link";
+import Image from "@/components/site-image";
+import { Project } from "./project";
+import { Device } from "./invitation/viewer";
+import { Modal } from "./dialog";
+import { Logo } from "./ornament";
+import { type Design } from "@/lib/catalogue";
+import {
+  displayDate,
+  weddingSchema,
+  zones,
+  type WeddingContent,
+} from "@/lib/content";
+import { drafts, type Draft } from "@/lib/drafts";
+type Path = FieldPath<WeddingContent>;
+const steps: [string, Path[]][] = [
+  ["Couple details", ["partner1", "partner2", "contact"]],
+  ["Date & invitation", ["date", "message", "blessing", "timezone"]],
+  ["Wedding ceremonies", ["events"]],
+  ["Photos & love story", ["story", "gallery", "portrait"]],
+  [
+    "Make it yours",
+    ["language", "enabled", "palette", "rsvp", "story", "gallery"],
+  ],
+  ["Review & preview", []],
+];
+const sectionLabels = {
+  story: "Love story",
+  gallery: "Photo gallery",
+  rsvp: "RSVP demo",
+  countdown: "Countdown",
+};
+function picture(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    if (
+      file.size > 2 * 1024 * 1024 ||
+      !["image/jpeg", "image/webp", "image/png"].includes(file.type)
+    ) {
+      reject();
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject();
+    reader.onload = () => {
+      const image = new window.Image();
+      image.onerror = () => reject();
+      image.onload = () => resolve(String(reader.result));
+      image.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+export function Editor({ design }: { design: Design }) {
+  return (
+    <Project design={design}>
+      {(draft, existing) => (
+        <Form draft={draft} design={design} existing={existing} />
+      )}
+    </Project>
+  );
+}
+function Form({
+  draft,
+  design,
+  existing,
+}: {
+  draft: Draft;
+  design: Design;
+  existing: boolean;
+}) {
+  const {
+    register,
+    control,
+    trigger,
+    getValues,
+    setValue,
+    formState,
+    getFieldState,
+    subscribe,
+  } = useForm<WeddingContent>({
+    resolver: zodResolver(weddingSchema),
+    defaultValues: draft.data,
+    mode: "onChange",
+  });
+  const { fields, append, remove, move } = useFieldArray({
+    control,
+    name: "events",
+  });
+  const data = useWatch({ control }) as WeddingContent;
+  const [step, jump] = useState(0),
+    [mobile, preview] = useState(false),
+    [photoError, photoFail] = useState(""),
+    [uploading, upload] = useState(false);
+  const [status, feedback] = useState(
+      existing ? "Saved on this device" : "Autosave ready",
+    ),
+    [saved, mark] = useState(existing),
+    [invalid, alert] = useState("");
+  const revision = useRef(0),
+    title = useRef<HTMLHeadingElement>(null);
+  const persist = useCallback(
+    async (manual = false) => {
+      const ticket = ++revision.current;
+      const parsed = weddingSchema.safeParse(getValues());
+      if (!parsed.success) {
+        feedback("Incomplete · not saved");
+        return false;
+      }
+      feedback("Saving…");
+      try {
+        await drafts.save({ ...draft, data: parsed.data, updated: Date.now() });
+        if (ticket === revision.current) {
+          if (!new URLSearchParams(location.search).has("draft"))
+            history.replaceState(null, "", "?draft=" + draft.id);
+          mark(true);
+          feedback(manual ? "Draft saved" : "Autosaved");
+        }
+        return true;
+      } catch {
+        feedback("Save failed · check site storage");
+        return false;
+      }
+    },
+    [draft, getValues],
+  );
+  useEffect(() => {
+    return subscribe({
+      formState: { values: true },
+      callback: () => {
+        void persist();
+      },
+    });
+  }, [subscribe, persist]);
+  const go = (i: number) => {
+    jump(i);
+    alert("");
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      title.current?.focus({ preventScroll: true });
+    });
+  };
+  async function navigate(i: number) {
+    if (i <= step) {
+      go(i);
+      return;
+    }
+    for (let n = step; n < i; n++) {
+      if (!(await trigger(steps[n][1], { shouldFocus: true }))) {
+        if (n !== step) go(n);
+        alert("Check the highlighted fields before continuing.");
+        return;
+      }
+    }
+    go(i);
+  }
+  async function save() {
+    if (await trigger()) {
+      alert("");
+      await persist(true);
+      return;
+    }
+    const errors = weddingSchema.safeParse(getValues()).error;
+    const path = errors?.issues[0].path[0];
+    const i = steps.findIndex((s) => s[1].some((f) => f === path));
+    if (i >= 0) go(i);
+    alert(errors?.issues[0].message || "Check the highlighted fields.");
+  }
+  const field = (
+    path: Path,
+    label: string,
+    type = "text",
+    max = 100,
+    placeholder = "",
+  ) => {
+    const error = getFieldState(path, formState).error;
+    const props = {
+      ...register(path),
+      maxLength: max,
+      placeholder,
+      "aria-invalid": !!error,
+      "aria-describedby": error ? "error-" + path : undefined,
+    };
+    return (
+      <label className="field">
+        {label}
+        {type === "textarea" ? (
+          <textarea rows={4} {...props} />
+        ) : (
+          <input {...props} type={type} />
+        )}
+        {error && (
+          <span className="error" id={"error-" + path}>
+            {error.message}
+          </span>
+        )}
+      </label>
+    );
+  };
+  async function addPhoto(file: File, portrait = false) {
+    photoFail("");
+    upload(true);
+    try {
+      const result = await picture(file);
+      if (portrait) setValue("portrait", result, { shouldValidate: true });
+      else {
+        setValue("gallery", [...getValues("gallery"), result], {
+          shouldValidate: true,
+        });
+        setValue("enabled.gallery", true, { shouldValidate: true });
+      }
+    } catch {
+      photoFail("Choose a valid JPEG, PNG or WebP image up to 2 MB.");
+    } finally {
+      upload(false);
+    }
+  }
+  const fileInput = (portrait: boolean) => (
+    <label className="fileButton">
+      <Upload size={16} />
+      {portrait ? "Upload cover portrait" : "Add gallery photo"}
+      <input
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        disabled={uploading}
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) void addPhoto(f, portrait);
+          e.target.value = "";
+        }}
+      />
+    </label>
+  );
+  const valid =
+    saved &&
+    formState.isValid &&
+    !status.includes("failed") &&
+    status !== "Saving…";
+  const device = (
+    <Device
+      key={step}
+      design={design}
+      data={data}
+      editor
+      draft={valid ? draft.id : undefined}
+      step={step}
+    />
+  );
+  return (
+    <main className="studio">
+      <div className="studioBar">
+        <Logo />
+        <Link className="link" href="/dashboard">
+          <FolderHeart size={18} />
+          My Projects
+        </Link>
+        <span
+          role="status"
+          className={status.includes("failed") ? "error" : ""}
+        >
+          {status}
+        </span>
+        <button className="btn small" onClick={save}>
+          Save draft
+        </button>
+      </div>
+      <div className="workspace">
+        <form
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (step < 5) void navigate(step + 1);
+            else void save();
+          }}
+        >
+          <div className="stepLine">
+            <span>Step {step + 1} of 6</span>
+            <span>{design.name}</span>
+            <button
+              className="link mobilePreview"
+              type="button"
+              onClick={() => preview(true)}
+            >
+              <Eye size={16} /> Preview
+            </button>
+          </div>
+          <nav aria-label="Personalisation progress" className="progress">
+            {steps.map(([name], i) => (
+              <button
+                key={name}
+                aria-label={name}
+                type="button"
+                aria-current={step === i ? "step" : undefined}
+                title={name}
+                onClick={() => navigate(i)}
+              >
+                <span className={i <= step ? "filled" : ""} />
+              </button>
+            ))}
+          </nav>
+          <h1 ref={title} tabIndex={-1}>
+            {steps[step][0]}
+          </h1>
+          <div className="fields">
+            {step === 0 && (
+              <>
+                <p>Start with the two names you’d like your guests to see.</p>
+                {field("partner1.name", "First partner’s name", "text", 35)}
+                {field("partner2.name", "Second partner’s name", "text", 35)}
+                <details>
+                  <summary>
+                    Family & contact details <span>Optional</span>
+                  </summary>
+                  {field("partner1.family", "First family")}
+                  {field("partner2.family", "Second family")}
+                  {field("contact", "Contact for guests", "text", 120)}
+                </details>
+                <p className="note">
+                  Drafts stay in this browser. Use sample details on shared
+                  devices.
+                </p>
+              </>
+            )}
+            {step === 1 && (
+              <>
+                {field("date", "Wedding date", "date")}
+                <label className="field">
+                  Time zone
+                  <select {...register("timezone")}>
+                    {zones.map((z) => (
+                      <option key={z}>{z}</option>
+                    ))}
+                  </select>
+                </label>
+                {field("message", "Invitation message", "textarea", 600)}
+                {field(
+                  "blessing",
+                  "Blessing or welcome · optional",
+                  "text",
+                  180,
+                )}
+                <p className="note">
+                  Set each ceremony’s date separately in the next step.
+                </p>
+              </>
+            )}
+            {step === 2 && (
+              <>
+                <p>
+                  Arrange your celebrations in the order guests should see them.
+                </p>
+                {fields.map((f, i) => (
+                  <fieldset className="event" key={f.id}>
+                    <legend>Ceremony {i + 1}</legend>
+                    <div className="row">
+                      <button
+                        type="button"
+                        className="icon"
+                        aria-label="Move up"
+                        disabled={!i}
+                        onClick={() => move(i, i - 1)}
+                      >
+                        <ArrowUp size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        className="icon"
+                        aria-label="Move down"
+                        disabled={i === fields.length - 1}
+                        onClick={() => move(i, i + 1)}
+                      >
+                        <ArrowDown size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        className="icon"
+                        aria-label="Remove ceremony"
+                        disabled={fields.length === 1}
+                        onClick={() => remove(i)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                    {field(`events.${i}.title`, "Ceremony name", "text", 60)}
+                    <div className="pair">
+                      {field(`events.${i}.date`, "Date", "date")}
+                      {field(`events.${i}.time`, "Time", "time")}
+                    </div>
+                    {field(`events.${i}.venue`, "Venue")}
+                    {field(`events.${i}.address`, "Address", "text", 240)}
+                    {field(
+                      `events.${i}.map`,
+                      "Map link · optional",
+                      "url",
+                      2000,
+                      "https://…",
+                    )}
+                  </fieldset>
+                ))}
+                {fields.length < 15 && (
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={() =>
+                      append({
+                        title: "",
+                        date: data.date,
+                        time: "18:00",
+                        venue: "",
+                        address: "",
+                        map: "",
+                      })
+                    }
+                  >
+                    <Plus size={16} />
+                    Add ceremony
+                  </button>
+                )}
+              </>
+            )}
+            {step === 3 && (
+              <>
+                {field("story", "Your love story", "textarea", 1600)}
+                <label className="checkbox">
+                  <input type="checkbox" {...register("enabled.story")} />
+                  Include our story
+                </label>
+                <p className="note">
+                  JPEG, WebP or PNG up to 2 MB each. Photos stay in this
+                  browser.
+                </p>
+                {design.medium === "Photo" && (
+                  <>
+                    {fileInput(true)}
+                    {data.portrait && (
+                      <button
+                        type="button"
+                        className="link"
+                        onClick={() => setValue("portrait", undefined)}
+                      >
+                        Restore sample portrait
+                      </button>
+                    )}
+                  </>
+                )}
+                <div className="thumbs">
+                  {data.gallery.map((src, i) => (
+                    <div key={i}>
+                      <Image
+                        fill
+                        unoptimized={src.startsWith("data:")}
+                        src={src}
+                        alt={"Gallery photo " + (i + 1)}
+                        sizes="100px"
+                      />
+                      <button
+                        type="button"
+                        className="icon"
+                        aria-label={"Remove photo " + (i + 1)}
+                        onClick={() => {
+                          if (data.gallery.length === 1)
+                            setValue("enabled.gallery", false);
+                          setValue(
+                            "gallery",
+                            data.gallery.filter((_, j) => i !== j),
+                            { shouldValidate: true },
+                          );
+                        }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                {data.gallery.length < 6 && fileInput(false)}
+                {photoError && (
+                  <span role="alert" className="error">
+                    {photoError}
+                  </span>
+                )}
+              </>
+            )}
+            {step === 4 && (
+              <>
+                <label className="field">
+                  Colour palette
+                  <select {...register("palette", { valueAsNumber: true })}>
+                    {design.palettes.map((p, i) => (
+                      <option key={p.name} value={i}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  Invitation language
+                  <select {...register("language")}>
+                    {design.languages.map((l) => (
+                      <option key={l}>{l}</option>
+                    ))}
+                  </select>
+                </label>
+                <p className="note">
+                  Section labels and dates change language. Write the invitation
+                  and ceremony names in your chosen language.
+                </p>
+                <fieldset className="optional">
+                  <legend>Optional sections</legend>
+                  {design.sections.map((s) => (
+                    <label key={s} className="checkbox">
+                      <input
+                        type="checkbox"
+                        {...register(`enabled.${s}`)}
+                        disabled={
+                          (s === "gallery" && !data.gallery.length) ||
+                          (s === "story" && !data.story.trim())
+                        }
+                      />
+                      {sectionLabels[s]}
+                    </label>
+                  ))}
+                </fieldset>
+                {data.enabled.rsvp && (
+                  <>
+                    {field("rsvp.deadline", "Reply by · optional", "date")}
+                    <label className="field">
+                      Maximum party size
+                      <select
+                        {...register("rsvp.guestLimit", {
+                          valueAsNumber: true,
+                        })}
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+                          <option key={n}>{n}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </>
+                )}
+              </>
+            )}
+            {step === 5 && (
+              <>
+                <h2>
+                  {data.partner1.name} &amp; {data.partner2.name}
+                </h2>
+                <p>
+                  {displayDate(data.date)} · {data.events.length}{" "}
+                  {data.events.length === 1 ? "ceremony" : "ceremonies"}
+                </p>
+                <p>
+                  Check your invitation from the opening to the final message.
+                  Your draft is private to this browser. Publishing and live
+                  replies are unavailable.
+                </p>
+                {steps.slice(0, 5).map(([name], i) => (
+                  <button
+                    type="button"
+                    key={name}
+                    className="reviewRow"
+                    onClick={() => go(i)}
+                  >
+                    <Check size={15} />
+                    {name}
+                    <span>Edit</span>
+                  </button>
+                ))}
+                {valid && (
+                  <Link
+                    className="btn"
+                    href={"/preview/" + design.slug + "?draft=" + draft.id}
+                  >
+                    Open full preview <Eye size={18} />
+                  </Link>
+                )}
+              </>
+            )}
+          </div>
+          {invalid && (
+            <p className="error" role="alert">
+              {invalid}
+            </p>
+          )}
+          <div className="editBottom">
+            <button
+              type="button"
+              disabled={step === 0}
+              className="link"
+              onClick={() => go(step - 1)}
+            >
+              <ArrowLeft size={17} /> Previous
+            </button>
+            {step < 5 ? (
+              <button type="submit" disabled={uploading} className="btn small">
+                Next <ArrowRight size={16} />
+              </button>
+            ) : (
+              <Link className="link" href="/dashboard">
+                My Projects <ArrowRight size={16} />
+              </Link>
+            )}
+          </div>
+        </form>
+        <aside aria-label="Live preview">{device}</aside>
+      </div>
+      {mobile && (
+        <Modal
+          label="Live preview"
+          style="demoModal"
+          close={() => preview(false)}
+        >
+          {device}
+        </Modal>
+      )}
+    </main>
+  );
+}
