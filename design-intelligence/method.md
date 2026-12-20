@@ -1,0 +1,19 @@
+# What the library can establish
+
+**Window.** 20 December 2026. Purposive design sample, 48 records, including one owner reference. Individual works, demos and pricing pages are separate evidence units. Several share a publisher. Counts do not measure independent studios, popularity or demand.
+
+**Selection.** Start with a real guest task. Pair a relevant public invitation with a different discipline such as a textile, physical invitation or gallery. Keep examples that change a layout, motion, content or buying decision. Exclude duplicates, untraceable reposts, private galleries and work that cannot be described from available evidence. Look for a counterexample before promoting a recurring pattern. Compare against all three Vowra designs. Refresh links and commercial terms before pricing decisions.
+
+**Evidence codes.** guest = first-party walkthrough. market = public sales copy and mobile first view. mobile = vendor demo scroll. post = signed-out Instagram view. index = indexed project text. text = public page and accessible captions. shot = creator text and desktop preview. show = award listing and preview. Only the recorded interactions were tried. Blank observations are JSON null and mean unestablished. Colour and type describe the observed object or storefront. Tone and opportunity are editorial judgements.
+
+**Taxonomy.** Use heritage for palace and court art, editorial for fashion, photography and publication grids, botanical for flowers and plant plates, minimal for sparse type-led work, illustrated for drawn stories, indian for Indian wedding relevance, regional for specific craft or script contexts, destination for travel, contemporary for modern luxury, interactive for guest or motion studies, print for physical stationery, trend for published commentary and competitor for platforms. Tags describe references, never a buyer’s identity. Search more than one term to intersect them.
+
+## Access log
+
+- Pinterest’s [public trend report](https://newsroom.pinterest.com/en-ca/news/wedding-trend-report-2026/) loaded. The [illustrated-invitation search](https://www.pinterest.com/search/pins/?q=indian%20illustrated%20wedding%20invite) displayed partial tiles behind a prompt. [One individual Pin](https://www.pinterest.com/pin/536891047215882350/) remained sign-in gated. No individual Pin was treated as examined.
+- Public Instagram references R03 and R04 were viewable in a logged-out browser after dismissing optional prompts. The link reader alone could not retrieve them. [Khush on A & K](https://khushmag.com/categories/planning/stationary/how-to-personalise-your-wedding-invitations-like-a-pro/13593) and [Khush on WITS](https://khushmag.com/categories/planning/stationary/e-invites-the-latest-wedding-trend-you-need-to-hop-on-now/13578) supplied attribution and context. No claim about the reel’s full motion.
+- Behance R05–R09 supplied author descriptions through indexing. Direct reader requests did not provide full galleries and sampled browser pages were blank. Treat them as text-only leads.
+- The owner site, Awwwards and sampled Dribbble entries rendered in Chromium even where the link reader was limited. Screenshots were inspected transiently. A secondary photographer page and a Vendry case study did not load in the reader and were excluded. See [the photographer’s page](https://www.nishantratnakar.com/portfolio/indian-weddings/) and [the direct design studio source](https://www.basedesign.com/projects/dior?now=true) for follow-up.
+- No contact details, customer media, downloaded posts, purchase data or vendor art are included. Rights defaults restrict this collection to study. Capture separate clearance for production art.
+
+Use [the data contract](../.agents/skills/vowra-template-studio/references/research.md) for revisions. Update records and corresponding notes together. Revisit a limitation only through accessible public material or user-supplied sources.

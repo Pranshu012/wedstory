@@ -1,0 +1,484 @@
+[
+  {
+    "id": "C01",
+    "name": "The House of Hours",
+    "collection": "Illustrated Love Stories",
+    "status": "proposed",
+    "scores": {
+      "appeal": 5,
+      "originality": 5,
+      "culture": 5,
+      "feasibility": 4
+    },
+    "total": 19,
+    "sources": [
+      "R01",
+      "R24",
+      "R25",
+      "R33",
+      "R48"
+    ],
+    "audience": "Families hosting several ceremonies across changing venues, including couples without a portrait session.",
+    "promise": "Find any ceremony by its light and its time.",
+    "story": "A familiar sunlit home grows into an evening gathering. Anticipation becomes a feeling of arrival.",
+    "opening": "A narrow shaft of light crosses the limewashed floor and reveals a gathering of chairs.",
+    "palette": [
+      "#FFF6E4",
+      "#302439",
+      "#934535",
+      "#245652",
+      "#D5A958"
+    ],
+    "fonts": "Cormorant Garamond, Manrope, Noto Sans Devanagari",
+    "art": "Original cutaway gouache courtyard, with bounded sky and shadow layers.",
+    "photos": "Optional wide domestic details paired with portraits in upload order.",
+    "layout": "Name lintel, immediate day index, time ledger, family note, paired recesses, lantern close.",
+    "interaction": "Choose a ceremony to change the painted hour. Directions stay visible for every event.",
+    "difference": "The schedule directs the scene. A single domestic set replaces palace doors and a disconnected countdown.",
+    "risk": "Avoid an ornate palace elevation or making the illustration look like the actual venue.",
+    "complexity": "Medium. Three light states and a fourth for night share one drawing.",
+    "mobile": "A short scene sits above a plain agenda. All times survive reduced motion and missing art.",
+    "why": "Strong multi-day utility and emotional setting without photos. Layer alignment needs prototyping.",
+    "rank": 1,
+    "brief": "briefs/house-of-hours.md"
+  },
+  {
+    "id": "C02",
+    "name": "The Indigo Register",
+    "collection": "Traditional Elegance",
+    "status": "proposed",
+    "scores": {
+      "appeal": 4,
+      "originality": 5,
+      "culture": 5,
+      "feasibility": 4
+    },
+    "total": 18,
+    "sources": [
+      "R06",
+      "R22",
+      "R27",
+      "R36"
+    ],
+    "audience": "Design-conscious couples seeking regional craft without prescribed religion.",
+    "promise": "Each date leaves its own impression on one continuous cloth.",
+    "story": "A plain field gains a repeated pattern as celebrations accumulate. The pleasure is in seeing the pieces align.",
+    "opening": "Two independently cut corner marks meet and an ink impression settles around the date.",
+    "palette": [
+      "#F7F0DE",
+      "#182D4D",
+      "#8B3529",
+      "#36645C",
+      "#C09A58"
+    ],
+    "fonts": "Bodoni Moda, Manrope, Noto Sans Devanagari",
+    "art": "Custom irregular geometry and dry edges drawn as small repeatable tiles.",
+    "photos": "Optional unframed documentary strips with untouched colours.",
+    "layout": "Selvedge title, household credit lines, stamped day breaks, running event rows, contact sheet, maker’s mark.",
+    "interaction": "Choose a day stamp to align the margin to its first event. Each stamp also has a text label.",
+    "difference": "An event-generated pattern creates a visual record even with one ceremony or no photographs.",
+    "risk": "A superficial textile imitation would weaken the idea. Use original geometry and review attribution.",
+    "complexity": "Medium. Small vector repeats with predictable joins.",
+    "mobile": "A 20 px edge yields the rest of the screen to addresses. Pattern becomes static on reduced motion.",
+    "why": "Highly adaptable and efficient. Requires a print study to earn the craft association.",
+    "rank": 2,
+    "brief": "briefs/indigo-register.md"
+  },
+  {
+    "id": "C03",
+    "name": "The Sea Post",
+    "collection": "Destination Weddings",
+    "status": "proposed",
+    "scores": {
+      "appeal": 5,
+      "originality": 4,
+      "culture": 4,
+      "feasibility": 4
+    },
+    "total": 17,
+    "sources": [
+      "R04",
+      "R16",
+      "R20",
+      "R21",
+      "R31"
+    ],
+    "audience": "Coastal destination weddings where guests move between venues.",
+    "promise": "A set of illustrated postcards doubles as a venue guide.",
+    "story": "A line of sea joins small messages from the places where guests will gather.",
+    "opening": "A horizon draws across two offset paper edges before they settle into a single landscape.",
+    "palette": [
+      "#FBF4E7",
+      "#183843",
+      "#19666E",
+      "#9C422C",
+      "#E2BE78"
+    ],
+    "fonts": "Cormorant Garamond Italic, Manrope, Noto Sans Devanagari",
+    "art": "Watercolour sky, headland and hand-cut postage edges with invented nonpostal marks.",
+    "photos": "Landscape uploads may sit between notes. Portraits remain whole as inserts.",
+    "layout": "Postmark date, greeting, place index, chronological dispatches, gallery inserts, reply, sign-off.",
+    "interaction": "An index by venue jumps to a dispatch. Repeated sites list every associated time.",
+    "difference": "The reverse of a postcard is a permanent readable address area, not a hidden flip panel.",
+    "risk": "Avoid passport clichés and fabricated travel instructions. A shore scene must never imply geographic accuracy.",
+    "complexity": "Medium. Separate art and live address panels.",
+    "mobile": "Single column. Textual locations appear before the optional scenery and open a real map link.",
+    "why": "Easy to explain and useful for guests. The coast narrows the audience and painted maps are familiar.",
+    "rank": 3,
+    "brief": "briefs/sea-post.md"
+  },
+  {
+    "id": "C05",
+    "name": "Rain on the Verandah",
+    "collection": "Romantic Florals",
+    "status": "proposed",
+    "scores": {
+      "appeal": 4,
+      "originality": 5,
+      "culture": 4,
+      "feasibility": 3
+    },
+    "total": 16,
+    "sources": [
+      "R09",
+      "R29",
+      "R30",
+      "R34"
+    ],
+    "audience": "Couples with memories of rainy seasons or a garden wedding.",
+    "promise": "A shower passes and leaves a still reflection of the day.",
+    "story": "A sheltered threshold makes the guests feel they have come in from the rain.",
+    "opening": "One ripple clears and the heading appears in the dry upper margin.",
+    "palette": [
+      "#F3F3E5",
+      "#233F45",
+      "#375D49",
+      "#8F4C36"
+    ],
+    "fonts": "Cormorant Garamond and Manrope",
+    "art": "Ink wash puddles, local leaves, wet stone.",
+    "photos": "Optional rain-toned stills separated by wide blank bands.",
+    "layout": "Sheltered note, rain gauge chronology, reflected gallery edge, quiet leaf close.",
+    "interaction": "Selecting a date sends a single ripple to its corresponding time marker.",
+    "difference": "The lower half of the illustration changes with the itinerary, independent of Bloom’s floral frame.",
+    "risk": "Avoid continuous rain, silver tree borders and reflected text.",
+    "complexity": "High. Masking and edge work need careful art.",
+    "mobile": "Static water is the default under reduced motion. No rain covers text.",
+    "why": "Seasonal originality is high. Layered textures and weather associations reduce reach.",
+    "rank": 4
+  },
+  {
+    "id": "C04",
+    "name": "The Unposed Issue",
+    "collection": "Modern Editorial",
+    "status": "proposed",
+    "scores": {
+      "appeal": 4,
+      "originality": 4,
+      "culture": 3,
+      "feasibility": 5
+    },
+    "total": 16,
+    "sources": [
+      "R15",
+      "R17",
+      "R32",
+      "R36"
+    ],
+    "audience": "Couples who prefer candid documentary photography.",
+    "promise": "A wedding told through pairs of overlooked moments.",
+    "story": "A room before guests arrive, a glance and a later crowd create an intimate essay.",
+    "opening": "A crop pulls back into an uncropped photographic proof alongside an edition date.",
+    "palette": [
+      "#F9F6F0",
+      "#242222",
+      "#734233",
+      "#BCA78C"
+    ],
+    "fonts": "Bodoni Moda and Manrope",
+    "art": "Fine printer’s rules and a tiny date slug.",
+    "photos": "User-ordered candid pairs, with stable aspect ratios. Type-only title proofs when empty.",
+    "layout": "Contents, photo essays, event running order, colophon.",
+    "interaction": "Select a proof number to enlarge the image in place and return to its caption.",
+    "difference": "Paired image rhythm and a contents-first agenda differ from The Editorial’s portrait reveal.",
+    "risk": "Close to the existing photo collection. Require meaningful pairs and a new reading order.",
+    "complexity": "Low. Semantic figures and disclosure.",
+    "mobile": "Single-column proof stack and buttons instead of pinch gestures.",
+    "why": "Easy with existing gallery limits. Less distinctive for Indian rituals and weak with few images.",
+    "rank": 5
+  },
+  {
+    "id": "C07",
+    "name": "After Eight",
+    "collection": "Modern Editorial",
+    "status": "proposed",
+    "scores": {
+      "appeal": 4,
+      "originality": 4,
+      "culture": 3,
+      "feasibility": 4
+    },
+    "total": 15,
+    "sources": [
+      "R02",
+      "R28",
+      "R38"
+    ],
+    "audience": "Evening receptions and compact civil weddings.",
+    "promise": "A night programme whose printed numerals carry the glamour.",
+    "story": "A theatre lobby becomes a warm late supper.",
+    "opening": "Three stencil shapes fan out and stop beside the event time.",
+    "palette": [
+      "#171E2F",
+      "#FCF2D6",
+      "#EDBA6B",
+      "#99495E"
+    ],
+    "fonts": "Bodoni Moda and Manrope",
+    "art": "Pochoir-style geometric facets and matt brass outlines.",
+    "photos": "Optional single flash portraits.",
+    "layout": "Programme masthead, running order, intermission stills, final credits.",
+    "interaction": "Expand a time line as a programme cue. The next time stays visible.",
+    "difference": "Time typography carries the image without palace or floral imagery.",
+    "risk": "Never infer a start time from the name. No flashing bulbs.",
+    "complexity": "Medium. Flat shapes and responsive numerals.",
+    "mobile": "Stack numerals above long event titles. Never compress the action column.",
+    "why": "Memorable in small previews. Night styling suits fewer multi-day daytime events.",
+    "rank": 6
+  },
+  {
+    "id": "C08",
+    "name": "Two Gardens",
+    "collection": "Romantic Florals",
+    "status": "proposed",
+    "scores": {
+      "appeal": 4,
+      "originality": 3,
+      "culture": 5,
+      "feasibility": 3
+    },
+    "total": 15,
+    "sources": [
+      "R05",
+      "R08",
+      "R26",
+      "R29"
+    ],
+    "audience": "Two families celebrating different regional roots.",
+    "promise": "Two independent plant studies share a garden without losing their identities.",
+    "story": "Two stems set apart at first appear together in the closing vignette.",
+    "opening": "A botanical sheet turns from pencil outline to two areas of colour.",
+    "palette": [
+      "#FAF5E9",
+      "#314D39",
+      "#8C4150",
+      "#BA9347"
+    ],
+    "fonts": "Cormorant Garamond, Noto Sans Devanagari and Manrope",
+    "art": "Original botanical plates with observed veins, no devotional illustrations.",
+    "photos": "Family-approved portraits only when supplied, otherwise full plates.",
+    "layout": "Parallel plant notes, household credits, specimen index of ceremonies, shared garden close.",
+    "interaction": "Choose a labelled event specimen to locate its programme entry.",
+    "difference": "Uses an index and paired studies instead of a decorative rose surround.",
+    "risk": "Avoid caste, community or faith mappings. A second household field can be absent.",
+    "complexity": "High. Accurate individual specimen art.",
+    "mobile": "Alternate plates and text. Collapse absent household blocks completely.",
+    "why": "Inclusive household treatment. Considerable art demand and proximity to the floral template.",
+    "rank": 7
+  },
+  {
+    "id": "C06",
+    "name": "Letters at the Table",
+    "collection": "Illustrated Love Stories",
+    "status": "proposed",
+    "scores": {
+      "appeal": 4,
+      "originality": 3,
+      "culture": 4,
+      "feasibility": 4
+    },
+    "total": 15,
+    "sources": [
+      "R22",
+      "R23",
+      "R31"
+    ],
+    "audience": "Intimate weddings where the welcome is more important than spectacle.",
+    "promise": "A handwritten welcome unfolds as a shared conversation.",
+    "story": "Two household notes meet at a common table.",
+    "opening": "An offset sheet slides into alignment with the end of a line of ink.",
+    "palette": [
+      "#FCF6ED",
+      "#49312B",
+      "#783946",
+      "#CCAA8B"
+    ],
+    "fonts": "Cormorant Garamond Italic with Manrope and Noto Sans Devanagari",
+    "art": "Dry ink accent, handmade paper shadow and soft deckle.",
+    "photos": "Optional margin snapshots or type alone.",
+    "layout": "Salutation, shared message, family lines, short dated notes, closing signature.",
+    "interaction": "A visible bookmark returns to the practical schedule from a long personal note.",
+    "difference": "The narrative follows correspondence without an envelope opening.",
+    "risk": "Avoid implying individual biographies can be edited today. Use only the shared message and family lines.",
+    "complexity": "Low to medium. Paper layering and rich text fit.",
+    "mobile": "Expand tall messages in normal flow and retain a schedule jump.",
+    "why": "Personal copy is flexible. Letter imagery is common and depends on thoughtful writing.",
+    "rank": 8
+  },
+  {
+    "id": "C09",
+    "name": "A Museum for Two",
+    "collection": "Contemporary art · proposed",
+    "status": "proposed",
+    "scores": {
+      "appeal": 3,
+      "originality": 5,
+      "culture": 3,
+      "feasibility": 3
+    },
+    "total": 14,
+    "sources": [
+      "R30",
+      "R33",
+      "R37"
+    ],
+    "audience": "Couples who tell stories through favourite things.",
+    "promise": "An exhibition of tiny objects leads to the occasion.",
+    "story": "One meaningful everyday object gets the attention usually reserved for a jewel.",
+    "opening": "A gallery label moves into place under an illuminated object.",
+    "palette": [
+      "#F2EFE8",
+      "#282725",
+      "#7C342F",
+      "#938672"
+    ],
+    "fonts": "Manrope and Cormorant Garamond",
+    "art": "Small ink studies on generous mounts.",
+    "photos": "Optional object stills in the existing gallery.",
+    "layout": "Introduction, numbered exhibits, public programme, visitor information and farewell.",
+    "interaction": "Select an exhibit to zoom locally, then return to the same shelf.",
+    "difference": "Object scale and curatorial navigation set the pace.",
+    "risk": "Customer-defined object captions would need new editor support. Use numbered figures initially.",
+    "complexity": "High. Object production and focus restoration.",
+    "mobile": "Linear exhibits with a persistent programme jump.",
+    "why": "Distinctive for art audiences. Specific object stories increase editorial cost.",
+    "rank": 9
+  },
+  {
+    "id": "C10",
+    "name": "One Long Sunday",
+    "collection": "Illustrated Love Stories",
+    "status": "proposed",
+    "scores": {
+      "appeal": 3,
+      "originality": 4,
+      "culture": 4,
+      "feasibility": 3
+    },
+    "total": 14,
+    "sources": [
+      "R07",
+      "R30",
+      "R35"
+    ],
+    "audience": "Storytelling couples hosting a small wedding weekend.",
+    "promise": "A recurring everyday object carries the reader through a picture book.",
+    "story": "A winding ribbon passes a window, a table and a garden.",
+    "opening": "A drawn ribbon uncurls once into a small chapter number.",
+    "palette": [
+      "#FFF4DC",
+      "#553434",
+      "#2D6264",
+      "#A74638"
+    ],
+    "fonts": "Cormorant Garamond and Manrope",
+    "art": "Ink vignettes with dry colour fills.",
+    "photos": "Optional final scrapbook strip.",
+    "layout": "Short letter, three connected illustrations, event chapters and a final blank-space dedication.",
+    "interaction": "A chapter index follows the ribbon with text anchors at every date.",
+    "difference": "Small domestic vignettes replace venue panoramas or literal couple caricatures.",
+    "risk": "Keep weekday labels data-driven and avoid imitating book characters.",
+    "complexity": "High. Multiple original vignettes.",
+    "mobile": "No forced page turns or sideways scrolling.",
+    "why": "Strong narrative potential, with a higher art cost than a single set.",
+    "rank": 10
+  },
+  {
+    "id": "C11",
+    "name": "A Courtyard in Type",
+    "collection": "Contemporary minimal · proposed",
+    "status": "proposed",
+    "scores": {
+      "appeal": 3,
+      "originality": 3,
+      "culture": 4,
+      "feasibility": 4
+    },
+    "total": 14,
+    "sources": [
+      "R12",
+      "R15",
+      "R36"
+    ],
+    "audience": "Couples wanting a restrained mixed-script invitation.",
+    "promise": "Names and meaningful space form the ornament.",
+    "story": "Two typographic columns merge into a shared invitation.",
+    "opening": "A baseline moves down once to leave room for the names.",
+    "palette": [
+      "#F9F7F2",
+      "#222C32",
+      "#763531",
+      "#B8A583"
+    ],
+    "fonts": "Manrope with Noto Sans Devanagari and Cormorant Garamond",
+    "art": "Thin offset rules and initials only.",
+    "photos": "One optional quiet closing portrait.",
+    "layout": "Wide names, open letter, aligning date columns, venue directory, final line.",
+    "interaction": "Toggle between a compact index and full event wording.",
+    "difference": "Hierarchy comes from scripts and line lengths, independent of portrait art.",
+    "risk": "Avoid ornamental tracking on Indic text or a false promise of translation.",
+    "complexity": "Low to medium. Fit testing dominates.",
+    "mobile": "Stack names without truncation. Preserve natural script line height.",
+    "why": "Quick to ship, but harder to show premium value in a small thumbnail.",
+    "rank": 11
+  },
+  {
+    "id": "C12",
+    "name": "The Last Frame",
+    "collection": "Modern Editorial",
+    "status": "proposed",
+    "scores": {
+      "appeal": 3,
+      "originality": 4,
+      "culture": 3,
+      "feasibility": 3
+    },
+    "total": 13,
+    "sources": [
+      "R11",
+      "R32",
+      "R37"
+    ],
+    "audience": "Couples with a strong pre-wedding photo sequence.",
+    "promise": "A miniature silent film settles into a still keepsake.",
+    "story": "The final photograph resolves into a direct thank-you.",
+    "opening": "One matte widens over a single still to introduce the title.",
+    "palette": [
+      "#1E2024",
+      "#EDE5D7",
+      "#D4A867",
+      "#954D38"
+    ],
+    "fonts": "Bodoni Moda and Manrope",
+    "art": "Slim film masks with original registration marks.",
+    "photos": "Up to six stills with explicit previous and next actions.",
+    "layout": "Title frame, screening order, still sequence, final credits.",
+    "interaction": "Move between stills by numbered cut buttons. Leave on the chosen frame.",
+    "difference": "Viewer-controlled cuts replace automatic video and the standard cover lift.",
+    "risk": "Weak if photos are absent. Provide a complete typographic title treatment.",
+    "complexity": "Medium to high. Image decoding and focus-aware controls.",
+    "mobile": "Small stills on demand, no soundtrack or autoplay.",
+    "why": "Immersive when the supplied set is strong. Device and photo dependence lower priority.",
+    "rank": 12
+  }
+]

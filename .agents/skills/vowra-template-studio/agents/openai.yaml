@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vowra Template Studio"
+  short_description: "Research and design original Vowra invitations"
+  default_prompt: "Use $vowra-template-studio in CONCEPT mode to compare three original wedding invitations for Vowra."

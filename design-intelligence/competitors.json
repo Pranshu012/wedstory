@@ -1,0 +1,147 @@
+[
+  {
+    "id": "R39",
+    "company": "WeddingBlues",
+    "url": "https://www.weddingblues.com/pricing/",
+    "accessed": "2026-12-20",
+    "position": "Indian studio · serif and gilded",
+    "advertisedPrice": "₹2,499 / 4,999 / 8,999 once",
+    "customisation": "Tap opening, music, family copy, optional language support",
+    "guestExperience": "Base lists four events, directions, WhatsApp and PDF. Reply button differs from managed collection.",
+    "hypothesis": "Present the event limit and reply type at the point of choice.",
+    "mobile": "390 px. Tier price clear. Dense feature list above fixed actions.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 711,
+      "loadEventMs": 1017,
+      "resourceEntries": 7,
+      "scrollWidth": 390
+    },
+    "additionalReferences": []
+  },
+  {
+    "id": "R40",
+    "company": "Riwaaz",
+    "url": "https://riwaaz.in/invitations/website",
+    "accessed": "2026-12-20",
+    "position": "Indian managed service · example links",
+    "advertisedPrice": "₹9,999 / 19,999 / 24,999 once",
+    "customisation": "WhatsApp handoff then approval. Custom theme at upper end. Jain meal choice mentioned, languages unclear.",
+    "guestExperience": "Reply form at entry. Detailed tiers put multi-day maps on Standard and per-event tracking on Premium.",
+    "hypothesis": "A single broad headline obscures tier differences. Demonstrate each included capability.",
+    "mobile": "390 px. Contact dominates the quieter example link.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 385,
+      "loadEventMs": 396,
+      "resourceEntries": 25,
+      "scrollWidth": 390
+    },
+    "additionalReferences": []
+  },
+  {
+    "id": "R41",
+    "company": "Aaiyega",
+    "url": "https://aaiyega.com/pricing",
+    "accessed": "2026-12-20",
+    "position": "Indian DIY · pricing first",
+    "advertisedPrice": "₹299 / 499 / 999 once incl. GST. One named design ₹249",
+    "customisation": "Free editing, music and design selection. Opening and language scope unclear.",
+    "guestExperience": "Multiple functions, maps and countdown. Replies from Standard. Branding removal at Premium.",
+    "hypothesis": "Competing on price alone looks weak. Show what an art-directed opening does for the guest.",
+    "mobile": "390 px. Key prices readable before the detailed grid.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 869,
+      "loadEventMs": 1348,
+      "resourceEntries": 17,
+      "scrollWidth": 390
+    },
+    "additionalReferences": []
+  },
+  {
+    "id": "R42",
+    "company": "Arunaksha",
+    "url": "https://arunaksha.com/wedding-websites/",
+    "accessed": "2026-12-20",
+    "position": "Indian service · theme plus custom examples",
+    "advertisedPrice": "₹8,888 theme. Bespoke by quote",
+    "customisation": "Indian, Western and fusion themes. Two sampled demos land directly on photo-led welcomes.",
+    "guestExperience": "Multi-event household replies advertised. Demo replies simulated. Travel and schedules described.",
+    "hypothesis": "Label custom work separately. Preserve the useful days/events overview without promising guest management.",
+    "mobile": "390 px. Floating contact controls occupy bottom area.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 870,
+      "loadEventMs": 1327,
+      "resourceEntries": 28,
+      "scrollWidth": 390
+    },
+    "additionalReferences": [
+      "R47",
+      "R48"
+    ]
+  },
+  {
+    "id": "R43",
+    "company": "Joy",
+    "url": "https://withjoy.com/pricing/?l=en-US",
+    "accessed": "2026-12-20",
+    "position": "International planning suite · free headline",
+    "advertisedPrice": "$0 core with optional paid upgrades",
+    "customisation": "Editor, imagery, custom URL and flexible styles. Opening and ritual coverage unverified.",
+    "guestExperience": "Schedules, travel, online RSVP and guest lists advertised. See R44.",
+    "hypothesis": "A long tools menu can eclipse the invitation. Keep the visual preview central.",
+    "mobile": "390 px. Price dominates. Bottom navigation takes a row.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 168,
+      "loadEventMs": 1249,
+      "resourceEntries": 110,
+      "scrollWidth": 390
+    },
+    "additionalReferences": [
+      "R44"
+    ]
+  },
+  {
+    "id": "R45",
+    "company": "Bliss & Bone",
+    "url": "https://blissandbone.com/wedding-website/features-and-pricing",
+    "accessed": "2026-12-20",
+    "position": "International design subscription · device triptych",
+    "advertisedPrice": "$17 monthly or $159 yearly as displayed",
+    "customisation": "Fonts, galleries, event privacy and multiple languages. Opening unverified.",
+    "guestExperience": "Event-specific response tools and messaging advertised.",
+    "hypothesis": "Lead with a working invite and disclose ongoing cost or draft limits early.",
+    "mobile": "390 px. Primary browse action visible. Chat prompt appears below.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 1488,
+      "loadEventMs": 2647,
+      "resourceEntries": 50,
+      "scrollWidth": 390
+    },
+    "additionalReferences": []
+  },
+  {
+    "id": "R46",
+    "company": "Paperless Post",
+    "url": "https://www.paperlesspost.com/wedding",
+    "accessed": "2026-12-20",
+    "position": "International digital stationery · paper categories",
+    "advertisedPrice": "Coins per recipient plus optional features. Example shows 3 Coins per guest before add-ons.",
+    "customisation": "Envelope, stamp, artwork and monogram editing. No language assumption.",
+    "guestExperience": "Schedule, travel content, tracking, surveys and replies. Multiple-event entitlements unclear.",
+    "hypothesis": "Make the cost unit explicit. Let couples compare the whole experience before configuring extras.",
+    "mobile": "390 px. Horizontal category rail has partially visible next item.",
+    "measurement": {
+      "viewport": 390,
+      "domReadyMs": 536,
+      "loadEventMs": 701,
+      "resourceEntries": 133,
+      "scrollWidth": 390
+    },
+    "additionalReferences": []
+  }
+]
