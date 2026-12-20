@@ -131,6 +131,12 @@ export const demo: WeddingContent = weddingSchema.parse({
   enabled: { countdown: true, story: true, gallery: true, rsvp: true },
   palette: 0,
 });
+export function directions(e: WeddingContent["events"][number]) {
+  return /^https:\/\//i.test(e.map)
+    ? e.map
+    : "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(e.venue + ", " + e.address);
+}
 export function displayDate(value: string, hindi = false) {
   const d = new Date(value + "T00:00:00Z");
   return isNaN(d.getTime())

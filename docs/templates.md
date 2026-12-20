@@ -35,3 +35,9 @@ Visit `/templates/garden-party`, `/preview/garden-party` and `/create/garden-par
 Set the record status to `"published"`. Restart without the development override. Check its collection links, related designs, language, palette and price. The first three featured designs appear on the homepage. Run every check in the README and inspect screenshots. Replace or extend fixture assertions when changing the sample catalogue. Archiving removes the public listing. Plan draft migration before changing an ID, slug, version or renderer.
 
 Catalogue publication only controls which sample designs appear in the application. It does not create a public wedding invitation, deploy the application or push to GitHub.
+
+## The House of Hours
+
+The local catalogue includes w4 version 1 at `/templates/the-house-of-hours`. Keep the homepage rotation unchanged. The `hours` renderer draws the same courtyard throughout, with a small cover for dashboard and switching contexts. For the full guest journey use `/preview/the-house-of-hours` and enter the programme straight from the cover. Edit the demo at `/create/the-house-of-hours`. The light follows the entered start time even if several events share a date or venue.
+
+Review the [quality record](house-review.md) and [artwork](house-artwork.md) before publishing a build. The listing will be included by a future deployment. The public site has not been updated as part of the local studio handoff.

@@ -1,11 +1,24 @@
 "use client";
+import { HouseInside } from "./house";
 import { useState, useEffect, type ReactNode } from "react";
 import { MapPin, Check } from "lucide-react";
 import { Names, Photo, type InviteProps } from "./covers";
 import { Lotus, Flourish } from "../ornament";
-import { displayDate, midnight, type WeddingContent } from "@/lib/content";
-function Countdown({ data }: { data: WeddingContent }) {
-  const [now, setNow] = useState<number>();
+import {
+  directions,
+  displayDate,
+  midnight,
+  type WeddingContent,
+} from "@/lib/content";
+function Countdown({
+  data,
+  immediate = false,
+}: {
+  data: WeddingContent;
+  immediate?: boolean;
+}) {
+  // Client-only House reader needs the final letter height before an agenda jump.
+  const [now, setNow] = useState<number>(() => (immediate ? Date.now() : 0));
   useEffect(() => {
     const start = window.setTimeout(() => setNow(Date.now()), 0);
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
@@ -136,10 +149,7 @@ function Schedule({ data }: { data: WeddingContent }) {
         {hi ? "स्थानीय समय" : "Local time"} · {data.timezone.replace("_", " ")}
       </small>
       {data.events.map((e, index) => {
-        const url = /^https:\/\//i.test(e.map)
-          ? e.map
-          : "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(e.venue + ", " + e.address);
+        const url = directions(e);
         return (
           <article key={index}>
             <h4>{e.title}</h4>
@@ -257,7 +267,22 @@ export function Inside({
   design,
   data,
   children,
-}: InviteProps & { children?: ReactNode }) {
+  initialEvent,
+}: InviteProps & { children?: ReactNode; initialEvent?: number }) {
+  if (design.renderer === "hours")
+    return (
+      <HouseInside
+        initialEvent={initialEvent}
+        design={design}
+        data={data}
+        countdown={
+          data.enabled.countdown && <Countdown data={data} immediate />
+        }
+        reply={data.enabled.rsvp && <RSVP data={data} />}
+      >
+        {children}
+      </HouseInside>
+    );
   const Content = interiors[design.renderer];
   const hi = data.language === "Hindi";
   return (

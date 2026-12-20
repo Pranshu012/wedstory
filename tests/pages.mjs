@@ -69,6 +69,18 @@ try {
       );
     assert.deepEqual(escaped, [], file);
   }
+  await page.goto(origin + prefix + "preview/the-house-of-hours/");
+  await page.locator(".hoursCover .hoursJump").click();
+  for (const [index, band] of ["morning", "gold", "noon", "night"].entries()) {
+    await page.locator(".hoursDial button").nth(index).click();
+    await expect(page.locator(".hoursArt")).toHaveAttribute("data-light", band);
+  }
+  await page
+    .locator(".hoursArt img")
+    .evaluateAll((photos) =>
+      Promise.all(photos.map((photo) => photo.decode())),
+    );
+  await expect(page.locator(".gallery img")).toHaveCount(2);
   await page.goto(origin + prefix);
   await page.getByLabel("Open menu").click();
   await page.getByRole("button", { name: "Explore", exact: true }).click();

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { packages } from "./brand";
+import { houseWedding } from "./hours";
 import { sections, demo, type WeddingContent } from "./content";
 export const collections = [
   [
@@ -53,7 +54,7 @@ export const templateSchema = z.object({
   customisation: z.array(z.string()),
   opening: z.object({ name: z.string(), duration: z.number().positive() }),
   status: z.enum(["published", "draft", "archived"]),
-  renderer: z.enum(["royal", "bloom", "editorial"]),
+  renderer: z.enum(["royal", "bloom", "editorial", "hours"]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
 });
@@ -150,6 +151,43 @@ const records = z.array(templateSchema).parse([
     opening: { name: "Cover reveal", duration: 0.85 },
     renderer: "editorial",
   },
+  {
+    ...shared,
+    status: "published",
+    featured: false,
+    id: "w4",
+    slug: "the-house-of-hours",
+    name: "The House of Hours",
+    names: ["Ira Sen", "Neel Rao"],
+    description:
+      "Invite your guests into an illustrated Indian courtyard. Choose a ceremony to watch the same house change from morning sunshine to lamplight, with times and directions always in reach.",
+    collections: ["Illustrated Love Stories", "Traditional Elegance"],
+    tags: ["Courtyard", "Gouache"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/house-thumb.webp",
+    swatch: "/art/house-swatch.webp",
+    assets: [
+      "/art/house-court.webp",
+      "/art/house-share.webp",
+      "/art/house-noon.webp",
+      "/art/house-gold.webp",
+      "/art/house-night.webp",
+    ],
+    palettes: [
+      { name: "Sunlit", paper: "#fff6e4", ink: "#302439", accent: "#245652" },
+      { name: "Evening", paper: "#241f36", ink: "#fff4dc", accent: "#f6deaa" },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Courtyard light", duration: 0.85 },
+    renderer: "hours",
+    customisation: [
+      ...shared.customisation,
+      "Optional blessing and guest assistance",
+      "Day shortcuts and direct event access",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -171,7 +209,7 @@ export const activeCollections = collections.filter(([name]) =>
 export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
-  const data = structuredClone(demo);
+  const data = structuredClone(d.renderer === "hours" ? houseWedding : demo);
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];
   data.language = d.languages[0];

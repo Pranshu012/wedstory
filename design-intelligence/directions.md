@@ -1,6 +1,6 @@
 # Twelve directions
 
-All are proposals awaiting owner selection. Scores reflect design judgement, with no sales or user validation. Each dimension ranges from 1 (poor) to 5 (strong). A = potential audience pull, O = difference from catalogue and references, C = relevance and adaptability across cultural preferences, F = feasible in today’s renderer and content model. Equal weight, 20 possible. Ties use higher O then C then F and finally stable ID. Commercial release uses a separate evidence rubric.
+C01 is in local review after owner approval for development. The remaining eleven directions await selection. Scores reflect design judgement, with no sales or user validation. Each dimension ranges from 1 (poor) to 5 (strong). A = potential audience pull, O = difference from catalogue and references, C = relevance and adaptability across cultural preferences, F = feasible in today’s renderer and content model. Equal weight, 20 possible. Ties use higher O then C then F and finally stable ID. Commercial release uses a separate evidence rubric.
 
 | Rank | Proposal | A | O | C | F | Total | Why |
 |---|---|---|---|---|---|---|---|

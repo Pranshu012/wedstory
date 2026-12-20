@@ -16,6 +16,7 @@ export function theme({ design, data }: InviteProps) {
   const indic = /[\u0900-\u097F]/.test(names.join(""));
   // Fit individual words before shrinking multi-part names. Allow wrapping at spaces.
   const [max, width] = {
+    hours: [15, 118],
     royal: [17, 115],
     bloom: [18, 125],
     editorial: [15, 105],
@@ -102,7 +103,24 @@ function Editorial({ data }: InviteProps) {
     </div>
   );
 }
-const covers = { royal: Royal, bloom: Bloom, editorial: Editorial };
+function HouseMini({ data }: InviteProps) {
+  return (
+    <div className="inscription">
+      <span className="coverNames">
+        <Names data={data} />
+      </span>
+      <span className="coverDate">
+        {displayDate(data.date, data.language === "Hindi")}
+      </span>
+    </div>
+  );
+}
+const covers = {
+  hours: HouseMini,
+  royal: Royal,
+  bloom: Bloom,
+  editorial: Editorial,
+};
 export function Cover({
   design,
   data,

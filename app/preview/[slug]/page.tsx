@@ -8,7 +8,7 @@ export async function generateMetadata(props: ProductProps) {
     "Preview " + d.name,
     "Open a full-screen interactive wedding invitation demo.",
     "/preview/" + d.slug,
-    d.assets[0],
+    d.renderer === "hours" ? d.assets[1] : d.assets[0],
     true,
   );
 }

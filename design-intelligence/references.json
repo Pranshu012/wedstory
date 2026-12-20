@@ -1329,5 +1329,59 @@
     "opportunity": "Use live counts of distinct days and ceremonies, falling back to the time for one event.",
     "limitations": "Mobile demo landing and scroll only. No form submitted or account tested.",
     "rights": "Inspiration only. No reuse cleared."
+  },
+  {
+    "platform": "Architecture",
+    "accessed": "2026-12-20",
+    "category": "architecture",
+    "tags": [
+      "architecture",
+      "indian",
+      "regional"
+    ],
+    "market": "India",
+    "evidence": "text",
+    "colour": "Unassessed",
+    "typography": "Unassessed",
+    "media": "Public text excerpt",
+    "motion": "Unassessed",
+    "mobile": "Unassessed",
+    "limitations": "Indexed text only. No visual or visitor testing.",
+    "rights": "Inspiration only. No reuse cleared.",
+    "id": "R49",
+    "title": "Baghban Haveli",
+    "url": "https://www.baghbanhaveli.com/french-haveli/",
+    "creator": "Baghban Haveli",
+    "composition": "An open courtyard and suspended swing are part of a visitor’s route into an Ahmedabad pol house.",
+    "tone": "Domestic welcome",
+    "feature": "The swing marks human scale.",
+    "opportunity": "Keep an empty swing and chairs as stable reference points in the invented courtyard. Avoid identifying it as a real event site."
+  },
+  {
+    "platform": "Architecture",
+    "accessed": "2026-12-20",
+    "category": "architecture",
+    "tags": [
+      "architecture",
+      "indian",
+      "regional"
+    ],
+    "market": "India",
+    "evidence": "text",
+    "colour": "Unassessed",
+    "typography": "Unassessed",
+    "media": "Public text excerpt",
+    "motion": "Unassessed",
+    "mobile": "Unassessed",
+    "limitations": "Indexed text only. No visual or visitor testing.",
+    "rights": "Inspiration only. No reuse cleared.",
+    "id": "R50",
+    "title": "The curious architecture of India’s birdhouses",
+    "url": "https://www.wallpaper.com/architecture/indian-birdhouses",
+    "creator": "Wallpaper*",
+    "composition": "The essay recalls a routine of filling bowls and watching the contents change during a day. It also describes nesting pots on an Ahmedabad wall.",
+    "tone": "Reflective",
+    "feature": "Repeated domestic details register time.",
+    "opportunity": "Change the light falling on a familiar object. Avoid adding a literal clock or a replica birdhouse."
   }
 ]

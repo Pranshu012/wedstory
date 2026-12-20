@@ -1,6 +1,6 @@
 # WedStory
 
-WedStory runs the **Vowra** preview boutique for Indian digital wedding invitations. Visitors can explore six collections, try three interactive wedding websites and save personalised drafts on one device. All example weddings are fictional. The studio has no checkout, sign-in or public wedding links.
+WedStory runs the **Vowra** preview boutique for Indian digital wedding invitations. Visitors can explore six collections, try four interactive wedding websites and save personalised drafts on one device. All example weddings are fictional. The studio has no checkout, sign-in or public wedding links.
 
 ## Local development
 

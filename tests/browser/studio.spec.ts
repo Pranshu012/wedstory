@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { catalogue } from "../../lib/catalogue";
+import { catalogue, sample } from "../../lib/catalogue";
 import { pages } from "../../lib/seo";
 import path from "node:path";
 const errors = new Map<Page, string[]>();
@@ -77,13 +77,13 @@ test("Homepage demo, carousel, keyboard and mobile navigation", async ({
   await page.getByText("Show results (0)").click();
   await expect(page.getByText("No matching designs")).toBeVisible();
   await page.getByText("Reset filters").click();
-  await expect(page.locator(".cards article")).toHaveCount(3);
+  await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
 });
 test("Filter URL, search, sorting and product preview toggles", async ({
   page,
 }) => {
   await page.goto("/templates");
-  await expect(page.locator(".cards article")).toHaveCount(3);
+  await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
   await capture(page, "catalogue");
   await page.getByLabel("Sort by").selectOption("asc");
   await expect(page.locator(".cards h3").first()).toHaveText("The Editorial");
@@ -132,7 +132,9 @@ for (const d of catalogue)
     await expect(page.locator(".reader")).toBeVisible();
     await page.locator(".coverFrame").waitFor({ state: "detached" });
     if (d.renderer === "royal") await capture(page, "invitation-open");
-    await expect(page.getByText("Get directions")).toHaveCount(3);
+    await expect(page.getByText("Get directions")).toHaveCount(
+      sample(d).events.length,
+    );
     await page.getByLabel("Your name").fill("Sample Guest");
     await page.getByRole("button", { name: "Preview RSVP" }).click();
     await expect(page.getByText(/No reply was sent/)).toBeVisible();

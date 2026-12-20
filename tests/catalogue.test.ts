@@ -15,7 +15,7 @@ import { draftSchema, createDraft } from "../lib/drafts";
 test("All public artwork, collections, demos and drafts resolve", () => {
   for (const design of catalogue) {
     assert.ok(templateSchema.safeParse(design).success);
-    for (const asset of [design.thumbnail, ...design.assets, ...demo.gallery])
+    for (const asset of [design.thumbnail, ...design.assets, ...sample(design).gallery])
       assert.ok(existsSync("public" + asset));
     const data = sample(design);
     assert.ok(weddingSchema.safeParse(data).success);

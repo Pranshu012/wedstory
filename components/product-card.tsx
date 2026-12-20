@@ -15,7 +15,7 @@ export function ProductCard({ design: d }: { design: Design }) {
         <Link href={"/templates/" + d.slug}>
           <span className="sr-only">View {d.name} details</span>
           <Image
-            src={d.assets[0]}
+            src={d.renderer === "hours" ? d.thumbnail : d.assets[0]}
             fill
             alt=""
             sizes="(max-width:740px) 90vw, (max-width:1000px) 44vw, 410px"

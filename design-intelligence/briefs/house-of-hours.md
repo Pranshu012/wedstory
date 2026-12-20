@@ -1,6 +1,6 @@
 # C01 · The House of Hours
 
-**First flagship recommendation · Awaiting owner selection · Illustrated Love Stories**
+**First flagship recommendation · Owner approved development · [Local review](../../docs/house-review.md) · Illustrated Love Stories**
 
 *The sun moves across the courtyard. Your guests know where to be.*
 
@@ -22,7 +22,7 @@ A shaded stair climbs along one side of a modest courtyard. A woven chair and an
 
 The artwork changes with the selected event. The guest’s chosen text palette stays stable. Set names in Cormorant Garamond 600, 44/48 px at 390 px, 68/72 px in a wide reader. Allow two lines per partner and additional lines as necessary. Noto Sans Devanagari at 1.4 line height for Indic text. Manrope at 16/25 px for logistics and 18/26 px tabular times. No painted text.
 
-**All assets proposed, none produced.** Use one locked viewpoint. Work at double resolution. Export independent WebP or lightweight authored masks and retain a provenance ledger. Filenames below are working labels.
+**Original production targets.** See the [actual files and prompts](../../docs/house-artwork.md). Use one locked viewpoint. Work at double resolution. Export independent WebP or lightweight authored masks and retain a provenance ledger. Filenames below are working labels.
 
 |Asset|Construction and framing|Delivery target|
 |---|---|---|

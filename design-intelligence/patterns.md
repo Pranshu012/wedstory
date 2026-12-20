@@ -39,3 +39,7 @@ These are original proposals. See concepts.json for all twelve palettes. Check e
 3. Each event carries name, local time, venue, address and directions. Long text wraps. Do not turn the whole timeline into a nested swipe gallery. Keep important controls around 44 px tall and test thumb reach, in-app browser chrome and focus visibility.
 4. Hosts and story can move around the schedule as appropriate. Avoid forcing empty shrines, family columns or photos. Counter precision must match its target.
 5. Reply demo, help, personal farewell and a quick return to events. The ending should feel complete when none of the optional modules is enabled.
+
+## C01 observations from Chromium
+
+The 390 px agenda jump was displaced when the countdown first appeared. Measure after laying out dynamic letter content. At 768 × 1024 a two-column reader lost most of the chair and stair. The stacked view restored both. Use the reader aspect ratio alongside width for this artwork. Keep selection contrast stable throughout the transition. For two through five events, a compact time strip allowed switching without searching for the next row. A fifteen-entry fixture used date jumps and individual rows instead. These are renderer observations. Real guest preference is still unknown. See R49–50 for domestic references.

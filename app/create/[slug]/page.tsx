@@ -8,7 +8,7 @@ export async function generateMetadata(props: ProductProps) {
     "Personalise " + d.name,
     "Add your own wedding details and save a local project.",
     "/create/" + d.slug,
-    d.assets[0],
+    d.renderer === "hours" ? d.assets[1] : d.assets[0],
     true,
   );
 }

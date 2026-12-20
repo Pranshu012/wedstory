@@ -481,3 +481,15 @@ Separate photo below a name block. Compact multi-day summary. Inset rounded port
 **What carries over** — Multi-day scale summarised early. Use live counts of distinct days and ceremonies, falling back to the time for one event.
 
 390 px. Header and overview inspected. No reply sent. Mobile demo landing and scroll only. No form submitted or account tested.
+
+## R49 · [Baghban Haveli](https://www.baghbanhaveli.com/french-haveli/)
+
+Baghban Haveli · 20 December 2026 · Indexed text excerpt only. An open courtyard and suspended swing are part of a visitor’s route into an Ahmedabad pol house.
+
+**Design implication** — Keep an empty swing and chairs as stable reference points in the invented courtyard. Avoid identifying it as a real event site.
+
+## R50 · [The curious architecture of India’s birdhouses](https://www.wallpaper.com/architecture/indian-birdhouses)
+
+Wallpaper* · 20 December 2026 · Indexed text excerpt only. The essay recalls a routine of filling bowls and watching the contents change during a day. It also describes nesting pots on an Ahmedabad wall.
+
+**Design implication** — Change the light falling on a familiar object. Avoid adding a literal clock or a replica birdhouse.

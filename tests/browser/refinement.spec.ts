@@ -45,14 +45,14 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
 }) => {
   await page.goto("/pricing");
   await page.getByText("Explore Signature").click();
-  await expect(page.locator(".productCard")).toHaveCount(2);
+  await expect(page.locator(".productCard")).toHaveCount(3);
   const floral = page.getByRole("button", { name: "Floral", exact: true });
   await floral.click();
   await expect(page.locator(".productCard h3")).toHaveText(["In Full Bloom"]);
   await page.reload();
   await expect(floral).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Remove Botanical").click();
-  await expect(page.locator(".productCard")).toHaveCount(2);
+  await expect(page.locator(".productCard")).toHaveCount(3);
   await page.goBack();
   await expect(page.locator(".productCard")).toHaveCount(1);
   const quick = page.getByRole("button", {

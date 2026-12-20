@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
+import { HouseCover, scrollReader } from "./house";
 import { Inside } from "./inside";
 export function Invitation({
   design,
@@ -27,27 +28,36 @@ export function Invitation({
   const [phase, change] = useState<"closed" | "opening" | "open">(
     startOpen ? "open" : "closed",
   );
+  const agenda = useRef(false);
   const reduce = useReducedMotion(),
     reader = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = reader.current;
     if (!el || phase !== "open") return;
-    const section =
-      target ||
-      (step === 2 ? ".schedule" : step === 3 ? ".story, .gallery" : null);
+    const section = agenda.current
+      ? ".schedule"
+      : target ||
+        (step === 2 ? ".schedule" : step === 3 ? ".story, .gallery" : null);
     const to = section ? el.querySelector(section) : null;
-    if (to)
-      el.scrollTop =
-        el.scrollTop +
-        ((to.getBoundingClientRect().top - el.getBoundingClientRect().top) *
-          el.offsetHeight) /
-          el.getBoundingClientRect().height;
-  }, [step, phase, target]);
+    if (to) {
+      scrollReader(el, to);
+      if (to.matches("article") && design.renderer === "hours") {
+        el.scrollTop -=
+          el.querySelector<HTMLElement>(".hoursDial")?.offsetHeight || 0;
+      }
+    }
+    if (agenda.current)
+      to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+    agenda.current = false;
+  }, [step, phase, target, design.renderer]);
   const hi = data.language === "Hindi";
   const open = () => {
     change("open");
     onPage?.(true);
-    requestAnimationFrame(() => reader.current?.focus({ preventScroll: true }));
+    if (!agenda.current)
+      requestAnimationFrame(() =>
+        reader.current?.focus({ preventScroll: true }),
+      );
   };
   return (
     <div
@@ -63,11 +73,27 @@ export function Invitation({
           role="region"
           ref={reader}
         >
-          <Inside design={design} data={data}>
+          <Inside
+            design={design}
+            data={data}
+            initialEvent={
+              target === ".schedule article:last-of-type"
+                ? data.events.length - 1
+                : 0
+            }
+          >
             <button
               type="button"
               className="link"
               onClick={() => {
+                if (design.renderer === "hours") {
+                  const parent = reader.current?.parentElement;
+                  requestAnimationFrame(() =>
+                    parent
+                      ?.querySelector<HTMLButtonElement>(".hoursOpen")
+                      ?.focus({ preventScroll: true }),
+                  );
+                }
                 change("closed");
                 onPage?.(false);
               }}
@@ -79,7 +105,19 @@ export function Invitation({
       )}
       {phase !== "open" && (
         <div className="coverFrame">
-          {phase === "closed" ? (
+          {design.renderer === "hours" ? (
+            <HouseCover
+              design={design}
+              data={data}
+              opening={phase === "opening"}
+              onOpen={() => (reduce ? open() : change("opening"))}
+              onSkip={open}
+              onEvents={() => {
+                agenda.current = true;
+                open();
+              }}
+            />
+          ) : phase === "closed" ? (
             <button
               className="unseal"
               type="button"

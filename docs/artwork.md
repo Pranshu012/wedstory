@@ -53,3 +53,7 @@ Generation prompt
 Generation prompt
 
 > Square 2x2 photo contact sheet with four equal perfectly square edge-to-edge photographs, no margins or dividers, NO typography. High-end Indian wedding photojournalism for a luxury editorial magazine, golden hour light, cinematic fine film, warmly color graded. 1 top left: Romantic black and white candid photograph of young adult Indian bride wearing a flowing ivory bridal lehenga and veil and groom in ivory sherwani walking hand-in-hand away from camera under dramatic stone arches, emphasize scale and architectural shadows. 2 top right: seaside destination wedding at sunset, romantic white draped open wedding mandap with peach and pale pink floral arrangements on a sandy beach, palm fronds overhead and pale teal blue sea. 3 bottom left: close shot of Indian bride henna decorated hands with gold bangles touching groom's hand, lush creamy and red Indian embroidered textiles behind, sunlight. 4 bottom right: Romantic night time wide shot across water of an Udaipur palace illuminated by glowing gold lights under a dusky blue sky with floral garlands of jasmine hanging from the top of the foreground. Every quadrant a completely separate beautiful ultra-realistic photo. No text or graphic design.
+
+## The House of Hours
+
+[Original masters, output sizes, usage and generation prompts](house-artwork.md) cover the new illustrated courtyard, atmospheric layers, commercial crops and fictional photo pair.
