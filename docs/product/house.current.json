@@ -1,0 +1,120 @@
+{
+  "manifestVersion": 1,
+  "profile": "legacy",
+  "designId": "w4",
+  "designVersion": 1,
+  "renderer": "hours",
+  "content": {
+    "fields": [
+      "names",
+      "date",
+      "timezone",
+      "message",
+      "events",
+      "familyLines",
+      "blessing",
+      "eventLocations",
+      "story",
+      "gallery",
+      "contact",
+      "rsvp"
+    ],
+    "eventLimit": 15,
+    "galleryLimit": 6,
+    "languages": ["English", "Hindi"]
+  },
+  "features": {
+    "countdown": "optionalOn",
+    "families": "whenFilled",
+    "timeline": "fixed",
+    "gallery": "optionalOn",
+    "blessing": "whenFilled",
+    "venue": "fixed",
+    "rsvp": "optionalOn",
+    "itinerary": "unsupported",
+    "story": "optionalOn",
+    "assistance": "whenFilled"
+  },
+  "personalization": {
+    "palettes": "catalogue",
+    "visualControls": ["palette"],
+    "aiPolicy": "disabled"
+  },
+  "artworkSlots": {
+    "courtyard": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "courtByLight"
+    },
+    "petal": {
+      "role": "detail",
+      "inputs": ["studio"],
+      "crop": "contain",
+      "fallback": "omit",
+      "ai": "none",
+      "assetKey": "housePetal"
+    },
+    "memories": {
+      "role": "gallery",
+      "inputs": ["upload"],
+      "crop": "cover",
+      "fallback": "omit",
+      "ai": "none",
+      "assetKey": "gallery"
+    }
+  },
+  "music": {
+    "sources": ["none"],
+    "defaultSource": "none",
+    "controls": [],
+    "start": "explicitPlay",
+    "transition": "none"
+  },
+  "interactions": {
+    "open": {
+      "intent": "open",
+      "requires": [],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "eventJump": {
+      "intent": "timeline",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "dayJump": {
+      "intent": "day",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "textList",
+      "reducedMotion": "immediate"
+    },
+    "changeLight": {
+      "intent": "selectEvent",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "textList",
+      "reducedMotion": "still"
+    },
+    "directions": {
+      "intent": "directions",
+      "requires": ["venue"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "replyDemo": {
+      "intent": "demoReply",
+      "requires": ["rsvp"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 WedStory runs the **Vowra** preview boutique for Indian digital wedding invitations. Visitors can explore six collections, try four interactive wedding websites and save personalised drafts on one device. All example weddings are fictional. The studio has no checkout, sign-in or public wedding links.
 
+The [permanent product vision and architecture audit](docs/product/README.md) defines Vowra as a self-service studio for personalised cinematic wedding invitations. The [roadmap](docs/roadmap.md) distinguishes the current local demo from proposed features.
+
 ## Local development
 
 Use Node.js 24 and npm. The project requires Node 22.13 or newer. Install the lockfile dependencies from this directory.

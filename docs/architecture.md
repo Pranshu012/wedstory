@@ -1,5 +1,7 @@
 # Architecture
 
+This page describes the existing implementation. Start with the [self-service product audit](product/README.md), [template contract](product/contract.md) and [private media and delivery design](product/media.md) for proposed changes. The first proof keeps the draft format unchanged. The provider examples below remain options only.
+
 ## Boundaries
 
 | Location                                        | Responsibility                                                                                                                |

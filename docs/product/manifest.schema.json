@@ -1,0 +1,689 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vowra wedding template manifest v1",
+  "description": "Proposed capability contract. Legacy describes observed support. Target describes design intent. Neither approves release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "profile",
+    "designId",
+    "designVersion",
+    "renderer",
+    "content",
+    "features",
+    "personalization",
+    "artworkSlots",
+    "music",
+    "interactions"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": 1
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["legacy", "target"]
+    },
+    "designId": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9-]{0,63}$"
+    },
+    "designVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "renderer": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9-]{0,63}$"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fields", "eventLimit", "galleryLimit", "languages"],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "names",
+              "date",
+              "timezone",
+              "message",
+              "events",
+              "familyLines",
+              "bios",
+              "blessing",
+              "eventLocations",
+              "story",
+              "gallery",
+              "contact",
+              "rsvp",
+              "portrait"
+            ]
+          }
+        },
+        "eventLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "galleryLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["English", "Hindi"]
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "countdown",
+        "families",
+        "timeline",
+        "gallery",
+        "blessing",
+        "venue",
+        "rsvp",
+        "itinerary",
+        "story",
+        "assistance"
+      ],
+      "properties": {
+        "countdown": {
+          "$ref": "#/definitions/feature"
+        },
+        "families": {
+          "$ref": "#/definitions/feature"
+        },
+        "timeline": {
+          "$ref": "#/definitions/feature"
+        },
+        "gallery": {
+          "$ref": "#/definitions/feature"
+        },
+        "blessing": {
+          "$ref": "#/definitions/feature"
+        },
+        "venue": {
+          "$ref": "#/definitions/feature"
+        },
+        "rsvp": {
+          "$ref": "#/definitions/feature"
+        },
+        "itinerary": {
+          "$ref": "#/definitions/feature"
+        },
+        "story": {
+          "$ref": "#/definitions/feature"
+        },
+        "assistance": {
+          "$ref": "#/definitions/feature"
+        }
+      }
+    },
+    "personalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palettes", "visualControls", "aiPolicy"],
+      "properties": {
+        "palettes": {
+          "const": "catalogue"
+        },
+        "visualControls": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["palette", "crop", "focalPoint", "artVariant"]
+          },
+          "contains": {
+            "const": "palette"
+          }
+        },
+        "aiPolicy": {
+          "type": "string",
+          "enum": ["disabled", "consentAndReview"]
+        }
+      }
+    },
+    "artworkSlots": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-zA-Z0-9-]{0,63}$"
+      },
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/slot"
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "defaultSource",
+        "controls",
+        "start",
+        "transition"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["none", "library", "upload"]
+          }
+        },
+        "defaultSource": {
+          "const": "none"
+        },
+        "controls": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["preview", "trim", "volume", "playPause", "mute", "fade"]
+          }
+        },
+        "start": {
+          "const": "explicitPlay"
+        },
+        "transition": {
+          "type": "string",
+          "enum": ["none", "fade"]
+        }
+      }
+    },
+    "interactions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-zA-Z0-9-]{0,63}$"
+      },
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/action"
+      }
+    }
+  },
+  "definitions": {
+    "feature": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "whenFilled",
+        "optionalOn",
+        "optionalOff",
+        "unsupported"
+      ]
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "inputs", "crop", "fallback", "ai", "assetKey"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "scene",
+            "portrait",
+            "gallery",
+            "detail",
+            "background",
+            "character"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["studio", "upload", "generated"]
+          }
+        },
+        "crop": {
+          "type": "string",
+          "enum": ["cover", "contain", "registered"]
+        },
+        "fallback": {
+          "type": "string",
+          "enum": ["studioArt", "typography", "omit", "baseScene"]
+        },
+        "ai": {
+          "type": "string",
+          "enum": [
+            "none",
+            "illustratedPortrait",
+            "character",
+            "cinematicBackground",
+            "sceneIntegration"
+          ]
+        },
+        "assetKey": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9-]{0,63}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "inputs": {
+                "contains": {
+                  "const": "generated"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ai": {
+                "not": {
+                  "const": "none"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ai": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "requires",
+        "inputs",
+        "alternative",
+        "reducedMotion"
+      ],
+      "properties": {
+        "intent": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9-]{0,63}$"
+        },
+        "requires": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "countdown",
+              "families",
+              "timeline",
+              "gallery",
+              "blessing",
+              "venue",
+              "rsvp",
+              "itinerary",
+              "story",
+              "assistance"
+            ]
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["tap", "keyboard", "swipe", "drag", "scroll"]
+          },
+          "contains": {
+            "const": "keyboard"
+          }
+        },
+        "alternative": {
+          "type": "string",
+          "enum": ["directLink", "button", "textList", "staticView"]
+        },
+        "reducedMotion": {
+          "type": "string",
+          "enum": ["immediate", "still", "omitEffect"]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "content": {
+          "properties": {
+            "fields": {
+              "contains": {
+                "const": "names"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "content": {
+          "properties": {
+            "fields": {
+              "contains": {
+                "const": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "content": {
+          "properties": {
+            "fields": {
+              "contains": {
+                "const": "timezone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "content": {
+          "properties": {
+            "fields": {
+              "contains": {
+                "const": "message"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "content": {
+          "properties": {
+            "fields": {
+              "contains": {
+                "const": "events"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "music": {
+          "properties": {
+            "sources": {
+              "contains": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "target"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": {
+              "countdown": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "families": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "timeline": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "gallery": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "blessing": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "venue": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "rsvp": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              },
+              "itinerary": {
+                "type": "string",
+                "enum": ["optionalOn", "optionalOff"]
+              }
+            }
+          },
+          "music": {
+            "properties": {
+              "sources": {
+                "minItems": 3
+              },
+              "controls": {
+                "minItems": 6
+              },
+              "transition": {
+                "const": "fade"
+              }
+            }
+          },
+          "content": {
+            "properties": {
+              "galleryLimit": {
+                "minimum": 1
+              },
+              "fields": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "familyLines"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "blessing"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "gallery"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "eventLocations"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "rsvp"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "personalization": {
+            "properties": {
+              "aiPolicy": {
+                "const": "disabled"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artworkSlots": {
+            "additionalProperties": {
+              "properties": {
+                "inputs": {
+                  "not": {
+                    "contains": {
+                      "const": "generated"
+                    }
+                  }
+                },
+                "ai": {
+                  "const": "none"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "features": {
+            "properties": {
+              "timeline": {
+                "const": "unsupported"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": {
+              "itinerary": {
+                "const": "unsupported"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "music": {
+            "properties": {
+              "sources": {
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "music": {
+            "properties": {
+              "transition": {
+                "const": "none"
+              },
+              "controls": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "personalization": {
+            "properties": {
+              "aiPolicy": {
+                "const": "consentAndReview"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "properties": {
+              "fields": {
+                "contains": {
+                  "const": "portrait"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "target"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artworkSlots": {
+            "not": {
+              "additionalProperties": {
+                "not": {
+                  "properties": {
+                    "role": {
+                      "const": "gallery"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Every new invitation needs a **specific owner decision after seeing the artwork,
 
 ## Assemble in order
 
-Use a separate private directory for each revision. Place a packet.json in its root. Each stage has its own files in review order. Use UTF-8 for notes and actual PNG, JPEG or WebP exports for imagery. The phone files show cover, arrival, dense event and close individually. Include any extra stress studies and relevant rights notes. Storyboard includes at least one illustrated sheet and timing notes. An MOV alone is insufficient for a still-frame review. Replace V101 with a registered concept ID from memory/concepts.jsonl and r1 with the revision being shown. The filenames below illustrate the structure.
+Use a separate private directory for each revision. Place a packet.json in its root. For future templates include the [target manifest and fallback evidence](product.md) in the direction notes. The decision covers that version of its customisation promises. Each stage has its own files in review order. Use UTF-8 for notes and actual PNG, JPEG or WebP exports for imagery. The phone files show cover, arrival, dense event and close individually. Include any extra stress studies and relevant rights notes. Storyboard includes at least one illustrated sheet and timing notes. An MOV alone is insufficient for a still-frame review. Replace V101 with a registered concept ID from memory/concepts.jsonl and r1 with the revision being shown. The filenames below illustrate the structure.
 
 ```json
 {

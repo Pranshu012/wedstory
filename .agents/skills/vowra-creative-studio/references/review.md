@@ -13,6 +13,10 @@ Use an unbranded thumbnail and a greyscale crop to judge silhouette and value ba
 - Start fresh, then return for a specific departure, destination and contact. Verify bypass, touch, mouse, keyboard, visible focus, escape, fast switching, restoration, slow network and image failure. Inspect link targets without dispatch. Verify editing, old drafts, upload, autosave, reload, design switch and return. Label simulated actions and actual limits. A task succeeds only if the guest obtains the right answer.
 - Follow project checks for lint, typing, unit tests, build, browser tests and static paths. Record each separately. Measure load and image cost, motion performance and access issues. Distinguish runtime observations from a complete device or customer study.
 
+## Product checks
+
+Follow the [self-service review](product.md). Inspect a minimal and a fully personalised composition side by side, verify hidden data is omitted and distinguish a simulated control from a working delivery path. Record any unavailable services and whether a customer could still complete a silent invitation.
+
 ## Two separate results
 
 Use [Q01–Q07](../knowledge/QUALITY.md) for artistic judgement. For each record frame or clip and viewport, 0–4 rating, weight, observation, deduction, action and recaptured result. Sum weight × rating / 4 only when complete. Leave missing evidence unassessed. Every listed blocker overrides a numeric result. Never grade a text concept with this instrument.

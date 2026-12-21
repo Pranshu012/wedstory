@@ -15,7 +15,7 @@ Keep one active memory. When changing tools, move the up-to-date project copy or
 |Path|Contents|
 |---|---|
 |[SKILL.md](SKILL.md), agents/openai.yaml|Portable instructions and optional Codex discovery metadata|
-|references/|Concept, art, motion, approval, build, review, learning and memory guides|
+|references/|[Self-service product contract](references/product.md), concept, art, motion, approval, build, review, learning and memory guides|
 |knowledge/|Design DNA, atlas, content index, artistic rubric, anonymised evidence, preferences and structured criteria|
 |memory/|Progress, feedback, concepts, lessons, reviews and [dry run](memory/trial.md)|
 |scripts/studio.py|Local validation, lookup, resume, packet fingerprint and development decision check|

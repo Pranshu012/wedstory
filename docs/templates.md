@@ -1,5 +1,9 @@
 # Add a wedding website design
 
+## Before registering a new design
+
+Read the [product brief](product/README.md) and [capability contract](product/contract.md). Prepare a [target manifest](product/manifest.schema.json) and describe the composition with optional chapters absent, music off and generated art declined. Use the [creative studio](../.agents/skills/vowra-creative-studio/SKILL.md) and its visual approval sequence. Treat any capability beyond the tested engine as a dependency. Do not claim it on a live listing. The following registration steps describe today's legacy catalogue. The manifest proposal is not yet implemented.
+
 ## Register
 
 1. Put the approved WebP files in `public/art` with lowercase letters and hyphens in the names. Add provenance and replacement notes to the artwork inventory. The illustrated covers are tall, approximately 1 to 2.1. The editorial renderer uses a portrait photograph. Reserve the appropriate negative space for names.
