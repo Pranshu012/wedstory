@@ -27,3 +27,7 @@ Only after an explicit affirmative reply to the presented version, append a deci
 Run `python3 scripts/studio.py gate PRIVATE_DIRECTORY` immediately before BUILD. Verify the project, latest decision and actual authorisation independently. The helper checks file roles, order, image signatures, duplicates, digest and latest scoped record. It cannot see pixels, authenticate an owner, certify a licence, prove the order work happened or determine artistic quality. Approval is limited to implementation of that revision. Change of art, story, composition or interaction requires a fresh revision, regenerated dependent studies and new approval. Revisions do not silently reactivate old packets.
 
 Without Python manually check every role and file in order, retain a dated immutable copy with an exact file inventory, and verify the same explicit decision against it. If the decision, identity or version cannot be established, stop. Without a digest, repeat the presentation and decision before using the automated path. Neither path grants release, external communications or deployment permission.
+
+## Isolated studies
+
+If the owner explicitly requests an interaction prototype on approved art, follow [the study scope](cinematic.md) after journey and board. This authorises only the private experiment. Stop for owner review. Do not enter a build approval in the ledger, touch production, extend other directions or treat a walkthrough as release consent.

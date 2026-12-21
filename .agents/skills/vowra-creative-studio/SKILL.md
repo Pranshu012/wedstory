@@ -9,6 +9,10 @@ Start at the folder containing this file. Read [current work](memory/PROGRESS.md
 
 **Creative concept → art direction → original artwork → mobile visual study → motion storyboard → user approval → development → visual review.** Stop at the requested scope or the first unmet prerequisite. An audit of existing work may enter REVIEW directly. Selection of a pitch allows refinement within scope. It grants no development approval.
 
+## Direct an actual visit
+
+Always use [cinematic direction](references/cinematic.md) for new work. Plan a voluntary two to three minute story and an instant practical route. Require distinctive layered choreography, discoveries after entry, a personal ending, replaceable opt-in music, silent and reduced-motion equivalents and measured mobile performance. Validate the connected experience in motion with [Q01–Q08](knowledge/QUALITY.md). Stills alone cannot pass. An explicitly requested private prototype stops for review before production or expansion.
+
 ## Design for personalisation
 
 For every template and product audit read [the self-service contract](references/product.md). Plan the supported content, feature switches, art slots, music and interactions in a structured manifest. Show how the composition adapts when sections disappear. Use the shared engine for behaviour and keep the visual direction specific to the renderer. Distinguish intended capabilities from verified availability.
@@ -24,7 +28,7 @@ Product audits may inspect contracts and document gaps without starting producti
 |ART|[Art direction and phone study](references/art.md), [content roles](knowledge/CONTENT.md)|Direction, original masters and rights record, inspected phone compositions|
 |MOTION|[Motion score](references/motion.md), relevant IDs in [atlas](knowledge/PATTERNS.md)|Shot-by-shot visual board, static path and packet for a decision|
 |BUILD|[Approval protocol](references/approval.md), then [integration](references/build.md) only if cleared|Blocker and next missing proof, or authorised implementation followed by REVIEW|
-|REVIEW|[Visual review](references/review.md), [art rubric](knowledge/QUALITY.md)|Inspected frames, deductions, task outcomes, unresolved risks and retest|
+|REVIEW|[Interactive review](references/review.md), [art rubric](knowledge/QUALITY.md)|Inspected frames, deductions, task outcomes, unresolved risks and retest|
 |FEEDBACK|[Decision protocol](references/learning.md), [approval rules](references/approval.md) for development decisions|Scoped feedback, supersession, changed direction and next test|
 
 ## Decision discipline

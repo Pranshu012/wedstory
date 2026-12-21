@@ -6,4 +6,6 @@ For a new invitation, proceed in order through creative concept, art direction, 
 
 If you cannot open these files, identify the missing inputs and request the relevant text. If Python is unavailable use the manual checks in references/approval.md. If visual tools are missing state which evidence you could not inspect. End with the result, unresolved risks, current stage and next action. Update the appropriate JSONL records and PROGRESS.md, or return complete rows and the replacement checkpoint if you cannot save them. Do not publish or deploy.
 
+Read references/cinematic.md for every new direction. Require two guest routes, a voluntary 120–180 second story with multiple meaningful interactions, an original opening and closing, opt-in music, accessible silent alternatives and observed mobile performance. Assess the real visit with Q01–Q08. Keep prototype and production decisions separate.
+
 My request follows.

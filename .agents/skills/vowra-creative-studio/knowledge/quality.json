@@ -2,7 +2,7 @@
   {
     "id": "Q01",
     "criterion": "Composition and artwork",
-    "weight": 20,
+    "weight": 14,
     "patterns": [
       "A01",
       "A02",
@@ -13,8 +13,8 @@
   },
   {
     "id": "Q02",
-    "criterion": "Motion direction",
-    "weight": 16,
+    "criterion": "Cinematic choreography in motion",
+    "weight": 18,
     "patterns": [
       "M01",
       "M02",
@@ -22,25 +22,25 @@
       "M05",
       "M08"
     ],
-    "review": "Describe the trigger, attachment, layer order, duration to readability, resting frame and reduced-motion state. Inspect the middle of every change.",
+    "review": "Inspect a rendered sequence at speed and at contact, occlusion, first readable frame, interruption and rest. Check material weight, fixed anchors, layered light and gesture response. Compare the still path.",
     "blocker": "Reject a meaningless wipe, detaching object, unexplained zoom, visual flash, blocking prelude or persistent competing motion."
   },
   {
     "id": "Q03",
-    "criterion": "Emotional and cultural specificity",
-    "weight": 16,
+    "criterion": "Emotion, culture and voluntary pacing",
+    "weight": 14,
     "patterns": [
       "S01",
       "S02",
       "S04"
     ],
-    "review": "Identify the personal detail before and after entry. Verify family titles, ceremony grouping, translations and optional faith with hosts. Check a photo-free path.",
-    "blocker": "Reject invented ritual instructions, mismatched wardrobe or mandatory sacred symbols."
+    "review": "Trace the question, discovery and changed meaning of the closing. Check couple and family voices, host terminology, memory without photos and optional faith. Compare the 120–180 second plan with uncoached exploration and a fast return. Distinguish prediction from observation.",
+    "blocker": "Reject forced duration, a story gated by scrolling, stereotyped or invented ritual instructions and interchangeable filler."
   },
   {
     "id": "Q04",
     "criterion": "Type and information",
-    "weight": 14,
+    "weight": 10,
     "patterns": [
       "A03",
       "M09"
@@ -50,21 +50,21 @@
   },
   {
     "id": "Q05",
-    "criterion": "Guest agency and assistance",
-    "weight": 14,
+    "criterion": "Interaction depth and guest agency",
+    "weight": 16,
     "patterns": [
       "M13",
       "M14",
       "M15",
       "S03"
     ],
-    "review": "First visit and return. Test mouse, keyboard, touch, deliberate skip, wayfinding, real action outcomes and response recovery.",
-    "blocker": "Reject covert collection, inaccessible dates, unlabelled simulated actions and misleading delivery promises."
+    "review": "Try distinct consequential choices at entry and later, including date discovery, ceremony exploration, memory and a response. Test return, map, itinerary, contact, sharing, interruption and recovery by touch and keyboard.",
+    "blocker": "Reject ornamental taps as the only interaction, blocked details, covert collection, simulated delivery claims and lost responses."
   },
   {
     "id": "Q06",
     "criterion": "Continuity with originality",
-    "weight": 12,
+    "weight": 10,
     "patterns": [
       "M06",
       "M11",
@@ -76,15 +76,25 @@
   },
   {
     "id": "Q07",
-    "criterion": "Resilience and access",
-    "weight": 8,
+    "criterion": "Mobile performance, resilience and access",
+    "weight": 10,
     "patterns": [
       "M03",
       "M07",
       "M10",
       "M15"
     ],
-    "review": "Test narrow and short screens, no photos, missing art, slow network, static route, readable contrast, focus path and no sound. Confirm rights and data handling.",
+    "review": "Measure first useful display, transfer, frame gaps and gesture response. Test iOS and Android, small screens, landscape, focus, contrast, static cuts, media failure, omitted features and slow loading. Record exact conditions and distinguish emulation.",
     "blocker": "Reject motion-only access, missing rights, content hidden behind load failures or essential information lost with no media."
+  },
+  {
+    "id": "Q08",
+    "criterion": "Music, silence and continuity",
+    "weight": 8,
+    "patterns": [
+      "M15"
+    ],
+    "review": "Listen through transitions, replace the track, decline audio, mute, resume and interrupt playback. Inspect gain changes, loop seam, optional effects, licence and equivalent information without sound. Confirm actual output and continuity.",
+    "blocker": "Reject autoplay without intent, inaccessible mute, a reset on each scene, unlicensed sound or lost information in silence."
   }
 ]

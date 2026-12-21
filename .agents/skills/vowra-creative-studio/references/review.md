@@ -19,8 +19,10 @@ Follow the [self-service review](product.md). Inspect a minimal and a fully pers
 
 ## Two separate results
 
-Use [Q01–Q07](../knowledge/QUALITY.md) for artistic judgement. For each record frame or clip and viewport, 0–4 rating, weight, observation, deduction, action and recaptured result. Sum weight × rating / 4 only when complete. Leave missing evidence unassessed. Every listed blocker overrides a numeric result. Never grade a text concept with this instrument.
+Use [Q01–Q08](../knowledge/QUALITY.md) for artistic judgement. For each record frame or clip and viewport, 0–4 rating, weight, observation, deduction, action and recaptured result. Sum weight × rating / 4 only when complete. Leave missing evidence unassessed. Every listed blocker overrides a numeric result. Never grade a text concept with this instrument.
 
 Retain the historical release check separately when evaluating a WedStory release. Its maxima are art 20, originality 20, storytelling 15, mobile 15, cultural flexibility 10, functionality 10 and performance/accessibility 10. Its internal recommendation threshold is 90/100 with complete evidence and no blockers. Never combine scores. A high internal result cannot establish willingness to pay or the owner's visual satisfaction.
 
 Append the outcome to [reviews](../memory/reviews.jsonl), link defects to a frame and record a retest or open risk. Send creative failures back to the earliest affected stage, update permissions if the approved direction changes and log the lesson. State explicitly what remains unreviewed by a person.
+
+Require the [interactive evidence](cinematic.md) for Q01–Q08. Separate a recorded demonstration, an observed guest session, audio instrumentation and an owner decision. Never extrapolate dwell time or buyer appeal from a scripted tour.

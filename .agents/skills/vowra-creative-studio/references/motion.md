@@ -16,3 +16,5 @@ W01.3–8 show a release at about 241 ms, a second surface around 490 ms and a r
 A usable score specifies the result of tapping twice, skipping mid-frame, switching events while a transition runs, backgrounding the tab and returning. Stop previous effects, settle to the latest requested state and keep focus visible. No scroll trapping. Pause nonessential loops. Default to silence, with explicit playback and mute only for rights-cleared sound. Reduced motion removes travel, particles, reveals, autoplay and delayed text throughout.
 
 Show the packet as an ordered contact sheet with the mobile artwork at readable size, visual frames between rests and the direct guest route. Declare unresolved questions. Follow [approval](approval.md). Stop for a decision.
+
+The [guest journey and soundtrack plan](cinematic.md) is mandatory. Present the fast route alongside the storyboard. Include the scene mix, interruption, consequence of every choice and removal of optional beats. Compare the emotional arc with the nearest earlier concept.

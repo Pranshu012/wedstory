@@ -1,10 +1,10 @@
-# Artistic review instrument · proposed
+# Interactive review · edition two
 
-Apply after reading the owner benchmark. This supplements the existing studio release rubric. No template was evaluated or authorised in this study. The weights are proposed, not historic owner scores.
+D007 establishes the requirements. The weights are studio proposals. Keep earlier reviews under their original edition. Use the [evidence protocol](../references/cinematic.md) alongside the separate release rubric. A beautiful still cannot establish interaction quality.
 
 For each criterion record 0–4 with evidence and a concrete correction. 0 = absent or harmful, 1 = attempted, 2 = functional but generic, 3 = resolved and coherent, 4 = distinctive and verified across relevant states. Multiply by weight / 4. Report incomplete coverage as unassessed instead of assigning points. Do not normalise a partial review to 100. A blocker stops an approval recommendation regardless of total. Preserve the owner’s taste decision separately.
 
-## Q01 · Composition and artwork · 20 points
+## Q01 · Composition and artwork · 14 points
 
 Cover, landing, an event and closing are individually resolved at phone size. Light, occlusion, edges, scale and perspective agree.
 
@@ -12,23 +12,23 @@ Cover, landing, an event and closing are individually resolved at phone size. Li
 
 **Patterns** — A01, A02, A04
 
-## Q02 · Motion direction · 16 points
+## Q02 · Cinematic choreography in motion · 18 points
 
-Describe the trigger, attachment, layer order, duration to readability, resting frame and reduced-motion state. Inspect the middle of every change.
+Inspect a rendered sequence at speed and at contact, occlusion, first readable frame, interruption and rest. Check material weight, fixed anchors, layered light and gesture response. Compare the still path.
 
 **Blocker** — Reject a meaningless wipe, detaching object, unexplained zoom, visual flash, blocking prelude or persistent competing motion.
 
 **Patterns** — M01, M02, M04, M05, M08
 
-## Q03 · Emotional and cultural specificity · 16 points
+## Q03 · Emotion, culture and voluntary pacing · 14 points
 
-Identify the personal detail before and after entry. Verify family titles, ceremony grouping, translations and optional faith with hosts. Check a photo-free path.
+Trace the question, discovery and changed meaning of the closing. Check couple and family voices, host terminology, memory without photos and optional faith. Compare the 120–180 second plan with uncoached exploration and a fast return. Distinguish prediction from observation.
 
-**Blocker** — Reject invented ritual instructions, mismatched wardrobe or mandatory sacred symbols.
+**Blocker** — Reject forced duration, a story gated by scrolling, stereotyped or invented ritual instructions and interchangeable filler.
 
 **Patterns** — S01, S02, S04
 
-## Q04 · Type and information · 14 points
+## Q04 · Type and information · 10 points
 
 Check long pairs, multiple scripts, two times for one function, separate departure and venue, calendar consistency and a direct date.
 
@@ -36,15 +36,15 @@ Check long pairs, multiple scripts, two times for one function, separate departu
 
 **Patterns** — A03, M09
 
-## Q05 · Guest agency and assistance · 14 points
+## Q05 · Interaction depth and guest agency · 16 points
 
-First visit and return. Test mouse, keyboard, touch, deliberate skip, wayfinding, real action outcomes and response recovery.
+Try distinct consequential choices at entry and later, including date discovery, ceremony exploration, memory and a response. Test return, map, itinerary, contact, sharing, interruption and recovery by touch and keyboard.
 
-**Blocker** — Reject covert collection, inaccessible dates, unlabelled simulated actions and misleading delivery promises.
+**Blocker** — Reject ornamental taps as the only interaction, blocked details, covert collection, simulated delivery claims and lost responses.
 
 **Patterns** — M13, M14, M15, S03
 
-## Q06 · Continuity with originality · 12 points
+## Q06 · Continuity with originality · 10 points
 
 View a random middle section without the cover. Identify the visual relationship and compare with the nearest reference for independent silhouette, framing, typography and gesture.
 
@@ -52,10 +52,18 @@ View a random middle section without the cover. Identify the visual relationship
 
 **Patterns** — M06, M11, A05, S05
 
-## Q07 · Resilience and access · 8 points
+## Q07 · Mobile performance, resilience and access · 10 points
 
-Test narrow and short screens, no photos, missing art, slow network, static route, readable contrast, focus path and no sound. Confirm rights and data handling.
+Measure first useful display, transfer, frame gaps and gesture response. Test iOS and Android, small screens, landscape, focus, contrast, static cuts, media failure, omitted features and slow loading. Record exact conditions and distinguish emulation.
 
 **Blocker** — Reject motion-only access, missing rights, content hidden behind load failures or essential information lost with no media.
 
 **Patterns** — M03, M07, M10, M15
+
+## Q08 · Music, silence and continuity · 8 points
+
+Listen through transitions, replace the track, decline audio, mute, resume and interrupt playback. Inspect gain changes, loop seam, optional effects, licence and equivalent information without sound. Confirm actual output and continuity.
+
+**Blocker** — Reject autoplay without intent, inaccessible mute, a reset on each scene, unlicensed sound or lost information in silence.
+
+**Patterns** — M15
