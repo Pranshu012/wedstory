@@ -1,0 +1,182 @@
+[
+  {
+    "id": "T01",
+    "sha256": "d137f7575e787f8c2472b2eeb5ffbe1afa3edb915a5aefbdbe742670a749d02b",
+    "file": "05776551b5788352c911b6ce3b84772a_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 30.51,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T02",
+    "sha256": "5c0d33181c278e5fda0f59983c4a07b20f68022f9efa13341f6cf5708db8fa4e",
+    "file": "1896474575c723b1c586df823c918c43_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 49.2,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T03",
+    "sha256": "2b981d57a490dff9ceedc188a7100e9578264bcc2c51d9fbbcbff0e4a1d165a4",
+    "file": "1f0888ce3afd1c520dbf173d00a5e4ab_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 41.82,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T04",
+    "sha256": "cbd994d3d5d40dd871002c6cc3877f9f01727aa7d83b798dc605561010d7a08f",
+    "file": "2c85a7264cf36eb5f6a092d6d79bf426_540w.mp4",
+    "width": 540,
+    "height": 960,
+    "duration_s": 33.48,
+    "fps": 25.0,
+    "audioStream": true
+  },
+  {
+    "id": "T05",
+    "sha256": "8297fbbb904fe79a4849e2eea76a14fdaca6693c5e28f6ea2fffbf6b37070968",
+    "file": "4508729e1207e795f69ed392eddd3ec7_720w.mp4",
+    "width": 576,
+    "height": 1024,
+    "duration_s": 45.98,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T06",
+    "sha256": "4bf105e700ac9a336d31592fac9f2ade0fd8d11b64d96b896f7589ca870905d1",
+    "file": "511ded7f8da90cc01e91a4ff4eaf488d_720w.mp4",
+    "width": 576,
+    "height": 1024,
+    "duration_s": 15.16,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T07",
+    "sha256": "cf392ed88ee29a9241217b743f664acf59ea408d41bfd8651f6e059e1e8249ab",
+    "file": "55023879af05595b2468f1694fe79946_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 20.63,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T08",
+    "sha256": "7f7a687e0fd98f206d529af5f4624ed218d5b4b81ec3584ed9590662cb924528",
+    "file": "78e88271b4ed4aa53d058536fbf5d6a2_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 24.57,
+    "fps": 60.0,
+    "audioStream": true
+  },
+  {
+    "id": "T09",
+    "sha256": "3f3e091e99aa40cfc5c7439fecdab3fc9a008c900699599331bbeed33f6f134d",
+    "file": "893d7128d192cc5785c540e1078e566a_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 23.59,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T10",
+    "sha256": "6485583716a625754e4d739cfebf01cbe843f3d1148be8417203053fa3784601",
+    "file": "947a2937af4b0a0fba8c21eb2a8fd611_720w.mp4",
+    "width": 702,
+    "height": 1300,
+    "duration_s": 20.02,
+    "fps": 29.97,
+    "audioStream": false
+  },
+  {
+    "id": "T11",
+    "sha256": "d36f01cec8bfa371c2316e9ac260b74c476bea074394e3a7f8c7d5a9a6f344fb",
+    "file": "9a164a0b39057267ebc0dc0023e5cd4d_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 8.0,
+    "fps": 24.0,
+    "audioStream": false
+  },
+  {
+    "id": "T12",
+    "sha256": "c28db0761318abe04bde7521a7fb4f0ac88a3d701120417cc8eef709ce05134c",
+    "file": "9f69d81c96e42e6ce711b2cc62b97c3e_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 24.73,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T13",
+    "sha256": "26115ec8f497c1a14ffb57e48625c64045946fe4eecde701545b795632e31fa7",
+    "file": "b60326cd93d58ea64214197e7ef65d6d_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 13.17,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T14",
+    "sha256": "820bf55ee9b80ff65a7ec729d829f0e7e41488241e7c39b2f1675a08731df9c1",
+    "file": "c07b3b6f4775a50015acafb7a6467f48_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 31.42,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T15",
+    "sha256": "66152d82349f6fe181808c1e37666600fd52402254acdc2fb7bce71af4f1a64f",
+    "file": "d488d63b5967c7fca8ecf354204eafdf_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 28.49,
+    "fps": 60.0,
+    "audioStream": true
+  },
+  {
+    "id": "T16",
+    "sha256": "3c19dc8087d93c8124a326b7240cd9d5b6e5677e834acde6df111f17f8650837",
+    "file": "d627fb454e154ea35f0e12de6e62ea5c_720w.mp4",
+    "width": 720,
+    "height": 1280,
+    "duration_s": 32.87,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T17",
+    "sha256": "236f5d425eb7abfa4e10af814c81e4b4a537e64303bf142e506e4eed69014c9f",
+    "file": "dc20d7ad0f07ec30ce799189d50a1943_720w.mp4",
+    "width": 714,
+    "height": 918,
+    "duration_s": 6.6,
+    "fps": 30.0,
+    "audioStream": true
+  },
+  {
+    "id": "T18",
+    "sha256": "bb1a51e86e2e6353ce97b99471c12ebe5b7d5c3c29cafd56c8acc432ed39f107",
+    "file": "e0bdc3119f1de362cbbcd2c56d0609af.jpg",
+    "width": 640,
+    "height": 1136,
+    "duration_s": null,
+    "fps": null,
+    "audioStream": false
+  }
+]

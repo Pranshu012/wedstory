@@ -1,4 +1,8 @@
-# Vowra design intelligence
+# Vowra Design Intelligence
+
+## Owner-curated field study · 21 December 2026
+
+Start with the [training index](training/README.md), [progress](training/PROGRESS.md), [owner benchmark](training/records/W01.md) and [Design DNA](training/DESIGN-DNA.md). The [offline visual report](training/REPORT.html) covers 18 local references and a new walkthrough of R01. Use the [content index](training/CONTENT.md) and [continuation protocol](training/METHOD.md) before new research or reviews. Owner feedback is kept separate from artistic inferences. The initial catalogue recommendations below are historical.
 
 **Initial study · 20 December 2026 · WedStory 733dfd7.** Start with [The House of Hours](briefs/house-of-hours.md). A courtyard changes light to show which ceremony a guest selected. The text agenda stays useful with no photographs or motion. C01 was approved for development and is now [in local review](../docs/house-review.md). Eleven concepts remain proposed.
 

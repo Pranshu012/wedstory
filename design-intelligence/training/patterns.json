@@ -1,0 +1,394 @@
+[
+  {
+    "id": "M01",
+    "category": "Opening",
+    "title": "Release before travel",
+    "evidence": [
+      "T01.2",
+      "T01.3",
+      "T05.3",
+      "T15.2",
+      "W01.3"
+    ],
+    "observed": "The seal tips, ribbon releases or plaque withdraws before the main change of scene.",
+    "principle": "For a hinged object, trace the seam and its attachment on the closed, edge-on and open frames. Let a gesture acknowledge immediately.",
+    "reject": "Reject floating hardware, arbitrary rotation or a long motionless delay."
+  },
+  {
+    "id": "M02",
+    "category": "Opening",
+    "title": "Split around an axis",
+    "evidence": [
+      "T03.3",
+      "T03.4",
+      "T04.3",
+      "T11.3",
+      "W01.7"
+    ],
+    "observed": "Rigid gates clear a view. A seal may split, a clasp may ride one leaf and fabric may compress.",
+    "principle": "State which piece carries the clasp and how much material remains at the sides. An animated joint should read at thumbnail scale.",
+    "reject": "A simple horizontal wipe can break mass. Check asymmetry, hinge and exit."
+  },
+  {
+    "id": "M03",
+    "category": "Opening",
+    "title": "Two consecutive thresholds",
+    "evidence": [
+      "W01.4",
+      "W01.5",
+      "W01.6",
+      "T10.2",
+      "T10.4"
+    ],
+    "observed": "The first obstacle reveals a softer second obstacle before a destination.",
+    "principle": "Change material, depth and visual weight. Let the next plane be visible through the gap before the first is gone.",
+    "reject": "Do not stack two arbitrary delays or withhold essential information."
+  },
+  {
+    "id": "M04",
+    "category": "Opening",
+    "title": "Light from a source",
+    "evidence": [
+      "T02.3",
+      "T02.4",
+      "T04.2",
+      "T07.5",
+      "T12.4",
+      "T13.6"
+    ],
+    "observed": "A line or triangular glow starts at a seam. T13 instead passes through a full bright defocus.",
+    "principle": "Bind light to the opening shape and let the destination regain contrast before words arrive.",
+    "reject": "Avoid full-field flashes and permanent glow behind small text."
+  },
+  {
+    "id": "M05",
+    "category": "Motion",
+    "title": "Depth by unequal displacement",
+    "evidence": [
+      "T04.5",
+      "T04.6",
+      "T10.3",
+      "T10.4",
+      "T13.4",
+      "T13.5"
+    ],
+    "observed": "Near leaves clear faster than roofs or an entire staged recess enlarges. A filmed phone can also drift.",
+    "principle": "Mark foreground, middle, distance and an unmoving reference. Check those marks at entry, midpoint and rest.",
+    "reject": "Avoid claiming a 3D camera from a recording. Phone tilt is not page parallax."
+  },
+  {
+    "id": "M06",
+    "category": "Motion",
+    "title": "Change shape without changing hierarchy",
+    "evidence": [
+      "T01.6",
+      "T02.10",
+      "T02.11",
+      "T14.7",
+      "T14.10"
+    ],
+    "observed": "A shrinking aperture, a rising arch or a dissolve changes the information plane while keeping an axis.",
+    "principle": "Give each replacement a shared edge, light direction or reserved type area. Test the midpoint with two text layers visible.",
+    "reject": "Avoid double-exposed names. A decisive replacement is better than an unreadable blend."
+  },
+  {
+    "id": "M07",
+    "category": "Motion",
+    "title": "Short foreground punctuation",
+    "evidence": [
+      "T01.2",
+      "T03.10",
+      "T11.4",
+      "T11.6",
+      "W01.12"
+    ],
+    "observed": "Petals cross at different depths. Small particles follow completed interactions.",
+    "principle": "Start at an identifiable source or action. Clear the middle before a guest reads. Stop after the reward.",
+    "reject": "Avoid a perpetual particle field. Never mix sacred text into a disposable effect."
+  },
+  {
+    "id": "M08",
+    "category": "Motion",
+    "title": "Ambient portrait layers",
+    "evidence": [
+      "W01.16",
+      "W01.17",
+      "T14.8"
+    ],
+    "observed": "A slow mount shift and separate inner image motion make a framed photograph breathe. Leaf shadows can soften a static page.",
+    "principle": "Inspect frame, subject and halo separately. The image crop must hold at both extremes. A static counterpart needs equal dignity.",
+    "reject": "Avoid visible face deformation, synchronised bouncing and motion without a quiet mode."
+  },
+  {
+    "id": "M09",
+    "category": "Motion",
+    "title": "Stagger by meaning",
+    "evidence": [
+      "T01.7",
+      "T01.8",
+      "T04.10",
+      "T04.12",
+      "W01.14",
+      "W01.21"
+    ],
+    "observed": "A heading, detail, then smaller lines appear. Short offsets create a reading sequence.",
+    "principle": "Bring in a group, then its subordinate detail. On an explicit jump, show the requested fact at once.",
+    "reject": "Do not make a returning guest wait through a line-by-line reveal."
+  },
+  {
+    "id": "M10",
+    "category": "Motion",
+    "title": "Change the direction of attention",
+    "evidence": [
+      "T02.9",
+      "T02.13",
+      "T02.14",
+      "T17.4",
+      "T17.6",
+      "W01.29"
+    ],
+    "observed": "A vertical reading path changes to a sideways collection, a diagonal walk, or a rotating card exit.",
+    "principle": "Reserve an axis shift for a change of task. Keep vertical escape and explicit navigation for collections.",
+    "reject": "Avoid trapping scroll. A moving demonstration is not proof of drag control."
+  },
+  {
+    "id": "M11",
+    "category": "Motion",
+    "title": "Return to a recognisable rest",
+    "evidence": [
+      "T10.9",
+      "T10.11",
+      "T10.12",
+      "T02.16",
+      "W01.34"
+    ],
+    "observed": "A seal, names or monogram returns at a new scale or in the original state.",
+    "principle": "Plan the last still alongside the first. A recurring detail can finish the story without replaying the opening.",
+    "reject": "A seamless reel loop should not reopen a guest site automatically."
+  },
+  {
+    "id": "M12",
+    "category": "Motion",
+    "title": "Move the object through the frame",
+    "evidence": [
+      "T17.1",
+      "T17.3",
+      "T17.5",
+      "T08.1",
+      "T08.2"
+    ],
+    "observed": "A figure climbs against stair landmarks or a photo strip lengthens inside a fixed slot.",
+    "principle": "Give movement a spatial constraint and a visible consequence. Compare against a fixed point, not just the screen edge.",
+    "reject": "Distinguish character motion from translation of the whole card."
+  },
+  {
+    "id": "M13",
+    "category": "Interaction",
+    "title": "Touch discloses one fact",
+    "evidence": [
+      "T03.7",
+      "T03.9",
+      "T03.10",
+      "T12.8",
+      "T12.10",
+      "W01.11",
+      "W01.13"
+    ],
+    "observed": "One gold panel, three tiles or a medallion hides date details. Only the owner site was tested directly.",
+    "principle": "Specify feedback for an incomplete action, the completion reward, a keyboard alternative and a permanently readable fact.",
+    "reject": "No critical information should depend solely on fine motor control."
+  },
+  {
+    "id": "M14",
+    "category": "Interaction",
+    "title": "Photo collection with recovery",
+    "evidence": [
+      "T02.13",
+      "T08.6",
+      "T09.9",
+      "W01.28",
+      "W01.30",
+      "W01.31"
+    ],
+    "observed": "Four treatments span a suspended memory strip, tiny prints enlarged by a user, a grid and a counted deck.",
+    "principle": "Use material continuity to signal that photos belong together. Check swipe, next, previous, position, close and focus return.",
+    "reject": "A portrait placed on a mockup is not evidence of a working gallery."
+  },
+  {
+    "id": "M15",
+    "category": "Interaction",
+    "title": "Visible controls and actual outcomes",
+    "evidence": [
+      "T05.16",
+      "T08.10",
+      "T09.10",
+      "T16.13",
+      "W01.27",
+      "W01.36"
+    ],
+    "observed": "A filmed reply or address action establishes an affordance. A browser download event establishes a different level of evidence.",
+    "principle": "Label every action as shown, invoked or outcome verified. Keep share, address collection, RSVP and itinerary separate.",
+    "reject": "Never assume submission, storage, map accuracy or sharing occurred because a button was visible."
+  },
+  {
+    "id": "A01",
+    "category": "Art",
+    "title": "Reserve a quiet shape before lettering",
+    "evidence": [
+      "T01.8",
+      "T05.7",
+      "T10.7",
+      "T11.7",
+      "T13.9",
+      "W01.9"
+    ],
+    "observed": "Detailed edges open onto a plain arch, sky, vellum, central clearing or unprinted paper.",
+    "principle": "Mark the text-safe silhouette before deciding how much illustration to commission. Inspect longest names, both scripts and a small thumbnail.",
+    "reject": "Avoid dense stems through glyphs, high-frequency shimmer and relying on an opaque box to fix every crop."
+  },
+  {
+    "id": "A02",
+    "category": "Art",
+    "title": "Use a material system",
+    "evidence": [
+      "T02.1",
+      "T02.7",
+      "T02.15",
+      "T04.1",
+      "T14.5",
+      "T14.12"
+    ],
+    "observed": "Edges, shadow, relief, opacity and hardware recur across several chapters.",
+    "principle": "Assign each material a thickness, edge treatment, light source and behaviour under movement. Reuse that logic in practical sections.",
+    "reject": "A pile of unrelated expensive-looking textures weakens conviction."
+  },
+  {
+    "id": "A03",
+    "category": "Art",
+    "title": "Hierarchy by function",
+    "evidence": [
+      "T01.7",
+      "T02.12",
+      "T04.12",
+      "T09.6",
+      "T14.8",
+      "W01.10"
+    ],
+    "observed": "Ritual lettering, identity, numeric emphasis, small prose and direct actions play distinct roles.",
+    "principle": "Use expressive lettering sparingly. Compare a large name and a small location on an actual phone. Supply script-specific spacing.",
+    "reject": "Do not treat hand lettering as a solution for logistics or infer a typeface family from video alone."
+  },
+  {
+    "id": "A04",
+    "category": "Art",
+    "title": "Local identity through recognisable details",
+    "evidence": [
+      "T03.11",
+      "T12.17",
+      "T15.8",
+      "T17.1",
+      "T18.2"
+    ],
+    "observed": "Ceremony objects, dress, locality, processional props or architecture establish a particular place and host.",
+    "principle": "Find the two details only this family or place could credibly own. Verify them with the couple. Redesign silhouettes and compositions independently.",
+    "reject": "No automatic blending of unrelated religious, regional or national traditions."
+  },
+  {
+    "id": "A05",
+    "category": "Art",
+    "title": "Chapter change through contrast",
+    "evidence": [
+      "T02.12",
+      "T05.8",
+      "T15.8",
+      "T16.9",
+      "W01.20",
+      "W01.28"
+    ],
+    "observed": "A dark ground can carry an agenda, count or header. A return to cream slows reading.",
+    "principle": "Pick one task that deserves a contrast shift. Keep the same typographic hierarchy and a recognisable edge or motif.",
+    "reject": "A burgundy palette is not a universal requirement. Test cobalt, low-chroma and painted counterexamples."
+  },
+  {
+    "id": "S01",
+    "category": "Story",
+    "title": "From private object to shared place",
+    "evidence": [
+      "T03.1",
+      "T03.5",
+      "T10.1",
+      "T10.5",
+      "T12.6",
+      "W01.1",
+      "W01.9"
+    ],
+    "observed": "A small personal token opens onto a wider setting or a letter addressed by the family.",
+    "principle": "Write what the guest learns at the threshold, immediately after it and on the return visit.",
+    "reject": "A generic reveal with no relationship to the couple is decorative only."
+  },
+  {
+    "id": "S02",
+    "category": "Story",
+    "title": "Show relationships with staging",
+    "evidence": [
+      "T02.5",
+      "T04.7",
+      "T04.14",
+      "T13.5",
+      "T17.3",
+      "W01.16",
+      "W01.19"
+    ],
+    "observed": "A close portrait, separated seats, joined standing figures, shared view or equally framed individuals signal different relationships.",
+    "principle": "Give each person an intentional role in the composition. Evaluate family structures independently of number of photographs.",
+    "reject": "Avoid stock poses and compulsory two-household symmetry."
+  },
+  {
+    "id": "S03",
+    "category": "Story",
+    "title": "Practical hospitality as the last act",
+    "evidence": [
+      "T05.11",
+      "T05.16",
+      "T07.14",
+      "T12.18",
+      "T16.8",
+      "W01.27",
+      "W01.33"
+    ],
+    "observed": "The invitation continues beyond the date into transport, dress, family assistance and response pathways.",
+    "principle": "Make the last practical question easy to answer. Keep precise timing next to its place and make a return route clear.",
+    "reject": "Do not mistake a generic footer for guest care."
+  },
+  {
+    "id": "S04",
+    "category": "Story",
+    "title": "Ritual has its own sequence",
+    "evidence": [
+      "T04.10",
+      "T14.12",
+      "W01.9",
+      "W01.24",
+      "W01.27"
+    ],
+    "observed": "An invocation may lead, a prayer may close, and a travel notice can have a time separate from the union. Two rituals may share one panel.",
+    "principle": "Ask hosts to supply sequence, relationships, preferred spelling, script, translations and omissions. Keep related times together.",
+    "reject": "A multi-faith research collection conveys range, not permission to mix symbols or prescribe theology."
+  },
+  {
+    "id": "S05",
+    "category": "Story",
+    "title": "Sales demonstration versus the invitation",
+    "evidence": [
+      "T05.18",
+      "T06.4",
+      "T07.8",
+      "T08.7",
+      "T16.15",
+      "T18.4"
+    ],
+    "observed": "The real setting, filmed hand and editorial caption sell the invitation alongside its own artwork.",
+    "principle": "Evaluate the isolated screen, the mid-journey state and the real guest action separately. Use task completion as a stronger signal than a polished reel.",
+    "reject": "Do not import watermarks, social claims, reaction captions, phone tilt or staged ambient light into product requirements."
+  }
+]

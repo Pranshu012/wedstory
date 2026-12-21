@@ -13,3 +13,7 @@ next-env.d.ts
 !.env.example
 *.pem
 *.key
+
+# Private visual research sources stay local
+/Training DataSet/
+/Training Dataset/
