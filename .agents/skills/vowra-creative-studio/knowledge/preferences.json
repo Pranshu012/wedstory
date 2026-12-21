@@ -1,0 +1,142 @@
+[
+  {
+    "id": "P01",
+    "confidence": "Strong inference",
+    "title": "An opening should feel like receiving something",
+    "evidence": [
+      "W01.1",
+      "W01.3",
+      "T01.3",
+      "T05.3",
+      "T11.3"
+    ],
+    "inference": "The best-supported preference is for a threshold with an intelligible cause. A guest acts on an object and a place or message appears. Weight, edge shadow and anticipation explain the action.",
+    "counterexample": "T08.2 uses a details button with a photo strip. T17.1 begins mid-scene. An envelope is only one way to create expectation.",
+    "test": "Compare an original tactile opening with an immediate editorial opening using the same couple and copy."
+  },
+  {
+    "id": "P02",
+    "confidence": "Strong inference",
+    "title": "The most valuable visual is the reveal’s destination",
+    "evidence": [
+      "W01.6",
+      "W01.9",
+      "T03.5",
+      "T10.5",
+      "T13.5"
+    ],
+    "inference": "The opening is strongest when its second view is desirable enough to pause on. A coherent world has a horizon, a route for the eye and a place to read. A full-screen picture alone does not supply depth.",
+    "counterexample": "T14.8 is compelling through stillness and light, without a landscape. A scenic world is optional.",
+    "test": "Compare the first frame and post-open frame independently with all controls hidden. Which frame would the owner keep as a still?"
+  },
+  {
+    "id": "P03",
+    "confidence": "Strong inference",
+    "title": "Personalisation should affect the composition",
+    "evidence": [
+      "W01.16",
+      "W01.18",
+      "T02.6",
+      "T04.14",
+      "T08.5",
+      "T17.3"
+    ],
+    "inference": "A person, household, location or milestone should change the visual story. A buyer should be able to recognise a relationship in how the couple is staged, even before reading every word.",
+    "counterexample": "T11.8 is a blank asset. T10.8 relies mainly on landscape and names. Photography is not a prerequisite.",
+    "test": "Ask which details feel personal if the names are masked. Compare illustrated and photo-led routes without changing production quality."
+  },
+  {
+    "id": "P04",
+    "confidence": "Moderate inference",
+    "title": "The motion should alternate surprise with quiet",
+    "evidence": [
+      "W01.8",
+      "W01.17",
+      "W01.29",
+      "T10.9",
+      "T14.13"
+    ],
+    "inference": "One legible transformation followed by a settled composition seems a better fit than a continuous effects display. Intimate motion later can reawaken attention.",
+    "counterexample": "T02.10 and T02.13 show a more rapid promotional rhythm. Reel time cannot settle web timing.",
+    "test": "Compare a short reveal with a slower one and record time until names become readable, plus the owner’s preference separately."
+  },
+  {
+    "id": "P05",
+    "confidence": "Strong inference",
+    "title": "Guest participation matters after the entrance",
+    "evidence": [
+      "W01.11",
+      "W01.19",
+      "W01.29",
+      "T03.9",
+      "T12.10",
+      "T16.12"
+    ],
+    "inference": "A second meaningful interaction is worth exploring. A date revealed, a family acknowledged or a memory found has a clearer purpose than an ornamental click.",
+    "counterexample": "Eight videos show no hand navigating a real device. W01 carries more weight here than frequency. A scratch effect itself is not required.",
+    "test": "Ask guests to find the date with and without the gesture, then ask whether they would show the moment to someone else."
+  },
+  {
+    "id": "P06",
+    "confidence": "Moderate inference",
+    "title": "Dense borders and restrained centres can coexist",
+    "evidence": [
+      "W01.9",
+      "T01.8",
+      "T05.7",
+      "T10.7",
+      "T13.9",
+      "T14.8"
+    ],
+    "inference": "The shared property of richly decorated and minimal references is disciplined contrast allocation. Put the highest material detail where it frames the eye and lower the contrast under type.",
+    "counterexample": "T09.4 shows how far restraint can go before a screen looks empty. T13.9 risks weak letter contrast.",
+    "test": "Test names, date and destination in greyscale, with long names and at a narrow size."
+  },
+  {
+    "id": "P07",
+    "confidence": "Moderate inference",
+    "title": "Emotional changes can have distinct palettes",
+    "evidence": [
+      "W01.20",
+      "W01.28",
+      "T02.12",
+      "T15.8",
+      "T16.9"
+    ],
+    "inference": "A chapter change may deserve a large tonal turn. Several quiet or ceremonial palettes could fit if colour has a job.",
+    "counterexample": "T05.7 and T14.8 retain one palette. No single hue, metal or saturation level has been approved.",
+    "test": "Ask for a preference between one continuous palette and a chapter contrast, keeping type and content constant."
+  },
+  {
+    "id": "P08",
+    "confidence": "Strong inference",
+    "title": "A premium invitation feels like a capable host",
+    "evidence": [
+      "W01.24",
+      "W01.27",
+      "W01.32",
+      "W01.33",
+      "T05.11",
+      "T12.17"
+    ],
+    "inference": "The user’s benchmark invests in who helps, where to go and what happens within an event. A practical detail handled generously is part of the luxury judgement.",
+    "counterexample": "T13.10 offers only one venue state. Several examples are openers. The corpus does not establish demand for every tool.",
+    "test": "Measure whether a returning guest can locate the correct ceremony venue, distinguish the procession time and get help without replaying the entrance."
+  },
+  {
+    "id": "P09",
+    "confidence": "Unresolved",
+    "title": "How literal should an Indian identity be?",
+    "evidence": [
+      "W01.9",
+      "T03.11",
+      "T04.10",
+      "T12.17",
+      "T14.12",
+      "T18.2"
+    ],
+    "inference": "The curation supports culturally specific storytelling alongside international stationery references. The appropriate literalness depends on the household.",
+    "counterexample": "Architecture does not establish religious preference. The inclusion of multiple traditions cannot establish which symbols the owner wants in any design.",
+    "test": "Request a family-approved list of meaningful rituals and explicit exclusions for each future commission."
+  }
+]

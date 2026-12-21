@@ -1,0 +1,322 @@
+{
+  "id": "W01",
+  "related": "R01",
+  "accessed": "2026-12-21",
+  "authority": "Owner-nominated primary benchmark. Individual mechanics are not automatically approved.",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      930
+    ]
+  ],
+  "evidence": [
+    {
+      "id": "W01.1",
+      "chapter": "Threshold",
+      "position": "pre",
+      "label": "Cover at rest",
+      "observed": "The full-height wine curtain shows shaded folds, tonal repeats, seam, fine double perimeter, chain and an ivory pendant. A script monogram, partners and small opening control form a single vertical lockup. Two round actions sit bottom right. On desktop the pendant is a small object in a much wider field.",
+      "interpretation": "The viewer can identify the owners of the invitation before doing anything. The seam predicts how it will move."
+    },
+    {
+      "id": "W01.2",
+      "chapter": "Threshold",
+      "position": "+0.014 s",
+      "label": "First response",
+      "observed": "The pendant is already attenuating. The two fabric halves still meet at the centre. The audio icon changes state. The browser reports a repeating 5.2 s shimmer on the plaque before it is removed.",
+      "interpretation": "Acknowledge input first. The opening should feel responsive even during the anticipation beat."
+    },
+    {
+      "id": "W01.3",
+      "chapter": "Threshold",
+      "position": "+0.241 s",
+      "label": "Unhook",
+      "observed": "The plaque is almost transparent. A 550 ms browser animation fades it while it rises 16 CSS px and scales from 1 to 0.92.",
+      "interpretation": "Remove the obstacle before pulling its surrounding surface away."
+    },
+    {
+      "id": "W01.4",
+      "chapter": "Threshold",
+      "position": "+0.490 s",
+      "label": "First slit",
+      "observed": "The red halves have opened onto pale gathered fabric. The far layer is still shut. The top gathered section becomes perceptible.",
+      "interpretation": "A second barrier briefly overturns the expectation of immediate text."
+    },
+    {
+      "id": "W01.5",
+      "chapter": "Threshold",
+      "position": "+0.762 s",
+      "label": "Second material",
+      "observed": "Pale folds and a scalloped valance fill most of the centre. A very small central opening separates the ivory leaves. Dark fabric remains at both edges.",
+      "interpretation": "Contrasting lightness explains depth even at phone size. Keep attachment and direction coherent."
+    },
+    {
+      "id": "W01.6",
+      "chapter": "Threshold",
+      "position": "+1.021 s",
+      "label": "First interior",
+      "observed": "A central strip contains partly cropped names and the circular date surface. The halves remain in front of the page.",
+      "interpretation": "The destination exists behind the opening. No change of camera is necessary."
+    },
+    {
+      "id": "W01.7",
+      "chapter": "Threshold",
+      "position": "+1.352 s",
+      "label": "Edge clearance",
+      "observed": "The complete name line is almost clear and pleats still frame both sides. Browser transforms on a pair of leaves run for 2250 ms toward opposing 104% translations, 0.4 horizontal scale and opposite 3° skews.",
+      "interpretation": "Compress in the direction of travel. This is a fabric cue, not evidence of a cloth simulation."
+    },
+    {
+      "id": "W01.8",
+      "chapter": "Threshold",
+      "position": "+1.752 s",
+      "label": "Readable rest",
+      "observed": "The mobile centre is clear, with blessing, names and date card. Later samples at 2.202, 2.752, 3.452, 4.202, 5.203, 6.603 and 8.403 s preserve this reading composition. A light wash has a 2000 ms fade after 800 ms delay. Edge layers have 600–650 ms opacity exits delayed 2250 ms.",
+      "interpretation": "Separate perceptual completion from the end of every effect. Mobile screenshots and animation timings measure different things."
+    },
+    {
+      "id": "W01.9",
+      "chapter": "Welcome",
+      "position": "y 0",
+      "label": "Interior and faith",
+      "observed": "A short Devanagari invocation and gold mark have their own space. A tracked green household line, wine names, short capital subtitle and welcome sentence lead to a fine divider. Pale architectural drawing is very visible on wide screens and muted on narrow ones.",
+      "interpretation": "The invocation has a semantic position before the names. Carry that respect forward only with family-approved copy. Avoid assuming a religion from the setting."
+    },
+    {
+      "id": "W01.10",
+      "chapter": "Welcome",
+      "position": "y 0 · computed styles",
+      "label": "Type and colour roles",
+      "observed": "At 390 px the name line uses Cormorant Garamond 46 px in #851B3D. Date title uses 29 px in #781B32. The family line uses Lato 11 px in #125144. Sample event heading uses Cormorant 30 px, description Lora 14 px in #49352E, directions Montserrat 10 px. Wide name size is 80 px and wide date title 34 px. Some wide small labels still measure 10.5–11 px.",
+      "interpretation": "Contrast comes from size, spacing and role. Tiny utility lettering is a weakness. Preserve relative hierarchy while testing essential details at 16 px or above."
+    },
+    {
+      "id": "W01.11",
+      "chapter": "Date",
+      "position": "y 395 · canvas y 585",
+      "label": "Medallion",
+      "observed": "A fine raised paper frame contains a circular gold centre inside an ornate ring with a short scratch instruction. Canvas is 320 × 320 backing pixels, displayed around 155 × 155 CSS px on mobile. Mouse strokes created a visible cleared path. Partial touch strokes exposed irregular strips.",
+      "interpretation": "Direct manipulation has a visible cause and effect. An isolated scratch task has more meaning than scattering unrelated effects."
+    },
+    {
+      "id": "W01.12",
+      "chapter": "Date",
+      "position": "touch completion +1.15 s",
+      "label": "Reward",
+      "observed": "Repeated touch paths clear the cover. The canvas becomes transparent, the interior shows the date, and small wine and gold flecks spread over the page. A second viewport-sized canvas appears. The scratch surface declares a 700 ms opacity transition.",
+      "interpretation": "A short celebratory response punctuates a change in knowledge. Never infer the exact percentage threshold from these samples."
+    },
+    {
+      "id": "W01.13",
+      "chapter": "Date",
+      "position": "new visit · Enter +1 s",
+      "label": "Keyboard path",
+      "observed": "The scratch surface is focusable before reveal and advertises an Enter alternative. Enter also revealed the date and celebration particles. The revealed surface no longer intercepts taps.",
+      "interpretation": "Equal access matters. Also offer a plain date and time shortcut for guests who do not find the hidden key path."
+    },
+    {
+      "id": "W01.14",
+      "chapter": "Date",
+      "position": "y 680 · section y 916",
+      "label": "Countdown",
+      "observed": "A quiet date and local-time line sits above four pale number cards with gold top rules. The four units are days, hours, minutes and seconds. Observed animation durations are 500 ms with 70 ms offsets. Transforms start 14 px lower at 0.96 scale. Section heading elements enter at 0, 80 and 160 ms delays over 600 ms.",
+      "interpretation": "This makes a second, practical way to locate the date. Animate entry once and keep subsequent ticking quiet."
+    },
+    {
+      "id": "W01.15",
+      "chapter": "People",
+      "position": "y 1240",
+      "label": "Invitation letter",
+      "observed": "A short eyebrow and larger serif heading, tiny ornament, short italic invitation and blank interval precede the portraits. A heading lift starts 20 px lower. A fine rule grows horizontally. The first portrait appears below the copy.",
+      "interpretation": "Allow the reader to change from anticipation to a personal address before introducing the couple."
+    },
+    {
+      "id": "W01.16",
+      "chapter": "People",
+      "position": "y 1240 and 1810",
+      "label": "Matched portraits",
+      "observed": "Two different real portraits occupy matching round-top inset frames. Each gets a role, name and short personality description. On mobile the first is above the second. Opposite entry offsets of ±36 px x and 32 px y, 0.91 initial scale and 780 ms duration were registered.",
+      "interpretation": "The geometry gives equal prominence without forcing matching photography. Use crop review for actual faces."
+    },
+    {
+      "id": "W01.17",
+      "chapter": "People",
+      "position": "y 1240–2450",
+      "label": "Ambient motion",
+      "observed": "At rest, computed portrait animations include a 5.5 s wrapper lift reaching −6 px, a 7.5 s image motion reaching −3 px and 1.055 scale, and a 5.5 s halo from 0.42 to 0.82 opacity with a second 1.4 s offset. Edge scale reaches 1.018. A 1.1 s translating highlight is registered on entry.",
+      "interpretation": "Slow movements separate mount, image and glow. The amplitude matters more than the number of layers. Give guests a stationary alternative."
+    },
+    {
+      "id": "W01.18",
+      "chapter": "People",
+      "position": "y 2603",
+      "label": "Family stage",
+      "observed": "Warm beige introduces a centred heading, ornament and segmented control. Ivory cards with corner detailing hold a blessing eyebrow, family role, relationship and names. Paired entrances start on opposite sides near ±28 px x and 30 px y with 0.95 scale and a 650 ms duration. Detail lifts and line expansion follow.",
+      "interpretation": "The invitation temporarily hands authorship to the households. Preserve a joint or asymmetric host structure where appropriate."
+    },
+    {
+      "id": "W01.19",
+      "chapter": "People",
+      "position": "tabs · +0.65 s each",
+      "label": "Household selection",
+      "observed": "Both households show two panels. Each individual family filter leaves one, then the combined control restores two. The selected segment is a wine pill. 200 ms control transitions, 300 ms content opacity and staggered SVG fades up to 720 ms were observed.",
+      "interpretation": "The selected state must be readable and discoverable even on a narrow line. Avoid rigid assumptions about parent or partner labels."
+    },
+    {
+      "id": "W01.20",
+      "chapter": "Programme",
+      "position": "y 3534",
+      "label": "Change of chapter",
+      "observed": "A dark wine patterned field returns. A small section label, pale heading and concise supporting line lead into five cream cards. A gold rail and circular nodes run down their left. Each card has a decorated top strip, date capsule, title, contextual line, clock rows, venue row and directions.",
+      "interpretation": "Colour inversion signals a new task. The richer backdrop reconnects to the threshold. A return guest should be able to reach this chapter directly."
+    },
+    {
+      "id": "W01.21",
+      "chapter": "Programme",
+      "position": "y 3450 · entry",
+      "label": "Choreography of a stop",
+      "observed": "A small element grows from 0.55 scale over 500 ms. A card starts 24 px lower at 0.985 scale over 650 ms. Its inner details lift about 8 px. Title, descriptive line and detail rows have 400 ms fades with observed delays around 180, 230 and 280 ms.",
+      "interpretation": "Container first, information second. Avoid hiding a requested time or address while the card assembles."
+    },
+    {
+      "id": "W01.22",
+      "chapter": "Programme",
+      "position": "y 3950",
+      "label": "Haldi",
+      "observed": "The first function describes family blessings and a morning ritual. Its own time, venue and directions appear together. A small horizontal ornament separates this and the next card.",
+      "interpretation": "Human context can prepare a guest unfamiliar with a ceremony. The action belongs next to the facts."
+    },
+    {
+      "id": "W01.23",
+      "chapter": "Programme",
+      "position": "y 4460",
+      "label": "Mehndi, music and dance",
+      "observed": "The next card combines an evening of mehndi and music under a single story and timing row. It has its own location and directions. The next date appears lower down the continuous rail.",
+      "interpretation": "Do not split a combined celebration merely to supply more screens."
+    },
+    {
+      "id": "W01.24",
+      "chapter": "Programme",
+      "position": "y 4460–4920",
+      "label": "Two timed family traditions",
+      "observed": "One family-tradition panel carries two separate timed sub-events above one venue. Decorative motifs in the narrow crest change between functions. The card grows vertically.",
+      "interpretation": "Separate timed sub-items from their parent venue. One title and one timestamp per panel would lose meaning."
+    },
+    {
+      "id": "W01.25",
+      "chapter": "Programme",
+      "position": "y 4920",
+      "label": "Marriage ceremony",
+      "observed": "The union receives a separate date, title, short vows-related narrative, start time, place and map action. Its venue differs from the earlier family events.",
+      "interpretation": "A location may change even when card styling stays identical. Put the actual venue in text."
+    },
+    {
+      "id": "W01.26",
+      "chapter": "Programme",
+      "position": "y 5360",
+      "label": "Blessings and reception",
+      "observed": "Fifth dated panel celebrates the couple with blessings and a reception. A separate travel card follows the timeline. Event map links are ordinary HTTPS actions.",
+      "interpretation": "A return to hospitality after the ceremony is an authored ending to the schedule, distinct from the end of the site."
+    },
+    {
+      "id": "W01.27",
+      "chapter": "Programme",
+      "position": "y 5870",
+      "label": "Travel exception and takeaway",
+      "observed": "A separate procession notice states a departure day, time and origin. Below it, an itinerary PDF action and save-for-travel guidance. A download event fired and was cancelled. No PDF contents reviewed.",
+      "interpretation": "Departure and ceremony start are different facts. A downloadable itinerary is only valuable if it matches all the current dates and routes."
+    },
+    {
+      "id": "W01.28",
+      "chapter": "Memories",
+      "position": "y 6437",
+      "label": "Deck at rest",
+      "observed": "A return to pale paper, curved architectural outline, short gallery prompt and stack of framed photographs. The top print carries a small expand glyph, italic caption and position out of nine. Below are previous and next actions, nine position selectors, a growing active dash and social follow link.",
+      "interpretation": "The image looks held in a physical mount. The count and explicit controls explain the hidden stack."
+    },
+    {
+      "id": "W01.29",
+      "chapter": "Memories",
+      "position": "swipe and Next",
+      "label": "Card displacement",
+      "observed": "A right-to-left touch swipe changed the visible counter from 01 to 02. Next also advances. Sampled transforms show an outgoing top layer translating left, rotating counter-clockwise, shrinking and fading. Around 60 ms after Next a layer was near −249 px x with about 0.31 opacity, then near −356 px and 0.01 at the next sample. Four images were mounted at rest and five briefly during transition.",
+      "interpretation": "The exposed edges forecast the gesture. The samples are transient browser observations, not a prescription for speed or distance."
+    },
+    {
+      "id": "W01.30",
+      "chapter": "Memories",
+      "position": "position 7 then Previous",
+      "label": "Direct recovery",
+      "observed": "Choosing position seven and pressing Previous yielded visible position 06 of 09 with a changed photograph and caption. Progress marks continue to identify state.",
+      "interpretation": "Direct access is a meaningful alternative to swiping multiple times."
+    },
+    {
+      "id": "W01.31",
+      "chapter": "Memories",
+      "position": "photo tap · ArrowRight · Escape",
+      "label": "Immersive image view",
+      "observed": "Tapping the front photo opened a deep burgundy lightbox with photo 02, top count, close icon, caption and previous/next. Right Arrow showed 03. Escape closed the overlay and the underlying stack still showed 02 in this run.",
+      "interpretation": "Decide explicitly whether enlarged-view position should sync with the deck. Do not assume that it does here."
+    },
+    {
+      "id": "W01.32",
+      "chapter": "Venue",
+      "position": "y 7334",
+      "label": "Geographic confirmation",
+      "observed": "A pale pointed outline, small location label and heading precede a single venue card with circular pin, name, address, divider, embedded map with marker and directions. There are six direction anchors overall, five event-specific and this general one.",
+      "interpretation": "The overview is a safety net. It cannot represent every distinct event site. Use a text fallback when the map does not load."
+    },
+    {
+      "id": "W01.33",
+      "chapter": "Hospitality",
+      "position": "y 8235",
+      "label": "Family assistance",
+      "observed": "Three separate contact panels each identify a role, name, number and paired telephone and WhatsApp actions. No messages or calls were made. The lighter field and wide buttons favour quick scanning.",
+      "interpretation": "End on a real offer of help. Publish personal channels only with permission, minimise the details retained in research."
+    },
+    {
+      "id": "W01.34",
+      "chapter": "Hospitality",
+      "position": "bottom at y 8584",
+      "label": "Return of the mark",
+      "observed": "The short wine farewell reprises the monogram, a love sign-off, names, small flourish, brief italic line and social and sharing actions. A 600 ms scale from 0.9 and delayed action-row fade accompany the return.",
+      "interpretation": "A recognisable object from the first screen brings closure. An RSVP form was not observed on this path."
+    },
+    {
+      "id": "W01.35",
+      "chapter": "Persistent",
+      "position": "cover through close",
+      "label": "Music",
+      "observed": "A bottom-edge audio control begins muted. Opening initiated a looping audio element. At the 8.4 s check its playback clock had advanced roughly 8.38 s. Tapping mute changed its control label, paused the element and set muted. No evaluation of recording content or rights.",
+      "interpretation": "Keep sound optional, easy to stop and independent of information. Do not infer musical taste from the control."
+    },
+    {
+      "id": "W01.36",
+      "chapter": "Persistent",
+      "position": "share dialog",
+      "label": "Sharing and itinerary",
+      "observed": "A round floating share control and footer share action each opened a centred branded panel over a darkened backdrop in inspected Chromium runs. It contained monogram, names, explanation, WhatsApp, Copy Link, PDF and social link plus close. Escape dismissed it. No external share, clipboard action or social navigation was performed.",
+      "interpretation": "A utility panel can share the identity of the letter. Verify native-share behaviour separately on actual handsets."
+    },
+    {
+      "id": "W01.37",
+      "chapter": "Responsive",
+      "position": "desktop 1440 × 930",
+      "label": "Scale and rhythm",
+      "observed": "Approximate document height 9243 px. Date card at y 520, count 1153, note 1539, families 2529, events 3257, photos 6133, venue 7189 and help 8220. Palace façades occupy the sides of the first view. The itinerary remains a single vertical sequence. The photo is a small print in generous margins.",
+      "interpretation": "Widen the world and preserve a readable column. The long distance to the itinerary is a design cost."
+    },
+    {
+      "id": "W01.38",
+      "chapter": "Responsive",
+      "position": "fresh reduced-motion visit",
+      "label": "Partial bypass",
+      "observed": "On a clean mobile visit with reduced motion requested, the wine opening was absent and audio remained paused. The date still showed its scratch surface. Two 5.5 s animations remained registered at the top and 17 animations registered shortly after a jump to the event section. The first card was still faint after 170 ms.",
+      "interpretation": "Bypassing the opening is helpful but incomplete. Independently test all scroll entries, looping motion, particles and hidden information."
+    }
+  ]
+}

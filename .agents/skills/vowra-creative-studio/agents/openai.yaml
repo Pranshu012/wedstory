@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vowra Creative Studio"
+  short_description: "Direct and review original Indian wedding invitations"
+  default_prompt: "Use $vowra-creative-studio in CONCEPT mode to explore distinct invitation experiences from the research."

@@ -16,18 +16,16 @@ Start with the [training index](training/README.md), [progress](training/PROGRES
 
 ## Using the studio
 
-Start a Codex session in WedStory or a child directory so the [repository skill](../.agents/skills/vowra-template-studio/SKILL.md) is discoverable. If this session was opened elsewhere, specify that file explicitly. Examples for separate sessions follow.
+Use [Vowra Creative Studio](../.agents/skills/vowra-creative-studio/SKILL.md) for all new invitation work. Start with its [checkpoint](../.agents/skills/vowra-creative-studio/memory/PROGRESS.md) and [usage guide](../.agents/skills/vowra-creative-studio/RUN.md). The training folder remains the primary research archive. The portable skill holds a privacy-reviewed edition, studio decisions, trials and reviews. Refresh the edition after new research.
 
 ```text
-$vowra-template-studio RESEARCH — refresh textile references and compare the public demos.
-$vowra-template-studio CONCEPT — compare three photo-free invitations for a bilingual celebration.
-$vowra-template-studio COLLECTION — plan three complementary designs for winter weddings.
-$vowra-template-studio REVIEW — audit Royal Affair with long names and a five-event itinerary.
-$vowra-template-studio BUILD — implement the next owner-selected brief as one draft.
-$vowra-template-studio NEXT — select one approved concept and take it through review.
+$vowra-creative-studio CONCEPT — compare three photo-free invitations for a bilingual celebration.
+$vowra-creative-studio ART — explore the selected premise at phone size.
+$vowra-creative-studio MOTION — storyboard the selected visual study for review.
+$vowra-creative-studio REVIEW — inspect a local invitation with long names and five events.
 ```
 
-Use the last two only when development is intended. C01 has been built locally. No further concept is approved. From the repository root, use Python 3 with no third-party dependencies for the library.
+Development requires the owner’s approval of the specific original art, mobile compositions and visual storyboard. Prior concept selections do not meet that condition. The [earlier studio](../.agents/skills/vowra-template-studio/SKILL.md) retains the historical public research catalogue and engineering notes. Use Python 3 from the repository root to inspect that collection.
 
 ```sh
 python3 .agents/skills/vowra-template-studio/scripts/library.py find indian regional
