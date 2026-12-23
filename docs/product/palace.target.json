@@ -1,0 +1,280 @@
+{
+  "manifestVersion": 1,
+  "profile": "target",
+  "designId": "w5",
+  "designVersion": 1,
+  "renderer": "palace",
+  "content": {
+    "fields": [
+      "names",
+      "date",
+      "timezone",
+      "message",
+      "events",
+      "familyLines",
+      "blessing",
+      "eventLocations",
+      "story",
+      "gallery",
+      "contact",
+      "rsvp",
+      "portrait"
+    ],
+    "eventLimit": 15,
+    "galleryLimit": 6,
+    "languages": [
+      "English",
+      "Hindi"
+    ]
+  },
+  "features": {
+    "countdown": "optionalOn",
+    "families": "optionalOn",
+    "timeline": "optionalOn",
+    "gallery": "optionalOn",
+    "blessing": "optionalOn",
+    "venue": "optionalOn",
+    "rsvp": "optionalOn",
+    "itinerary": "optionalOn",
+    "story": "optionalOn",
+    "assistance": "whenFilled"
+  },
+  "personalization": {
+    "palettes": "catalogue",
+    "visualControls": [
+      "palette",
+      "focalPoint"
+    ],
+    "aiPolicy": "disabled"
+  },
+  "artworkSlots": {
+    "velvet": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-velvet"
+    },
+    "seal": {
+      "role": "detail",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-seal"
+    },
+    "mandala": {
+      "role": "detail",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-mandala"
+    },
+    "palace": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-palace"
+    },
+    "wide": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-wide"
+    },
+    "silk": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-silk"
+    },
+    "paper": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-paper"
+    },
+    "jain": {
+      "role": "detail",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "contain",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "garden-jain"
+    },
+    "gallery": {
+      "role": "gallery",
+      "inputs": [
+        "upload"
+      ],
+      "crop": "cover",
+      "fallback": "omit",
+      "ai": "none",
+      "assetKey": "gallery"
+    }
+  },
+  "music": {
+    "sources": [
+      "none",
+      "library",
+      "upload"
+    ],
+    "defaultSource": "none",
+    "controls": [
+      "preview",
+      "trim",
+      "volume",
+      "playPause",
+      "mute",
+      "fade"
+    ],
+    "start": "explicitPlay",
+    "transition": "fade"
+  },
+  "interactions": {
+    "open": {
+      "intent": "open",
+      "requires": [],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "eventJump": {
+      "intent": "timeline",
+      "requires": [
+        "timeline"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "directions": {
+      "intent": "directions",
+      "requires": [
+        "venue"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "reply": {
+      "intent": "reply",
+      "requires": [
+        "rsvp"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "download": {
+      "intent": "download",
+      "requires": [
+        "timeline",
+        "itinerary"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "revealDate": {
+      "intent": "revealDate",
+      "requires": [],
+      "inputs": [
+        "tap",
+        "keyboard",
+        "drag"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "familyFilter": {
+      "intent": "familyFilter",
+      "requires": [
+        "families"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "photoDeck": {
+      "intent": "photoDeck",
+      "requires": [
+        "gallery"
+      ],
+      "inputs": [
+        "swipe",
+        "keyboard",
+        "tap"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "next": {
+      "intent": "next",
+      "requires": [],
+      "inputs": [
+        "tap",
+        "keyboard",
+        "scroll"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "sharePlan": {
+      "intent": "sharePlan",
+      "requires": [
+        "timeline"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    }
+  }
+}

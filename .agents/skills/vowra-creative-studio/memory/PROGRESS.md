@@ -1,8 +1,12 @@
-# Studio checkpoint · 22 December 2026
+# Studio checkpoint · 23 December 2026
+
+Read D009–D010, E008–E009 and L013. Current focus is Jain and Hindu celebrations and visible guidance across ages. Review the guided Hindu River study 03 and Palace Garden w5 in the local catalogue. Keep the original studies. No release or approval of River for production. Private key Guided. Next IDs D011, E010, L014, V006 and X01.
+
+## Prior checkpoint · 22 December
 
 **Await owner review of V004, The River in the Hem, scroll study 02.** See D008, E007 and L012. Private key River-Scroll. Study 01 remains available for comparison. D006 accepts the three Salon art directions. V004 was the studio choice for the sole experiment. Read D007, [cinematic direction](../references/cinematic.md), E006 and L009–L011. The private River folder contains the journey, board, editable prototype, evidence and open limits. No approval of the interactive result, BUILD, storefront, expansion or release. Ask what felt rewarding after the opening and where motion, sound or pacing distracted. Preserve V001 and V005.
 
-The [interactive rubric](../knowledge/QUALITY.md) supersedes the studio review weights for future work. Historical research and ratings remain intact. Next IDs V006, D009, E008, L013 and X01.
+The [interactive rubric](../knowledge/QUALITY.md) supersedes the studio review weights for future work. Historical research and ratings remain intact.
 
 ## Prior context · 21 December
 

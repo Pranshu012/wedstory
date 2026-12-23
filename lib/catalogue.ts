@@ -1,3 +1,4 @@
+import { palaceWedding } from "./palace";
 import { z } from "zod";
 import { packages } from "./brand";
 import { houseWedding } from "./hours";
@@ -54,7 +55,7 @@ export const templateSchema = z.object({
   customisation: z.array(z.string()),
   opening: z.object({ name: z.string(), duration: z.number().positive() }),
   status: z.enum(["published", "draft", "archived"]),
-  renderer: z.enum(["royal", "bloom", "editorial", "hours"]),
+  renderer: z.enum(["royal", "bloom", "editorial", "hours", "palace"]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
 });
@@ -188,6 +189,49 @@ const records = z.array(templateSchema).parse([
       "Day shortcuts and direct event access",
     ],
   },
+  {
+    ...shared,
+    id: "w5",
+    slug: "palace-garden",
+    name: "Palace Garden",
+    featured: false,
+    renderer: "palace",
+    names: [palaceWedding.partner1.name, palaceWedding.partner2.name],
+    description:
+      "Draw back burgundy curtains to discover an illustrated palace garden. Reveal the date in a gold mandala and follow clear prompts to family introductions, the wedding schedule and directions.",
+    collections: [
+      "Traditional Elegance",
+      "Royal Heritage",
+      "Illustrated Love Stories",
+    ],
+    tags: ["Jain", "Hindu", "Heritage"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/garden-wide.webp",
+    assets: [
+      "/art/garden-palace.webp",
+      "/art/garden-wide.webp",
+      "/art/garden-velvet.webp",
+      "/art/garden-silk.webp",
+      "/art/garden-seal.webp",
+      "/art/garden-mandala.webp",
+      "/art/garden-paper.webp",
+      "/art/garden-jain.webp",
+    ],
+    palettes: [
+      { name: "Burgundy", ink: "#691635", paper: "#fffaef", accent: "#755019" },
+      { name: "Jade", ink: "#074c42", paper: "#fff9e9", accent: "#79511d" },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Velvet curtains", duration: 1.8 },
+    customisation: [
+      ...shared.customisation,
+      "Jain, Hindu or your own welcome",
+      "Guided navigation and itinerary download",
+      "Optional instrumental music",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -209,7 +253,13 @@ export const activeCollections = collections.filter(([name]) =>
 export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
-  const data = structuredClone(d.renderer === "hours" ? houseWedding : demo);
+  const data = structuredClone(
+    d.renderer === "palace"
+      ? palaceWedding
+      : d.renderer === "hours"
+        ? houseWedding
+        : demo,
+  );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];
   data.language = d.languages[0];

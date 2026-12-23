@@ -1,4 +1,5 @@
 "use client";
+import { greetings } from "@/lib/palace";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   useForm,
@@ -430,6 +431,36 @@ function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
+                {design.renderer === "palace" && (
+                  <fieldset className="pgPresets">
+                    <legend>Choose a welcome</legend>
+                    <p className="note">
+                      Only the welcome and its symbol change. Edit the wording
+                      below and set your own ceremonies in the next step.
+                    </p>
+                    {Object.entries(greetings).map(([key, text]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={data.blessing === text}
+                        onClick={() =>
+                          setValue("blessing", text, { shouldDirty: true })
+                        }
+                      >
+                        {key}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      aria-pressed={!data.blessing}
+                      onClick={() =>
+                        setValue("blessing", "", { shouldDirty: true })
+                      }
+                    >
+                      No blessing
+                    </button>
+                  </fieldset>
+                )}
                 {field(
                   "blessing",
                   "Blessing or welcome · optional",

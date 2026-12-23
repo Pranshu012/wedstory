@@ -1,4 +1,6 @@
 "use client";
+import { guestTime } from "@/lib/palace";
+import { PalaceInside } from "./palace";
 import { HouseInside } from "./house";
 import { useState, useEffect, type ReactNode } from "react";
 import { MapPin, Check } from "lucide-react";
@@ -140,7 +142,13 @@ function Letter({ data }: { data: WeddingContent }) {
     </div>
   );
 }
-function Schedule({ data }: { data: WeddingContent }) {
+function Schedule({
+  data,
+  guided = false,
+}: {
+  data: WeddingContent;
+  guided?: boolean;
+}) {
   const hi = data.language === "Hindi";
   return (
     <section className="schedule">
@@ -151,10 +159,14 @@ function Schedule({ data }: { data: WeddingContent }) {
       {data.events.map((e, index) => {
         const url = directions(e);
         return (
-          <article key={index}>
+          <article
+            key={index}
+            data-chapter={guided && index ? "event" + index : undefined}
+            tabIndex={guided ? -1 : undefined}
+          >
             <h4>{e.title}</h4>
             <strong>
-              {displayDate(e.date, hi)} · {e.time}
+              {displayDate(e.date, hi)} · {guided ? guestTime(e.time) : e.time}
             </strong>
             <p>
               {e.venue}
@@ -269,6 +281,21 @@ export function Inside({
   children,
   initialEvent,
 }: InviteProps & { children?: ReactNode; initialEvent?: number }) {
+  if (design.renderer === "palace")
+    return (
+      <PalaceInside
+        design={design}
+        data={data}
+        countdown={
+          data.enabled.countdown && <Countdown data={data} immediate />
+        }
+        schedule={<Schedule guided data={data} />}
+        story={<Story data={data} />}
+        reply={data.enabled.rsvp && <RSVP data={data} />}
+      >
+        {children}
+      </PalaceInside>
+    );
   if (design.renderer === "hours")
     return (
       <HouseInside

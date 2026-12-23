@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
+import { PalaceCover } from "./palace";
 import { HouseCover, scrollReader } from "./house";
 import { Inside } from "./inside";
 export function Invitation({
@@ -41,6 +42,9 @@ export function Invitation({
     const to = section ? el.querySelector(section) : null;
     if (to) {
       scrollReader(el, to);
+      if (design.renderer === "palace")
+        el.scrollTop -=
+          el.querySelector<HTMLElement>(".pgBar")?.offsetHeight || 0;
       if (to.matches("article") && design.renderer === "hours") {
         el.scrollTop -=
           el.querySelector<HTMLElement>(".hoursDial")?.offsetHeight || 0;
@@ -86,11 +90,14 @@ export function Invitation({
               type="button"
               className="link"
               onClick={() => {
-                if (design.renderer === "hours") {
+                if (
+                  design.renderer === "hours" ||
+                  design.renderer === "palace"
+                ) {
                   const parent = reader.current?.parentElement;
                   requestAnimationFrame(() =>
                     parent
-                      ?.querySelector<HTMLButtonElement>(".hoursOpen")
+                      ?.querySelector<HTMLButtonElement>(".hoursOpen, .pgOpen")
                       ?.focus({ preventScroll: true }),
                   );
                 }
@@ -105,7 +112,19 @@ export function Invitation({
       )}
       {phase !== "open" && (
         <div className="coverFrame">
-          {design.renderer === "hours" ? (
+          {design.renderer === "palace" ? (
+            <PalaceCover
+              design={design}
+              data={data}
+              opening={phase === "opening"}
+              onOpen={() => (reduce ? open() : change("opening"))}
+              onSkip={open}
+              onEvents={() => {
+                agenda.current = true;
+                open();
+              }}
+            />
+          ) : design.renderer === "hours" ? (
             <HouseCover
               design={design}
               data={data}
