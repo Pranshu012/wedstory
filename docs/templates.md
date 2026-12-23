@@ -45,3 +45,15 @@ Catalogue publication only controls which sample designs appear in the applicati
 The local catalogue includes w4 version 1 at `/templates/the-house-of-hours`. Keep the homepage rotation unchanged. The `hours` renderer draws the same courtyard throughout, with a small cover for dashboard and switching contexts. For the full guest journey use `/preview/the-house-of-hours` and enter the programme straight from the cover. Edit the demo at `/create/the-house-of-hours`. The light follows the entered start time even if several events share a date or venue.
 
 Review the [quality record](house-review.md) and [artwork](house-artwork.md) before publishing a build. The listing will be included by a future deployment. The public site has not been updated as part of the local studio handoff.
+
+## Palace Garden Classic
+
+The catalogue entry `w6` version 1 lives at `/templates/palace-garden-classic`. Open `/preview/palace-garden-classic` for the invitation or `/create/palace-garden-classic` for the editor. The guided Palace Garden design keeps its original ID, renderer and drafts.
+
+The Classic renderer adapts the supplied palace courtyard, arched portraits, family panels, illustrated itinerary, photo deck and venue panel in `components/invitation/classic`. It shares the Palace Garden curtain opening, date reveal, navigation, guest assistance, music, itinerary tools and Vowra RSVP preview. All event directions open on request. Guest replies are simulated.
+
+- Edit fictional sample data in `lib/classic.ts`. The sample venues are invented and map links point to nearby public landmarks in Udaipur. Replace them for a real invitation.
+- The first partner is labelled as the bride and the second as the groom. The two portrait arches crop one landscape photo, with the first partner on the right. Using initials removes this portrait. The photo album is managed separately.
+- The interface uses English labels. Choose a Jain, Hindu or custom blessing, or turn the blessing off. The venue panel uses the first ceremony on the wedding date, falling back to the first listed event.
+- The three `classic-*.webp` images are crops from original fictional studio artwork. The ornamental divider is adapted from the supplied invitation. The remaining decorative art and instrumental track are shared with the guided design. Keep personal media, contact links, music, social profiles, source publishing services and private snapshots out of the catalogue and build.
+- Run `npm run test:e2e -- tests/browser/classic.spec.ts` after a production build to check chapter navigation, family filters, photo controls, sample isolation and edited drafts.

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
+import { ReaderContext } from "./classic/model";
 import { PalaceCover } from "./palace";
 import { HouseCover, scrollReader } from "./house";
 import { Inside } from "./inside";
@@ -42,7 +43,7 @@ export function Invitation({
     const to = section ? el.querySelector(section) : null;
     if (to) {
       scrollReader(el, to);
-      if (design.renderer === "palace")
+      if (design.renderer === "palace" || design.renderer === "classic")
         el.scrollTop -=
           el.querySelector<HTMLElement>(".pgBar")?.offsetHeight || 0;
       if (to.matches("article") && design.renderer === "hours") {
@@ -65,7 +66,10 @@ export function Invitation({
   };
   return (
     <div
-      className={"invitation " + design.renderer}
+      className={
+        "invitation " +
+        (design.renderer === "classic" ? "palace classic" : design.renderer)
+      }
       style={theme({ design, data })}
     >
       {phase !== "closed" && (
@@ -77,42 +81,47 @@ export function Invitation({
           role="region"
           ref={reader}
         >
-          <Inside
-            design={design}
-            data={data}
-            initialEvent={
-              target === ".schedule article:last-of-type"
-                ? data.events.length - 1
-                : 0
-            }
-          >
-            <button
-              type="button"
-              className="link"
-              onClick={() => {
-                if (
-                  design.renderer === "hours" ||
-                  design.renderer === "palace"
-                ) {
-                  const parent = reader.current?.parentElement;
-                  requestAnimationFrame(() =>
-                    parent
-                      ?.querySelector<HTMLButtonElement>(".hoursOpen, .pgOpen")
-                      ?.focus({ preventScroll: true }),
-                  );
-                }
-                change("closed");
-                onPage?.(false);
-              }}
+          <ReaderContext.Provider value={reader}>
+            <Inside
+              design={design}
+              data={data}
+              initialEvent={
+                target === ".schedule article:last-of-type"
+                  ? data.events.length - 1
+                  : 0
+              }
             >
-              {hi ? "फिर से खोलें" : "Back to cover"}
-            </button>
-          </Inside>
+              <button
+                type="button"
+                className="link"
+                onClick={() => {
+                  if (
+                    design.renderer === "hours" ||
+                    design.renderer === "palace" ||
+                    design.renderer === "classic"
+                  ) {
+                    const parent = reader.current?.parentElement;
+                    requestAnimationFrame(() =>
+                      parent
+                        ?.querySelector<HTMLButtonElement>(
+                          ".hoursOpen, .pgOpen",
+                        )
+                        ?.focus({ preventScroll: true }),
+                    );
+                  }
+                  change("closed");
+                  onPage?.(false);
+                }}
+              >
+                {hi ? "फिर से खोलें" : "Back to cover"}
+              </button>
+            </Inside>
+          </ReaderContext.Provider>
         </div>
       )}
       {phase !== "open" && (
         <div className="coverFrame">
-          {design.renderer === "palace" ? (
+          {design.renderer === "palace" || design.renderer === "classic" ? (
             <PalaceCover
               design={design}
               data={data}

@@ -1,0 +1,128 @@
+.classicFlow {
+  overflow-wrap: anywhere;
+  color: #49352e;
+  background: #fff9f2;
+  font: 500 16px/1.55 var(--sans);
+}
+.classicFlow :is(.font-cormorant, .font-lora, .font-cinzel) {
+  font-family: var(--serif);
+}
+.classicFlow .font-cinzel {
+  font-family: var(--editorial);
+}
+.classicFlow .pgBar,
+.classicFlow .pgNext {
+  z-index: 45;
+}
+.classicFlow .pgNext {
+  bottom: 0;
+  color: var(--paper);
+  background: var(--ink);
+  min-height: 52px;
+  padding: 11px 6px;
+  box-shadow: 0 -3px 15px #23000812;
+}
+.classicFlow .pgNext svg {
+  animation: pgNudge 1.5s 3;
+}
+.classicFlow :is(a, button, input, select) {
+  scroll-margin-block: 68px;
+}
+.classicFlow .classicDate {
+  width: min(100%, 400px);
+  text-align: center;
+  color: var(--ink);
+}
+.classicDate .pgReveal {
+  margin: 0 auto;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.classicDate .pgMedal {
+  width: min(80%, 245px);
+}
+.classicDate [role="status"] {
+  min-height: 25px;
+}
+.classicDate .countdown {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font: 600 28px/1.25 var(--serif);
+}
+.classicDate .countdown small {
+  display: block;
+  font: 600 13px var(--sans);
+}
+.classicPortrait {
+  width: min(51cqw, 218px);
+  aspect-ratio: 0.77;
+  border-radius: 140px 140px 16px 16px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 88px var(--serif);
+  box-shadow: 0 16px 34px #51260c22;
+}
+.classicPortrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+.classicFlow .pgPlan {
+  padding: 15px 5% 32px;
+}
+.classicFlow .pgPlan button,
+.classicFlow section button:not([aria-label^="View photo"]),
+.classicFlow section a {
+  min-height: 44px;
+  font-size: 13px !important;
+  letter-spacing: 0.09em !important;
+}
+
+.classicFlow button.classicIndicator {
+  width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.classicIndicator:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: #956931;
+}
+.classicIndicator.active:after {
+  background: #721f37;
+  width: 24px;
+}
+.classicFlow section p.font-lora,
+.classicFlow section p.font-montserrat {
+  font-size: 16px !important;
+}
+.classicFlow header h1 {
+  color: var(--ink) !important;
+}
+.classicFlow header > div:last-child {
+  max-width: min(100%, 56rem);
+}
+.classicFlow section [hidden] {
+  display: none;
+}
+.classicFlow [data-chapter]:focus {
+  outline: none;
+}
+.classicFlow .gallery [role="dialog"] {
+  z-index: 100;
+}
+@media (prefers-reduced-motion: reduce) {
+  .classicFlow * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

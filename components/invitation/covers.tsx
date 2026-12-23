@@ -16,6 +16,7 @@ export function theme({ design, data }: InviteProps) {
   const indic = /[\u0900-\u097F]/.test(names.join(""));
   // Fit individual words before shrinking multi-part names. Allow wrapping at spaces.
   const [max, width] = {
+    classic: [14, 105],
     palace: [14, 105],
     hours: [15, 118],
     royal: [17, 115],
@@ -117,6 +118,7 @@ function HouseMini({ data }: InviteProps) {
   );
 }
 const covers = {
+  classic: HouseMini,
   palace: HouseMini,
   hours: HouseMini,
   royal: Royal,
@@ -135,7 +137,7 @@ export function Cover({
       style={theme({ design, data })}
       className={
         "cover " +
-        design.renderer +
+        (design.renderer === "classic" ? "palace classic" : design.renderer) +
         (/[\u0900-\u097F]/.test(data.partner1.name + data.partner2.name)
           ? " indicNames"
           : "")

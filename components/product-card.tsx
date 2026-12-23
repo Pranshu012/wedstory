@@ -11,12 +11,19 @@ export function ProductCard({ design: d }: { design: Design }) {
   const [open, setOpen] = useState(false);
   return (
     <article className="productCard">
-      <div className={"display " + d.renderer}>
+      <div
+        className={
+          "display " +
+          (d.renderer === "classic" ? "palace classic" : d.renderer)
+        }
+      >
         <Link href={"/templates/" + d.slug}>
           <span className="sr-only">View {d.name} details</span>
           <Image
             src={
-              d.renderer === "hours" || d.renderer === "palace"
+              d.renderer === "hours" ||
+              d.renderer === "palace" ||
+              d.renderer === "classic"
                 ? d.thumbnail
                 : d.assets[0]
             }

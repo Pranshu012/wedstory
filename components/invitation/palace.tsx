@@ -20,6 +20,7 @@ import {
   ChevronLeft,
 } from "lucide-react";
 import { directions, displayDate, type WeddingContent } from "@/lib/content";
+import { ClassicScenes } from "./classic/scenes";
 import { greetings, guestTime } from "@/lib/palace";
 import { publicPath } from "@/lib/assets";
 import { Names, Photo, type InviteProps } from "./covers";
@@ -518,8 +519,14 @@ export function PalaceInside({
     data.partner1.family?.trim() || data.partner2.family?.trim()
   );
   const photos = data.enabled.gallery && data.gallery.length > 0;
+  const classic = design.renderer === "classic";
+  const storyEntries =
+    data.enabled.story && data.story
+      ? [["story", hi ? "कहानी" : "Our story"]]
+      : [];
   const chapters = [
     ["date", hi ? "तारीख" : "Wedding date"],
+    ...(classic ? storyEntries : []),
     ...(families ? [["family", hi ? "परिवार" : "Meet the families"]] : []),
     ["events", hi ? "कार्यक्रम और नक्शे" : "Events & maps"],
     ...data.events
@@ -528,10 +535,9 @@ export function PalaceInside({
         "event" + (i + 1),
         e.title || (hi ? "कार्यक्रम" : "Event"),
       ]),
-    ...(data.enabled.story && data.story
-      ? [["story", hi ? "कहानी" : "Our story"]]
-      : []),
+    ...(!classic ? storyEntries : []),
     ...(photos ? [["pictures", hi ? "तस्वीरें" : "Photographs"]] : []),
+    ...(classic && data.events.length ? [["venue", "Wedding venue"]] : []),
     ...(data.enabled.rsvp ? [["reply", hi ? "जवाब दें" : "RSVP"]] : []),
     [
       "end",
@@ -598,7 +604,7 @@ export function PalaceInside({
   const next = chapters[current + 1];
   return (
     <div
-      className="inside pgInside"
+      className={classic ? "classicFlow" : "inside pgInside"}
       ref={root}
       lang={hi ? "hi" : "en"}
       style={
@@ -651,74 +657,100 @@ export function PalaceInside({
           )}
         </Modal>
       )}
-      <div className="pgWelcome" data-chapter="date" tabIndex={-1}>
-        {data.blessing && <p className="pgPrayer">{data.blessing}</p>}
-        {data.blessing === greetings.Jain ? (
-          <div className="pgJain">
-            <Photo src={design.assets[7]} alt="" />
+      {classic ? (
+        <ClassicScenes
+          data={data}
+          date={
+            <>
+              <Medallion design={design} data={data} />
+              {countdown}
+              <button
+                type="button"
+                className="pgButton"
+                onClick={() => jump("events")}
+              >
+                See all wedding events <ArrowDown size={17} />
+              </button>
+            </>
+          }
+          plan={<Plan data={data} />}
+        />
+      ) : (
+        <>
+          {" "}
+          <div className="pgWelcome" data-chapter="date" tabIndex={-1}>
+            {data.blessing && <p className="pgPrayer">{data.blessing}</p>}
+            {data.blessing === greetings.Jain ? (
+              <div className="pgJain">
+                <Photo src={design.assets[7]} alt="" />
+              </div>
+            ) : data.blessing === greetings.Hindu ? (
+              <div className="pgOm">ॐ</div>
+            ) : (
+              <Lotus />
+            )}
+            <h2>
+              <Names data={data} />
+            </h2>
+            <p>{data.message}</p>
+            <Flourish />
+            <Medallion design={design} data={data} />
+            {countdown}
+            <button
+              type="button"
+              className="pgButton"
+              onClick={() => jump("events")}
+            >
+              {hi ? "सभी कार्यक्रम देखें" : "See all wedding events"}{" "}
+              <ArrowDown size={17} />
+            </button>
           </div>
-        ) : data.blessing === greetings.Hindu ? (
-          <div className="pgOm">ॐ</div>
-        ) : (
+          {families && (
+            <section data-chapter="family" tabIndex={-1}>
+              <Families data={data} />
+            </section>
+          )}
+          <div data-chapter="events" tabIndex={-1}>
+            {schedule}
+            <Plan data={data} />
+          </div>
+          {data.enabled.story && data.story && (
+            <div data-chapter="story" tabIndex={-1}>
+              {story}
+            </div>
+          )}
+          {photos && (
+            <section
+              className="gallery pgAlbum"
+              data-chapter="pictures"
+              tabIndex={-1}
+            >
+              <Album data={data} />
+            </section>
+          )}
+        </>
+      )}
+      <div className={classic ? "inside pgInside" : undefined}>
+        {" "}
+        {reply && (
+          <div data-chapter="reply" tabIndex={-1}>
+            {reply}
+          </div>
+        )}
+        <div data-chapter="end" tabIndex={-1} className="closing">
+          {data.contact && (
+            <>
+              <h3>{hi ? "संपर्क" : "Guest help"}</h3>
+              <p>{data.contact}</p>
+            </>
+          )}
           <Lotus />
-        )}
-        <h2>
-          <Names data={data} />
-        </h2>
-        <p>{data.message}</p>
-        <Flourish />
-        <Medallion design={design} data={data} />
-        {countdown}
-        <button
-          type="button"
-          className="pgButton"
-          onClick={() => jump("events")}
-        >
-          {hi ? "सभी कार्यक्रम देखें" : "See all wedding events"}{" "}
-          <ArrowDown size={17} />
-        </button>
-      </div>
-      {families && (
-        <section data-chapter="family" tabIndex={-1}>
-          <Families data={data} />
-        </section>
-      )}
-      <div data-chapter="events" tabIndex={-1}>
-        {schedule}
-        <Plan data={data} />
-      </div>
-      {data.enabled.story && data.story && (
-        <div data-chapter="story" tabIndex={-1}>
-          {story}
+          <p>
+            {hi ? "स्नेह सहित" : "With love"},<br />
+            <Names data={data} />
+          </p>
+          {children}
         </div>
-      )}
-      {photos && (
-        <section
-          className="gallery pgAlbum"
-          data-chapter="pictures"
-          tabIndex={-1}
-        >
-          <Album data={data} />
-        </section>
-      )}
-      {reply && (
-        <div data-chapter="reply" tabIndex={-1}>
-          {reply}
-        </div>
-      )}
-      <div data-chapter="end" tabIndex={-1} className="closing">
-        {data.contact && (
-          <>
-            <h3>{hi ? "संपर्क" : "Guest help"}</h3>
-            <p>{data.contact}</p>
-          </>
-        )}
-        <Lotus />
-        <p>
-          {hi ? "स्नेह सहित" : "With love"},<br />
-          <Names data={data} />
-        </p>
-        {children}
       </div>
       <button
         type="button"

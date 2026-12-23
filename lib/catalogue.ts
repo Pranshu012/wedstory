@@ -1,3 +1,4 @@
+import { classicWedding } from "./classic";
 import { palaceWedding } from "./palace";
 import { z } from "zod";
 import { packages } from "./brand";
@@ -55,7 +56,14 @@ export const templateSchema = z.object({
   customisation: z.array(z.string()),
   opening: z.object({ name: z.string(), duration: z.number().positive() }),
   status: z.enum(["published", "draft", "archived"]),
-  renderer: z.enum(["royal", "bloom", "editorial", "hours", "palace"]),
+  renderer: z.enum([
+    "royal",
+    "bloom",
+    "editorial",
+    "hours",
+    "palace",
+    "classic",
+  ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
 });
@@ -232,6 +240,51 @@ const records = z.array(templateSchema).parse([
       "Optional instrumental music",
     ],
   },
+  {
+    ...shared,
+    id: "w6",
+    slug: "palace-garden-classic",
+    name: "Palace Garden Classic",
+    featured: false,
+    renderer: "classic",
+    names: [classicWedding.partner1.name, classicWedding.partner2.name],
+    description:
+      "Step through velvet curtains into a painted courtyard. Meet the couple in gilded portrait arches, explore both families, follow the illustrated wedding timeline and leaf through a stack of photographs.",
+    collections: [
+      "Traditional Elegance",
+      "Royal Heritage",
+      "Illustrated Love Stories",
+    ],
+    tags: ["Jain", "Hindu", "Heritage"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/garden-palace.webp",
+    assets: [
+      "/art/garden-palace.webp",
+      "/art/garden-wide.webp",
+      "/art/garden-velvet.webp",
+      "/art/garden-silk.webp",
+      "/art/garden-seal.webp",
+      "/art/garden-mandala.webp",
+      "/art/garden-paper.webp",
+      "/art/garden-jain.webp",
+    ],
+    palettes: [
+      { name: "Burgundy", ink: "#691635", paper: "#fffaef", accent: "#755019" },
+      { name: "Jade", ink: "#074c42", paper: "#fff9e9", accent: "#79511d" },
+    ],
+    languages: ["English"],
+    opening: { name: "Velvet curtains", duration: 1.8 },
+    customisation: [
+      ...shared.customisation,
+      "Jain, Hindu or your own welcome",
+      "Guided navigation and itinerary download",
+      "Optional instrumental music",
+      "Couple portraits and introductions",
+      "Swipeable photo album",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -254,11 +307,13 @@ export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "palace"
-      ? palaceWedding
-      : d.renderer === "hours"
-        ? houseWedding
-        : demo,
+    d.renderer === "classic"
+      ? classicWedding
+      : d.renderer === "palace"
+        ? palaceWedding
+        : d.renderer === "hours"
+          ? houseWedding
+          : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

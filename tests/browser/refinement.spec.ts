@@ -1,3 +1,4 @@
+import { discover } from "../../lib/catalogue";
 import { test, expect } from "@playwright/test";
 
 test("A change of scene and the interactive invitation tour", async ({
@@ -45,14 +46,18 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
 }) => {
   await page.goto("/pricing");
   await page.getByText("Explore Signature").click();
-  await expect(page.locator(".productCard")).toHaveCount(4);
+  await expect(page.locator(".productCard")).toHaveCount(
+    discover(new URLSearchParams({ price: "Signature" })).length,
+  );
   const floral = page.getByRole("button", { name: "Floral", exact: true });
   await floral.click();
   await expect(page.locator(".productCard h3")).toHaveText(["In Full Bloom"]);
   await page.reload();
   await expect(floral).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Remove Botanical").click();
-  await expect(page.locator(".productCard")).toHaveCount(4);
+  await expect(page.locator(".productCard")).toHaveCount(
+    discover(new URLSearchParams({ price: "Signature" })).length,
+  );
   await page.goBack();
   await expect(page.locator(".productCard")).toHaveCount(1);
   const quick = page.getByRole("button", {

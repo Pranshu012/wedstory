@@ -241,6 +241,7 @@ function Form({
     const optional =
       path.endsWith(".map") ||
       path.endsWith(".family") ||
+      path.endsWith(".bio") ||
       path === "contact" ||
       path === "blessing" ||
       path === "rsvp.deadline" ||
@@ -276,7 +277,11 @@ function Form({
     try {
       const result = await picture(file);
       reportUpload(
-        portrait ? "Cover portrait added." : "Photo added to your gallery.",
+        portrait
+          ? design.renderer === "classic"
+            ? "Couple portrait added."
+            : "Cover portrait added."
+          : "Photo added to your gallery.",
       );
       if (portrait) setValue("portrait", result, { shouldValidate: true });
       else {
@@ -295,7 +300,11 @@ function Form({
   const fileInput = (portrait: boolean) => (
     <label className="fileButton">
       <Upload size={16} />
-      {portrait ? "Upload cover portrait" : "Add gallery photo"}
+      {portrait
+        ? design.renderer === "classic"
+          ? "Upload couple portrait"
+          : "Upload cover portrait"
+        : "Add gallery photo"}
       <input
         type="file"
         accept="image/png,image/jpeg,image/webp"
@@ -400,8 +409,9 @@ function Form({
             {step === 0 && (
               <>
                 <p>
-                  Enter your names as you’d like them to appear on the
-                  invitation.
+                  {design.renderer === "classic"
+                    ? "Enter the bride’s name first and the groom’s name second to match the portrait and family labels."
+                    : "Enter your names as you’d like them to appear on the invitation."}
                 </p>
                 {field("partner1.name", "First partner’s name", "text", 35)}
                 {field("partner2.name", "Second partner’s name", "text", 35)}
@@ -431,7 +441,8 @@ function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
-                {design.renderer === "palace" && (
+                {(design.renderer === "palace" ||
+                  design.renderer === "classic") && (
                   <fieldset className="pgPresets">
                     <legend>Choose a welcome</legend>
                     <p className="note">
@@ -554,6 +565,42 @@ function Form({
             )}
             {step === 3 && (
               <>
+                {design.renderer === "classic" && (
+                  <>
+                    {field(
+                      "partner1.bio",
+                      "First partner’s introduction",
+                      "textarea",
+                      240,
+                    )}
+                    {field(
+                      "partner2.bio",
+                      "Second partner’s introduction",
+                      "textarea",
+                      240,
+                    )}
+                    <p className="note">
+                      For the two portrait arches, choose a landscape photo with
+                      the first partner on the right and the second on the left.
+                      Remove the photo to use initials.
+                    </p>
+                    {fileInput(true)}
+                    {data.portrait && (
+                      <button
+                        className="link"
+                        type="button"
+                        onClick={() => {
+                          setValue("portrait", undefined, {
+                            shouldDirty: true,
+                          });
+                          reportUpload("Using initials.");
+                        }}
+                      >
+                        Use initials instead
+                      </button>
+                    )}
+                  </>
+                )}
                 {field("story", "Your love story", "textarea", 1600)}
                 <label className="checkbox">
                   <input type="checkbox" {...register("enabled.story")} />

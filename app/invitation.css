@@ -1,4 +1,5 @@
 @import "./palace.css";
+@import "./classic.css";
 .cover {
   height: 100%;
   width: 100%;
@@ -380,16 +381,16 @@
 .panorama img {
   object-position: 75% 80%;
 }
-.schedule article {
+.schedule:where(:not(.classicFlow *)) article {
   margin: 2em auto 0;
   max-width: 740px;
   border-top: 1px solid var(--accent);
   padding: 2em 0 0.5em;
 }
-.schedule p {
+.schedule:where(:not(.classicFlow *)) p {
   margin: 0.6em auto;
 }
-.schedule a {
+.schedule:where(:not(.classicFlow *)) a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -404,16 +405,16 @@
   background: var(--ink);
   color: var(--paper);
 }
-.gallery {
+.gallery:where(:not(.classicFlow *)) {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 4px;
 }
-.gallery > div {
+.gallery:where(:not(.classicFlow *)) > div {
   position: relative;
   aspect-ratio: 1;
 }
-.gallery > div:first-child:nth-last-child(odd) {
+.gallery:where(:not(.classicFlow *)) > div:first-child:nth-last-child(odd) {
   grid-column: 1/-1;
   aspect-ratio: 1.6;
 }
