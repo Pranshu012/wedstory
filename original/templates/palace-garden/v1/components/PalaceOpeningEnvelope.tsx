@@ -573,7 +573,7 @@ export function PalaceOpeningEnvelope({
                 onClick={handleOpen}
                 whileHover={isParting ? undefined : { scale: 1.015 }}
                 transition={{ duration: 0.35, ease: MOTION_EASINGS.ceremonial }}
-                className="pointer-events-auto relative z-10 w-[min(74vw,48dvh,296px)] aspect-[220/280] flex items-center justify-center cursor-pointer"
+                className="pointer-events-auto relative z-10 w-[min(76vw,68dvh,296px)] [container-type:inline-size] aspect-[220/280] flex items-center justify-center cursor-pointer"
               >
                 {/* Sculpted Pearl-Gold Crown Finial Sphere */}
                 <span
@@ -735,7 +735,7 @@ export function PalaceOpeningEnvelope({
                   <CoupleMonogram
                     tone="burgundy"
                     decorative
-                    className="w-12 h-12 min-[390px]:w-14 min-[390px]:h-14 sm:w-16 sm:h-16 mb-1.5"
+                    className="size-[20cqw] mb-1.5"
                   />
 
                   {/* Delicate Antique-Gold Lotus Ornament Divider */}
@@ -782,7 +782,12 @@ export function PalaceOpeningEnvelope({
                   </div>
 
                   {/* 3. Couple Names (Cormorant Garamond, #721F37) */}
-                  <h2 className="font-cormorant text-[20px] min-[390px]:text-[22px] sm:text-[25px] font-bold text-[#721F37] tracking-wide leading-tight whitespace-nowrap mb-4 sm:mb-5">
+                  <h2
+                    style={{
+                      fontSize: coupleNames.length > 32 ? "5.6cqw" : "8cqw",
+                    }}
+                    className="font-cormorant text-balance [overflow-wrap:anywhere] font-bold text-[#721F37] tracking-wide leading-tight mb-[5cqw]"
+                  >
                     {coupleNames}
                   </h2>
 
@@ -799,7 +804,7 @@ export function PalaceOpeningEnvelope({
                     className="group/cta inline-flex rounded-full p-[1.5px] bg-gradient-to-b from-[#D9BE7E] via-[#B58A3A] to-[#8C6622] shadow-[0_6px_16px_rgba(68,14,31,0.3)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_10px_22px_rgba(68,14,31,0.38)] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A052] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF6E9]"
                   >
                     <span className="rounded-full p-[1.5px] bg-[#F5E4BE]">
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6E1A32] via-[#4E0D20] to-[#360714] border border-[#C5A052]/80 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3.5 min-[390px]:px-4 sm:px-5 py-1 sm:py-1.5 font-montserrat text-[7.5px] min-[390px]:text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#FFF6E9] whitespace-nowrap">
+                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6E1A32] via-[#4E0D20] to-[#360714] border border-[#C5A052]/80 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-[5cqw] py-1 sm:py-1.5 font-montserrat text-[7.5px] min-[390px]:text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#FFF6E9] whitespace-nowrap">
                         <span>Tap to Open</span>
                         <ArrowRight
                           strokeWidth={1.35}

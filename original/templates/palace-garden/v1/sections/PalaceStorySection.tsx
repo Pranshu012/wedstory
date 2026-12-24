@@ -281,7 +281,7 @@ export function PalaceStorySection({
     <section
       id="intro"
       ref={sectionRef}
-      className="relative py-20 sm:py-28 px-4 md:px-8 bg-[#FFF6E9] overflow-hidden border-t border-[#C5A052]/30"
+      className="relative palaceSection bg-[#FFF6E9] overflow-hidden border-t border-[#C5A052]/30"
     >
       <RoyalPaperTexture opacity={0.14} />
 
@@ -296,7 +296,7 @@ export function PalaceStorySection({
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Staged Editorial Welcome Note */}
         <motion.div
-          className="text-center max-w-xl mx-auto mb-16 sm:mb-20"
+          className="text-center max-w-xl mx-auto palaceHeading"
           variants={getColumnContainerVariants(!!shouldReduceMotion, 0)}
           initial="hidden"
           whileInView="visible"
@@ -324,7 +324,7 @@ export function PalaceStorySection({
         </motion.div>
 
         {/* Open Editorial Couple Composition */}
-        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-start">
           {/* Desktop Vertical Gold Hairline Separator + Popping Ampersand */}
           <motion.div
             aria-hidden="true"

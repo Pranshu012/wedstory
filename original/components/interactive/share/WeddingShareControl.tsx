@@ -102,7 +102,7 @@ export function WeddingShareModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md rounded-2xl bg-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_24px_60px_rgba(24,4,11,0.42)] p-6 sm:p-7 text-center overflow-hidden"
+        className="relative w-full max-w-md rounded-2xl bg-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_24px_60px_rgba(24,4,11,0.42)] p-6 sm:p-7 text-center max-h-full overflow-y-auto overscroll-contain"
       >
         {/* Subtle Inner Pale-Gold Hairline */}
         <div
@@ -219,10 +219,9 @@ export function FloatingShareButton({
   return (
     <aside
       aria-label="Share Wedding Invitation"
-      className="fixed z-[55] select-none"
+      className="fixed z-[55] select-none left-[max(1rem,env(safe-area-inset-left))] sm:left-auto sm:right-[calc(max(1rem,env(safe-area-inset-right))+3.15rem)]"
       style={{
         bottom: "max(1rem, env(safe-area-inset-bottom, 1rem))",
-        right: "calc(max(1rem, env(safe-area-inset-right, 1rem)) + 3.15rem)",
       }}
     >
       <button

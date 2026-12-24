@@ -381,7 +381,7 @@ export function PalacePhotoDeck({
     <section
       id="photos"
       ref={sectionRef}
-      className="relative bg-[#FFF6E9] py-20 sm:py-24 px-4 md:px-8 overflow-x-clip"
+      className="relative bg-[#FFF6E9] palaceSection overflow-x-clip"
     >
       <RoyalPaperTexture opacity={0.14} />
       <PalaceEdgeArches strokeColor="#C5A052" opacity={0.16} />
@@ -389,7 +389,7 @@ export function PalacePhotoDeck({
       <div className="relative z-10 max-w-4xl mx-auto">
         {/* Section Heading */}
         <motion.div
-          className="text-center mb-10 sm:mb-14"
+          className="text-center palaceHeading"
           variants={getHeadingVariants(!!shouldReduceMotion)}
           initial="hidden"
           whileInView="visible"
@@ -589,14 +589,14 @@ export function PalacePhotoDeck({
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ duration: 0.24, ease: MOTION_EASINGS.ceremonial }}
               style={{ touchAction: "none" }}
-              className="relative z-10 max-w-full max-h-full flex items-center justify-center px-1 sm:px-16 cursor-grab active:cursor-grabbing select-none"
+              className="relative z-10 max-w-full h-full flex items-center justify-center px-1 sm:px-16 cursor-grab active:cursor-grabbing select-none"
               onClick={(e) => e.stopPropagation()}
             >
               <img
                 src={resolveGallerySrc(items[lightboxIndex].url)}
                 alt={items[lightboxIndex].caption || "Royal Wedding Photo"}
                 draggable={false}
-                className="max-w-full max-h-[64vh] sm:max-h-[72vh] w-auto object-contain rounded-lg border border-[#C5A052]/70 shadow-2xl pointer-events-none"
+                className="max-w-full max-h-full w-auto object-contain rounded-lg border border-[#C5A052]/70 shadow-2xl pointer-events-none"
               />
             </motion.div>
           </div>

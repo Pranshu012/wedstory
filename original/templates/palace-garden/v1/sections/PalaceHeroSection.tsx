@@ -49,7 +49,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   return (
     <header
       ref={heroRef}
-      className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-12 sm:pt-14 pb-24 sm:pb-32 overflow-hidden bg-[#FFF9F2]"
+      className="relative min-h-svh flex flex-col items-center justify-start text-center pt-[clamp(20px,4svh,56px)] pb-[clamp(44px,8svh,104px)] overflow-hidden bg-[#FFF9F2]"
     >
       {/* 1. Continuous Editorial Rajasthani Palace Courtyard Background */}
       <PalaceHeroIllustration
@@ -71,7 +71,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
       {/* 4. Central Content Area (Warm Ivory, Deep Burgundy #851B3D, Deep Teal #125144, Gold #B58A3B) */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: copyParallaxY }}
-        className="relative z-20 px-5 sm:px-6 max-w-4xl mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]"
+        className="relative z-20 w-full px-4 sm:px-6 max-w-4xl [overflow-wrap:anywhere] mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]"
       >
         {content.interactive.invocationText && (
           <>
@@ -82,7 +82,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
               }
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
-              className="mb-5 sm:mb-6"
+              className="mb-3 sm:mb-6"
             >
               <span
                 lang="sa"
@@ -130,7 +130,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             delay: 0.2,
             ease: MOTION_EASINGS.ceremonial,
           }}
-          className="text-[#125144] text-[11px] sm:text-[13px] uppercase tracking-[0.2em] sm:tracking-[0.24em] font-lato mt-8 sm:mt-10 font-bold"
+          className="text-[#125144] text-[11px] sm:text-[13px] uppercase tracking-[0.2em] sm:tracking-[0.24em] font-lato mt-4 sm:mt-8 font-bold"
         >
           Together with their families
         </motion.p>
@@ -144,7 +144,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             delay: 0.3,
             ease: MOTION_EASINGS.ceremonial,
           }}
-          className="text-[42px] min-[390px]:text-[46px] sm:text-[62px] md:text-[76px] lg:text-[80px] leading-[1.08] font-cormorant font-bold text-[#851B3D] tracking-[0.01em] sm:tracking-[0.02em] mt-4 sm:mt-5 px-1 drop-shadow-[0_2px_8px_rgba(133,27,61,0.06)]"
+          className="text-[clamp(36px,11.8vw,80px)] text-balance leading-[1.08] font-cormorant font-bold text-[#851B3D] tracking-[0.01em] sm:tracking-[0.02em] mt-3 sm:mt-5 px-1 drop-shadow-[0_2px_8px_rgba(133,27,61,0.06)]"
         >
           {coupleNames}
         </motion.h1>
@@ -158,20 +158,20 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             delay: 0.42,
             ease: MOTION_EASINGS.ceremonial,
           }}
-          className="mt-5 sm:mt-6 max-w-md mx-auto flex flex-col items-center"
+          className="mt-3 sm:mt-6 max-w-md mx-auto flex flex-col items-center"
         >
           <p className="text-xs sm:text-sm font-cormorant uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#851B3D] font-bold">
             The Beginning of Forever
           </p>
-          <p className="text-sm sm:text-[15px] font-lato text-[#55443C] mt-3 sm:mt-4 font-normal leading-relaxed">
+          <p className="text-sm sm:text-[15px] font-lato text-[#55443C] mt-2 sm:mt-4 font-normal leading-relaxed">
             {content.weddingTitle}
           </p>
         </motion.div>
 
         {/* Antique Gold Ornamental Divider (Tightened top/bottom margin) */}
-        <SectionDivider className="mt-4 mb-0 sm:mt-5 sm:mb-0" />
+        <SectionDivider className="mt-4 mb-0 sm:mt-5 sm:mb-0 [@media(max-height:700px)_and_(orientation:portrait)]:hidden" />
 
-        {/* 4. Royal Ornamental Gold Mandala Scratch-to-Reveal Wedding Date (36-44px mobile / 55-65px desktop gap) */}
+        {/* 4. Royal Ornamental Gold Mandala Scratch-to-Reveal Wedding Date */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -180,7 +180,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             delay: 0.65,
             ease: MOTION_EASINGS.ceremonial,
           }}
-          className="w-full flex justify-center mt-10 sm:mt-[60px]"
+          className="w-full flex justify-center mt-5 sm:mt-10 [@media(max-height:700px)_and_(orientation:portrait)]:mt-3"
         >
           <PalaceMandalaScratchReveal
             isReady={isInvitationOpened}

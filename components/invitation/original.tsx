@@ -38,15 +38,43 @@ export function OriginalInvitation({
     }
   }, [data, startOpen, step, target, onPage]);
   useEffect(sync, [sync]);
+  // Lay out the guest at device resolution, then fit it into the miniature.
+  // Live previews use the actual browser width and need no scaling.
+  useEffect(() => {
+    const iframe = frame.current;
+    const viewport = iframe?.parentElement;
+    const screen = viewport?.closest(".screen");
+    if (!iframe || !viewport || !screen) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (!width || !height) return;
+      const scale = Math.min(
+        1,
+        width / (screen.classList.contains("wide") ? 1280 : 390),
+      );
+      iframe.style.width = Math.round(width / scale) + "px";
+      iframe.style.height = Math.round(height / scale) + "px";
+      iframe.style.transform = "scale(" + scale + ")";
+    });
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="invitation">
+    <div className="invitation originalFrame">
       <iframe
         ref={frame}
         src={publicPath("/folio/guest.html")}
         title="Palace Garden Original invitation"
         allow="web-share; clipboard-write"
         onLoad={sync}
-        style={{ height: "100%", width: "100%", border: 0, display: "block" }}
+        style={{
+          height: "100%",
+          width: "100%",
+          border: 0,
+          display: "block",
+          transformOrigin: "top left",
+        }}
       />
     </div>
   );

@@ -53,7 +53,7 @@ export function PalaceVenueSection({
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 sm:py-24 px-4 md:px-8 bg-[#EDE0CE] border-t border-[#C5A052]/35 overflow-hidden"
+      className="relative palaceSection bg-[#EDE0CE] border-t border-[#C5A052]/35 overflow-hidden"
     >
       <RoyalPaperTexture opacity={0.14} />
       <motion.div
@@ -67,7 +67,7 @@ export function PalaceVenueSection({
       <div className="relative z-10 max-w-4xl mx-auto">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-12"
+          className="text-center palaceHeading"
           variants={getHeadingVariants(!!shouldReduceMotion)}
           initial="hidden"
           whileInView="visible"

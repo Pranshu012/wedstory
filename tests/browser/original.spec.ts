@@ -156,3 +156,79 @@ test("A direct RSVP preview bypasses the curtain only on request", async ({
   await page.goto("/folio/guest.html");
   await expect(page.getByRole("button", { name: /Open Aarav/ })).toBeVisible();
 });
+
+test("Original device previews keep phone and desktop layouts inside the frame", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.route("https://www.google.com/maps**", (r) =>
+    r.fulfill({ body: "Map" }),
+  );
+  await page.goto("/templates/" + slug);
+  const checkWidth = async (expected: number) => {
+    // A resize changes the wrapper before its ResizeObserver fits the guest.
+    await expect
+      .poll(() =>
+        page.locator(frame).evaluate((node: HTMLIFrameElement) => {
+          const box = node.getBoundingClientRect();
+          const parent = node.parentElement!.getBoundingClientRect();
+          return {
+            guestWidth: node.contentWindow?.innerWidth,
+            fitsWidth: Math.abs(parent.width - box.width) < 1,
+            fitsHeight: Math.abs(parent.height - box.height) < 1,
+          };
+        }),
+      )
+      .toEqual({ guestWidth: expected, fitsWidth: true, fitsHeight: true });
+  };
+  await checkWidth(390);
+  await page.getByRole("button", { name: "Desktop preview" }).click();
+  await checkWidth(1280);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await checkWidth(1280);
+});
+
+test("Original sections fit small screens, tablets and a rotated photo viewer", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("https://www.google.com/maps**", (r) =>
+    r.fulfill({ body: "Map" }),
+  );
+  await page.goto("/folio/guest.html");
+  await expect(page.getByRole("timer")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const layout = await page.evaluate(() => {
+      const tabs = [...document.querySelectorAll("#intro + section button")];
+      return {
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        familyRows: new Set(tabs.map((tab) => tab.getBoundingClientRect().top))
+          .size,
+        clipped: [
+          ...document.querySelectorAll(
+            "[role=timer] > div, #contact a, #contact div, #rsvp form",
+          ),
+        ]
+          .filter((el) => el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.textContent),
+      };
+    });
+    expect(layout, "Guest width " + width).toEqual({
+      overflow: 0,
+      familyRows: 1,
+      clipped: [],
+    });
+  }
+  await page.setViewportSize({ width: 320, height: 568 });
+  const deck = page.getByRole("region", { name: /Couple Photo Deck/ });
+  await deck.click();
+  const viewer = page.getByRole("dialog", { name: "Full screen photo viewer" });
+  await expect(viewer).toBeVisible();
+  await page.setViewportSize({ width: 568, height: 320 });
+  await expect(viewer.locator("img")).toBeInViewport({ ratio: 0.99 });
+  await viewer.getByLabel("Close Lightbox").click();
+  await expect(viewer).toBeHidden();
+});

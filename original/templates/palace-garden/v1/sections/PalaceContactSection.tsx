@@ -61,13 +61,13 @@ export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
     <section
       id="contact"
       aria-label="Get in Touch"
-      className="relative py-16 sm:py-20 px-4 md:px-8 bg-[#FFF6E9] border-t border-[#C5A052]/35 overflow-hidden"
+      className="relative palaceSection bg-[#FFF6E9] border-t border-[#C5A052]/35 overflow-hidden"
     >
       <RoyalPaperTexture opacity={0.14} />
 
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Section Heading (steady, scroll-jitter-free) */}
-        <div className="text-center mb-8 sm:mb-10">
+        <div className="text-center palaceHeading">
           <span className="font-cinzel text-[11px] uppercase tracking-[0.3em] text-[#A17C43] font-semibold">
             Family Assistance
           </span>
@@ -126,11 +126,11 @@ export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
                 </div>
 
                 {/* Compact Call & WhatsApp Action Buttons */}
-                <div className="relative z-10 w-full flex items-center justify-center gap-2.5 mt-3.5 sm:mt-4 pt-3 border-t border-[#E8D4A4]/65">
+                <div className="relative z-10 w-full flex md:max-lg:flex-col items-center justify-center gap-2.5 mt-3.5 sm:mt-4 pt-3 border-t border-[#E8D4A4]/65">
                   <a
                     href={telHref}
                     aria-label={`Call ${person.name} (${person.relation}) at ${shownPhone}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-full bg-[#64152F] hover:bg-[#721F37] text-[#FFF6E9] border border-[#C5A052]/70 hover:border-[#E8D4A4] font-montserrat text-[10px] uppercase tracking-[0.15em] font-semibold transition-colors duration-200"
+                    className="flex-1 md:max-lg:w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-11 rounded-full bg-[#64152F] hover:bg-[#721F37] text-[#FFF6E9] border border-[#C5A052]/70 hover:border-[#E8D4A4] font-montserrat text-[10px] uppercase tracking-[0.15em] font-semibold transition-colors duration-200"
                   >
                     <Phone className="w-3 h-3 text-[#E8D4A4] flex-shrink-0" />
                     <span>Call</span>
@@ -141,7 +141,7 @@ export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp ${person.name} (${person.relation}) at ${shownPhone}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-full bg-[#FFF6E9] hover:bg-[#54172C] text-[#54172C] hover:text-[#FFF6E9] border border-[#C5A052]/80 font-montserrat text-[10px] uppercase tracking-[0.15em] font-semibold transition-colors duration-200"
+                    className="flex-1 md:max-lg:w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-11 rounded-full bg-[#FFF6E9] hover:bg-[#54172C] text-[#54172C] hover:text-[#FFF6E9] border border-[#C5A052]/80 font-montserrat text-[10px] uppercase tracking-[0.15em] font-semibold transition-colors duration-200"
                   >
                     <WhatsAppIcon className="w-3.5 h-3.5 text-[#B58A3B] flex-shrink-0" />
                     <span>WhatsApp</span>

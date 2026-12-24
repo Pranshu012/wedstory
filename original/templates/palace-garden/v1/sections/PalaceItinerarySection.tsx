@@ -405,7 +405,7 @@ export function PalaceItinerarySection({
   return (
     <section
       id="program"
-      className="relative py-20 sm:py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#54172C] via-[#471124] to-[#54172C] border-y border-[#C5A052]/45 overflow-hidden"
+      className="relative palaceSection bg-gradient-to-b from-[#54172C] via-[#471124] to-[#54172C] border-y border-[#C5A052]/45 overflow-hidden"
     >
       <BurgundyJacquardBackdrop opacity={0.9} />
 
@@ -426,7 +426,7 @@ export function PalaceItinerarySection({
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
           variants={headerVariants}
-          className="text-center mb-12 sm:mb-16"
+          className="text-center palaceHeading"
         >
           <span className="font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#E8D4A4] font-semibold">
             Royal Festivities
@@ -520,7 +520,7 @@ export function PalaceItinerarySection({
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.18 }}
                     variants={cardVariants}
-                    className="relative p-5 sm:p-7 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/70 shadow-[0_14px_34px_rgba(18,3,9,0.28)] hover:border-[#C5A052] hover:shadow-[0_18px_40px_rgba(18,3,9,0.34)] transition-[border-color,box-shadow] duration-200 overflow-hidden"
+                    className="relative p-4 min-[360px]:p-5 sm:p-7 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/70 shadow-[0_14px_34px_rgba(18,3,9,0.28)] hover:border-[#C5A052] hover:shadow-[0_18px_40px_rgba(18,3,9,0.34)] transition-[border-color,box-shadow] duration-200 overflow-hidden"
                   >
                     {/* Thin Inner Pale-Gold Hairline & Traditional Corner Motifs */}
                     <div
@@ -544,7 +544,7 @@ export function PalaceItinerarySection({
 
                       {/* Date Badge in Montserrat */}
                       <motion.div variants={itemVariants} className="mb-2.5">
-                        <span className="inline-flex items-center gap-1.5 font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold text-[#721F37] bg-[#EDE0CE]/75 border border-[#C5A052]/55 px-3 py-1 rounded-full">
+                        <span className="inline-flex items-center gap-1.5 font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.08em] min-[360px]:tracking-[0.18em] font-semibold text-[#721F37] bg-[#EDE0CE]/75 border border-[#C5A052]/55 px-3 py-1 rounded-full">
                           <Calendar className="w-3 h-3 text-[#B58A3B] flex-shrink-0" />
                           <span>{formattedDayDate}</span>
                         </span>

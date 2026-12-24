@@ -29,7 +29,7 @@ export function PalaceCountdownSection({
     });
   }
   return (
-    <section className="relative py-12 sm:py-14 px-4 bg-gradient-to-b from-[#FFF6E9] via-[#F4E7D5] to-[#FFF6E9] border-y border-[#C5A052]/35 overflow-hidden">
+    <section className="relative palaceSection bg-gradient-to-b from-[#FFF6E9] via-[#F4E7D5] to-[#FFF6E9] border-y border-[#C5A052]/35 overflow-hidden">
       <RoyalPaperTexture opacity={0.12} />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <WeddingCountdown

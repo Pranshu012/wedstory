@@ -374,7 +374,7 @@ export function PalaceFamilySection({
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 sm:py-24 px-5 sm:px-6 md:px-8 bg-[#EDE0CE] border-t border-[#A78648]/30 overflow-hidden"
+      className="relative palaceSection bg-[#EDE0CE] border-t border-[#A78648]/30 overflow-hidden"
     >
       <RoyalPaperTexture opacity={0.14} />
 
@@ -389,7 +389,7 @@ export function PalaceFamilySection({
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Staged Section Heading */}
         <motion.div
-          className="text-center mb-12 sm:mb-14"
+          className="text-center palaceHeading"
           variants={{
             hidden: {},
             visible: {
@@ -417,7 +417,7 @@ export function PalaceFamilySection({
           {/* Interactive Filter Controls with Smooth Sliding Pill Indicator */}
           <motion.div
             variants={getInnerItemVariants(!!shouldReduceMotion)}
-            className="inline-flex flex-wrap items-center justify-center gap-1.5 mt-6 p-1 rounded-full bg-[#FBF3E6]/75 border border-[#A78648]/35 shadow-xs"
+            className="inline-grid grid-cols-3 w-full max-w-lg gap-1 sm:gap-1.5 mt-3 sm:mt-6 p-1 rounded-full bg-[#FBF3E6]/75 border border-[#A78648]/35 shadow-xs"
           >
             {(
               [
@@ -429,12 +429,13 @@ export function PalaceFamilySection({
               return (
                 <button
                   key={tab.key}
+                  aria-pressed={active}
                   type="button"
                   onClick={() => {
                     setHasSwitchedTab(true);
                     setActiveSide(tab.key);
                   }}
-                  className={`relative px-4 py-1.5 rounded-full font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-bold transition-colors duration-200 cursor-pointer ${
+                  className={`relative min-h-11 px-1 py-1.5 rounded-full font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-balance font-bold transition-colors duration-200 cursor-pointer ${
                     active
                       ? "text-[#FBF3E6]"
                       : "text-[#70263A]/80 hover:text-[#70263A]"

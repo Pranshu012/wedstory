@@ -65,7 +65,7 @@ export function WeddingCountdown({
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
       aria-label={title}
-      className="py-10 sm:py-12 px-4 flex flex-col items-center justify-center text-center"
+      className="flex flex-col items-center justify-center text-center"
     >
       <div
         className={`flex items-center gap-2 text-xs font-cinzel uppercase tracking-[0.28em] font-semibold mb-1.5 ${
@@ -114,7 +114,7 @@ export function WeddingCountdown({
           role="timer"
           aria-live="off"
           aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, and ${timeLeft.seconds} seconds remaining until ${dateParts.fullDate}`}
-          className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 max-w-xl w-full"
+          className="grid grid-cols-4 gap-1.5 min-[360px]:gap-2 sm:gap-4 max-w-xl w-full"
         >
           {[
             { label: "Days", value: isClient ? timeLeft.days : 0 },
@@ -136,7 +136,7 @@ export function WeddingCountdown({
                 delay: shouldReduceMotion ? 0 : idx * 0.07,
                 ease: MOTION_EASINGS.ceremonial,
               }}
-              className={`flex flex-col items-center justify-center p-2.5 sm:p-5 rounded-xl relative overflow-hidden ${
+              className={`flex flex-col items-center justify-center py-3 px-0.5 sm:py-5 rounded-xl relative overflow-hidden ${
                 isPalace
                   ? "bg-[#FFFDF9] border border-[#C5A052]/55 shadow-[0_8px_24px_rgba(84,23,44,0.06)]"
                   : "bg-gradient-to-b from-[#5B0E2D] to-[#3B071C] border border-[#D4AF37]/50 shadow-lg"
@@ -160,7 +160,7 @@ export function WeddingCountdown({
                 {String(item.value).padStart(2, "0")}
               </span>
               <span
-                className={`text-[8.5px] sm:text-[10.5px] font-cinzel uppercase tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-semibold ${
+                className={`text-[8.5px] sm:text-[10.5px] font-cinzel uppercase tracking-[0.09em] min-[360px]:tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-semibold ${
                   isPalace ? "text-[#A17C43]" : "text-[#D4AF37]"
                 }`}
               >
