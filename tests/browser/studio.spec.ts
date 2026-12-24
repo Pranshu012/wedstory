@@ -119,7 +119,7 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await page.getByText("Skip opening").click();
   await expect(page.locator(".reader")).toBeVisible();
 });
-for (const d of catalogue)
+for (const d of catalogue.filter((design) => design.sections.includes("rsvp")))
   test("Full preview and RSVP · " + d.name, async ({ page }) => {
     await page.goto("/templates/" + d.slug);
     await page
@@ -279,7 +279,12 @@ test("Layout matrix and all internal destinations", async ({
     ),
   ]) {
     await page.goto(url);
-    await page.locator("h1,.unseal").first().waitFor();
+    if (url === "/preview/palace-garden-original") {
+      await page
+        .frameLocator('iframe[title="Palace Garden Original invitation"]')
+        .locator("h1")
+        .waitFor();
+    } else await page.locator("h1,.unseal").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     for (const width of [360, 390, 430, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });

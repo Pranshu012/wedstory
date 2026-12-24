@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../original";
+@source not "../public/folio";
 :root {
   --ivory: #faf7f1;
   --cream: #eae1d4;

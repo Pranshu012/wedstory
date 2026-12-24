@@ -1,3 +1,4 @@
+import { originalWedding } from "./original";
 import { classicWedding } from "./classic";
 import { palaceWedding } from "./palace";
 import { z } from "zod";
@@ -63,6 +64,7 @@ export const templateSchema = z.object({
     "hours",
     "palace",
     "classic",
+    "original",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -285,6 +287,52 @@ const records = z.array(templateSchema).parse([
       "Swipeable photo album",
     ],
   },
+  {
+    ...shared,
+    id: "w7",
+    slug: "palace-garden-original",
+    name: "Palace Garden Original",
+    featured: false,
+    renderer: "original",
+    names: [originalWedding.partner1.name, originalWedding.partner2.name],
+    description:
+      "A burgundy curtain parts to reveal a palace courtyard. Scratch the gilded medallion, meet the families and save the illustrated itinerary as a PDF.",
+    collections: [
+      "Traditional Elegance",
+      "Royal Heritage",
+      "Illustrated Love Stories",
+    ],
+    tags: ["Jain", "Hindu", "Heritage"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/garden-palace.webp",
+    assets: [
+      "/art/garden-palace.webp",
+      "/art/garden-wide.webp",
+      "/art/garden-velvet.webp",
+      "/art/garden-silk.webp",
+      "/art/garden-seal.webp",
+      "/art/garden-mandala.webp",
+      "/art/garden-paper.webp",
+      "/art/garden-jain.webp",
+    ],
+    palettes: [
+      { name: "Burgundy", ink: "#691635", paper: "#fffaef", accent: "#755019" },
+      { name: "Jade", ink: "#074c42", paper: "#fff9e9", accent: "#79511d" },
+    ],
+    languages: ["English"],
+    sections: ["countdown", "story", "gallery"],
+    opening: { name: "Royal curtain reveal", duration: 3 },
+    customisation: [
+      "Couple, family, events, photos and guest contacts",
+      "Jain, Hindu or your own welcome",
+      "Scratch date and illustrated itinerary download",
+      "Optional instrumental music",
+      "Couple portraits and introductions",
+      "Swipeable photo album",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -307,13 +355,15 @@ export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "classic"
-      ? classicWedding
-      : d.renderer === "palace"
-        ? palaceWedding
-        : d.renderer === "hours"
-          ? houseWedding
-          : demo,
+    d.renderer === "original"
+      ? originalWedding
+      : d.renderer === "classic"
+        ? classicWedding
+        : d.renderer === "palace"
+          ? palaceWedding
+          : d.renderer === "hours"
+            ? houseWedding
+            : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

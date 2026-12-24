@@ -4,8 +4,14 @@ import ts from "eslint-config-next/typescript";
 export default defineConfig([
   ...next,
   ...ts,
+  // The guest bundle runs outside Next and serves pre-optimised static assets.
+  {
+    files: ["original/**/*.tsx"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
   globalIgnores([
     ".next/**",
+    "public/folio/**",
     "test-results/**",
     "playwright-report/**",
     "next-env.d.ts",

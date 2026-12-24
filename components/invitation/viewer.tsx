@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
+import { OriginalInvitation } from "./original";
 import { PalaceCover } from "./palace";
 import { HouseCover, scrollReader } from "./house";
 import { Inside } from "./inside";
@@ -55,6 +56,16 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "original")
+    return (
+      <OriginalInvitation
+        data={data}
+        startOpen={startOpen}
+        step={step}
+        target={target}
+        onPage={onPage}
+      />
+    );
   const hi = data.language === "Hindi";
   const open = () => {
     change("open");

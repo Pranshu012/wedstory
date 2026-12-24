@@ -281,6 +281,7 @@ export function Inside({
   children,
   initialEvent,
 }: InviteProps & { children?: ReactNode; initialEvent?: number }) {
+  if (design.renderer === "original") return null;
   if (design.renderer === "palace" || design.renderer === "classic")
     return (
       <PalaceInside

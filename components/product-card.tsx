@@ -14,7 +14,9 @@ export function ProductCard({ design: d }: { design: Design }) {
       <div
         className={
           "display " +
-          (d.renderer === "classic" ? "palace classic" : d.renderer)
+          (d.renderer === "original" || d.renderer === "classic"
+            ? "palace classic"
+            : d.renderer)
         }
       >
         <Link href={"/templates/" + d.slug}>
@@ -23,6 +25,7 @@ export function ProductCard({ design: d }: { design: Design }) {
             src={
               d.renderer === "hours" ||
               d.renderer === "palace" ||
+              d.renderer === "original" ||
               d.renderer === "classic"
                 ? d.thumbnail
                 : d.assets[0]

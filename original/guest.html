@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Wedding Invitation</title>
+    <link rel="stylesheet" href="./guest.css" />
+  </head>
+  <body class="min-h-full flex flex-col font-serif bg-[#FDFBF7] text-stone-900">
+    <div id="guest"></div>
+    <dialog
+      id="sample"
+      class="m-auto p-7 max-w-xs text-center text-xl text-[#721F37] bg-[#fff9f2] rounded-xl backdrop:bg-black/40"
+    >
+      <p>This is a sample invitation. No one will be contacted.</p>
+      <form method="dialog">
+        <button class="mt-5 px-6 py-2 rounded-full bg-[#721f37] text-white">
+          Close
+        </button>
+      </form>
+    </dialog>
+    <script type="module" src="./guest.js"></script>
+  </body>
+</html>

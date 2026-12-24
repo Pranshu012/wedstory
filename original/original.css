@@ -1,0 +1,128 @@
+@import "tailwindcss" source("./");
+
+:root {
+  --font-heading: "Cinzel", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --festive-ivory: #fff9f2;
+  --festive-raspberry: #b82358;
+  --festive-crimson: #8c1643;
+  --festive-emerald: #0e4d45;
+  --festive-gold: #c8922a;
+  --festive-espresso: #3a2329;
+  --festive-surface: #ffffff;
+  --festive-border: #eadbc8;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--festive-ivory);
+  color: var(--festive-espresso);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Custom Celebration Gold & Rani Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff9f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #d49e32;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b82358;
+}
+
+/* Orientation-aware silk curtain helpers so portrait phones and landscape PCs each use matched framing */
+.curtain-landscape-only {
+  display: none;
+}
+.curtain-portrait-only {
+  display: block;
+}
+@media (orientation: landscape) {
+  .curtain-landscape-only {
+    display: block;
+  }
+  .curtain-portrait-only {
+    display: none;
+  }
+}
+
+.font-cinzel {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-montserrat {
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.font-lato {
+  font-family:
+    "Lato",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.font-devanagari {
+  font-family: "Noto Serif Devanagari", "Kohinoor Devanagari", Georgia, serif;
+}
+
+.font-lora {
+  font-family: "Lora", Georgia, serif;
+}
+
+@keyframes royalPlaqueShimmer {
+  0% {
+    transform: translateX(-140%) rotate(18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(240%) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+.royal-plaque-shimmer {
+  animation: royalPlaqueShimmer 5.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-plaque-shimmer {
+    animation: none;
+    display: none;
+  }
+}

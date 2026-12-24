@@ -278,7 +278,7 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "classic"
+          ? design.renderer === "classic" || design.renderer === "original"
             ? "Couple portrait added."
             : "Cover portrait added."
           : "Photo added to your gallery.",
@@ -301,7 +301,7 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "classic"
+        ? design.renderer === "classic" || design.renderer === "original"
           ? "Upload couple portrait"
           : "Upload cover portrait"
         : "Add gallery photo"}
@@ -409,9 +409,11 @@ function Form({
             {step === 0 && (
               <>
                 <p>
-                  {design.renderer === "classic"
-                    ? "Enter the bride’s name first and the groom’s name second to match the portrait and family labels."
-                    : "Enter your names as you’d like them to appear on the invitation."}
+                  {design.renderer === "original"
+                    ? "Enter the groom’s name first and the bride’s name second."
+                    : design.renderer === "classic"
+                      ? "Enter the bride’s name first and the groom’s name second to match the portrait and family labels."
+                      : "Enter your names as you’d like them to appear on the invitation."}
                 </p>
                 {field("partner1.name", "First partner’s name", "text", 35)}
                 {field("partner2.name", "Second partner’s name", "text", 35)}
@@ -421,7 +423,17 @@ function Form({
                   </summary>
                   {field("partner1.family", "First family")}
                   {field("partner2.family", "Second family")}
-                  {field("contact", "Contact for guests", "text", 120)}
+                  {design.renderer === "original" ? (
+                    <>
+                      {field("contact", "Contact for guests", "textarea", 120)}
+                      <p className="note">
+                        One person per line. Enter a name, relation and number
+                        separated by |. Use 0000000000 for a demo contact.
+                      </p>
+                    </>
+                  ) : (
+                    field("contact", "Contact for guests", "text", 120)
+                  )}
                 </details>
                 <p className="note">
                   Drafts stay in this browser. Use sample details on shared
@@ -442,7 +454,8 @@ function Form({
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
                 {(design.renderer === "palace" ||
-                  design.renderer === "classic") && (
+                  design.renderer === "classic" ||
+                  design.renderer === "original") && (
                   <fieldset className="pgPresets">
                     <legend>Choose a welcome</legend>
                     <p className="note">
@@ -565,7 +578,8 @@ function Form({
             )}
             {step === 3 && (
               <>
-                {design.renderer === "classic" && (
+                {(design.renderer === "classic" ||
+                  design.renderer === "original") && (
                   <>
                     {field(
                       "partner1.bio",
@@ -581,7 +595,9 @@ function Form({
                     )}
                     <p className="note">
                       For the two portrait arches, choose a landscape photo with
-                      the first partner on the right and the second on the left.
+                      {design.renderer === "original"
+                        ? "the groom on the left and the bride on the right."
+                        : "the first partner on the right and the second on the left."}
                       Remove the photo to use initials.
                     </p>
                     {fileInput(true)}
@@ -679,28 +695,32 @@ function Form({
             )}
             {step === 4 && (
               <>
-                <label className="field">
-                  Colour palette
-                  <select {...register("palette", { valueAsNumber: true })}>
-                    {design.palettes.map((p, i) => (
-                      <option key={p.name} value={i}>
-                        {p.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="field">
-                  Invitation language
-                  <select {...register("language")}>
-                    {design.languages.map((l) => (
-                      <option key={l}>{l}</option>
-                    ))}
-                  </select>
-                </label>
-                <p className="note">
-                  Section labels and dates change language. Write the invitation
-                  and ceremony names in your chosen language.
-                </p>
+                {design.renderer !== "original" && (
+                  <>
+                    <label className="field">
+                      Colour palette
+                      <select {...register("palette", { valueAsNumber: true })}>
+                        {design.palettes.map((p, i) => (
+                          <option key={p.name} value={i}>
+                            {p.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="field">
+                      Invitation language
+                      <select {...register("language")}>
+                        {design.languages.map((l) => (
+                          <option key={l}>{l}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <p className="note">
+                      Section labels and dates change language. Write the
+                      invitation and ceremony names in your chosen language.
+                    </p>
+                  </>
+                )}
                 <fieldset className="optional">
                   <legend>Optional sections</legend>
                   {design.sections.map((s) => (
@@ -723,7 +743,7 @@ function Form({
                     section.
                   </p>
                 )}
-                {data.enabled.rsvp && (
+                {design.sections.includes("rsvp") && data.enabled.rsvp && (
                   <>
                     {field("rsvp.deadline", "Reply by · optional", "date")}
                     <label className="field">
