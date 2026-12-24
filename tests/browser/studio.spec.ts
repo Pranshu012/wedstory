@@ -119,7 +119,11 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await page.getByText("Skip opening").click();
   await expect(page.locator(".reader")).toBeVisible();
 });
-for (const d of catalogue.filter((design) => design.sections.includes("rsvp")))
+// The separately framed Original invitation has its own end-to-end RSVP journey in original.spec.ts.
+for (const d of catalogue.filter(
+  (design) =>
+    design.sections.includes("rsvp") && design.renderer !== "original",
+))
   test("Full preview and RSVP · " + d.name, async ({ page }) => {
     await page.goto("/templates/" + d.slug);
     await page

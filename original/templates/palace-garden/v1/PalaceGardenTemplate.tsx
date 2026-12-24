@@ -1,5 +1,7 @@
 "use client";
 
+import { PalaceRsvpSection } from "./sections/PalaceRsvpSection";
+import type { WeddingContent } from "../../../../lib/content";
 import React, { useState } from "react";
 import { ParchmentBackground } from "./components/ParchmentBackground";
 import { PalaceScrollProgress } from "./components/PalaceScrollProgress";
@@ -24,9 +26,11 @@ import { Initials } from "../../../components/shared/CoupleMonogram";
 export function PalaceGardenTemplate({
   content,
   countdown,
+  rsvp,
 }: {
   content: PublicWeddingSnapshot;
   countdown: boolean;
+  rsvp?: WeddingContent["rsvp"];
 }) {
   const [isShareOpen, setIsShareOpen] = useState(false);
   const isGroomFirst = isGroomSideSlug(content.slug);
@@ -55,6 +59,7 @@ export function PalaceGardenTemplate({
         {/* 2. Wedding Countdown Transition Band (Warm Parchment & Gold) */}
         {countdown && (
           <PalaceCountdownSection
+            showReply={!!rsvp}
             eventDate={content.eventDate}
             eventStartTime={content.eventStartTime || "18:00"}
             timezone={content.timezone || "Asia/Kolkata"}
@@ -97,6 +102,7 @@ export function PalaceGardenTemplate({
           />
         )}
 
+        {rsvp && <PalaceRsvpSection rsvp={rsvp} coupleNames={coupleNames} />}
         {/* 8. Contact / Get in Touch (Champagne Ivory #FFF6E9) */}
         <PalaceContactSection contacts={content.contacts} />
 

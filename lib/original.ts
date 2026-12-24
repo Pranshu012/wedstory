@@ -51,8 +51,8 @@ export const originalWedding = weddingSchema.parse({
   ],
   contact:
     "Aarav|Groom|0000000000\nVikram|Groom’s father|0000000000\nJay|Groom’s uncle|0000000000",
-  rsvp: { deadline: "", guestLimit: 4 },
+  rsvp: { deadline: "2029-11-05", guestLimit: 4 },
   language: "English",
-  enabled: { countdown: true, story: true, gallery: true, rsvp: false },
+  enabled: { countdown: true, story: true, gallery: true, rsvp: true },
   palette: 0,
 });

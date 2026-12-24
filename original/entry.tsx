@@ -31,26 +31,29 @@ function Guest({
   useEffect(() => {
     if (!window.startOpen) return;
     const selector =
-      target === ".schedule article:last-of-type"
-        ? "#program a:last-of-type"
-        : target?.startsWith(".schedule") || step === 2
-          ? "#program"
-          : target === ".gallery"
-            ? "#photos"
-            : target === ".story" || step === 3
-              ? "#intro"
-              : "header";
+      target === ".rsvp" || (step === 4 && data.enabled.rsvp)
+        ? "#rsvp"
+        : target === ".schedule article:last-of-type"
+          ? "#program a:last-of-type"
+          : target?.startsWith(".schedule") || step === 2
+            ? "#program"
+            : target === ".gallery"
+              ? "#photos"
+              : target === ".story" || step === 3
+                ? "#intro"
+                : "header";
     const frame = requestAnimationFrame(() =>
       Array.from(document.querySelectorAll(selector))
         .at(-1)
         ?.scrollIntoView({ behavior: "instant" }),
     );
     return () => cancelAnimationFrame(frame);
-  }, [step, target]);
+  }, [step, target, data.enabled.rsvp]);
   return (
     <PalaceGardenTemplate
       content={snapshot(data)}
       countdown={data.enabled.countdown}
+      rsvp={data.enabled.rsvp ? data.rsvp : undefined}
     />
   );
 }
@@ -71,4 +74,14 @@ document.addEventListener("click", (event) => {
 });
 window.shareURL =
   location.protocol === "file:" ? "" : location.origin + location.pathname;
-if (window.parent === window) window.showInvitation(originalWedding, false);
+if (window.parent === window) {
+  const previewReply =
+    originalWedding.enabled.rsvp &&
+    new URLSearchParams(location.search).get("view") === "rsvp";
+  window.showInvitation(
+    originalWedding,
+    previewReply,
+    undefined,
+    previewReply ? ".rsvp" : undefined,
+  );
+}
