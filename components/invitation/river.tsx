@@ -28,7 +28,7 @@ import { Modal } from "../dialog";
 import { Names, Photo, theme, type InviteProps } from "./covers";
 import { Player, Plan } from "./palace";
 import { Countdown } from "./inside";
-import { useDeviceFit } from "./device-fit";
+import { useDeviceFit, useTourAlignment } from "./device-fit";
 import { RiverWater } from "./river-water";
 
 type Guest = { data: WeddingContent };
@@ -359,6 +359,7 @@ export function RiverInvitation({
   const initialDetails = useRef(startOpen);
   useDeviceFit(viewport);
   const reader = useRef<HTMLDivElement>(null);
+  useTourAlignment(reader, target);
   const [menu, setMenu] = useState(false);
   const [paused, pause] = useState(false);
   const reduce = useReducedMotion(),

@@ -25,3 +25,42 @@ export function useDeviceFit(ref: RefObject<HTMLElement | null>) {
     return () => observer.disconnect();
   }, [ref]);
 }
+
+// The catalogue mounts a fresh miniature for each shortcut. Its column can
+// reflow after the initial layout when the device is scaled and fonts arrive.
+export function useTourAlignment(
+  ref: RefObject<HTMLElement | null>,
+  target?: string,
+) {
+  useLayoutEffect(() => {
+    const reader = ref.current;
+    if (!target || !reader) return;
+    const screen = reader.closest<HTMLElement>(".productMedia .screen");
+    const match = reader.querySelector<HTMLElement>(target);
+    if (!screen || !match) return;
+    const chapter = match.closest<HTMLElement>("[data-roof]") ?? match;
+    const align = () => {
+      reader.scrollTop = chapter.offsetTop;
+    };
+    const observer = new ResizeObserver(align);
+    const events = [
+      "wheel",
+      "pointerdown",
+      "keydown",
+      "touchstart",
+      "focusin",
+    ] as const;
+    function release() {
+      observer.disconnect();
+      for (const event of events)
+        screen!.removeEventListener(event, release, true);
+    }
+    observer.observe(reader);
+    for (const child of reader.children) observer.observe(child);
+    for (const event of events)
+      screen.addEventListener(event, release, { capture: true, passive: true });
+    screen.scrollIntoView({ block: "nearest", behavior: "instant" });
+    align();
+    return release;
+  }, [ref, target]);
+}

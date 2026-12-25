@@ -31,7 +31,7 @@ import { Countdown } from "./inside";
 import { Album, Reply } from "./river";
 import { Score } from "./score";
 import { RoofLights } from "./roof-lights";
-import { useDeviceFit } from "./device-fit";
+import { useDeviceFit, useTourAlignment } from "./device-fit";
 
 type Props = InviteProps & {
   step?: number;
@@ -293,6 +293,7 @@ export function Rooftops({
   const stage = useRef<HTMLDivElement>(null),
     reader = useRef<HTMLDivElement>(null);
   useDeviceFit(stage);
+  useTourAlignment(reader, target);
   const [menu, toggle] = useState(false),
     [paused, pause] = useState(false),
     [signal, light] = useState(0),
