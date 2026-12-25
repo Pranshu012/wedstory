@@ -1,5 +1,7 @@
 # Vowra Design Intelligence
 
+> **Archived snapshot (21 December 2026).** This folder preserves the initial Edition 1 field study verbatim. Active studio rules, updated `Q01–Q08` rubrics, owner decisions (`D006+`), reviews, lessons and packet validation live in [`.agents/skills/vowra-creative-studio/`](../../.agents/skills/vowra-creative-studio/SKILL.md).
+
 **Training collection · Edition 1 · 21 December 2026 UTC**
 A permanent, human-readable addition to the existing Vowra study. It can be read without a model, an account, the original conversation, a network connection or the raw files. No commercial template or concept is commissioned by this study.
 

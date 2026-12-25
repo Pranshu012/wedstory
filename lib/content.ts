@@ -89,25 +89,47 @@ export const weddingSchema = z
   })
   .superRefine((data, ctx) => {
     const audio = data.rooftops;
-    const duration = audio?.track === "upload" ? audio.duration : 144;
-    if (audio?.track !== "none" && duration && (audio?.start ?? 0) >= duration)
-      ctx.addIssue({
-        code: "custom",
-        path: ["rooftops", "start"],
-        message: "Start before the track finishes.",
-      });
-    if (audio?.end && audio.end <= (audio.start || 0))
-      ctx.addIssue({
-        code: "custom",
-        path: ["rooftops", "end"],
-        message: "Choose an end after the start, or use 0 for the full track.",
-      });
-    if (audio?.track === "upload" && !audio.mp3)
-      ctx.addIssue({
-        code: "custom",
-        path: ["rooftops", "track"],
-        message: "Add your audio or choose another music option.",
-      });
+    const track = audio?.track ?? "library";
+    const duration =
+      track === "upload" ? audio?.duration : track === "library" ? 144 : 0;
+    if (track === "upload") {
+      if (!audio?.mp3)
+        ctx.addIssue({
+          code: "custom",
+          path: ["rooftops", "track"],
+          message: "Add your audio or choose another music option.",
+        });
+      if (!audio?.duration || !Number.isFinite(audio.duration))
+        ctx.addIssue({
+          code: "custom",
+          path: ["rooftops", "duration"],
+          message: "Choose a playable MP3 so its length can be verified.",
+        });
+    }
+    if (audio && track !== "none") {
+      const start = audio.start ?? 0;
+      const end = audio.end ?? 0;
+      if (duration && start >= duration)
+        ctx.addIssue({
+          code: "custom",
+          path: ["rooftops", "start"],
+          message: "Start before the track finishes.",
+        });
+      if (end > 0 && end <= start)
+        ctx.addIssue({
+          code: "custom",
+          path: ["rooftops", "end"],
+          message:
+            "Choose an end after the start, or use 0 for the full track.",
+        });
+      else if (end > 0 && duration && end > duration)
+        ctx.addIssue({
+          code: "custom",
+          path: ["rooftops", "end"],
+          message:
+            "End before the track finishes, or use 0 for the full track.",
+        });
+    }
     if (data.enabled.story && !data.story.trim())
       ctx.addIssue({
         code: "custom",

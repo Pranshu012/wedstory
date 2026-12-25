@@ -802,13 +802,13 @@ function Form({
                       <label className="field">
                         Soundtrack
                         <select
-                          {...register("rooftops.track")}
+                          name="rooftops.track"
                           value={data.rooftops?.track ?? "library"}
                           onChange={(e) => {
                             setValue(
                               "rooftops.track",
                               e.target.value as "library" | "none" | "upload",
-                              { shouldDirty: true },
+                              { shouldDirty: true, shouldValidate: true },
                             );
                             setValue("rooftops.start", 0);
                             setValue("rooftops.end", 0, {

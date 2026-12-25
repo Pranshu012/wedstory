@@ -2,8 +2,8 @@
 
 ## Current limitations
 
-- Four fictional demonstration wedding websites appear across six collections. Artwork is generated for preview. Audio is absent. Other invitation formats and matching products are future work.
-- English is supported throughout. Royal Affair, In Full Bloom and The House of Hours also switch invitation interface labels and dates to Hindi. Names, event titles and user copy remain as written.
+- Nine fictional demonstration wedding websites appear across six collections. Artwork is generated for preview. Supported designs include the bundled original instrumental (`public/audio/two-banks.mp3`), and *The Two O’Clock Roofs* also supports a local MP3 draft upload with trim/volume controls. Other invitation formats and matching products are future work.
+- English is supported throughout. Royal Affair, In Full Bloom, The House of Hours and Palace Garden also switch invitation interface labels and dates to Hindi. Names, event titles and user copy remain as written.
 - The clock counts down to local midnight on the wedding date. Guests see ceremony times in the selected wedding time zone. Example venues are fictional and map searches may have no result.
 - Valid drafts and photos are local to one browser profile and origin. There is no backup, account sync, multi-tab conflict resolution or migration across incompatible design versions. File limits are six gallery images, plus an optional editorial portrait, each up to 2 MB in JPEG, PNG or WebP. Storage quotas vary.
 - No payment, public sharing, sign-in, hosted RSVP collection, live enquiries, legal documents or business social profiles are connected. Package prices and inclusions are provisional. Review brand and content before public marketing.
@@ -17,7 +17,7 @@ This is a proposal. The first increment is local and reversible. Each later phas
 
 |Priority|Proposed increment|Evidence to advance|
 |---|---|---|
-|P0 · next|Map the existing w4 record to an observed manifest and resolve current role visibility and actions in tests only.|Parity with existing House fixtures and v1 drafts. No UI, schema writes, new art, uploads or services.|
+|P0 · done (off-runtime)|Map the existing w4 record to an observed manifest and resolve current role visibility and actions in tests only.|Implemented in `lib/manifest.ts` and verified in `tests/manifest.test.ts` against `docs/product/house.current.json`. No UI, schema writes, new art, uploads or services.|
 |P1 · prove composition|Introduce the shared view in a local House preview. Replace one selector path with a semantic destination and exercise disabled roles using synthetic preferences. Keep old paths for the other designs.|Compare original and new default art. No broken jumps, hidden data, blank chapters, lost input or detached motion in minimal and mixed configurations.|
 |P2 · enable authoring|Design and test reversible draft migration first. Add capability-driven switches and a compatibility summary to the existing steps. Use the same projection for preview and a local itinerary proof. Adapt the other three renderers incrementally.|Switch away and back, restore hidden values, reopen old records, simulate storage failure, prove visible data matches downloads. Confirm the artistic difference of each renderer.|
 |P3 · local sound|After a blob storage and rights model exists, test none, a cleared sample library and a local upload in one shared preview. Add trim, gain, fades, interruption and fallback controls.|One player, no requests in silence, verified clip bounds and smooth recovery on physical phones. No unrestricted URL playback.|

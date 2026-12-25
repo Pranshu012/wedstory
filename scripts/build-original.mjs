@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { cp, mkdir, readFile, writeFile, copyFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile, copyFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
@@ -7,6 +7,7 @@ import tailwind from "@tailwindcss/postcss";
 // Use a distinct document so fixed curtains, window scroll and Tailwind's
 // typography behave exactly as they do in the standalone invitation.
 const dest = "public/folio";
+await rm(dest, { recursive: true, force: true });
 await mkdir(dest + "/fonts", { recursive: true });
 await cp("original/art", dest + "/art", { recursive: true });
 const fonts = {
