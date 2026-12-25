@@ -119,10 +119,12 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await page.getByText("Skip opening").click();
   await expect(page.locator(".reader")).toBeVisible();
 });
-// The separately framed Original invitation has its own end-to-end RSVP journey in original.spec.ts.
+// Original and Rooftops have dedicated end-to-end RSVP journeys in their own specs.
 for (const d of catalogue.filter(
   (design) =>
-    design.sections.includes("rsvp") && design.renderer !== "original",
+    design.sections.includes("rsvp") &&
+    design.renderer !== "original" &&
+    design.renderer !== "rooftops",
 ))
   test("Full preview and RSVP · " + d.name, async ({ page }) => {
     await page.goto("/templates/" + d.slug);
@@ -321,6 +323,7 @@ test("Automated WCAG A and AA scan", async ({ page }) => {
     "/create/royal-affair",
     "/dashboard",
     "/preview/royal-affair",
+    "/preview/the-two-oclock-roofs",
   ]) {
     await page.goto(url, { waitUntil: "networkidle" });
     const report = await new AxeBuilder({ page })

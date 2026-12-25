@@ -281,7 +281,11 @@ export function Inside({
   children,
   initialEvent,
 }: InviteProps & { children?: ReactNode; initialEvent?: number }) {
-  if (design.renderer === "original" || design.renderer === "river")
+  if (
+    design.renderer === "original" ||
+    design.renderer === "river" ||
+    design.renderer === "rooftops"
+  )
     return null;
   if (design.renderer === "palace" || design.renderer === "classic")
     return (

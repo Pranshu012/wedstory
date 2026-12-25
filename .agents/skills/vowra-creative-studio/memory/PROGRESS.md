@@ -1,3 +1,11 @@
+# V002 · The Two O’Clock Roofs · w9 v1
+
+D013 approved the art and motion study for development. E012 and L016 record the implemented catalogue invitation, browser results and limitations. See docs/roofs.md. Keep the original Roofs packet separate from Rooftops-Build. Next review with the owner on real phones and check guest comprehension, music and RSVP service needs. No guest publication or commercial judgement implied. Next IDs D014, E013, L017, V006 and X01.
+
+# V002 · The Two O’Clock Roofs · 25 December 2026
+
+Private key Roofs, r1. See D012, E011 and L015. Mobile artwork, interaction study and motion board ready. Review the three choices, reachability of maps and the ending with the owner. Wait for a decision on this revision before any development. No change to existing invitations. Next IDs D013, E012, L016, V006 and X01.
+
 # Studio checkpoint · 25 December 2026
 
 D011, E010 and L014 record the local River integration at w8 beside Palace Garden Original w7. See docs/river.md in WedStory. The shared catalogue filter is Cinematic. Preserve the independent studies. Next check the pair on real devices with guests before recommending release. No public deployment or owner verdict on the integrated result. Next IDs D012, E011, L015, V006 and X01.

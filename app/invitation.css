@@ -154,7 +154,7 @@
 .screen.phone:before {
   inset: 2px;
 }
-.screen.phone:has(.reader, .originalFrame, .riverFrame):after {
+.screen.phone:has(.reader, .originalFrame, .riverFrame, .roofFrame):after {
   display: none;
 }
 .screen.phone > .invitation {
@@ -167,13 +167,15 @@
   overflow: hidden;
   border: 4px solid #302822;
 }
-.screen.wide:has(.originalFrame, .riverFrame) {
+.screen.wide:has(.originalFrame, .riverFrame, .roofFrame) {
   height: auto;
   aspect-ratio: 16/10;
   max-width: 704px;
 }
 @media (max-width: 740px) {
-  .productMedia .device .screen.phone:has(.originalFrame, .riverFrame) {
+  .productMedia
+    .device
+    .screen.phone:has(.originalFrame, .riverFrame, .roofFrame) {
     height: min(54svh, 448px, 118vw);
   }
 }

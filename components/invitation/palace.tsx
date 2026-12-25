@@ -329,7 +329,13 @@ function Album({ data }: { data: WeddingContent }) {
     </>
   );
 }
-export function Plan({ data }: { data: WeddingContent }) {
+export function Plan({
+  data,
+  venue = true,
+}: {
+  data: WeddingContent;
+  venue?: boolean;
+}) {
   const hi = data.language === "Hindi",
     [sharing, show] = useState(false);
   const text = [
@@ -339,9 +345,7 @@ export function Plan({ data }: { data: WeddingContent }) {
       [
         e.title,
         displayDate(e.date, hi) + " · " + guestTime(e.time),
-        e.venue,
-        e.address,
-        directions(e),
+        ...(venue ? [e.venue, e.address, directions(e)] : []),
       ].join("\n"),
     ),
     data.contact,

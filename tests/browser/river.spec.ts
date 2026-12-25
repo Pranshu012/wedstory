@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 const slug = "the-river-in-the-hem";
 
-test("The two cinematic invitations are selectable, with working miniature tours", async ({
+test("The cinematic invitations are selectable, with working miniature tours", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -12,6 +12,7 @@ test("The two cinematic invitations are selectable, with working miniature tours
   await expect(page.locator(".productCard h3")).toHaveText([
     "Palace Garden Original",
     "The River in the Hem",
+    "The Two O’Clock Roofs",
   ]);
   await page
     .getByRole("button", { name: "Quick view of The River in the Hem" })

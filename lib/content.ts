@@ -54,6 +54,30 @@ export const weddingSchema = z
       guestLimit: z.number().int().min(1).max(10),
     }),
     language: z.enum(["English", "Hindi"]),
+    rooftops: z
+      .object({
+        city: z.string().max(40),
+        signal: z.string().max(120),
+        answer: z.string().max(120),
+        farewell: z.string().max(70),
+        wish: z.string().max(160),
+        families: z.boolean(),
+        timeline: z.boolean(),
+        venue: z.boolean(),
+        itinerary: z.boolean(),
+        track: z.enum(["none", "library", "upload"]),
+        mp3: z
+          .string()
+          .max(8400000)
+          .regex(/^data:audio\/mpeg;base64,[A-Za-z0-9+/=]+$/)
+          .optional(),
+        duration: z.number().positive(),
+        volume: z.number().min(0).max(100),
+        start: z.number().min(0).max(3600),
+        end: z.number().min(0).max(3600),
+      })
+      .partial()
+      .optional(),
     music: z.url({ protocol: /^https$/ }).optional(),
     enabled: z.object({
       countdown: z.boolean(),
@@ -64,6 +88,26 @@ export const weddingSchema = z
     palette: z.number().int().min(0).max(1),
   })
   .superRefine((data, ctx) => {
+    const audio = data.rooftops;
+    const duration = audio?.track === "upload" ? audio.duration : 144;
+    if (audio?.track !== "none" && duration && (audio?.start ?? 0) >= duration)
+      ctx.addIssue({
+        code: "custom",
+        path: ["rooftops", "start"],
+        message: "Start before the track finishes.",
+      });
+    if (audio?.end && audio.end <= (audio.start || 0))
+      ctx.addIssue({
+        code: "custom",
+        path: ["rooftops", "end"],
+        message: "Choose an end after the start, or use 0 for the full track.",
+      });
+    if (audio?.track === "upload" && !audio.mp3)
+      ctx.addIssue({
+        code: "custom",
+        path: ["rooftops", "track"],
+        message: "Add your audio or choose another music option.",
+      });
     if (data.enabled.story && !data.story.trim())
       ctx.addIssue({
         code: "custom",

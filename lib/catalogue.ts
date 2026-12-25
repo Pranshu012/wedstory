@@ -1,3 +1,4 @@
+import { rooftopWedding } from "./rooftops";
 import { riverWedding } from "./river";
 import { originalWedding } from "./original";
 import { classicWedding } from "./classic";
@@ -67,6 +68,7 @@ export const templateSchema = z.object({
     "classic",
     "original",
     "river",
+    "rooftops",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -386,6 +388,57 @@ const records = z.array(templateSchema).parse([
       "Two silk palettes and optional music",
     ],
   },
+  {
+    ...shared,
+    id: "w9",
+    slug: "the-two-oclock-roofs",
+    name: "The Two O’Clock Roofs",
+    renderer: "rooftops",
+    status: "published",
+    featured: false,
+    names: [rooftopWedding.partner1.name, rooftopWedding.partner2.name],
+    description:
+      "Send a lantern signal across a Jaipur lane. Explore a wedding from terrace to terrace, then light up the city beneath a tiny yellow kite.",
+    collections: [
+      "Illustrated Love Stories",
+      "Traditional Elegance",
+      "Destination Weddings",
+    ],
+    tags: ["Cinematic", "Hindu", "Jain", "Rooftops"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/roofs-thumb.webp",
+    assets: [
+      "/art/roofs-across.webp",
+      "/art/roofs-terraces.webp",
+      "/art/roofs-together.webp",
+    ],
+    palettes: [
+      {
+        name: "Midnight gold",
+        ink: "#091332",
+        paper: "#fff4dd",
+        accent: "#ffda93",
+      },
+      {
+        name: "Mulberry dusk",
+        ink: "#28132d",
+        paper: "#fff1e2",
+        accent: "#ffbeaa",
+      },
+    ],
+    languages: ["English"],
+    opening: { name: "Lantern signal", duration: 2.96 },
+    customisation: [
+      "Personal rooftop messages and two dusk palettes",
+      "Jain, Hindu or custom blessing",
+      "Couple, family and photographs",
+      "Interactive terraces, maps and itinerary",
+      "Optional RSVP preview and guest limit",
+      "Music, MP3 upload or silence",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -408,17 +461,19 @@ export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "river"
-      ? riverWedding
-      : d.renderer === "original"
-        ? originalWedding
-        : d.renderer === "classic"
-          ? classicWedding
-          : d.renderer === "palace"
-            ? palaceWedding
-            : d.renderer === "hours"
-              ? houseWedding
-              : demo,
+    d.renderer === "rooftops"
+      ? rooftopWedding
+      : d.renderer === "river"
+        ? riverWedding
+        : d.renderer === "original"
+          ? originalWedding
+          : d.renderer === "classic"
+            ? classicWedding
+            : d.renderer === "palace"
+              ? palaceWedding
+              : d.renderer === "hours"
+                ? houseWedding
+                : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

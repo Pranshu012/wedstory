@@ -57,3 +57,7 @@ The Classic renderer adapts the supplied palace courtyard, arched portraits, fam
 - The interface uses English labels. Choose a Jain, Hindu or custom blessing, or turn the blessing off. The venue panel uses the first ceremony on the wedding date, falling back to the first listed event.
 - The three `classic-*.webp` images are crops from original fictional studio artwork. The ornamental divider is adapted from the supplied invitation. The remaining decorative art and instrumental track are shared with the guided design. Keep personal media, contact links, music, social profiles, source publishing services and private snapshots out of the catalogue and build.
 - Run `npm run test:e2e -- tests/browser/classic.spec.ts` after a production build to check chapter navigation, family filters, photo controls, sample isolation and edited drafts.
+
+## The Two O’Clock Roofs
+
+The [rooftop invitation](roofs.md) is w9, version 1. Use the slug `the-two-oclock-roofs` in the catalogue, preview and editor. Run the rooftop browser tests after a production build. Keep the illustrated terrace anchors and customer-editable memories together when revising this design.

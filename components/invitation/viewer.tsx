@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
+import { Rooftops } from "./rooftops";
 import { RiverInvitation } from "./river";
 import { OriginalInvitation } from "./original";
 import { PalaceCover } from "./palace";
@@ -57,6 +58,8 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "rooftops")
+    return <Rooftops {...{ design, data, step, target, startOpen, onPage }} />;
   if (design.renderer === "river")
     return (
       <RiverInvitation

@@ -156,7 +156,10 @@ function Programme({ data, showVenue }: Guest & { showVenue: boolean }) {
   );
 }
 
-function Album({ data }: Guest) {
+export function Album({
+  data,
+  rooftops = false,
+}: Guest & { rooftops?: boolean }) {
   const [page, turn] = useState(0);
   const [large, expand] = useState(false);
   const count = data.gallery.length;
@@ -212,7 +215,15 @@ function Album({ data }: Guest) {
     <section data-stop="Photographs" className="gallery rvAlbum rvSilk">
       <span className="rvKicker">Our photographs</span>
       <h2>
-        The river <em>remembers</em>
+        {rooftops ? (
+          <>
+            Our <em>album</em>
+          </>
+        ) : (
+          <>
+            The river <em>remembers</em>
+          </>
+        )}
       </h2>
       <figure {...gestures}>
         <div className="rvPrint" key={index}>
@@ -238,7 +249,7 @@ function Album({ data }: Guest) {
     </section>
   );
 }
-function Reply({ data }: Guest) {
+export function Reply({ data }: Guest) {
   const [response, show] = useState("");
   const [yes, attend] = useState(true);
   const [name, typeName] = useState("");

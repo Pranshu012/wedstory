@@ -57,3 +57,7 @@ Generation prompt
 ## The House of Hours
 
 [Original masters, output sizes, usage and generation prompts](house-artwork.md) cover the new illustrated courtyard, atmospheric layers, commercial crops and fictional photo pair.
+
+## The Two O’Clock Roofs
+
+The original V002 paintings were generated using OpenAI image generation. Keep the separate masters private. Optimised WebP derivatives in public/art are roofs-across (the two terraces), roofs-terraces (one continuous ceremony panorama), roofs-together (the closing portrait) and roofs-thumb (a catalogue crop of Across). The independently generated roofs-portrait sample depicts two fictional adults holding a kite spool in Jaipur. Customers can replace it or use initials. The gallery uses the fictional arches, hands and night photographs above. Check the generated subjects, market usage rights and cultural details before commercial distribution. The lighting canvas requires the same aspect ratio and visual anchors as the full artwork.
