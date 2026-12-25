@@ -451,13 +451,13 @@ const records = z.array(templateSchema).parse([
     featured: false,
     names: [registerWedding.partner1.name, registerWedding.partner2.name],
     description:
-      "Press two carved woodblock keys into register on sunlit cotton cloth. Follow geometric day-stamps through every celebration, switch between English and Hindi, and unite every stamp in the closing colophon.",
+      "Two cranes meet on hand-printed cotton. Open the invitation, stamp the wedding date into your calendar and explore each celebration through its own block print. Choose English or Hindi for your guests.",
     collections: ["Illustrated Love Stories", "Traditional Elegance"],
     tags: ["Cinematic", "Woodblock", "Bilingual"],
     tradition: "Traditional",
     medium: "Illustration",
     price: packages[1].price,
-    thumbnail: "/art/register-thumb.webp",
+    thumbnail: "/art/register-cranes.webp",
     swatch: "/art/register-swatch.webp",
     assets: [
       "/art/register-cloth.webp",
@@ -481,14 +481,14 @@ const records = z.array(templateSchema).parse([
       },
     ],
     languages: ["English", "Hindi"],
-    opening: { name: "Block registration", duration: 0.72 },
+    opening: { name: "Cranes in print", duration: 0.72 },
     customisation: [
       "English and Hindi guest labels and dates",
       "Optional Jain, Hindu or personal welcome",
       "Couple portrait, initials and alternating notes",
       "Geometric day-stamps, maps and itinerary export",
       "Two handloom palettes and proof-strip album",
-      "Optional RSVP preview and silent-default music",
+      "RSVP preview, music library, personal MP3 or silence",
     ],
   },
 ]);

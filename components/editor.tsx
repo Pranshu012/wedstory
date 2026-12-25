@@ -802,6 +802,11 @@ function Form({
                         </label>
                       ))}
                     </fieldset>
+                  </>
+                )}
+                {(design.renderer === "rooftops" ||
+                  design.renderer === "register") && (
+                  <>
                     <fieldset className="optional">
                       <legend>Music</legend>
                       <label className="field">

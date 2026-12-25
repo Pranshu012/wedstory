@@ -14,18 +14,18 @@ export const registerWedding = weddingSchema.parse({
   partner1: {
     name: "Devika Nair",
     family: "Daughter of Meenakshi & Suresh Nair",
-    bio: "He measured every border with a steel ruler; I preferred the small ink bleed at the corner.",
+    bio: "He brought a steel ruler to our first printing class. I still love the crooked corner he made when I took his hand.",
   },
   partner2: {
     name: "Rohan Kulkarni",
     family: "Son of Asha & Milind Kulkarni",
-    bio: "She picked the warm madder proof before the first ink had even dried. I stopped reaching for the ruler.",
+    bio: "She slipped our very first print into her bag. Five years later, I found it folded inside her favourite book.",
   },
   date: "2029-02-18",
   timezone: "Asia/Kolkata",
   blessing: "",
   message:
-    "We spent three tries lining up two woodblocks before the print came clean. You only have to show up on the day.",
+    "We’ve saved you a place at our wedding table. Come for the music, stay for lunch and dance with us under the neem trees.",
   events: [
     {
       ...loom,
@@ -49,7 +49,7 @@ export const registerWedding = weddingSchema.parse({
     },
   ],
   story:
-    "We met over a damp table of test proofs in Ahmedabad. Devika had carved an angular leaf border in teakwood; Rohan brought the wrong shade of madder ink and insisted it looked better anyway.\n\nThree tries later, both plates locked cleanly into register. We kept that first imperfect print—and decided to invite everyone we love for the finished edition.",
+    "At a printing class in Ahmedabad, we were given two wooden blocks and one piece of cotton. Devika printed a red crane. Rohan placed his blue one so close that their beaks touched.\n\nOn the morning we got engaged, we took that piece of cloth back to the same table. This time we printed a border together. It took us all afternoon.",
   portrait: "/art/register-couple.webp",
   gallery: [
     "/art/register-couple.webp",

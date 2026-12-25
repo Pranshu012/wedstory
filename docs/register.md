@@ -1,11 +1,12 @@
 # Two Keys on Cloth · `w10` version 1
 
-Built from approved creative studio packet **`V006` `r1`** (`D014`, digest `cbf78a2ca8d9d660b1562eb20a266f34e9b61b72aa4bc0ddde29951f87a5984d`). All existing templates (`w1`–`w9`) were left untouched.
+Built from approved creative studio packet **`V006` `r1`** (`D014`, digest `cbf78a2ca8d9d660b1562eb20a266f34e9b61b72aa4bc0ddde29951f87a5984d`). The owner requested a visual and usability revision of the implementation. The new crane artwork is a studio proposal pending owner review. The design ID and draft version remain unchanged.
 
 ## Routes & defaults
 
 - Catalogue detail: `/templates/two-keys-on-cloth/`
 - Full guest preview: `/preview/two-keys-on-cloth/`
+- New invitation via the homepage and cinematic catalogue — `/start/?design=two-keys-on-cloth`
 - Guided editor: `/create/two-keys-on-cloth/`
 - Collection: **Illustrated Love Stories** and **Traditional Elegance** (tagged `Cinematic`, `Woodblock`, `Bilingual`)
 - Tier: Signature (`₹1,499` provisional) · `featured: false` (homepage rotation unchanged)
@@ -14,22 +15,22 @@ Built from approved creative studio packet **`V006` `r1`** (`D014`, digest `cbf7
 
 ## Guest journey & interactions
 
-1. **Cover (`0 ms` readable):** Sunlit handloom cotton cloth framed by indigo/madder woodblock borders, equal-rank partner names, day-stamp leaf mark, `Bodoni Moda` date numeral, and immediate **Events & maps** / **RSVP** routes alongside **Press into register**.
-2. **Registration opening (`0–720 ms`):** Indigo key plate lowers (`6 px`) and offset madder proof hairlines snap aligned while names stay pinned stationary. `Skip`, `Events & maps`, and reduced motion jump straight to the aligned state.
-3. **Date proof stamp:** Voluntary **Pull stamp** toggle highlights the printed `Bodoni Moda` date alongside the optional countdown; plain date is always visible.
-4. **Two printing blocks:** Switch between partner notes and family lines (`Indigo` / `Madder`), enlarge the optional couple portrait, or collapse cleanly to initials when omitted.
-5. **Day-register schedule:** Distinct carved geometric day-stamps cycle by unique celebration day (rail for 2–5 days, dropdown for 6+ days), highlighting active ceremony rows and keeping every address, time zone, **Get directions** link, and itinerary export visible.
-6. **Story, proof-strip album & RSVP preview:** Swipe/button/keyboard gallery with lightbox modal and focus return; clearly marked demo-only RSVP supporting accept/decline and guest limit.
-7. **Closing colophon:** Overhead teakwood block-printing table framing all unique ceremony day-stamps aligned side by side, plus optional guest assistance and **Back to cover**.
+1. The illustrated cover pairs two cranes on cotton. The names and wedding date are live text. The desktop view places the sheet beside a personal note on a printer’s table. Guests can scroll immediately or go straight to maps and RSVP.
+2. Open invitation aligns the ink at the centre seam over 720 ms and advances to the invitation in one action. Skip and reduced motion bypass the alignment. No audio starts automatically.
+3. Stamp the date reveals a downloadable all-day calendar reminder. This is the wedding date only. Exact ceremony times and maps are in the schedule and itinerary. Countdown is optional.
+4. Switch between personal notes and family lines, then enlarge the portrait. Initials take its place if only notes are present. Without either, navigation goes directly to the celebrations.
+5. Select a printed day mark or use the list for six or more dates. All times, addresses and map actions remain visible. Print, save or share the itinerary through the shared guest controls.
+6. Print the couple’s initials on the worktable, browse the photo album and preview an RSVP. These optional chapters follow the host settings. The reply stays in memory.
+7. The closing print brings the cranes back alongside the couple’s names and one stamp per day, with guest help when supplied.
 
-## Assets & provenance
+## Assets and music
 
-All eight WebP assets in `public/art/register-*.webp` derive from original `V006` `r1` images generated with zero external references:
-- `register-cloth.webp` (92 KB), `register-thumb.webp` (58 KB), `register-swatch.webp` (3 KB)
-- `register-table.webp` (147 KB), `register-couple.webp` (117 KB)
-- `register-stamp-a.webp` (12 KB), `register-stamp-b.webp` (14 KB), `register-stamp-c.webp` (10 KB) — transparent alpha WebP cutouts
+The new `register-cranes.webp` is a 1024 × 1536 original generated textile illustration (583 KiB). It supplies the catalogue, invitation and closing art. The eight earlier assets are retained.
+- `register-cloth.webp`, `register-thumb.webp`, `register-swatch.webp`
+- `register-table.webp`, `register-couple.webp`
+- `register-stamp-a.webp`, `register-stamp-b.webp`, `register-stamp-c.webp`
 
-Sample data in `lib/register.ts` is 100% fictional (`Devika Nair` & `Rohan Kulkarni`, Ahmedabad). Music uses the bundled original instrumental `public/audio/two-banks.mp3` with `preload="none"` and explicit Play/Pause only.
+The fictional sample in `lib/register.ts` connects the original prints to Devika and Rohan’s story. The shared Score player supports the project’s Two Banks track, local MP3, trim, volume and silence. Settings reuse the existing optional `rooftops` audio fields so switching compatible templates retains the selected track. The stage reads no uploaded audio when silence is selected. The bilingual setting changes interface text and dates. The couple supplies their own translated prose.
 
 ## Current limits
 

@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { Score } from "./score";
 import { useReducedMotion } from "motion/react";
 import {
   ArrowDown,
@@ -18,7 +19,6 @@ import {
   MapPin,
   Maximize2,
   Menu,
-  Music2,
   Navigation,
   Pause,
   Play,
@@ -71,21 +71,6 @@ function shortDay(value: string, hi: boolean) {
   }).format(d);
 }
 
-function dayNumber(value: string) {
-  const m = /^\d{4}-\d{2}-(\d{2})$/.exec(value);
-  return m ? String(Number(m[1])) : value;
-}
-
-function monthYear(value: string, hi: boolean) {
-  const d = new Date(value + "T00:00:00Z");
-  if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat(hi ? "hi-IN" : "en-GB", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(d);
-}
-
 function firstName(value: string) {
   return value.trim().split(/\s+/)[0] || value;
 }
@@ -94,63 +79,35 @@ function hasIndic(value: string) {
   return /[\u0900-\u097F]/.test(value);
 }
 
-function RegisterPlayer({ hi }: { hi: boolean }) {
-  const ref = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    const hide = () => {
-      if (document.hidden) ref.current?.pause();
-    };
-    document.addEventListener("visibilitychange", hide);
-    return () => document.removeEventListener("visibilitychange", hide);
-  }, []);
-  return (
-    <>
-      <audio
-        ref={ref}
-        preload="none"
-        loop
-        src={publicPath("/audio/two-banks.mp3")}
-        onPlaying={() => {
-          setPlaying(true);
-          setFailed(false);
-        }}
-        onPause={() => setPlaying(false)}
-        onError={() => setFailed(true)}
-      />
-      <button
-        type="button"
-        className="rgChip"
-        aria-pressed={playing}
-        onClick={() => {
-          const a = ref.current;
-          if (!a) return;
-          if (!a.paused) {
-            a.pause();
-            return;
-          }
-          a.volume = 0.52;
-          void a.play().catch(() => setFailed(true));
-        }}
-      >
-        {playing ? <Pause size={14} /> : <Music2 size={14} />}
-        <span>
-          {failed
-            ? hi
-              ? "ध्वनि अनुपलब्ध"
-              : "No audio"
-            : playing
-              ? hi
-                ? "रोकें"
-                : "Pause music"
-              : hi
-                ? "संगीत"
-                : "Play music"}
-        </span>
-      </button>
-    </>
+function saveDate(data: WeddingContent) {
+  const day = data.date.replaceAll("-", "");
+  const stamp =
+    new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const names = [data.partner1.name, data.partner2.name]
+    .join(" & ")
+    .replace(/[\\,;]/g, "\\$&")
+    .replace(/[\r\n]/g, " ");
+  const summary = data.language === "Hindi" ? "विवाह" : "Wedding";
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Vowra//Wedding//EN",
+    "BEGIN:VEVENT",
+    "UID:" + crypto.randomUUID() + "@vowra",
+    "DTSTAMP:" + stamp,
+    "DTSTART;VALUE=DATE:" + day,
+    "SUMMARY:" + summary + " · " + names,
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }),
   );
+  a.download = "Wedding-" + day + ".ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 function RegisterVoices({ data }: { data: WeddingContent }) {
@@ -205,7 +162,7 @@ function RegisterVoices({ data }: { data: WeddingContent }) {
       </div>
       <div className="rgVoiceText">
         <div className="rgKicker">
-          {hi ? "दो मुद्रण पट्टियाँ" : "Two printing blocks"}
+          {hi ? "हम दोनों की ओर से" : "A note from each of us"}
         </div>
         {people.length === 2 && (
           <div
@@ -309,7 +266,7 @@ function RegisterAlbum({ data }: { data: WeddingContent }) {
   );
   return (
     <div className="rgAlbumInner">
-      <div className="rgKicker">{hi ? "हमारी तस्वीरें" : "Proof strip"}</div>
+      <div className="rgKicker">{hi ? "हमारी तस्वीरें" : "Our album"}</div>
       <h2>{hi ? "चुनिंदा झलकियाँ" : "Captured moments"}</h2>
       <figure
         {...gestures}
@@ -487,7 +444,7 @@ export function RegisterInvitation({
   const hi = data.language === "Hindi";
   const stage = useRef<HTMLDivElement>(null);
   const reader = useRef<HTMLDivElement>(null);
-  const arrivalHeading = useRef<HTMLHeadingElement>(null);
+
   useDeviceFit(stage);
   useTourAlignment(reader, target);
 
@@ -500,6 +457,7 @@ export function RegisterInvitation({
     startOpen ? "open" : "proof",
   );
   const [datePulled, setDatePulled] = useState(false);
+  const [printed, print] = useState(false);
 
   const stamps = stampAssets(design.assets);
   const uniqueDays = Array.from(new Set(data.events.map((e) => e.date)));
@@ -526,7 +484,7 @@ export function RegisterInvitation({
     story: hi ? "हमारी कहानी" : "Our story",
     gallery: hi ? "तस्वीरें" : "Photographs",
     rsvp: hi ? "आरएसवीपी" : "RSVP",
-    colophon: hi ? "समापन" : "Colophon",
+    colophon: hi ? "आभार" : "With love",
   };
 
   const chapters = [
@@ -545,15 +503,24 @@ export function RegisterInvitation({
 
   useEffect(() => {
     if (phase !== "pressing") return;
-    const timer = window.setTimeout(() => {
-      setPhase("open");
-      onPage?.(true);
-      requestAnimationFrame(() =>
-        arrivalHeading.current?.focus({ preventScroll: true }),
-      );
-    }, 720);
+    const timer = window.setTimeout(
+      () => {
+        setPhase("open");
+        onPage?.(true);
+        const el = reader.current;
+        const chapter = el?.querySelector<HTMLElement>(".rgInvite");
+        if (el && chapter && el.scrollTop < 30) {
+          el.scrollTo({
+            top: chapter.offsetTop,
+            behavior: still ? "instant" : "smooth",
+          });
+          chapter.focus({ preventScroll: true });
+        }
+      },
+      still ? 0 : 720,
+    );
     return () => clearTimeout(timer);
-  }, [phase, onPage]);
+  }, [phase, onPage, still]);
 
   const shape = chapters.join("|");
   useLayoutEffect(() => {
@@ -575,7 +542,11 @@ export function RegisterInvitation({
     const node = selector ? el.querySelector<HTMLElement>(selector) : null;
     if (node) {
       const section = node.closest<HTMLElement>("[data-reg]") ?? node;
-      el.scrollTop = section.offsetTop;
+      const goal = venueJump ? node : section;
+      el.scrollTop +=
+        ((goal.getBoundingClientRect().top - el.getBoundingClientRect().top) *
+          el.offsetWidth) /
+        el.getBoundingClientRect().width;
       if (venueJump && data.events.length) {
         setSelectedDay(data.events[data.events.length - 1].date);
       }
@@ -585,7 +556,7 @@ export function RegisterInvitation({
 
   function scrollToChapter(label: string) {
     setMenu(false);
-    setPhase("open");
+    setPhase(label === labels.welcome ? "proof" : "open");
     onPage?.(label !== labels.welcome);
     requestAnimationFrame(() => {
       const el = reader.current;
@@ -687,6 +658,7 @@ export function RegisterInvitation({
         style={
           {
             ...theme({ design, data }),
+            "--print": "url(" + publicPath(design.thumbnail) + ")",
             "--cloth": "url(" + publicPath(design.assets[0]) + ")",
             "--table": "url(" + publicPath(design.assets[1]) + ")",
           } as CSSProperties
@@ -709,7 +681,7 @@ export function RegisterInvitation({
             <MapPin size={14} />
             <span>{labels.events}</span>
           </button>
-          <RegisterPlayer hi={hi} />
+          <Score settings={data.rooftops} hindi={hi} />
         </div>
 
         {menu && (
@@ -764,50 +736,46 @@ export function RegisterInvitation({
               (phase === "open" ? " rgRegistered" : "")
             }
           >
-            <div className="rgClothBg" aria-hidden="true" />
-            <div className="rgProofLine left" aria-hidden="true" />
-            <div className="rgProofLine right" aria-hidden="true" />
             <div className="rgCoverSafe">
-              <div className="rgTopTicks">
-                <span className="rgTick" aria-hidden="true" />
-                <span className="rgProofPill">
-                  {phase === "open" || still
-                    ? hi
-                      ? "पृष्ठ 01 · मुद्रित"
-                      : "Proof 01 · Registered"
-                    : hi
-                      ? "पृष्ठ 01 · अमिलित"
-                      : "Proof 01 · Unaligned"}
-                </span>
-                <span className="rgTick" aria-hidden="true" />
+              <div className="rgSheet">
+                <div className="rgArt" aria-hidden="true">
+                  <span />
+                  <span />
+                </div>
+                <div className="rgCoverCore">
+                  <span className="rgKicker">
+                    {hi ? "शुभ विवाह" : "The wedding of"}
+                  </span>
+                  <h1
+                    className={
+                      (indicNames ? "rgNames hi" : "rgNames") +
+                      (nameText.length > 31 ? " compact" : "")
+                    }
+                  >
+                    <span>{data.partner1.name || "…"}</span>
+                    <em>&amp;</em>
+                    <span>{data.partner2.name || "…"}</span>
+                  </h1>
+                  <div className="rgMonthLine">
+                    {displayDate(data.date, hi)}
+                  </div>
+                </div>
               </div>
-
-              <div className="rgCoverCore">
-                <span className="rgKicker">
-                  {hi ? "शुभ विवाह निमंत्रण" : "The wedding of"}
-                </span>
-                <h1 className={indicNames ? "rgNames hi" : "rgNames"}>
-                  <span>{data.partner1.name || "…"}</span>
-                  <em>&amp;</em>
-                  <span>{data.partner2.name || "…"}</span>
-                </h1>
-                <div className="rgStampCenter">
-                  <span className="rgRule" aria-hidden="true" />
+              <div className="rgCoverActions">
+                <div className="rgDeskNote">
                   <SiteImage
-                    className="rgStamp"
                     src={stamps[0]}
                     alt=""
-                    width={64}
-                    height={64}
+                    width={68}
+                    loading="eager"
+                    height={68}
                     unoptimized
                   />
-                  <span className="rgRule" aria-hidden="true" />
+                  <span className="rgKicker">
+                    {hi ? "सप्रेम निमंत्रण" : "With love"}
+                  </span>
+                  <p>{data.message}</p>
                 </div>
-                <div className="rgDayNum">{dayNumber(data.date)}</div>
-                <div className="rgMonthLine">{monthYear(data.date, hi)}</div>
-              </div>
-
-              <div className="rgCoverActions">
                 {phase === "pressing" ? (
                   <button
                     type="button"
@@ -836,7 +804,7 @@ export function RegisterInvitation({
                     className="rgPrimary"
                     onClick={pressToOpen}
                   >
-                    {hi ? "मुद्रण मिलाएँ" : "Press into register"}
+                    {hi ? "निमंत्रण खोलें" : "Open invitation"}
                     <ArrowRight size={16} />
                   </button>
                 )}
@@ -876,11 +844,7 @@ export function RegisterInvitation({
                 <div className="rgKicker">
                   {hi ? "सस्नेह निमंत्रण" : "With our families"}
                 </div>
-                <h2
-                  ref={arrivalHeading}
-                  tabIndex={-1}
-                  className={indicNames ? "hi" : undefined}
-                >
+                <h2 tabIndex={-1} className={indicNames ? "hi" : undefined}>
                   <Names data={data} />
                 </h2>
                 <p className="rgMessage">{data.message}</p>
@@ -889,10 +853,10 @@ export function RegisterInvitation({
               <div className="rgDateCard">
                 <div className="rgDateText">
                   <div className="rgKicker teal">
-                    {datePulled || still
+                    {datePulled
                       ? hi
                         ? "विवाह की तारीख · मुद्रित"
-                        : "Wedding date · Proof pulled"
+                        : "Wedding date · Stamped"
                       : hi
                         ? "विवाह की तारीख"
                         : "Wedding date"}
@@ -907,16 +871,16 @@ export function RegisterInvitation({
                 </div>
                 <button
                   type="button"
-                  className={
-                    "rgDateStampBtn" + (datePulled || still ? " pulled" : "")
-                  }
-                  aria-pressed={datePulled || still}
+                  className={"rgDateStampBtn" + (datePulled ? " pulled" : "")}
+                  aria-pressed={datePulled}
                   aria-label={
-                    datePulled || still
-                      ? displayDate(data.date, hi)
+                    datePulled
+                      ? hi
+                        ? "मुहर हटाएँ"
+                        : "Remove date stamp"
                       : hi
                         ? "तारीख की मुहर लगाएँ"
-                        : "Pull date proof stamp"
+                        : "Stamp the date"
                   }
                   onClick={() => setDatePulled(!datePulled)}
                 >
@@ -929,15 +893,24 @@ export function RegisterInvitation({
                     unoptimized
                   />
                   <span>
-                    {datePulled || still
+                    {datePulled
                       ? hi
                         ? "मुद्रित ✓"
-                        : "Printed ✓"
+                        : "Stamped ✓"
                       : hi
                         ? "मुहर लगाएँ"
-                        : "Pull stamp"}
+                        : "Stamp the date"}
                   </span>
                 </button>
+                {datePulled && (
+                  <button
+                    className="rgCalendar"
+                    type="button"
+                    onClick={() => saveDate(data)}
+                  >
+                    {hi ? "कैलेंडर में जोड़ें" : "Save to calendar (.ics)"}
+                  </button>
+                )}
               </div>
             </div>,
           )}
@@ -953,13 +926,15 @@ export function RegisterInvitation({
             <div className="rgEventsInner">
               <div className="rgEventsHead">
                 <div className="rgKicker">
-                  {hi ? "दिन-वार मुद्रण सूची" : "Day-register schedule"}
+                  {hi ? "विवाह के कार्यक्रम" : "Wedding celebrations"}
                 </div>
                 <h2>
                   {hi ? "हर दिन अपनी छाप छोड़ता है" : "Every day leaves a mark"}
                 </h2>
                 <p className="rgMuted">
-                  {hi ? "स्थानीय समय" : "Local times"} ·{" "}
+                  {uniqueDays.length > 1 &&
+                    (hi ? "दिन चुनें · " : "Choose a date · ")}
+                  {hi ? "स्थानीय समय" : "Local time"} ·{" "}
                   {data.timezone.replaceAll("_", " ")}
                 </p>
               </div>
@@ -1023,14 +998,9 @@ export function RegisterInvitation({
                       className={"rgEventRow" + (isActive ? " active" : "")}
                       onClick={() => setSelectedDay(event.date)}
                     >
-                      <SiteImage
-                        className="rgStamp"
-                        src={stamps[dayIdx % stamps.length]}
-                        alt=""
-                        width={48}
-                        height={48}
-                        unoptimized
-                      />
+                      <span className="rgDayMark" aria-hidden="true">
+                        {String(dayIdx + 1).padStart(2, "0")}
+                      </span>
                       <div>
                         <h3 tabIndex={-1}>{event.title}</h3>
                         <div className="rgEventTime">
@@ -1065,16 +1035,37 @@ export function RegisterInvitation({
             section(
               labels.story,
               "story rgStory",
-              <div className="rgStoryInner">
-                <div className="rgKicker">
-                  {hi ? "हमारे शब्दों में" : "In our words"}
+              <>
+                <button
+                  type="button"
+                  className="rgTableHero"
+                  onClick={() => print(!printed)}
+                  aria-pressed={printed}
+                >
+                  {printed && (
+                    <span className="rgMonogram">{initials(data)}</span>
+                  )}
+                  <span className="rgPrintLabel">
+                    {printed
+                      ? hi
+                        ? "फिर से छापें"
+                        : "Reset the cloth"
+                      : hi
+                        ? "अक्षर छापें"
+                        : "Print our initials"}
+                  </span>
+                </button>
+                <div className="rgStoryInner">
+                  <div className="rgKicker">
+                    {hi ? "हमारे शब्दों में" : "In our words"}
+                  </div>
+                  <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
+                  <p>{data.story}</p>
+                  <div className="rgSignature">
+                    <Names data={data} />
+                  </div>
                 </div>
-                <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
-                <p>{data.story}</p>
-                <div className="rgSignature">
-                  <Names data={data} />
-                </div>
-              </div>,
+              </>,
             )}
 
           {/* S7 PROOF-STRIP ALBUM */}
@@ -1096,22 +1087,17 @@ export function RegisterInvitation({
             aria-label={labels.colophon}
             className="rgChapter rgColophon"
           >
-            <div className="rgTableHero" aria-hidden="true" />
             <div className="rgSelvedge" aria-hidden="true" />
             <div className="rgSelvedgeFill" aria-hidden="true" />
             <div className="rgChapterBody rgColophonBody">
               <div className="rgColophonCard">
                 <div className="rgKicker teal">
-                  {uniqueDays.length === 1
-                    ? hi
-                      ? "संपूर्ण मुद्रण"
-                      : "Finished print"
-                    : hi
-                      ? `संपूर्ण मुद्रण · सभी ${uniqueDays.length} दिन संरेखित`
-                      : `Finished print · All ${uniqueDays.length} days aligned`}
+                  {hi
+                    ? "आपके आने से हमारी खुशियाँ पूरी होंगी"
+                    : "Our day will be complete with you there"}
                 </div>
                 <div className="rgColophonStamps">
-                  {uniqueDays.slice(0, 6).map((day, i) => (
+                  {uniqueDays.map((day, i) => (
                     <SiteImage
                       key={day}
                       className="rgStamp"

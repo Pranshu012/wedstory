@@ -5,7 +5,13 @@ import { publicPath } from "@/lib/assets";
 import type { WeddingContent } from "@/lib/content";
 
 type Settings = WeddingContent["rooftops"];
-export function Score({ settings }: { settings: Settings }) {
+export function Score({
+  settings,
+  hindi = false,
+}: {
+  settings: Settings;
+  hindi?: boolean;
+}) {
   const src =
     settings?.track === "upload"
       ? settings.mp3
@@ -16,10 +22,19 @@ export function Score({ settings }: { settings: Settings }) {
       key={[settings?.track, settings?.start, settings?.end].join("-")}
       settings={settings}
       src={src}
+      hindi={hindi}
     />
   );
 }
-function Playback({ settings, src }: { settings: Settings; src: string }) {
+function Playback({
+  settings,
+  src,
+  hindi,
+}: {
+  settings: Settings;
+  src: string;
+  hindi: boolean;
+}) {
   const ref = useRef<HTMLAudioElement>(null);
   const [playing, set] = useState(false),
     [failed, fail] = useState(false);
@@ -119,7 +134,17 @@ function Playback({ settings, src }: { settings: Settings; src: string }) {
         }}
       >
         {playing ? <Pause size={15} /> : <Music2 size={15} />}
-        {failed ? "Check audio" : playing ? "Pause music" : "Play music"}
+        {hindi
+          ? failed
+            ? "ध्वनि अनुपलब्ध"
+            : playing
+              ? "रोकें"
+              : "संगीत"
+          : failed
+            ? "Check audio"
+            : playing
+              ? "Pause music"
+              : "Play music"}
       </button>
     </>
   );

@@ -14,7 +14,13 @@ test("Two Keys on Cloth journey: register reveal, voices, day stamps, album, RSV
   await expect(
     page.locator(".rgCover").getByRole("heading", { name: /Devika Nair/i }),
   ).toBeVisible();
-  await expect(page.getByText("Proof 01 · Unaligned")).toBeVisible();
+  const open = page.getByRole("button", { name: "Open invitation" });
+  await expect(open).toBeInViewport();
+  const audio = page.locator(".rgStage audio");
+  await expect(audio).toHaveJSProperty("paused", true);
+  await page.getByRole("button", { name: "Play music" }).click();
+  await expect(page.getByRole("button", { name: "Pause music" })).toBeVisible();
+  await page.getByRole("button", { name: "Pause music" }).click();
   if (shots) {
     mkdirSync(shots, { recursive: true });
     await page.screenshot({ path: resolve(shots, "register-cover-390.png") });
@@ -29,16 +35,21 @@ test("Two Keys on Cloth journey: register reveal, voices, day stamps, album, RSV
     page.getByRole("heading", { name: "Every day leaves a mark" }),
   ).toBeInViewport();
 
-  // Back to cover and trigger Press into register
+  // Back to cover and open in a single action
   await page.getByRole("button", { name: /Back to cover/i }).click();
   await expect(
     page.getByRole("button", { name: /Open invitation/i }),
   ).toBeVisible();
 
-  // Pull optional date proof stamp
-  await page.getByRole("button", { name: /Pull date proof stamp/i }).click();
-  await expect(page.getByText("Wedding date · Proof pulled")).toBeVisible();
+  await open.click();
+  await expect(page.locator(".rgInvite h2")).toBeInViewport();
+  // Stamp the date and verify the optional calendar reminder
+  await page.getByRole("button", { name: /Stamp the date/i }).click();
+  await expect(page.getByText("Wedding date · Stamped")).toBeVisible();
 
+  const saving = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Save to calendar/ }).click();
+  expect((await saving).suggestedFilename()).toBe("Wedding-20290218.ics");
   // Toggle between Devika and Rohan voices
   await page.getByRole("button", { name: /Rohan · Madder/i }).click();
   await expect(page.getByText(/Asha & Milind Kulkarni/)).toBeVisible();
@@ -64,6 +75,9 @@ test("Two Keys on Cloth journey: register reveal, voices, day stamps, album, RSV
   if (shots) {
     await page.screenshot({ path: resolve(shots, "register-events-390.png") });
   }
+
+  await page.getByRole("button", { name: "Print our initials" }).click();
+  await expect(page.locator(".rgMonogram")).toHaveText("D · R");
 
   // Proof-strip album navigation and modal focus recovery
   await page.locator(".rgAlbum").scrollIntoViewIfNeeded();
@@ -128,6 +142,9 @@ test("Two Keys on Cloth journey: register reveal, voices, day stamps, album, RSV
       readerOverflow,
       `Reader overflow at ${width}x${height}`,
     ).toBeLessThanOrEqual(1);
+    await page.evaluate(() =>
+      Promise.all(Array.from(document.images, (img) => img.decode())),
+    );
     const broken = await page.evaluate(
       () =>
         Array.from(document.images).filter(
@@ -152,16 +169,21 @@ test("Two Keys on Cloth editor supports Hindi, Madder palette, optional omission
 
   await page.getByLabel("First partner’s name").fill("प्रियम्वदा देशमुख");
   await page.getByLabel("Second partner’s name").fill("सिद्धार्थवर्धन कुलकर्णी");
-  await expect(page.getByRole("status")).toContainText("Autosaved");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Autosaved" }),
+  ).toBeVisible();
 
   // Jump to Step 5 (Style) and switch to Madder & Khadi + Hindi + hide story/gallery/rsvp
   await page.getByRole("button", { name: /Style/i }).click();
+  await page.getByLabel("Soundtrack").selectOption("none");
   await page.getByLabel("Colour palette").selectOption("1");
   await page.getByLabel("Invitation language").selectOption("Hindi");
   await page.getByRole("checkbox", { name: "Love story" }).uncheck();
   await page.getByRole("checkbox", { name: "Photo gallery" }).uncheck();
   await page.getByRole("checkbox", { name: "RSVP demo" }).uncheck();
-  await expect(page.getByRole("status")).toContainText("Autosaved");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Autosaved" }),
+  ).toBeVisible();
 
   const draftId = new URL(page.url()).searchParams.get("draft");
   expect(draftId).toBeTruthy();
@@ -172,6 +194,7 @@ test("Two Keys on Cloth editor supports Hindi, Madder palette, optional omission
   await expect(
     page.locator(".rgCover").getByText("प्रियम्वदा देशमुख"),
   ).toBeVisible();
+  await expect(page.locator(".rgStage audio")).toHaveCount(0);
   await expect(page.locator(".rgStory")).toHaveCount(0);
   await expect(page.locator(".rgAlbum")).toHaveCount(0);
   await expect(page.locator(".rgReply")).toHaveCount(0);

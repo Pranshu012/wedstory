@@ -22,6 +22,7 @@ export function ProductCard({ design: d }: { design: Design }) {
           <span className="sr-only">View {d.name} details</span>
           <Image
             src={
+              d.renderer === "register" ||
               d.renderer === "rooftops" ||
               d.renderer === "river" ||
               d.renderer === "hours" ||

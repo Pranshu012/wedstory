@@ -1,3 +1,7 @@
+# V006 · Two Keys on Cloth · w10 visual r2
+
+D015 records owner critique. E015 and L018 cover the revised crane print, editable audio and calendar export. Storage version stays at 1. Review the private Keys/v3 captures with the owner, verify real phone use and resolve hosting. The revised artwork awaits review. See docs/register.md. Next IDs D016, E016, L019, V009, X01.
+
 # V006 · Two Keys on Cloth · w10 v1
 
 `D014` approved `V006` `r1` (digest `cbf78a2ca8d9d660b1562eb20a266f34e9b61b72aa4bc0ddde29951f87a5984d`). `E014` and `L017` record the isolated `w10` (`register`) implementation, transparent WebP stamp cutouts, bilingual EN/HI and Madder/Indigo palettes, visual fixes, and browser checks. See `docs/register.md` and `tests/browser/register.spec.ts`. Existing templates `w1–w9` untouched. Next review on physical phones with English and Hindi guests and confirm generated-art commercial terms before release. Next IDs: `D015`, `E015`, `L018`, `V009`, `X01`.
