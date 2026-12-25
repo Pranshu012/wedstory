@@ -12,7 +12,7 @@ import {
   midnight,
   type WeddingContent,
 } from "@/lib/content";
-function Countdown({
+export function Countdown({
   data,
   immediate = false,
 }: {
@@ -281,7 +281,8 @@ export function Inside({
   children,
   initialEvent,
 }: InviteProps & { children?: ReactNode; initialEvent?: number }) {
-  if (design.renderer === "original") return null;
+  if (design.renderer === "original" || design.renderer === "river")
+    return null;
   if (design.renderer === "palace" || design.renderer === "classic")
     return (
       <PalaceInside

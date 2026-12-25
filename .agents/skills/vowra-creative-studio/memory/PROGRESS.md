@@ -1,4 +1,8 @@
-# Studio checkpoint · 23 December 2026
+# Studio checkpoint · 25 December 2026
+
+D011, E010 and L014 record the local River integration at w8 beside Palace Garden Original w7. See docs/river.md in WedStory. The shared catalogue filter is Cinematic. Preserve the independent studies. Next check the pair on real devices with guests before recommending release. No public deployment or owner verdict on the integrated result. Next IDs D012, E011, L015, V006 and X01.
+
+## Prior checkpoint · 23 December 2026
 
 Read D009–D010, E008–E009 and L013. Current focus is Jain and Hindu celebrations and visible guidance across ages. Review the guided Hindu River study 03 and Palace Garden w5 in the local catalogue. Keep the original studies. No release or approval of River for production. Private key Guided. Next IDs D011, E010, L014, V006 and X01.
 

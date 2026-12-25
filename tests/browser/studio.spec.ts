@@ -130,11 +130,18 @@ for (const d of catalogue.filter(
       .getByRole("link", { name: "Live preview", exact: true })
       .first()
       .click();
-    await expect(page.locator(".fullPreview .unseal img")).toBeVisible();
+    const river = d.renderer === "river";
+    const cover = river ? ".rvShawl" : ".unseal";
+    await expect(
+      page.locator(river ? cover : ".fullPreview .unseal img"),
+    ).toBeVisible();
     await capture(page, "preview-" + d.slug);
     await page.getByRole("button", { name: /Open invitation/ }).click();
-    await expect(page.locator(".reader")).toBeVisible();
-    await page.locator(".coverFrame").waitFor({ state: "detached" });
+    if (river) await expect(page.locator(".rvMessage")).toBeInViewport();
+    else {
+      await expect(page.locator(".reader")).toBeVisible();
+      await page.locator(".coverFrame").waitFor({ state: "detached" });
+    }
     if (d.renderer === "royal") await capture(page, "invitation-open");
     await expect(page.getByText("Get directions")).toHaveCount(
       sample(d).events.length,
@@ -143,7 +150,7 @@ for (const d of catalogue.filter(
     await page.getByRole("button", { name: "Preview RSVP" }).click();
     await expect(page.getByText(/No reply was sent/)).toBeVisible();
     await page.getByLabel("Restart opening").click();
-    await expect(page.locator(".unseal")).toBeVisible();
+    await expect(page.locator(cover)).toBeVisible();
     await page.getByRole("link", { name: "Personalise", exact: true }).click();
     await expect(page.getByLabel("First partner’s name")).toHaveValue(
       d.names[0],

@@ -1,0 +1,187 @@
+{
+  "manifestVersion": 1,
+  "profile": "target",
+  "designId": "w8",
+  "designVersion": 1,
+  "renderer": "river",
+  "content": {
+    "fields": [
+      "names",
+      "date",
+      "timezone",
+      "message",
+      "events",
+      "familyLines",
+      "blessing",
+      "eventLocations",
+      "story",
+      "gallery",
+      "contact",
+      "rsvp",
+      "portrait",
+      "bios"
+    ],
+    "eventLimit": 15,
+    "galleryLimit": 6,
+    "languages": ["English"]
+  },
+  "features": {
+    "countdown": "optionalOn",
+    "families": "optionalOn",
+    "timeline": "optionalOn",
+    "gallery": "optionalOn",
+    "blessing": "optionalOn",
+    "venue": "optionalOn",
+    "rsvp": "optionalOn",
+    "itinerary": "optionalOn",
+    "story": "optionalOn",
+    "assistance": "whenFilled"
+  },
+  "personalization": {
+    "palettes": "catalogue",
+    "visualControls": ["palette", "focalPoint"],
+    "aiPolicy": "disabled"
+  },
+  "artworkSlots": {
+    "crane": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "crane"
+    },
+    "river": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "river"
+    },
+    "spine": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "spine"
+    },
+    "memories": {
+      "role": "gallery",
+      "inputs": ["upload"],
+      "crop": "cover",
+      "fallback": "omit",
+      "ai": "none",
+      "assetKey": "keepsakes"
+    },
+    "portrait": {
+      "role": "portrait",
+      "inputs": ["upload"],
+      "crop": "cover",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "portrait"
+    }
+  },
+  "music": {
+    "sources": ["none", "library", "upload"],
+    "defaultSource": "none",
+    "controls": ["preview", "trim", "volume", "playPause", "mute", "fade"],
+    "start": "explicitPlay",
+    "transition": "fade"
+  },
+  "interactions": {
+    "open": {
+      "intent": "open",
+      "requires": [],
+      "inputs": ["scroll", "tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "eventJump": {
+      "intent": "timeline",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "dayJump": {
+      "intent": "day",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "textList",
+      "reducedMotion": "immediate"
+    },
+    "directions": {
+      "intent": "directions",
+      "requires": ["venue"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "reply": {
+      "intent": "reply",
+      "requires": ["rsvp"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "download": {
+      "intent": "download",
+      "requires": ["timeline", "itinerary"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "selectPearl": {
+      "intent": "selectEvent",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "textList",
+      "reducedMotion": "still"
+    },
+    "familyVoices": {
+      "intent": "selectVoice",
+      "requires": ["families"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "turnPrint": {
+      "intent": "browseMemories",
+      "requires": ["gallery"],
+      "inputs": ["tap", "keyboard", "swipe", "scroll"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "unfoldDate": {
+      "intent": "revealDate",
+      "requires": [],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "floatLight": {
+      "intent": "floatLight",
+      "requires": [],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "still"
+    },
+    "readLetter": {
+      "intent": "readLetter",
+      "requires": [],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "still"
+    },
+    "motionToggle": {
+      "intent": "motionToggle",
+      "requires": [],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "still"
+    }
+  }
+}

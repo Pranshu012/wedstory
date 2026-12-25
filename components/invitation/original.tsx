@@ -1,4 +1,5 @@
 "use client";
+import { useDeviceFit } from "./device-fit";
 import { useEffect, useRef, useCallback } from "react";
 import { publicPath } from "@/lib/assets";
 import type { WeddingContent } from "@/lib/content";
@@ -38,28 +39,7 @@ export function OriginalInvitation({
     }
   }, [data, startOpen, step, target, onPage]);
   useEffect(sync, [sync]);
-  // Lay out the guest at device resolution, then fit it into the miniature.
-  // Live previews use the actual browser width and need no scaling.
-  useEffect(() => {
-    const iframe = frame.current;
-    const viewport = iframe?.parentElement;
-    const screen = viewport?.closest(".screen");
-    if (!iframe || !viewport || !screen) return;
-
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      if (!width || !height) return;
-      const scale = Math.min(
-        1,
-        width / (screen.classList.contains("wide") ? 1280 : 390),
-      );
-      iframe.style.width = Math.round(width / scale) + "px";
-      iframe.style.height = Math.round(height / scale) + "px";
-      iframe.style.transform = "scale(" + scale + ")";
-    });
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, []);
+  useDeviceFit(frame);
   return (
     <div className="invitation originalFrame">
       <iframe

@@ -1,3 +1,4 @@
+import { riverWedding } from "./river";
 import { originalWedding } from "./original";
 import { classicWedding } from "./classic";
 import { palaceWedding } from "./palace";
@@ -65,6 +66,7 @@ export const templateSchema = z.object({
     "palace",
     "classic",
     "original",
+    "river",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -296,17 +298,17 @@ const records = z.array(templateSchema).parse([
     renderer: "original",
     names: [originalWedding.partner1.name, originalWedding.partner2.name],
     description:
-      "A burgundy curtain parts to reveal a palace courtyard. Scratch the gilded medallion, meet the families and save the illustrated itinerary as a PDF.",
+      "Part the burgundy curtains, scratch the golden medallion to reveal the wedding date and meet both families. Save the illustrated itinerary as a PDF and try the monogrammed RSVP.",
     collections: [
       "Traditional Elegance",
       "Royal Heritage",
       "Illustrated Love Stories",
     ],
-    tags: ["Jain", "Hindu", "Heritage"],
+    tags: ["Jain", "Hindu", "Heritage", "Cinematic"],
     tradition: "Traditional",
     medium: "Illustration",
     price: packages[1].price,
-    thumbnail: "/art/garden-palace.webp",
+    thumbnail: "/art/garden-velvet.webp",
     assets: [
       "/art/garden-palace.webp",
       "/art/garden-wide.webp",
@@ -334,6 +336,56 @@ const records = z.array(templateSchema).parse([
       "Swipeable photo album",
     ],
   },
+  {
+    ...shared,
+    id: "w8",
+    slug: "the-river-in-the-hem",
+    name: "The River in the Hem",
+    renderer: "river",
+    featured: false,
+    names: [riverWedding.partner1.name, riverWedding.partner2.name],
+    description:
+      "Unfold a crane-embroidered shawl to find a riverside wedding. Float a diya at dusk, follow the pearl trail to each celebration and turn the couple’s keepsake photographs.",
+    collections: [
+      "Illustrated Love Stories",
+      "Traditional Elegance",
+      "Destination Weddings",
+    ],
+    tags: ["Hindu", "Jain", "Embroidery", "River", "Cinematic"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/river-cranes.webp",
+    assets: [
+      "/art/river-cranes.webp",
+      "/art/river-shore.webp",
+      "/art/river-pearls.webp",
+    ],
+    palettes: [
+      {
+        name: "Peacock silk",
+        ink: "#063a37",
+        paper: "#fff2d5",
+        accent: "#f6cd88",
+      },
+      {
+        name: "Indigo silk",
+        ink: "#142b4c",
+        paper: "#fff5e6",
+        accent: "#ffdaab",
+      },
+    ],
+    languages: ["English"],
+    opening: { name: "Embroidered shawl", duration: 0.85 },
+    customisation: [
+      "Names, family lines and personal introductions",
+      "Jain, Hindu or personal welcome",
+      "Ceremonies, maps and a downloadable itinerary",
+      "Portrait, story and keepsake photographs",
+      "Optional RSVP, guest limit and reply date",
+      "Two silk palettes and optional music",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -356,15 +408,17 @@ export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "original"
-      ? originalWedding
-      : d.renderer === "classic"
-        ? classicWedding
-        : d.renderer === "palace"
-          ? palaceWedding
-          : d.renderer === "hours"
-            ? houseWedding
-            : demo,
+    d.renderer === "river"
+      ? riverWedding
+      : d.renderer === "original"
+        ? originalWedding
+        : d.renderer === "classic"
+          ? classicWedding
+          : d.renderer === "palace"
+            ? palaceWedding
+            : d.renderer === "hours"
+              ? houseWedding
+              : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

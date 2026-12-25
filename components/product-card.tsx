@@ -1,4 +1,5 @@
 "use client";
+import { publicPath } from "@/lib/assets";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play, Eye } from "lucide-react";
@@ -14,15 +15,14 @@ export function ProductCard({ design: d }: { design: Design }) {
       <div
         className={
           "display " +
-          (d.renderer === "original" || d.renderer === "classic"
-            ? "palace classic"
-            : d.renderer)
+          (d.renderer === "classic" ? "palace classic" : d.renderer)
         }
       >
         <Link href={"/templates/" + d.slug}>
           <span className="sr-only">View {d.name} details</span>
           <Image
             src={
+              d.renderer === "river" ||
               d.renderer === "hours" ||
               d.renderer === "palace" ||
               d.renderer === "original" ||
@@ -34,7 +34,17 @@ export function ProductCard({ design: d }: { design: Design }) {
             alt=""
             sizes="(max-width:740px) 90vw, (max-width:1000px) 44vw, 410px"
           />
-          <div className="sampleNames">
+          <div
+            className="sampleNames"
+            style={
+              d.renderer === "original"
+                ? {
+                    backgroundImage:
+                      "url(" + publicPath("/art/garden-seal.webp") + ")",
+                  }
+                : undefined
+            }
+          >
             {d.names[0]} <em>&amp;</em> {d.names[1]}
           </div>
         </Link>

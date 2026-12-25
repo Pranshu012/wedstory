@@ -278,7 +278,9 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "classic" || design.renderer === "original"
+          ? design.renderer === "river" ||
+            design.renderer === "classic" ||
+            design.renderer === "original"
             ? "Couple portrait added."
             : "Cover portrait added."
           : "Photo added to your gallery.",
@@ -301,7 +303,9 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "classic" || design.renderer === "original"
+        ? design.renderer === "river" ||
+          design.renderer === "classic" ||
+          design.renderer === "original"
           ? "Upload couple portrait"
           : "Upload cover portrait"
         : "Add gallery photo"}
@@ -455,7 +459,8 @@ function Form({
                 {field("message", "Invitation message", "textarea", 600)}
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
-                  design.renderer === "original") && (
+                  design.renderer === "original" ||
+                  design.renderer === "river") && (
                   <fieldset className="pgPresets">
                     <legend>Choose a welcome</legend>
                     <p className="note">
@@ -579,7 +584,8 @@ function Form({
             {step === 3 && (
               <>
                 {(design.renderer === "classic" ||
-                  design.renderer === "original") && (
+                  design.renderer === "original" ||
+                  design.renderer === "river") && (
                   <>
                     {field(
                       "partner1.bio",
@@ -593,13 +599,21 @@ function Form({
                       "textarea",
                       240,
                     )}
-                    <p className="note">
-                      For the two portrait arches, choose a landscape photo with
-                      {design.renderer === "original"
-                        ? "the groom on the left and the bride on the right."
-                        : "the first partner on the right and the second on the left."}
-                      Remove the photo to use initials.
-                    </p>
+                    {design.renderer === "river" ? (
+                      <p className="note">
+                        Choose a landscape portrait for the riverside arch.
+                        Remove the photo to use your initials.
+                      </p>
+                    ) : (
+                      <p className="note">
+                        For the two portrait arches, choose a landscape photo
+                        with
+                        {design.renderer === "original"
+                          ? "the groom on the left and the bride on the right."
+                          : "the first partner on the right and the second on the left."}
+                        Remove the photo to use initials.
+                      </p>
+                    )}
                     {fileInput(true)}
                     {data.portrait && (
                       <button

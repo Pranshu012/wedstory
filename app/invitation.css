@@ -1,5 +1,6 @@
 @import "./palace.css";
 @import "./classic.css";
+@import "./river.css";
 .cover {
   height: 100%;
   width: 100%;
@@ -153,7 +154,7 @@
 .screen.phone:before {
   inset: 2px;
 }
-.screen.phone:has(.reader, .originalFrame):after {
+.screen.phone:has(.reader, .originalFrame, .riverFrame):after {
   display: none;
 }
 .screen.phone > .invitation {
@@ -166,13 +167,13 @@
   overflow: hidden;
   border: 4px solid #302822;
 }
-.screen.wide:has(.originalFrame) {
+.screen.wide:has(.originalFrame, .riverFrame) {
   height: auto;
   aspect-ratio: 16/10;
   max-width: 704px;
 }
 @media (max-width: 740px) {
-  .productMedia .device .screen.phone:has(.originalFrame) {
+  .productMedia .device .screen.phone:has(.originalFrame, .riverFrame) {
     height: min(54svh, 448px, 118vw);
   }
 }
@@ -391,16 +392,16 @@
 .panorama img {
   object-position: 75% 80%;
 }
-.schedule:where(:not(.classicFlow *)) article {
+.schedule:where(:not(.classicFlow *, .rvStage *)) article {
   margin: 2em auto 0;
   max-width: 740px;
   border-top: 1px solid var(--accent);
   padding: 2em 0 0.5em;
 }
-.schedule:where(:not(.classicFlow *)) p {
+.schedule:where(:not(.classicFlow *, .rvStage *)) p {
   margin: 0.6em auto;
 }
-.schedule:where(:not(.classicFlow *)) a {
+.schedule:where(:not(.classicFlow *, .rvStage *)) a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -415,16 +416,17 @@
   background: var(--ink);
   color: var(--paper);
 }
-.gallery:where(:not(.classicFlow *)) {
+.gallery:where(:not(.classicFlow *, .rvStage *)) {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 4px;
 }
-.gallery:where(:not(.classicFlow *)) > div {
+.gallery:where(:not(.classicFlow *, .rvStage *)) > div {
   position: relative;
   aspect-ratio: 1;
 }
-.gallery:where(:not(.classicFlow *)) > div:first-child:nth-last-child(odd) {
+.gallery:where(:not(.classicFlow *, .rvStage *))
+  > div:first-child:nth-last-child(odd) {
   grid-column: 1/-1;
   aspect-ratio: 1.6;
 }

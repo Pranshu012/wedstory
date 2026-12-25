@@ -329,7 +329,7 @@ function Album({ data }: { data: WeddingContent }) {
     </>
   );
 }
-function Plan({ data }: { data: WeddingContent }) {
+export function Plan({ data }: { data: WeddingContent }) {
   const hi = data.language === "Hindi",
     [sharing, show] = useState(false);
   const text = [
@@ -441,7 +441,7 @@ function Plan({ data }: { data: WeddingContent }) {
     </div>
   );
 }
-function Player({ hi }: { hi: boolean }) {
+export function Player({ hi }: { hi: boolean }) {
   const track = useRef<HTMLAudioElement>(null),
     [playing, setPlaying] = useState(false),
     [failed, fail] = useState(false);
