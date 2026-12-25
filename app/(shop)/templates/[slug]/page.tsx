@@ -57,7 +57,7 @@ export default async function Detail(props: ProductProps) {
             {rupees(d.price)} <small>one-time · provisional</small>
           </div>
           <div className="actions">
-            <Link className="btn" href={"/create/" + d.slug}>
+            <Link className="btn" href={"/start?design=" + d.slug}>
               Personalise this design <MoveRight size={18} />
             </Link>
             <Link className="btn outline" href={"/preview/" + d.slug}>

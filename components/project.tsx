@@ -110,9 +110,9 @@ export function Preview({ design }: { design: Design }) {
             <Link
               className="btn small"
               href={
-                "/create/" +
-                design.slug +
-                (existing ? "?draft=" + draft.id : "")
+                existing
+                  ? "/create/" + design.slug + "?draft=" + draft.id
+                  : "/start?design=" + design.slug
               }
             >
               {existing ? "Continue editing" : "Personalise"}{" "}

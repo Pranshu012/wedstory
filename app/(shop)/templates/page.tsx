@@ -11,7 +11,10 @@ export default function Page() {
   return (
     <>
       <div className="shopTitle">
-        <Intro title="Wedding invitations" />
+        <Intro
+          title="Wedding invitations"
+          sub="Explore a live preview, then personalise your favourite with your names, dates and photos."
+        />
       </div>
       <Suspense fallback={<p className="loading">Loading invitations…</p>}>
         <Discovery />

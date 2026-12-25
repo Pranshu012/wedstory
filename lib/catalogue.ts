@@ -545,7 +545,9 @@ export const filters = {
   language: ["Language", unique(catalogue.flatMap((d) => d.languages))],
   opening: ["Opening experience", unique(catalogue.map((d) => d.opening.name))],
 } satisfies Record<string, [string, string[]]>;
+export const cinematic = catalogue.filter((d) => d.tags.includes("Cinematic"));
 export const shortcuts = [
+  ["Cinematic", "style", "Cinematic"],
   ["Royal", "style", "Regal"],
   ["Floral", "style", "Botanical"],
   ["Minimal", "style", "Minimal"],
@@ -593,6 +595,10 @@ export function discover(params: URLSearchParams) {
     case "name":
       return result.sort((a, b) => a.name.localeCompare(b.name));
     default:
-      return result.sort((a, b) => Number(b.featured) - Number(a.featured));
+      return result.sort(
+        (a, b) =>
+          Number(cinematic.includes(b)) - Number(cinematic.includes(a)) ||
+          Number(b.featured) - Number(a.featured),
+      );
   }
 }

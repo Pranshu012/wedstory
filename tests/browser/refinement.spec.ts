@@ -69,7 +69,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   await expect(modal.locator(".unseal")).toBeVisible();
   await expect(modal.getByText("Personalise this design")).toHaveAttribute(
     "href",
-    "/create/in-full-bloom",
+    "/start?design=in-full-bloom",
   );
   await page.keyboard.press("Escape");
   await expect(quick).toBeFocused();

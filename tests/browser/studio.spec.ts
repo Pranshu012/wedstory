@@ -155,9 +155,8 @@ for (const d of catalogue.filter(
     await page.getByLabel("Restart opening").click();
     await expect(page.locator(cover)).toBeVisible();
     await page.getByRole("link", { name: "Personalise", exact: true }).click();
-    await expect(page.getByLabel("First partner’s name")).toHaveValue(
-      d.names[0],
-    );
+    await expect(page.getByLabel("First partner’s name")).toHaveValue("");
+    await expect(page.getByLabel("Invitation design")).toHaveValue(d.slug);
   });
 test("Guided editor, validation, uploads, autosave, reload, dashboard and deletion", async ({
   page,
@@ -320,6 +319,7 @@ test("Automated WCAG A and AA scan", async ({ page }) => {
   for (const url of [
     "/",
     "/templates",
+    "/start",
     "/templates/royal-affair",
     "/create/royal-affair",
     "/dashboard",

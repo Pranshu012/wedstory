@@ -32,16 +32,16 @@ export function Hero() {
             Digital wedding invitations
           </div>
           <h1>
-            Your love story,
+            Your wedding,
             <br />
-            <i>beautifully invited.</i>
+            <i>in motion.</i>
           </h1>
           <p>
-            Discover digital wedding invitations as extraordinary as your
-            celebration.
+            Create a wedding website with your photos, music and ceremonies.
+            Give guests one place to find every time, map and celebration.
           </p>
           <div className="actions">
-            <Link className="btn" href="/templates">
+            <Link className="btn" href="#cinematic">
               Explore invitations <MoveRight size={21} />
             </Link>
             <button className="play" onClick={() => show(true)}>

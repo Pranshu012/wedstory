@@ -60,7 +60,9 @@ export function ProductCard({ design: d }: { design: Design }) {
       </div>
       <div className="cardTitle">
         <div>
-          <p>{d.collections[0]}</p>
+          <p>
+            {d.tags.includes("Cinematic") ? d.opening.name : d.collections[0]}
+          </p>
           <h3>
             <Link href={"/templates/" + d.slug}>{d.name}</Link>
           </h3>
@@ -72,7 +74,7 @@ export function ProductCard({ design: d }: { design: Design }) {
           <Play size={14} />
           Live preview
         </Link>
-        <Link href={"/create/" + d.slug}>
+        <Link href={"/start?design=" + d.slug}>
           Personalise <ArrowUpRight size={16} />
         </Link>
       </div>

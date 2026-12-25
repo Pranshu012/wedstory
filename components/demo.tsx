@@ -24,7 +24,7 @@ export function Demo({ design, close }: { design: Design; close: () => void }) {
         <p>Sample wedding · Try the invitation</p>
       </div>
       <Device design={design} data={sample(design)} />
-      <Link className="link" href={"/create/" + design.slug}>
+      <Link className="link" href={"/start?design=" + design.slug}>
         Personalise this design <ArrowUpRight size={16} />
       </Link>
     </Modal>

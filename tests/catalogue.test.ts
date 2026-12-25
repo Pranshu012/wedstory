@@ -44,7 +44,18 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
   assert.equal(query("sort=asc")[0].price, 699);
   assert.equal(query("sort=desc")[0].price, 1499);
   assert.equal(query("price=Essential")[0].slug, "the-editorial");
-  assert.equal(query("")[0].slug, "royal-affair");
+  assert.deepEqual(
+    query("")
+      .slice(0, 4)
+      .map((d) => d.slug),
+    [
+      "palace-garden-original",
+      "the-river-in-the-hem",
+      "the-two-oclock-roofs",
+      "two-keys-on-cloth",
+    ],
+  );
+  assert.equal(catalogue[0].slug, "royal-affair");
 });
 test("Validate required content, URLs, section dependencies and dates", () => {
   for (const patch of [

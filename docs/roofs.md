@@ -8,7 +8,7 @@ Only the approved illustrations are distributed as WebP derivatives. Across, Ter
 
 ## Guest and editor routes
 
-Use `/preview/the-two-oclock-roofs/`, `/templates/the-two-oclock-roofs/` or `/create/the-two-oclock-roofs/`. Prefix with the configured base path for static hosting. The design is in Cinematic, at the existing Signature price. The homepage selection is unchanged.
+Use `/preview/the-two-oclock-roofs/`, `/templates/the-two-oclock-roofs/` or `/create/the-two-oclock-roofs/`. Prefix with the configured base path for static hosting. The design is in Cinematic, at the existing Signature price. The homepage features this design in the cinematic collection. Choose Personalise or open `/start/?design=the-two-oclock-roofs` to make a new invitation without sample details. The three-step form saves a private draft in this browser after both names, a dated and timed event, venue, address and invitation message pass validation. Use Continue editing in the preview to customise the remaining options. The direct create route still opens a sample for experimentation.
 
 The guest may light a first strand, receive a reply and see the other lights catch up. Events and RSVP can be reached from the first frame. A menu follows the enabled chapters. The invitation, families, ceremony panorama, memories, photo viewer, editable RSVP preview, help and final kite use native vertical scrolling. Choosing an event immediately changes the details and map while the camera moves. The sample uses fictional venues and area searches. Replace those links with verified pins. Times are local to the displayed zone and the countdown measures time until local midnight on the wedding date. The paintings depict twilight regardless of the event time.
 

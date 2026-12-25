@@ -32,8 +32,8 @@ export function Steps() {
               "Add your photos, words and ceremony details. See each change as you type.",
             ],
             [
-              "Publish & invite",
-              "At launch, you’ll be able to share one link on WhatsApp and collect replies in one place.",
+              "Review your invitation",
+              "Check the maps and timings in your phone preview. Return to My Projects on this device to keep editing.",
             ],
           ].map(([title, text], i) => (
             <div className="step" key={title}>

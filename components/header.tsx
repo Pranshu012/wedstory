@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./ornament";
 import Image from "./site-image";
-import { featured } from "@/lib/catalogue";
+import { cinematic } from "@/lib/catalogue";
 export function Header() {
   const [menu, setMenu] = useState(false),
     [explore, setExplore] = useState(false);
@@ -77,7 +77,7 @@ export function Header() {
                 <Link href="/templates">
                   All wedding websites <ArrowUpRight size={16} />
                 </Link>
-                {featured.map((d) => (
+                {cinematic.map((d) => (
                   <Link href={"/templates/" + d.slug} key={d.id}>
                     <Image
                       src={d.swatch ?? d.thumbnail}
@@ -114,8 +114,8 @@ export function Header() {
             <FolderHeart size={19} strokeWidth={1.55} />
             My Projects
           </Link>
-          <Link className="btn small" href="/templates">
-            Explore invitations <ArrowUpRight size={17} />
+          <Link className="btn small" href="/start">
+            Create invitation <ArrowUpRight size={17} />
           </Link>
         </nav>
       </div>

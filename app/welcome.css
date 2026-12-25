@@ -1,0 +1,349 @@
+.cinemaEdit {
+  scroll-margin-top: 72px;
+}
+.cinemaHead {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.cinemaEdit > p {
+  font-size: 16px;
+  margin: 0 0 30px;
+  max-width: 62ch;
+}
+.cinemaEdit .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 18px;
+}
+.cinemaEdit .productCard {
+  display: flex;
+  flex-direction: column;
+}
+.cinemaEdit .cardTitle {
+  flex: 1;
+  align-items: start;
+  gap: 6px;
+}
+.cinemaEdit .cardTitle h3 {
+  font-size: clamp(24px, 2vw, 32px);
+}
+.cinemaEdit .cardTitle span {
+  font-size: 14px;
+  padding-top: 2px;
+}
+.cinemaEdit .cardActions {
+  flex-wrap: wrap;
+  gap: 3px;
+  font-size: 13px;
+}
+.cinemaEdit .cardActions a {
+  min-height: 44px;
+}
+.cinemaEdit .cardActions a:last-child {
+  border-radius: 30px;
+  background: var(--wine);
+  color: white;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+.cinemaEdit .cardActions a:last-child:hover {
+  background: #52202d;
+}
+.make {
+  min-height: 100svh;
+  background: #f8f4ed;
+}
+.make header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1380px;
+  padding: 17px 5%;
+  margin: auto;
+}
+.makeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  width: min(91%, 1160px);
+  margin: auto;
+  background: #fffefa;
+  border: 1px solid #e5dbce;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 68px #48281d0a;
+}
+.makeArt {
+  position: relative;
+  isolation: isolate;
+  background: #1b2132;
+  color: #fff8dd;
+  text-align: center;
+  display: grid;
+  align-content: start;
+  padding: 95px 6% 30px;
+  min-height: 640px;
+}
+.makeArt img {
+  object-fit: cover;
+  object-position: center 46%;
+  z-index: -2;
+}
+.makeArt:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: linear-gradient(#20151cd6, #2712228c 37%, transparent 70%);
+  z-index: -1;
+}
+.make-rooftops:after {
+  background: linear-gradient(#10142b5e, #10142b77 34%, transparent 56%);
+}
+.makeArt div {
+  text-shadow: 0 2px 16px #1e1220aa;
+}
+.makeArt small {
+  font: 700 12px var(--sans);
+  letter-spacing: 0.25em;
+}
+.makeArt p {
+  font: 600 clamp(40px, 4.6vw, 70px)/1.02 var(--serif);
+  color: inherit;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  margin: 16px auto;
+}
+.makeArt p.longNames {
+  font-size: clamp(26px, 3.6vw, 46px);
+}
+.makeArt em {
+  color: #ffda9f;
+  font-weight: 500;
+}
+.makeArt span {
+  font: 600 24px var(--serif);
+}
+.make form {
+  align-self: center;
+  padding: clamp(32px, 4.6vw, 68px);
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.make h1 {
+  font-size: clamp(34px, 3.4vw, 51px);
+  margin: 8px 0 0;
+  outline: 0;
+}
+.make form > p {
+  line-height: 1.55;
+}
+.make ol {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.make ol:before {
+  content: "";
+  position: absolute;
+  inset: 50% 2px auto;
+  border-top: 1px solid var(--line);
+}
+.make li {
+  position: relative;
+  background: #fffefa;
+}
+.make li button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wine);
+  padding: 5px;
+}
+.make li button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.make li span {
+  background: #f6eae5;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+}
+.make li[aria-current] span {
+  background: var(--wine);
+  color: white;
+}
+.make li[aria-current] ~ li button {
+  color: var(--sub);
+}
+.make label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+.make :is(input:not([type="checkbox"]), textarea, select) {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: var(--brown);
+  font: 500 16px/1.4 var(--sans);
+  border: 1px solid #b8aaa0;
+  border-radius: 9px;
+  min-height: 48px;
+  padding: 11px 13px;
+  box-sizing: border-box;
+}
+.make input:user-invalid,
+.make textarea:user-invalid {
+  border: 2px solid var(--wine);
+}
+.make .makeReply {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.makeReply input {
+  accent-color: var(--wine);
+  width: 19px;
+  height: 19px;
+}
+.makePair {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+.makeNav,
+.makePrivacy,
+.makeReview button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.makeNav {
+  margin-top: 4px;
+}
+.makeNav .btn {
+  margin-left: auto;
+  min-height: 50px;
+}
+.makePrivacy {
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.4;
+}
+.makeReview {
+  border-block: 1px solid var(--line);
+}
+.makeReview button {
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.makeReview small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.makeReview u {
+  font-size: 13px;
+  color: var(--wine);
+  white-space: nowrap;
+}
+@media (max-width: 1120px) {
+  .cinemaEdit .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .makeGrid {
+    display: block;
+    width: min(100%, 590px);
+    border-radius: 0;
+    border-inline: none;
+  }
+  .makeArt {
+    padding: 22px 5%;
+    min-height: 164px;
+    align-content: center;
+  }
+  .makeArt img {
+    object-position: center 53%;
+  }
+  .makeArt:after {
+    background: #10172596;
+  }
+  .makeArt p,
+  .makeArt p.longNames {
+    font-size: clamp(29px, 8vw, 42px);
+    margin: 6px;
+  }
+  .makeArt span {
+    font-size: 19px;
+  }
+  .make form {
+    padding: 24px 6% 42px;
+    gap: 14px;
+  }
+  .make li button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 3px;
+  }
+  .makeNav .btn {
+    font-size: 14px;
+    padding-inline: 17px;
+  }
+  .make header {
+    padding: 10px 5%;
+  }
+  .makeNav .btn:only-child {
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .cinemaHead {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cinemaEdit .cards {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .cinemaEdit .cardTitle h3 {
+    font-size: 29px;
+  }
+  .cinemaEdit .cardActions {
+    font-size: 14px;
+    padding-top: 10px;
+  }
+  .cinemaEdit .display {
+    aspect-ratio: 1/1.06;
+  }
+}
+@media (max-width: 365px) {
+  .makePair {
+    grid-template-columns: 1fr;
+  }
+  .make form {
+    padding-inline: 4%;
+  }
+  .make li button {
+    font-size: 11px;
+  }
+}

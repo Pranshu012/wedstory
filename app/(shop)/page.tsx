@@ -3,7 +3,8 @@ import { Collections, Heading, Cards } from "@/components/cards";
 import { Steps, Prices, Finale } from "@/components/sections";
 import { brand } from "@/lib/brand";
 import { Tour } from "@/components/tour";
-import { featured } from "@/lib/catalogue";
+import Link from "next/link";
+import { cinematic } from "@/lib/catalogue";
 import { seo, jsonLd } from "@/lib/seo";
 export const metadata = seo(
   "Digital Wedding Invitations & Wedding Websites",
@@ -25,6 +26,26 @@ export default function Home() {
         }}
       />
       <Hero />
+      <section
+        className="wrap section cinemaEdit"
+        id="cinematic"
+        aria-labelledby="cinemaTitle"
+      >
+        <div className="eyebrow">The cinematic collection</div>
+        <div className="cinemaHead">
+          <h2 id="cinemaTitle">
+            Choose your <i>invitation</i>
+          </h2>
+          <Link className="link" href="/templates">
+            View all invitations →
+          </Link>
+        </div>
+        <p>
+          Open a live preview to explore as a guest. Choose Personalise to start
+          with your own wedding details.
+        </p>
+        <Cards items={cinematic} />
+      </section>
       <section className="wrap section featuredCollections">
         <Heading
           title="Explore by collection"
@@ -34,14 +55,6 @@ export default function Home() {
         <Collections home />
       </section>
       <Tour />
-      <section className="wrap section">
-        <Heading
-          title="Featured invitations"
-          link="/templates"
-          action="View all invitations"
-        />
-        <Cards items={featured} />
-      </section>
       <Steps />
       <section className="wrap section">
         <Heading
