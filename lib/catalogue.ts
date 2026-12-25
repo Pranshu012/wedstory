@@ -1,3 +1,4 @@
+import { registerWedding } from "./register";
 import { rooftopWedding } from "./rooftops";
 import { riverWedding } from "./river";
 import { originalWedding } from "./original";
@@ -69,6 +70,7 @@ export const templateSchema = z.object({
     "original",
     "river",
     "rooftops",
+    "register",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -439,6 +441,56 @@ const records = z.array(templateSchema).parse([
       "Music, MP3 upload or silence",
     ],
   },
+  {
+    ...shared,
+    id: "w10",
+    slug: "two-keys-on-cloth",
+    name: "Two Keys on Cloth",
+    renderer: "register",
+    status: "published",
+    featured: false,
+    names: [registerWedding.partner1.name, registerWedding.partner2.name],
+    description:
+      "Press two carved woodblock keys into register on sunlit cotton cloth. Follow geometric day-stamps through every celebration, switch between English and Hindi, and unite every stamp in the closing colophon.",
+    collections: ["Illustrated Love Stories", "Traditional Elegance"],
+    tags: ["Cinematic", "Woodblock", "Bilingual"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/register-thumb.webp",
+    swatch: "/art/register-swatch.webp",
+    assets: [
+      "/art/register-cloth.webp",
+      "/art/register-table.webp",
+      "/art/register-stamp-a.webp",
+      "/art/register-stamp-b.webp",
+      "/art/register-stamp-c.webp",
+    ],
+    palettes: [
+      {
+        name: "Indigo & Cream",
+        ink: "#182d4d",
+        paper: "#f7f0de",
+        accent: "#36645c",
+      },
+      {
+        name: "Madder & Khadi",
+        ink: "#5b252c",
+        paper: "#fff3e3",
+        accent: "#27594e",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Block registration", duration: 0.72 },
+    customisation: [
+      "English and Hindi guest labels and dates",
+      "Optional Jain, Hindu or personal welcome",
+      "Couple portrait, initials and alternating notes",
+      "Geometric day-stamps, maps and itinerary export",
+      "Two handloom palettes and proof-strip album",
+      "Optional RSVP preview and silent-default music",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -461,19 +513,21 @@ export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "rooftops"
-      ? rooftopWedding
-      : d.renderer === "river"
-        ? riverWedding
-        : d.renderer === "original"
-          ? originalWedding
-          : d.renderer === "classic"
-            ? classicWedding
-            : d.renderer === "palace"
-              ? palaceWedding
-              : d.renderer === "hours"
-                ? houseWedding
-                : demo,
+    d.renderer === "register"
+      ? registerWedding
+      : d.renderer === "rooftops"
+        ? rooftopWedding
+        : d.renderer === "river"
+          ? riverWedding
+          : d.renderer === "original"
+            ? originalWedding
+            : d.renderer === "classic"
+              ? classicWedding
+              : d.renderer === "palace"
+                ? palaceWedding
+                : d.renderer === "hours"
+                  ? houseWedding
+                  : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

@@ -284,7 +284,8 @@ export function Inside({
   if (
     design.renderer === "original" ||
     design.renderer === "river" ||
-    design.renderer === "rooftops"
+    design.renderer === "rooftops" ||
+    design.renderer === "register"
   )
     return null;
   if (design.renderer === "palace" || design.renderer === "classic")

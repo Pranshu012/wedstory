@@ -2,8 +2,8 @@
 
 ## Current limitations
 
-- Nine fictional demonstration wedding websites appear across six collections. Artwork is generated for preview. Supported designs include the bundled original instrumental (`public/audio/two-banks.mp3`), and *The Two O’Clock Roofs* also supports a local MP3 draft upload with trim/volume controls. Other invitation formats and matching products are future work.
-- English is supported throughout. Royal Affair, In Full Bloom, The House of Hours and Palace Garden also switch invitation interface labels and dates to Hindi. Names, event titles and user copy remain as written.
+- Ten fictional demonstration wedding websites appear across six collections. Artwork is generated for preview. Supported designs include the bundled original instrumental (`public/audio/two-banks.mp3`), and *The Two O’Clock Roofs* also supports a local MP3 draft upload with trim/volume controls. Other invitation formats and matching products are future work.
+- English is supported throughout. Royal Affair, In Full Bloom, The House of Hours, Palace Garden and Two Keys on Cloth also switch invitation interface labels and dates to Hindi. Names, event titles and user copy remain as written.
 - The clock counts down to local midnight on the wedding date. Guests see ceremony times in the selected wedding time zone. Example venues are fictional and map searches may have no result.
 - Valid drafts and photos are local to one browser profile and origin. There is no backup, account sync, multi-tab conflict resolution or migration across incompatible design versions. File limits are six gallery images, plus an optional editorial portrait, each up to 2 MB in JPEG, PNG or WebP. Storage quotas vary.
 - No payment, public sharing, sign-in, hosted RSVP collection, live enquiries, legal documents or business social profiles are connected. Package prices and inclusions are provisional. Review brand and content before public marketing.

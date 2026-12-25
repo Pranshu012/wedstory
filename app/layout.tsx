@@ -13,6 +13,7 @@ import "./invitation.css";
 import "./workspace.css";
 import "./hours.css";
 import "./rooftops.css";
+import "./register.css";
 import { brand } from "@/lib/brand";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export const metadata: Metadata = {

@@ -1,3 +1,9 @@
+# V006 · Two Keys on Cloth · w10 v1
+
+`D014` approved `V006` `r1` (digest `cbf78a2ca8d9d660b1562eb20a266f34e9b61b72aa4bc0ddde29951f87a5984d`). `E014` and `L017` record the isolated `w10` (`register`) implementation, transparent WebP stamp cutouts, bilingual EN/HI and Madder/Indigo palettes, visual fixes, and browser checks. See `docs/register.md` and `tests/browser/register.spec.ts`. Existing templates `w1–w9` untouched. Next review on physical phones with English and Hindi guests and confirm generated-art commercial terms before release. Next IDs: `D015`, `E015`, `L018`, `V009`, `X01`.
+
+# V006 · Two Keys on Cloth · r1 (superseded by w10 v1 build above)
+
 # V002 · The Two O’Clock Roofs · w9 v1
 
 D013 approved the art and motion study for development. E012 and L016 record the implemented catalogue invitation, browser results and limitations. See docs/roofs.md. Keep the original Roofs packet separate from Rooftops-Build. Next review with the owner on real phones and check guest comprehension, music and RSVP service needs. No guest publication or commercial judgement implied. Next IDs D014, E013, L017, V006 and X01.

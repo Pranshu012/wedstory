@@ -280,7 +280,8 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "rooftops" ||
+          ? design.renderer === "register" ||
+            design.renderer === "rooftops" ||
             design.renderer === "river" ||
             design.renderer === "classic" ||
             design.renderer === "original"
@@ -306,7 +307,8 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "rooftops" ||
+        ? design.renderer === "register" ||
+          design.renderer === "rooftops" ||
           design.renderer === "river" ||
           design.renderer === "classic" ||
           design.renderer === "original"
@@ -483,6 +485,7 @@ function Form({
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "register" ||
                   design.renderer === "rooftops" ||
                   design.renderer === "river") && (
                   <fieldset className="pgPresets">
@@ -609,6 +612,7 @@ function Form({
               <>
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "register" ||
                   design.renderer === "rooftops" ||
                   design.renderer === "river") && (
                   <>
@@ -624,7 +628,8 @@ function Form({
                       "textarea",
                       240,
                     )}
-                    {design.renderer === "rooftops" ? (
+                    {design.renderer === "rooftops" ||
+                    design.renderer === "register" ? (
                       <p className="note">
                         Your portrait appears beside your introductions. Remove
                         it to show initials.

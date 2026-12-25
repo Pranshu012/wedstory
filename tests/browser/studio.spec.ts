@@ -119,12 +119,13 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await page.getByText("Skip opening").click();
   await expect(page.locator(".reader")).toBeVisible();
 });
-// Original and Rooftops have dedicated end-to-end RSVP journeys in their own specs.
+// Original, Rooftops and Register have dedicated end-to-end RSVP journeys in their own specs.
 for (const d of catalogue.filter(
   (design) =>
     design.sections.includes("rsvp") &&
     design.renderer !== "original" &&
-    design.renderer !== "rooftops",
+    design.renderer !== "rooftops" &&
+    design.renderer !== "register",
 ))
   test("Full preview and RSVP · " + d.name, async ({ page }) => {
     await page.goto("/templates/" + d.slug);
