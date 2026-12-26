@@ -59,3 +59,54 @@
     display: none !important;
   }
 }
+
+/* Follow the illustrated scroll pane, excluding the header and navigation.
+   Grid lines track text wrapping and safe areas without measuring the bars. */
+:is(.rgStage, .rvStage, .rtStage) {
+  position: relative;
+}
+:is(.rgStage, .rvStage, .rtStage) > .edgeDetail {
+  grid-row: 2 / 3;
+}
+.marginTrail.edgeDetail {
+  width: 16px;
+  max-width: none;
+  filter: none;
+  color: #c39753;
+  right: max(0px, env(safe-area-inset-right));
+}
+.rgStage > .edgeDetail {
+  right: max(
+    env(safe-area-inset-right),
+    calc((100% - var(--silk-width)) / 2 - 10px)
+  );
+}
+.edgeDetail > .trailTip {
+  inset-inline: 0;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px #46210b40);
+}
+.edgeDetail .edgeWake {
+  position: absolute;
+  width: 100%;
+  height: clamp(54px, 12cqh, 104px);
+  bottom: 88%;
+  left: 0;
+  mask-image: linear-gradient(transparent, #000);
+  opacity: 0.9;
+}
+.edgeDetail .edgeMark {
+  position: absolute;
+  width: 94%;
+  inset: 3%;
+  opacity: 0.94;
+}
+.edgeDetail[data-trail="river"] {
+  color: #d5b27c;
+}
+.edgeDetail[data-trail="rooftops"] {
+  color: #e1ae58;
+}

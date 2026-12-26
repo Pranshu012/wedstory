@@ -8,6 +8,8 @@ for (const { slug, renderer } of catalogue) {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto("/preview/" + slug);
       const original = renderer === "original";
+      const detail =
+        original || ["register", "river", "rooftops"].includes(renderer);
       const scope = original ? page.frameLocator("iframe") : page;
       const scroll = scope.locator(
         original
@@ -26,7 +28,7 @@ for (const { slug, renderer } of catalogue) {
         });
         await open.click();
         await expect(open).toHaveCount(0);
-      } else if (!["register", "river", "rooftops"].includes(renderer)) {
+      } else if (!detail) {
         await page.locator(".hoursOpen,button.unseal").first().press("Enter");
         await expect(page.locator(".coverFrame")).toHaveCount(0);
       }
@@ -53,6 +55,16 @@ for (const { slug, renderer } of catalogue) {
           .toBe(ratio * 100);
         await expect(trail).toBeInViewport();
         await expect(trail).toHaveCSS("pointer-events", "none");
+        if (detail) {
+          const mark = trail.locator(".edgeMark");
+          await expect(mark).toBeVisible();
+          const rect = (await mark.boundingBox())!;
+          const rail = (await trail.boundingBox())!;
+          expect(
+            Math.abs(rect.y - rail.y - ratio * (rail.height - rect.height)),
+          ).toBeLessThan(2);
+          return;
+        }
         return trail
           .locator("[data-mark]")
           .evaluateAll(
@@ -62,12 +74,26 @@ for (const { slug, renderer } of catalogue) {
           );
       };
       const checkBounds = async () => {
-        const box = await page.locator(".invitation").boundingBox();
+        // Grid-based invitations frame only their scrolling artwork.
+        const box = await (
+          detail && !original ? scroll : page.locator(".invitation")
+        ).boundingBox();
         const rail = await trail.boundingBox();
         expect(rail).toBeTruthy();
         expect(rail!.y).toBeCloseTo(box!.y, 0);
         expect(rail!.height).toBeCloseTo(box!.height, 0);
-        expect(rail!.x + rail!.width).toBeCloseTo(box!.x + box!.width, 0);
+        if (renderer === "register") {
+          const silk = (await page.locator(".rgRoll").boundingBox())!;
+          const seam = Math.min(box!.x + box!.width, silk.x + silk.width + 10);
+          expect(rail!.x + rail!.width).toBeCloseTo(seam, 0);
+        } else
+          expect(rail!.x + rail!.width).toBeCloseTo(box!.x + box!.width, 0);
+        if (detail) {
+          await expect(trail.locator(".edgeWake")).toHaveCount(1);
+          await expect(trail.locator(".trailThread, [data-mark]")).toHaveCount(
+            0,
+          );
+        }
         await expect(scroll).toHaveCSS("scrollbar-width", "none");
       };
       await move(0);
@@ -110,8 +136,11 @@ for (const { slug, renderer } of catalogue) {
         await expect(audio).toBeVisible();
       }
       const half = await move(0.5);
-      expect(half).toBeGreaterThan(1);
-      expect(await move(1)).toBeGreaterThan(half);
+      const end = await move(1);
+      if (!detail) {
+        expect(half).toBeGreaterThan(1);
+        expect(end).toBeGreaterThan(half!);
+      }
       if (process.env.TRAIL_SHOTS) {
         await page.waitForTimeout(850);
         await page.screenshot({
@@ -119,7 +148,8 @@ for (const { slug, renderer } of catalogue) {
           quality: 90,
         });
       }
-      expect(await move(0.2)).toBeLessThan(half);
+      const reverse = await move(0.2);
+      if (!detail) expect(reverse).toBeLessThan(half!);
       for (const width of [360, 430, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await checkBounds();

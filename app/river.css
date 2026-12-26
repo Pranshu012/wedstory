@@ -878,18 +878,6 @@
   }
 }
 
-.rvBar {
-  position: relative;
-}
-.rvBar:after {
-  position: absolute;
-  content: "";
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--lineGold);
-  transform-origin: left;
-  transform: scaleX(var(--progress, 0));
-}
 .rvCoverText.rvLong {
   background: radial-gradient(ellipse, #021f1f 46%, transparent 75%);
   text-shadow:

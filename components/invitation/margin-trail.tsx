@@ -11,15 +11,19 @@ const threads = {
   hours: ["#a54a19", "#ffca66", 8, "light"],
   palace: ["#18645b", "#a9e0ab", 8, "vine"],
   classic: ["#953441", "#ffdf90", 7, "pearl"],
-  original: ["#821b36", "#ffd578", 9, "pearl"],
-  river: ["#046073", "#ffbe48", 7, "water"],
-  rooftops: ["#9a340f", "#ffdb50", 6, "wind"],
-  register: ["#b12048", "#ffce6b", 10, "stitch"],
-} as const satisfies Record<Theme, readonly [string, string, number, string]>;
+} as const satisfies Record<
+  Exclude<Theme, keyof typeof wakes>,
+  readonly [string, string, number, string]
+>;
 
-function Motif({ theme, i }: { theme: Theme; i: number }) {
+function hasWake(theme: Theme): theme is keyof typeof wakes {
+  return theme in wakes;
+}
+
+const pearl = <circle cx="12" cy="12" r="2.35" fill="#fff4cd" />;
+
+function Motif({ theme, i }: { theme: keyof typeof threads; i: number }) {
   const [ink, gold] = threads[theme];
-  const pearl = <circle cx="12" cy="12" r="2.35" fill="#fff4cd" />;
   switch (theme) {
     case "royal":
       return (
@@ -112,57 +116,104 @@ function Motif({ theme, i }: { theme: Theme; i: number }) {
           />
         </>
       );
+  }
+}
+
+function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
+  switch (theme) {
     case "original":
       return (
-        <>
+        <g stroke="#98652c" strokeWidth="1.1" strokeLinejoin="round">
           <path
-            d="M2 10Q12 11 12 20Q2 20 2 10M22 10Q12 11 12 20Q22 20 22 10"
-            fill={ink}
+            d="M12 20Q2 20 1 9Q8 10 12 16Q16 10 23 9Q22 20 12 20"
+            fill="#912744"
           />
-          <path d="M12 2Q21 10 12 18Q3 10 12 2" fill={gold} stroke={ink} />
-          <path d="M6 22H18" stroke={ink} />
-        </>
+          <path d="M12 2Q21 12 12 19Q3 12 12 2Z" fill="#ffe4a1" />
+          <path d="M12 10V16M8 22H16" />
+        </g>
       );
     case "river":
       return (
         <>
-          <path d="M12 12Q5 10 13 0Q19 11 12 12" fill={gold} stroke="#c66b19" />
-          <path d="M2 12Q12 15 22 12Q12 25 2 12" fill="#bb5220" />
+          <path
+            d="M12 12Q5 10 14 0Q14 4 16 7Q17 11 12 12"
+            fill="#ffda77"
+            stroke="#b4702e"
+          />
+          <path
+            d="M2 12Q12 15 22 12Q12 25 2 12"
+            fill="#963f21"
+            stroke="#ebbb67"
+          />
           <path
             d="M1 19Q6 17 12 19T23 19M6 22Q9 21 18 22"
             fill="none"
-            stroke={ink}
-            strokeWidth="1.7"
+            stroke="#c7aa70"
+            strokeWidth="1.5"
           />
         </>
       );
     case "rooftops":
       return (
-        <g transform={"rotate(" + (i % 2 ? 12 : -12) + " 12 12)"}>
-          <path d="M12 1 22 9 12 19 2 9Z" fill={gold} stroke={ink} />
-          <path
-            d="M12 1V19L8 23H16L12 19M2 9Q12 4 22 9"
-            stroke={ink}
-            fill={gold}
-          />
+        <g transform="rotate(15 12 12)" stroke="#aa6530" strokeWidth="1.1">
+          <path d="M12 1 22 10 12 20 2 10Z" fill="#ffce59" />
+          <path d="M12 1V20L8 23H16L12 20M2 10Q12 4 22 10" fill="#fff1bc" />
         </g>
       );
     case "register":
       return (
-        <>
+        <g stroke="#a97033" strokeWidth="1">
           <path
             d="M12 1 16 6 12 12 8 6ZM12 23 16 18 12 12 8 18Z"
-            fill={gold}
-            stroke="#995213"
+            fill="#ffda8b"
           />
           <path
             d="M1 12Q6 5 12 12Q6 19 1 12M23 12Q18 5 12 12Q18 19 23 12"
-            fill={ink}
+            fill="#982d55"
           />
           {pearl}
-        </>
+        </g>
       );
   }
+}
+
+// A short hand-drawn wake travels with the motif. The rest of the page stays clear.
+const wakes = {
+  original: "M8 0V35M8 43V60M8 68V84M8 90V104",
+  river: "M8 0C-3 25 19 40 8 62S5 90 8 104M12 59Q3 77 11 92",
+  rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
+  register: "M6 0V104M10 0V104",
+};
+
+function EdgeDetail({ theme }: { theme: keyof typeof wakes }) {
+  return (
+    <i className="trailTip">
+      <svg
+        viewBox="0 0 16 104"
+        className="edgeWake"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          d={wakes[theme]}
+          stroke="currentColor"
+          strokeWidth=".9"
+          strokeLinecap="round"
+          strokeDasharray={theme === "register" ? "3 4" : undefined}
+        />
+        {theme === "original" &&
+          [39, 64, 87].map((y) => (
+            <circle key={y} cx="8" cy={y} r="1.65" fill="currentColor" />
+          ))}
+        {theme === "rooftops" && (
+          <path d="M4 80L12 84V80L4 84Z" fill="currentColor" />
+        )}
+      </svg>
+      <svg viewBox="0 0 24 24" className="edgeMark">
+        <EdgeMark theme={theme} />
+      </svg>
+    </i>
+  );
 }
 
 // An omitted reader means the standalone Palace Garden document inside its iframe.
@@ -176,8 +227,9 @@ export function MarginTrail({
   paused?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [ink, gold, count, style] = threads[theme];
-  const flowing = style === "vine" || style === "water" || style === "wind";
+  const detail = hasWake(theme);
+  const count = detail ? 0 : threads[theme][2];
+  const flowing = !detail && threads[theme][3] === "vine";
   useEffect(() => {
     const rail = ref.current;
     const root = reader ? reader.current : document.scrollingElement;
@@ -185,7 +237,7 @@ export function MarginTrail({
     const source = reader ? root : window,
       motion = matchMedia("(prefers-reduced-motion: reduce)");
     const marks = Array.from(rail.querySelectorAll<SVGElement>("[data-mark]"));
-    const thread = rail.querySelector<SVGElement>(".trailThread")!;
+    const thread = rail.querySelector<SVGElement>(".trailThread");
     const tip = rail.querySelector<HTMLElement>(".trailTip")!;
     root.setAttribute("data-illustrated-scroll", "");
     let frame = 0;
@@ -197,9 +249,14 @@ export function MarginTrail({
         range > 0 ? Math.max(0, Math.min(1, root.scrollTop / range)) : 0;
       rail.hidden = range <= 1;
       if (rail.hidden) return;
+      tip.style.top = 100 * p + "%";
+      if (!thread) {
+        // Translate by the same fraction of the mark's height to keep both ends inside the art.
+        tip.style.transform = "translateY(" + -100 * p + "%)";
+        return;
+      }
       // Clip by viewport height rather than path length on curved threads.
       thread.style.clipPath = "inset(0 0 " + (100 - p * 100) + "% 0)";
-      tip.style.top = 100 * p + "%";
       const corner = Math.max(0, 1 - Math.min(p, 1 - p) * 50);
       tip.style.setProperty(
         "--tip-shift",
@@ -247,6 +304,23 @@ export function MarginTrail({
       cancelAnimationFrame(frame);
     };
   }, [reader, theme, paused, count, flowing]);
+  if (detail)
+    return (
+      <div
+        ref={ref}
+        hidden
+        aria-hidden="true"
+        data-trail={theme}
+        className="marginTrail edgeDetail"
+        style={{
+          position: reader ? "absolute" : "fixed",
+          display: paused ? "none" : undefined,
+        }}
+      >
+        <EdgeDetail theme={theme} />
+      </div>
+    );
+  const [ink, gold, , style] = threads[theme];
   // Taper the two ends into the right corners, leaving the motifs inside the edge.
   const height = count * 40;
   const path =
@@ -285,12 +359,12 @@ export function MarginTrail({
           stroke={style === "film" ? ink : gold}
           strokeWidth="1.6"
         />
-        {["stitch", "pearl", "film"].includes(style) && (
+        {["pearl", "film"].includes(style) && (
           <path
             d={path}
             stroke={style === "film" ? gold : ink}
             strokeWidth="1.8"
-            strokeDasharray={style === "stitch" ? "2 4" : "1 7"}
+            strokeDasharray="1 7"
             strokeLinecap="round"
             className="trailBeads"
           />

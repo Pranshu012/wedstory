@@ -14,7 +14,7 @@ Cover, landing, an event and closing are individually resolved at phone size. Li
 
 ## Q02 · Cinematic choreography in motion · 18 points
 
-Inspect a rendered sequence at speed and at contact, occlusion, first readable frame, interruption and rest. Check material weight, fixed anchors, layered light and gesture response. Compare the still path. Verify a single design-specific trail spans the visible invitation from top-right to bottom-right at 360, 390, 430, 768, 1024 and 1440 px. Check reversal, clear text and controls, no duplicate scrollbar and native scrolling with the trail disabled.
+Inspect a rendered sequence at speed and at contact, occlusion, first readable frame, interruption and rest. Check material weight, fixed anchors, layered light and gesture response. Compare the still path. Inspect one design-specific indicator at 360, 390, 430, 768, 1024 and 1440 px. Does its position follow a real edge of the artwork throughout the reading range? Reject a bar crossing navigation, sitting in an unrelated outer gutter or competing with the composition at rest. Check reversal, clear text and controls, no duplicate scrollbar and native scrolling with the trail disabled.
 
 **Blocker** — Reject a meaningless wipe, detaching object, unexplained zoom, visual flash, blocking prelude or persistent competing motion.
 

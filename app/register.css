@@ -98,8 +98,11 @@
   scrollbar-color: #d5af6d transparent;
   isolation: isolate;
 }
+.rgStage {
+  --silk-width: min(100%, max(345px, 56cqh));
+}
 .rgRoll {
-  width: min(100%, max(345px, 56cqh));
+  width: var(--silk-width);
   margin: auto;
   container-type: inline-size;
   background: var(--paper);

@@ -1,3 +1,7 @@
+# D024 · Illustrated edges
+
+Four reader margins revised. See L024, [motion](../references/motion.md) and tests/browser/trails.spec.ts. The six earlier designs keep their prior treatment. Review the four on physical phones with the owner. Next IDs D025, E019, L025, V009 and X01.
+
 # D023 · Floating guest icons
 
 Palace Garden Original supplies the reference pair. The other nine invitations share GuestTools. See [cinematic guidance](../references/cinematic.md), L023 and tests/browser/trails.spec.ts. Next verify on physical phones and gather owner feedback. Next IDs D024, E019, L024, V009 and X01.

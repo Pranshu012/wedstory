@@ -443,10 +443,6 @@ export function RiverInvitation({
         "--fold",
         String(Math.min(1, Math.max(0, top / el.clientHeight))),
       );
-      el.parentElement?.style.setProperty(
-        "--progress",
-        String(limit > 0 ? top / limit : 0),
-      );
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update);

@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D023
+Reviewed through D024
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -9,7 +9,7 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - **An invitation first.** Let the guest see who, when, where and why they are invited. Give the names equal prominence. Use illustration, space, typography and a personal detail to carry the story. Choose legible text for times and locations. Let motion settle so a guest can pause and reread. F001, D002, D007, D018.
 - **Read continuously.** Use ordinary vertical scrolling by default. Compose each transition so the next scene becomes apparent. Permit slow reading, a short flick, reversal and direct access. No mandatory opening, repeated Next or Back prompts, scroll locks, timed advances, forced snapping or effect controls. One understated cue can help on the cover. D009 as refined by D018.
 - **Make decoration effortless.** Stage an artistic response when a scene comes into view or as the guest moves through it. Choose an accent with meaning for this couple. Let the painting come to rest. Preserve a complete still reading path. Never cover faces, dates, addresses or text with effects. D007, D017, D018.
-- **Give the right edge a story.** Each design should reveal its own motif down the right margin as guests scroll. A beach could gather footprints. Choose a detail rooted in the actual setting. Use the full visible height from corner to corner, with no competing scrollbar. See [motion](../references/motion.md). D021–D022.
+- **Give the right edge a story.** Each design should reveal its own motif down the right margin as guests scroll. A beach could gather footprints. Choose a detail rooted in the actual setting. Let the artwork determine placement. A progress detail should look at home in the composition, travel the full reading range and leave the controls clear. Avoid an imposed bar or competing indicators. See [motion](../references/motion.md). D021–D022 refined by D024.
 - **Use the familiar icon pair.** Use Palace Garden Original’s floating share and sound icons across invitations. At phone widths put share at bottom left and sound at bottom right. Group them at bottom right in wide readers. Keep the circular ivory and gold treatment, accessible names and visible sound state. Omit duplicate text actions. Keep playback optional and omit the sound icon for silent invitations. D023.
 - **Make useful choices clear across ages.** Music starts only with explicit intent. Use familiar labels and generous touch areas for real choices, including event lookup, maps, contact, photos, calendar and RSVP where enabled. Group secondary actions near the relevant information. Keep practical details one understandable route away. D004, D007, D011, D018.
 - **Vary the art and storytelling.** Favour original, immersive Indian illustration and craft, strong colour relationships, an emotional opening and a personal close. Avoid repetitive layouts and decorative filler. Preserve a concept’s own character across devices and optional chapters. Current catalogue focus is Jain and Hindu, with host-confirmed language, ritual choices and a secular option. D002, D010–D012.
