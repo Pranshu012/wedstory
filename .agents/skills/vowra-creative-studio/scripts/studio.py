@@ -40,7 +40,7 @@ def index(rows, fields):
     return result
 
 
-def check():
+def check(allow_pending=False):
     refs = index(knowledge("dataset"), "label medium evidence")
     web = knowledge("benchmark")
     anchors = index(web["evidence"], "observed position")
@@ -87,6 +87,21 @@ def check():
             if row["decision"] == "approved":
                 require(re.fullmatch("[0-9a-f]{64}", row["digest"]), f"Bad digest {key}")
         prior.add(key)
+    current = read(ROOT / "memory" / "PREFERENCES.md")
+    marker = re.findall(r"^Reviewed through (\w+)$", current, re.MULTILINE)
+    latest = next(reversed(feedback))
+    if marker != [latest]:
+        message = f"Reconcile memory/PREFERENCES.md through {latest}"
+        require(allow_pending, message)
+        print("Pending feedback —", message, file=sys.stderr)
+        ids = list(feedback)
+        start = ids.index(marker[0]) + 1 if len(marker) == 1 and marker[0] in ids else 0
+        for key in ids[start:]:
+            print(key, feedback[key]["scope"], feedback[key]["decision"], file=sys.stderr)
+    rubric_text = read(ROOT / "knowledge" / "QUALITY.md")
+    for item in rubric.values():
+        require(item["review"] in rubric_text and item["blocker"] in rubric_text,
+                f"Reconcile QUALITY.md and quality.json for {item['id']}")
     for path in ROOT.rglob("*.md"):
         for link in re.findall(r"\]\(([^)]+)\)", read(path)):
             target = (path.parent / link.split("#")[0]).resolve()
@@ -158,9 +173,11 @@ def main():
     parser.add_argument("mode", choices=["resume", "check", "packet", "gate", "lookup"])
     parser.add_argument("value", nargs="?")
     args = parser.parse_args()
-    concepts, feedback = check()
+    concepts, feedback = check(allow_pending=args.mode in ("resume", "lookup"))
     if args.mode == "resume":
+        print(read(ROOT / "memory" / "PREFERENCES.md"))
         print(read(ROOT / "memory" / "PROGRESS.md"))
+        print("Latest feedback", feedback[next(reversed(feedback))])
         print("Latest recorded review:", ledger("reviews")[-1])
         print("Development records:", [(r["id"], r["concept"], r["revision"], r["decision"])
               for r in feedback.values() if r["kind"] == "build"])

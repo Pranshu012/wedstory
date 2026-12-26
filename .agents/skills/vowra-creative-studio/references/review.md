@@ -26,3 +26,7 @@ Retain the historical release check separately when evaluating a WedStory releas
 Append the outcome to [reviews](../memory/reviews.jsonl), link defects to a frame and record a retest or open risk. Send creative failures back to the earliest affected stage, update permissions if the approved direction changes and log the lesson. State explicitly what remains unreviewed by a person.
 
 Require the [interactive evidence](cinematic.md) for Q01–Q08. Separate a recorded demonstration, an observed guest session, audio instrumentation and an owner decision. Never extrapolate dwell time or buyer appeal from a scripted tour.
+
+## Reading pass · D018
+
+Inspect a complete phone visit without tapping. Record the count of required onward actions and decorative controls. The default target for each is zero. Read the names, date, time, address and closing aloud while stopped. Inspect the overlap between paintings. Confirm that no floating control, animation or late font covers a fact. Retest with motion disabled, no sound, fast scroll, reverse and keyboard navigation. Then make a separate return visit to locate a ceremony, music pause, directions and RSVP when enabled. Keep evidence of actual uncoached guest use separate from emulation.

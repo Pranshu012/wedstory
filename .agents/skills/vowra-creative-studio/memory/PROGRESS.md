@@ -1,3 +1,17 @@
+# V006 · Painted silk r4 · private scroll review
+
+D017 accepts the paintings in r3 and requests a simpler journey. D018 and D019 are collection and workflow defaults. E017 and L020 cover the revised study. The owner has not reviewed r4. The current catalogue still serves the earlier design. Check the scroll study before changing production. Review [current preferences](PREFERENCES.md) first. Next IDs D020, E018, L021, V009 and X01.
+
+Earlier entries below are historical. Use their evidence and consult the latest decisions for current scope.
+
+# V006 · Painted silk study r3 · awaiting owner review
+
+E016 and L019 follow the D016 rejection of the crane version. Private SilkStudy contains four scenes, the gesture prototype and the recorded walkthrough. The existing production template remains unchanged. Check the owner's response to palette, opening and ceremony actions before further development. No new approval. Next IDs D017, E017, L020, V009, X01.
+
+# V006 · Two Keys on Cloth · w10 visual r2 rejected
+
+D016 supersedes the studio's aesthetic assessment of the crane revision in E015. Preserve the implementation for comparison. The colour palette and animation interactions are rejected even though the technical checks passed. Evidence in Keys/v3, including 390-cover and press. Seek a fresh owner reaction to the art and interaction together before modifying production. The issues are scoped to this version. Next IDs D017, E016, L019, V009, X01.
+
 # V006 · Two Keys on Cloth · w10 visual r2
 
 D015 records owner critique. E015 and L018 cover the revised crane print, editable audio and calendar export. Storage version stays at 1. Review the private Keys/v3 captures with the owner, verify real phone use and resolve hosting. The revised artwork awaits review. See docs/register.md. Next IDs D016, E016, L019, V009, X01.

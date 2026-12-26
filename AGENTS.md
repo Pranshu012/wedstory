@@ -9,6 +9,10 @@ Work at this repository root and on the `main` branch. Keep the demo usable with
 - Keep user photos, drafts, secrets, environment overrides, build caches and browser traces out of Git. Include only fictional sample content. Avoid claims of successful payments, sharing or guest delivery.
 - Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e` before handoff. Use Prettier on modified source. Playwright starts the production app on port 3220.
 
+## Vowra invitation design and feedback
+
+For new wedding templates, design revisions, or owner feedback on invitations, use [Vowra Creative Studio](.agents/skills/vowra-creative-studio/SKILL.md) even when the request does not name it. Read its current owner preferences before choosing an interaction. Record new decisions in the same project skill before handoff, including requests that combine critique with further design work. Separate private studies from production changes. Never record customer data or treat delight with artwork as release approval.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

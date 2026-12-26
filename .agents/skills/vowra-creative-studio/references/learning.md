@@ -16,3 +16,14 @@ Read owner language in context. Log a scoped decision with origin, date, object,
 Record an actual rejection even if tests were green. Link the exact frame or shot, preserve what worked, record what to stop doing and define a visible condition for reconsideration. If no reason was given record “unspecified”. Never attribute an internal decision to the owner. Preserve contradictory feedback with a superseding row. Apply the latest relevant decision only within scope. Withdrawing approval or changing the creative premise blocks work immediately. Use [packet rules](approval.md) for that revision.
 
 Keep owner records in memory/feedback.jsonl. F001 and F002 are the edition-one snapshot of training feedback. Reserve D IDs for studio decisions and F IDs for subsequent imported training feedback. Never double-count. Write derived techniques and experiments to lessons separately.
+
+## Continuous updates · D019
+
+Apply this process even when the owner simply asks for a design edit without naming a mode.
+
+1. Compare the new prompt with [current preferences](../memory/PREFERENCES.md), the latest decision for the affected concept and the current checkpoint. Distinguish project defaults, a single revision, a practical bug and a hypothesis. Treat a question as a question. Ignore accidental duplicates.
+2. For each distinct decision, append an unused dated D ID to the local feedback ledger according to [memory conventions](memory.md). Give the scope, exact change in meaning, reason if supplied, and testable consequence. Link superseded decisions without erasing them. Split mixed feedback into the parts to preserve and the parts to change. Keep approval limited to the precise stage named. Leave out chat transcripts, personal and customer data.
+3. Apply the change to the current work. Update the relevant section in the preference file. Promote a pattern to a collection rule only when supported. If a recurring instruction changes, update the matching mode guide, review criteria and corresponding JSON where relevant. Keep one canonical rule with pointers. Put agent inferences in lessons or interpretations. Record the test and any missing evidence.
+4. Refresh PROGRESS.md with the revision, unresolved decision, next action and free IDs. Set the single line “Reviewed through D…” in PREFERENCES.md to the actual last ledger ID only after reconciliation. Run `python3 scripts/studio.py check`, then `python3 scripts/studio.py resume`. Confirm the next agent can recover this change without conversation history. If writing is unavailable, supply a ready-to-save update and identify what remains unsaved.
+
+A ZIP or another checkout will not receive later entries automatically. Re-export deliberately when sharing. Avoid parallel preference histories.

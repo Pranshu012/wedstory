@@ -2,6 +2,8 @@
 
 **Edition 1 · 21 December 2026 UTC · hypothesis for review.** The owner identifies [their invitation](benchmark.json) as the strongest example and says current templates fall short artistically despite working technically. These are explicit signals. There is no item-by-item endorsement, ranked order of clips or validated conversion data.
 
+For confirmed direction after the original study, apply [current owner preferences](../memory/PREFERENCES.md). D018 makes an uninterrupted, readable visit the default.
+
 ## The central judgement
 
 The most convincing experience changes the guest’s relationship to the invitation. First they hold a personal object. Then they enter a setting, encounter the couple and learn how they belong in the celebration. A beautiful screen that never changes that relationship can feel like a poster. A feature list with no sense of occasion can feel like administration. The primary benchmark joins both through recurring materials and small consequential actions.

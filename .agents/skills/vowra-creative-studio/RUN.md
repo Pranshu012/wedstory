@@ -10,6 +10,10 @@ Keep the entire vowra-creative-studio directory together. Its Markdown guides an
 
 Keep one active memory. When changing tools, move the up-to-date project copy or reference it directly. Preserve local decisions on upgrades. The ZIP is a starting snapshot. Read [memory conventions](references/memory.md) before merging.
 
+## Incorporate a correction
+
+Read [the living preferences](memory/PREFERENCES.md) and use [FEEDBACK](references/learning.md) whenever the owner revises a design. A mixed instruction such as “keep the illustration and remove the page controls” preserves the artwork and changes the interaction. It grants no release authority. Run the offline checks after recording the decision. A stale review marker will flag feedback awaiting reconciliation.
+
 ## Structure
 
 |Path|Contents|

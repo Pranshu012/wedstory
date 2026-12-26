@@ -38,9 +38,9 @@ Check long pairs, multiple scripts, two times for one function, separate departu
 
 ## Q05 · Interaction depth and guest agency · 16 points
 
-Try distinct consequential choices at entry and later, including date discovery, ceremony exploration, memory and a response. Test return, map, itinerary, contact, sharing, interruption and recovery by touch and keyboard.
+Read the entire invitation by ordinary scrolling with zero required onward actions and zero decorative triggers. Pause and reverse across scene boundaries. Test practical choices, event lookup, maps, itinerary, contact, sharing, replies, interruption and focus recovery by touch and keyboard.
 
-**Blocker** — Reject ornamental taps as the only interaction, blocked details, covert collection, simulated delivery claims and lost responses.
+**Blocker** — Reject mandatory next-page controls, prompts to operate decorative effects, obscured wedding facts, blocked details, covert collection, simulated delivery claims or lost responses.
 
 **Patterns** — M13, M14, M15, S03
 

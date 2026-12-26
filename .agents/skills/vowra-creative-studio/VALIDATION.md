@@ -1,3 +1,7 @@
+# Scroll review and feedback · 26 December 2026
+
+The offline checks validate the latest reviewed decision and match the eight review and blocker texts between Markdown and JSON. A disposable copy with the marker moved back to D017 failed validation and exposed the pending rows on resume. Restoring D019 recovered a clean resume. Altering only the Q05 Markdown review failed the paired check. These checks detect stale records, not the quality of the interpretation. The current project has one living preference file. New sessions must read it and the latest owner feedback.
+
 # Validation · 21 December 2026 UTC
 
 ## Research and operating scope

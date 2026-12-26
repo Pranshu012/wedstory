@@ -1,0 +1,27 @@
+# Owner preferences for Vowra
+
+Reviewed through D019
+
+Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
+
+## Collection defaults confirmed by the owner
+
+- **An invitation first.** Let the guest see who, when, where and why they are invited. Give the names equal prominence. Use illustration, space, typography and a personal detail to carry the story. Choose legible text for times and locations. Let motion settle so a guest can pause and reread. F001, D002, D007, D018.
+- **Read continuously.** Use ordinary vertical scrolling by default. Compose each transition so the next scene becomes apparent. Permit slow reading, a short flick, reversal and direct access. No mandatory opening, repeated Next or Back prompts, scroll locks, timed advances, forced snapping or effect controls. One understated cue can help on the cover. D009 as refined by D018.
+- **Make decoration effortless.** Stage an artistic response when a scene comes into view or as the guest moves through it. Choose an accent with meaning for this couple. Let the painting come to rest. Preserve a complete still reading path. Never cover faces, dates, addresses or text with effects. D007, D017, D018.
+- **Make useful choices clear across ages.** Music starts only with explicit intent. Use familiar labels and generous touch areas for real choices, including event lookup, maps, contact, photos, calendar and RSVP where enabled. Group secondary actions near the relevant information. Keep practical details one understandable route away. D004, D007, D011, D018.
+- **Vary the art and storytelling.** Favour original, immersive Indian illustration and craft, strong colour relationships, an emotional opening and a personal close. Avoid repetitive layouts and decorative filler. Preserve a concept’s own character across devices and optional chapters. Current catalogue focus is Jain and Hindu, with host-confirmed language, ritual choices and a secular option. D002, D010–D012.
+- **Show the work.** Compare rendered mobile artwork, interaction, silent mode and the return visit. Treat a technical pass as evidence of operation. Ask for a scoped creative decision before production. Keep personalisation, consent and publication separate. F002, D001, D003–D007.
+
+## Decisions confined to one design
+
+- V006’s crane revision was rejected for its colour and interactions. The painted silk scenes were liked. Its button-driven journey was rejected. Keep the paintings for the scroll study. The r4 motion is awaiting feedback. D015–D017.
+- V002’s earlier development approval belongs to that revision. Its lighting sequence is not a house style. D012–D013.
+
+## Interpretations to test
+
+Richer contrast between scenes may help the time of day feel different. Test this against the couple’s story. No universal palette, repeated flower shower, fixed gesture, prescribed button count for utilities or common section order has been requested. Never assume all guests can use the result from an automated test.
+
+## How this stays current
+
+Follow [the feedback process](../references/learning.md) during every relevant task. The reviewed-through line identifies the last decision reconciled into this file. Use one active project copy. An exported ZIP is a snapshot. New prompts are available only to agents working with the relevant conversation or saved records.

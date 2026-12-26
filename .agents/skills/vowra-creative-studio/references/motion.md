@@ -18,3 +18,13 @@ A usable score specifies the result of tapping twice, skipping mid-frame, switch
 Show the packet as an ordered contact sheet with the mobile artwork at readable size, visual frames between rests and the direct guest route. Declare unresolved questions. Follow [approval](approval.md). Stop for a decision.
 
 The [guest journey and soundtrack plan](cinematic.md) is mandatory. Present the fast route alongside the storyboard. Include the scene mix, interruption, consequence of every choice and removal of optional beats. Compare the emotional arc with the nearest earlier concept.
+
+## Direct a continuous reading pass · D018
+
+Storyboard one uninterrupted vertical journey before adding utilities. Annotate each boundary with the outgoing focal point, incoming safe text area, shared light or material and what stays still. Hold neither the viewport nor the reader for an effect. Keep native touch, trackpad, wheel, keyboard and zoom. Avoid forced snapping and automatic advancement.
+
+Classify each proposed interaction. Reading needs no button. Decoration belongs to the scene and can be triggered once on entry or tied to scroll progress. A useful guest decision merits a clear label where needed. Cut every control whose only effect is another screen, a replay or a decorative flourish. Keep a direct overview for returning guests and explicit opt-in playback with an accessible pause.
+
+For example, in the silk study, ink appears as the cloth enters view. For a different story, a shadow might move across a threshold before the family note. Choose a material and motion from that couple’s world. Never copy a sequence as a template default.
+
+Test resting between scenes, scrolling backwards, skipping a scene, a fast flick and removing the middle chapter. Preserve text immediately at all speeds. Use clean still compositions for reduced motion and silence.
