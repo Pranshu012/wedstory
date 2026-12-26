@@ -1,4 +1,5 @@
 "use client";
+import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -104,6 +105,7 @@ export function Invitation({
       }
       style={theme({ design, data })}
     >
+      {phase === "open" && <GuestTools data={data} />}
       {phase === "open" && (
         <MarginTrail reader={reader} theme={design.renderer} />
       )}

@@ -1,4 +1,5 @@
 "use client";
+import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import {
   useEffect,
@@ -27,7 +28,7 @@ import { publicPath } from "@/lib/assets";
 import { guestTime } from "@/lib/palace";
 import { Modal } from "../dialog";
 import { Names, Photo, theme, type InviteProps } from "./covers";
-import { Player, Plan } from "./palace";
+import { Plan } from "./palace";
 import { Countdown } from "./inside";
 import { useDeviceFit, useTourAlignment } from "./device-fit";
 import { RiverWater } from "./river-water";
@@ -480,9 +481,9 @@ export function RiverInvitation({
           } as CSSProperties
         }
       >
+        <GuestTools data={data} />
         <MarginTrail theme="river" reader={reader} paused={still} />
         <div className="rvBar">
-          <Player hi={false} />
           <button
             type="button"
             onClick={() => go(labels.indexOf("Events & maps"))}

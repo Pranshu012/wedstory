@@ -13,15 +13,14 @@ import {
   ArrowUp,
   MapPin,
   Download,
-  Music2,
   Menu,
-  Share2,
   ChevronRight,
   ChevronLeft,
 } from "lucide-react";
-import { directions, displayDate, type WeddingContent } from "@/lib/content";
+import { invitationText } from "./guest-tools";
+import { displayDate, type WeddingContent } from "@/lib/content";
 import { ClassicScenes } from "./classic/scenes";
-import { greetings, guestTime } from "@/lib/palace";
+import { greetings } from "@/lib/palace";
 import { publicPath } from "@/lib/assets";
 import { Names, Photo, type InviteProps } from "./covers";
 import { Flourish, Lotus } from "../ornament";
@@ -336,22 +335,8 @@ export function Plan({
   data: WeddingContent;
   venue?: boolean;
 }) {
-  const hi = data.language === "Hindi",
-    [sharing, show] = useState(false);
-  const text = [
-    data.partner1.name + " & " + data.partner2.name,
-    displayDate(data.date, hi) + " · " + data.timezone,
-    ...data.events.map((e) =>
-      [
-        e.title,
-        displayDate(e.date, hi) + " · " + guestTime(e.time),
-        ...(venue ? [e.venue, e.address, directions(e)] : []),
-      ].join("\n"),
-    ),
-    data.contact,
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  const hi = data.language === "Hindi";
+  const text = invitationText(data, venue);
   const printItinerary = () => {
     const frame = document.createElement("iframe");
     frame.title = "Wedding itinerary";
@@ -397,105 +382,7 @@ export function Plan({
         <Download size={17} />
         {hi ? "कार्यक्रम डाउनलोड करें" : "Download itinerary"}
       </button>
-      <button type="button" onClick={() => show(true)}>
-        <Share2 size={16} />
-        {hi ? "कार्यक्रम साझा करें" : "Share schedule"}
-      </button>
-      {sharing && (
-        <Modal
-          label={hi ? "कार्यक्रम" : "Share schedule"}
-          close={() => show(false)}
-          style="pgModal"
-        >
-          <p>
-            {hi
-              ? "साझा करने से पहले विवरण जाँचें।"
-              : "Review the details before sharing."}
-          </p>
-          <textarea
-            aria-label={hi ? "कार्यक्रम" : "Itinerary"}
-            readOnly
-            value={text}
-            onFocus={(e) => e.currentTarget.select()}
-          />
-          <button
-            type="button"
-            className="pgButton"
-            onClick={async () => {
-              try {
-                await navigator.share({ text });
-              } catch (error) {
-                if ((error as Error).name !== "AbortError")
-                  document
-                    .querySelector<HTMLTextAreaElement>(".pgModal textarea")
-                    ?.focus();
-              }
-            }}
-          >
-            {typeof navigator.share === "function"
-              ? hi
-                ? "साझा करें"
-                : "Share"
-              : hi
-                ? "कॉपी करने के लिए चुनें"
-                : "Select text to copy"}
-          </button>
-        </Modal>
-      )}
     </div>
-  );
-}
-export function Player({ hi }: { hi: boolean }) {
-  const track = useRef<HTMLAudioElement>(null),
-    [playing, setPlaying] = useState(false),
-    [failed, fail] = useState(false);
-  useEffect(() => {
-    function hide() {
-      if (document.hidden) track.current?.pause();
-    }
-    document.addEventListener("visibilitychange", hide);
-    return () => document.removeEventListener("visibilitychange", hide);
-  }, []);
-  return (
-    <>
-      <audio
-        preload="none"
-        loop
-        ref={track}
-        src={publicPath("/audio/two-banks.mp3")}
-        onPlaying={() => {
-          setPlaying(true);
-          fail(false);
-        }}
-        onPause={() => setPlaying(false)}
-      />
-      <button
-        type="button"
-        aria-pressed={playing}
-        onClick={() => {
-          const a = track.current;
-          if (!a) return;
-          if (!a.paused) a.pause();
-          else {
-            a.volume = 0.55;
-            void a.play().catch(() => fail(true));
-          }
-        }}
-      >
-        <Music2 size={15} />
-        {failed
-          ? hi
-            ? "ध्वनि अनुपलब्ध"
-            : "No audio"
-          : playing
-            ? hi
-              ? "रोकें"
-              : "Mute"
-            : hi
-              ? "संगीत"
-              : "Play music"}
-      </button>
-    </>
   );
 }
 type Props = InviteProps & {
@@ -628,7 +515,6 @@ export function PalaceInside({
           <MapPin size={16} />
           {hi ? "कार्यक्रम" : "Events & maps"}
         </button>
-        <Player hi={hi} />
       </div>
       {menu && (
         <Modal

@@ -1,6 +1,6 @@
 "use client";
+import { GuestTools } from "./guest-tools";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Score } from "./score";
 import { MarginTrail } from "./margin-trail";
 import { SilkMotion } from "./silk-motion";
 import {
@@ -565,7 +565,6 @@ export function RegisterInvitation({
             <CalendarDays size={16} />
             {label}
           </button>
-          <Score settings={data.rooftops} hindi={hi} />
         </div>
         {menu && (
           <Modal label={label} style="rgMenu" close={() => show(false)}>
@@ -608,7 +607,7 @@ export function RegisterInvitation({
             )}
             {itinerary && (
               <button type="button" onClick={() => go(".rgPlan")}>
-                {hi ? "यात्रा कार्यक्रम" : "Itinerary & sharing"}
+                {hi ? "यात्रा कार्यक्रम" : "Itinerary"}
               </button>
             )}
             {data.contact?.trim() && (
@@ -623,6 +622,7 @@ export function RegisterInvitation({
             )}
           </Modal>
         )}
+        <GuestTools data={data} settings={data.rooftops} />
         <MarginTrail reader={reader} theme="register" />
         <div
           className="rgScroll"

@@ -1,15 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Music2, Pause } from "lucide-react";
+import { Volume2, VolumeX, VolumeOff } from "lucide-react";
 import { publicPath } from "@/lib/assets";
 import type { WeddingContent } from "@/lib/content";
 
 type Settings = WeddingContent["rooftops"];
 export function Score({
   settings,
+  iconOnly = false,
   hindi = false,
 }: {
   settings: Settings;
+  iconOnly?: boolean;
   hindi?: boolean;
 }) {
   const src =
@@ -22,6 +24,7 @@ export function Score({
       key={[settings?.track, settings?.start, settings?.end].join("-")}
       settings={settings}
       src={src}
+      iconOnly={iconOnly}
       hindi={hindi}
     />
   );
@@ -29,10 +32,12 @@ export function Score({
 function Playback({
   settings,
   src,
+  iconOnly,
   hindi,
 }: {
   settings: Settings;
   src: string;
+  iconOnly: boolean;
   hindi: boolean;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
@@ -95,6 +100,17 @@ function Playback({
       a.pause();
     };
   }, [start, stop, src]);
+  const label = hindi
+    ? failed
+      ? "ध्वनि अनुपलब्ध"
+      : playing
+        ? "रोकें"
+        : "संगीत"
+    : failed
+      ? "Check audio"
+      : playing
+        ? "Pause music"
+        : "Play music";
   return (
     <>
       <audio
@@ -119,6 +135,8 @@ function Playback({
       <button
         type="button"
         aria-pressed={playing}
+        aria-label={label}
+        title={label}
         onClick={() => {
           const a = ref.current!;
           if (!a.paused) {
@@ -133,18 +151,14 @@ function Playback({
           void a.play().catch(() => fail(true));
         }}
       >
-        {playing ? <Pause size={15} /> : <Music2 size={15} />}
-        {hindi
-          ? failed
-            ? "ध्वनि अनुपलब्ध"
-            : playing
-              ? "रोकें"
-              : "संगीत"
-          : failed
-            ? "Check audio"
-            : playing
-              ? "Pause music"
-              : "Play music"}
+        {failed ? (
+          <VolumeOff size={18} aria-hidden />
+        ) : playing ? (
+          <Volume2 size={18} aria-hidden />
+        ) : (
+          <VolumeX size={18} aria-hidden />
+        )}
+        {!iconOnly && label}
       </button>
     </>
   );

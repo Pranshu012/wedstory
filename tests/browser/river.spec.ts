@@ -54,10 +54,13 @@ test("Guests can light the river, meet families, get directions, turn prints and
   const reader = page.locator(".rvScroll"),
     bar = page.locator(".rvBar");
   const next = page.locator(".rvNext");
-  await expect(bar.locator("audio")).toHaveJSProperty("paused", true);
-  await bar.getByText("Play music").click();
-  await expect(bar.getByText("Mute")).toBeVisible();
-  await bar.getByText("Mute").click();
+  await expect(page.locator(".guestTools audio")).toHaveJSProperty(
+    "paused",
+    true,
+  );
+  await page.getByRole("button", { name: "Play music" }).click();
+  await expect(page.getByRole("button", { name: "Pause music" })).toBeVisible();
+  await page.getByRole("button", { name: "Pause music" }).click();
   await page.getByText("Open invitation", { exact: true }).click();
   await expect(next).toContainText("Meet the couple");
   await page.getByText("Light a diya").click();

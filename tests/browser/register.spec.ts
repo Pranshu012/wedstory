@@ -235,7 +235,7 @@ test("Silk chapter switches survive reload and omit private directions from shar
   await expect(page.getByRole("dialog")).not.toContainText(
     "The Loom Courtyard",
   );
-  await page.getByRole("button", { name: "Itinerary & sharing" }).click();
+  await page.getByRole("button", { name: "Itinerary", exact: true }).click();
   await page.getByRole("button", { name: "Share schedule" }).click();
   await expect(page.getByLabel("Itinerary", { exact: true })).toHaveValue(
     /Sangeet/,

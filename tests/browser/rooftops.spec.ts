@@ -19,9 +19,15 @@ test("Roof signal, music, invitations, three terraces, album, RSVP and city ligh
     .click();
   const bar = page.locator(".rtBar"),
     reader = page.locator(".rtScroll");
-  await expect(bar.locator("audio")).toHaveJSProperty("paused", true);
-  await bar.getByText("Play music").click();
-  await expect(bar.getByText("Pause music")).toBeVisible();
+  await expect(page.locator(".guestTools audio")).toHaveJSProperty(
+    "paused",
+    true,
+  );
+  await page
+    .locator(".guestTools")
+    .getByRole("button", { name: "Play music" })
+    .click();
+  await expect(page.getByRole("button", { name: "Pause music" })).toBeVisible();
   await reader.getByText("Light the rooftops").click();
   await expect(reader.getByText(/He always came/)).toBeVisible();
   await reader.getByText("Open invitation").click();
@@ -45,7 +51,7 @@ test("Roof signal, music, invitations, three terraces, album, RSVP and city ligh
   const file = page.waitForEvent("download");
   await reader.getByText("Download itinerary").click();
   expect((await file).suggestedFilename()).toBe("Wedding-itinerary.txt");
-  await bar.getByText("Pause music").click();
+  await page.getByRole("button", { name: "Pause music" }).click();
   await bar.getByText("Menu").click();
   const dialog = page.getByRole("dialog");
   await dialog.getByText("Pause motion").click();
@@ -121,11 +127,14 @@ test("Roof viewport fit, reduced motion, editor audio, optional content and reop
   await expect(page.getByLabel("Soundtrack")).toHaveValue("upload");
   await page.getByLabel("Start in seconds").fill("2");
   await page.getByLabel("End in seconds").fill("5");
-  await page.locator(".rtBar").getByText("Play music").click();
+  await page
+    .locator(".guestTools")
+    .getByRole("button", { name: "Play music" })
+    .click();
   await expect
     .poll(() =>
       page
-        .locator(".rtBar audio")
+        .locator(".guestTools audio")
         .evaluate((a: HTMLAudioElement) => a.currentTime),
     )
     .toBeGreaterThan(2);
@@ -146,7 +155,7 @@ test("Roof viewport fit, reduced motion, editor audio, optional content and reop
   await expect(page.locator(".rtDate")).toContainText("Bhopal");
   await expect(
     page.locator(
-      ".rtScroll .schedule,.rtScroll .rvAlbum,.rtScroll .rsvp,.rtScroll .story,.rtScroll .rtPortrait,.rtScroll .countdown,.rtBar audio",
+      ".rtScroll .schedule,.rtScroll .rvAlbum,.rtScroll .rsvp,.rtScroll .story,.rtScroll .rtPortrait,.rtScroll .countdown,.guestTools audio",
     ),
   ).toHaveCount(0);
   await expect(page.locator(".rtMonogram")).toBeVisible();

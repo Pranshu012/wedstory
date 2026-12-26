@@ -3,7 +3,7 @@ import { catalogue } from "../../lib/catalogue";
 
 for (const { slug, renderer } of catalogue) {
   test(
-    slug + " · right margin draws, reverses and honours reduced motion",
+    slug + " · floating icons and full-height progress",
     async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto("/preview/" + slug);
@@ -72,6 +72,43 @@ for (const { slug, renderer } of catalogue) {
       };
       await move(0);
       await checkBounds();
+      const share = scope.getByRole("button", {
+        name: original
+          ? /Share Aarav & Mahi wedding invitation/i
+          : "Share schedule",
+      });
+      const audio = scope.getByRole("button", {
+        name: original ? /Two Banks/ : "Play music",
+      });
+      const checkIcons = async (wide: boolean) => {
+        const frame = (await page.locator(".invitation").boundingBox())!;
+        for (const icon of [share, audio]) {
+          await expect(icon).toHaveText("");
+          await expect(icon.locator("svg")).toBeVisible();
+          const rect = (await icon.boundingBox())!;
+          expect(rect.width).toBeGreaterThanOrEqual(40);
+          expect(rect.height).toBeCloseTo(rect.width, 0);
+          expect(frame.y + frame.height - rect.y - rect.height).toBeLessThan(
+            24,
+          );
+          if (icon === share && !wide)
+            expect(rect.x - frame.x).toBeLessThan(24);
+          else
+            expect(frame.x + frame.width - rect.x - rect.width).toBeLessThan(
+              icon === share ? 80 : 24,
+            );
+        }
+      };
+      await checkIcons(false);
+      await share.click();
+      await expect(scope.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(scope.getByRole("dialog")).toHaveCount(0);
+      if (!original) {
+        await audio.click();
+        await scope.getByRole("button", { name: "Pause music" }).click();
+        await expect(audio).toBeVisible();
+      }
       const half = await move(0.5);
       expect(half).toBeGreaterThan(1);
       expect(await move(1)).toBeGreaterThan(half);
@@ -87,6 +124,7 @@ for (const { slug, renderer } of catalogue) {
         await page.setViewportSize({ width, height: 900 });
         await checkBounds();
       }
+      await checkIcons(true);
       await move(0.75);
       await checkBounds();
       await move(1);

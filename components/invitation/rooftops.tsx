@@ -1,4 +1,5 @@
 "use client";
+import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import {
   useState,
@@ -30,7 +31,6 @@ import { Photo, Names, theme, type InviteProps } from "./covers";
 import { Plan } from "./palace";
 import { Countdown } from "./inside";
 import { Album, Reply } from "./river";
-import { Score } from "./score";
 import { RoofLights } from "./roof-lights";
 import { useDeviceFit, useTourAlignment } from "./device-fit";
 
@@ -236,7 +236,7 @@ function Terraces({
       {timeline && (
         <details className="rtPlan">
           <summary>
-            Full schedule{prefs?.itinerary !== false ? " · Save or share" : ""}
+            Full schedule{prefs?.itinerary !== false ? " · Save" : ""}
           </summary>
           <ol>
             {data.events.map((event, i) => (
@@ -415,9 +415,9 @@ export function Rooftops({
           } as CSSProperties
         }
       >
+        <GuestTools data={data} settings={data.rooftops} />
         <MarginTrail theme="rooftops" reader={reader} paused={still} />
         <div className="rtBar">
-          <Score settings={prefs} />
           {events && (
             <button type="button" onClick={() => go(route)}>
               <MapPin size={15} />

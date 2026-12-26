@@ -1,3 +1,7 @@
+# D023 · Floating guest icons
+
+Palace Garden Original supplies the reference pair. The other nine invitations share GuestTools. See [cinematic guidance](../references/cinematic.md), L023 and tests/browser/trails.spec.ts. Next verify on physical phones and gather owner feedback. Next IDs D024, E019, L024, V009 and X01.
+
 # D022 · One full-height invitation trail
 
 All ten designs share the reach and fallback rules in [motion](../references/motion.md). See L022 and tests/browser/trails.spec.ts in the repository. Next inspect the edges on physical phones and collect owner feedback. Next IDs D023, E019, L023, V009 and X01. Earlier checkpoints follow.

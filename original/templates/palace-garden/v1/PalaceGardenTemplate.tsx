@@ -106,10 +106,7 @@ export function PalaceGardenTemplate({
         <PalaceContactSection contacts={content.contacts} />
 
         {/* 9. Deep Burgundy Palace Arch Footer */}
-        <PalaceFooterSection
-          coupleNames={coupleNames}
-          onOpenShare={() => setIsShareOpen(true)}
-        />
+        <PalaceFooterSection coupleNames={coupleNames} />
 
         {/* Floating Share Action & Share Modal */}
         <FloatingShareButton
