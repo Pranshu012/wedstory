@@ -1,3 +1,4 @@
+import { openArchivedDraft } from "./archived-draft";
 import { test, expect, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { catalogue, sample } from "../../lib/catalogue";
@@ -56,12 +57,11 @@ test("Homepage demo, carousel, keyboard and mobile navigation", async ({
   await capture(page, "homepage-desktop");
   await page.getByRole("button", { name: "Next design" }).click();
   await expect(
-    page.getByRole("button", { name: "In Full Bloom", exact: true }),
+    page.getByRole("button", { name: "The Two O’Clock Roofs", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByText("Experience a live demo").click();
   const modal = page.getByRole("dialog");
-  await modal.getByRole("button", { name: /Open invitation/ }).click();
-  await expect(modal.getByText("The celebrations")).toBeVisible();
+  await expect(modal.locator(".rtScene h1")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(modal).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -69,11 +69,17 @@ test("Homepage demo, carousel, keyboard and mobile navigation", async ({
   await capture(page, "homepage-mobile");
   await page.getByLabel("Open menu").click();
   await page.getByRole("button", { name: "Explore", exact: true }).click();
-  await page.getByText("All wedding websites").click();
+  await page
+    .getByRole("link", { name: "All invitations", exact: true })
+    .click();
   await expect(page).toHaveURL(/templates$/);
+  await page.getByLabel("Search invitations").fill("no matching invitation");
   await page.getByRole("button", { name: "Filters", exact: true }).click();
-  await page.getByLabel("Language").selectOption("Hindi");
-  await page.getByLabel("Imagery").selectOption("Photo");
+  await page
+    .getByRole("dialog")
+    .getByLabel("Collection")
+    .selectOption("Destination Weddings");
+  await page.getByRole("dialog").getByLabel("Style").selectOption("Jain");
   await page.getByText("Show results (0)").click();
   await expect(page.getByText("No matching designs")).toBeVisible();
   await page.getByText("Reset filters").click();
@@ -85,19 +91,17 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await page.goto("/templates");
   await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
   await capture(page, "catalogue");
-  await page.getByLabel("Sort by").selectOption("asc");
-  await expect(page.locator(".cards h3").first()).toHaveText("The Editorial");
-  await page.getByLabel("Search invitations").fill("regal");
+  await page.getByLabel("Sort by").selectOption("name");
+  await expect(page.locator(".cards h3").first()).toHaveText(
+    "Palace Garden Original",
+  );
+  await page.getByLabel("Search invitations").fill("Lake Como");
   await expect(page.locator(".cards article")).toHaveCount(1);
   await page.getByRole("button", { name: "Filters", exact: true }).click();
   for (const [name, option] of [
-    ["Style", "Regal"],
-    ["Collection", "Royal Heritage"],
-    ["Price range", "Signature"],
-    ["Design", "Traditional"],
-    ["Imagery", "Illustration"],
-    ["Language", "Hindi"],
-    ["Opening experience", "Palace doors"],
+    ["Style", "Italian lakes"],
+    ["Collection", "Destination Weddings"],
+    ["Opening experience", "Through the viaduct"],
   ]) {
     await page
       .getByRole("dialog")
@@ -107,17 +111,15 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await page.getByText("Show results (1)").click();
   await page.reload();
   await expect(page.locator(".cards article")).toHaveCount(1);
-  await page.getByText("Royal Affair", { exact: true }).click();
+  await page.getByText("The Window Seat", { exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Royal Affair" }),
+    page.getByRole("heading", { name: "The Window Seat" }),
   ).toBeVisible();
   await capture(page, "template-detail");
   await page.getByLabel("Desktop preview").click();
   await expect(page.locator(".screen")).toHaveClass(/wide/);
   await page.getByLabel("Mobile preview").click();
-  await page.getByRole("button", { name: /Open invitation/ }).click();
-  await page.getByText("Skip opening").click();
-  await expect(page.locator(".reader")).toBeVisible();
+  await expect(page.locator(".wsScroll")).toBeVisible();
 });
 // Original, Rooftops and Register have dedicated end-to-end RSVP journeys in their own specs.
 for (const d of catalogue.filter(
@@ -162,7 +164,7 @@ for (const d of catalogue.filter(
 test("Guided editor, validation, uploads, autosave, reload, dashboard and deletion", async ({
   page,
 }) => {
-  await page.goto("/create/royal-affair");
+  await openArchivedDraft(page, "/create/royal-affair");
   const name = page.getByLabel("First partner’s name");
   await expect(name).toBeVisible();
   await capture(page, "editor-desktop");
@@ -229,7 +231,7 @@ test("Guided editor, validation, uploads, autosave, reload, dashboard and deleti
 test("Mobile editor and reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/create/royal-affair");
+  await openArchivedDraft(page, "/create/royal-affair");
   await expect(page.getByLabel("First partner’s name")).toBeVisible();
   await capture(page, "editor-mobile");
   await page.getByLabel("First partner’s name").fill("Riya");
@@ -247,7 +249,7 @@ test("Narrow-screen form steps, gallery removal and an uploaded cover portrait",
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 760 });
-  await page.goto("/create/the-editorial");
+  await openArchivedDraft(page, "/create/the-editorial");
   await page.getByRole("button", { name: "Wedding ceremonies" }).click();
   await expect(
     page.getByRole("heading", { name: "Wedding ceremonies" }),
@@ -321,10 +323,10 @@ test("Automated WCAG A and AA scan", async ({ page }) => {
     "/",
     "/templates",
     "/start",
-    "/templates/royal-affair",
-    "/create/royal-affair",
+    "/templates/the-window-seat",
+    "/create/the-window-seat",
     "/dashboard",
-    "/preview/royal-affair",
+    "/preview/the-window-seat",
     "/preview/the-two-oclock-roofs",
   ]) {
     await page.goto(url, { waitUntil: "networkidle" });
@@ -343,16 +345,22 @@ test("Automated WCAG A and AA scan", async ({ page }) => {
 
 test("Public SEO and local project isolation", async ({ page, request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("/templates/royal-affair");
+  expect(sitemap).toContain("/templates/the-window-seat");
+  expect(sitemap).not.toContain("/templates/royal-affair");
+  expect((await request.get("/templates/royal-affair")).status()).toBe(404);
+  await page.goto("/preview/royal-affair");
+  await expect(
+    page.getByRole("heading", { name: "This design is archived" }),
+  ).toBeVisible();
   expect(sitemap).not.toMatch(/\/(dashboard|create|preview)/);
-  await page.goto("/templates/in-full-bloom");
+  await page.goto("/templates/the-window-seat");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    /\/templates\/in-full-bloom$/,
+    /\/templates\/the-window-seat$/,
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    /bloom.webp$/,
+    /listing-window.webp$/,
   );
   await page.goto("/create/in-full-bloom?draft=missing");
   await expect(page.getByText("Draft unavailable")).toBeVisible();

@@ -15,7 +15,11 @@ export const collections = [
     "palace",
     "Jewelled arches, lakeside palaces and gilded details.",
   ],
-  ["Modern Editorial", "arches", "Fashion photography and bold typography."],
+  [
+    "Modern Editorial",
+    "arches",
+    "Cinematic settings with clean, expressive typography.",
+  ],
   ["Romantic Florals", "flowers", "Soft garden roses in delicate watercolour."],
   [
     "Traditional Elegance",
@@ -53,6 +57,13 @@ export const templateSchema = z.object({
   medium: z.enum(["Photo", "Illustration"]),
   price: z.number().int().positive(),
   thumbnail: asset,
+  listing: z
+    .object({
+      image: asset,
+      caption: z.string().min(1),
+      alt: z.string().min(1),
+    })
+    .optional(),
   swatch: asset.optional(),
   assets: z.array(asset).nonempty(),
   palettes: z.tuple([palette, palette]),
@@ -89,8 +100,8 @@ const shared = {
     "Photos and story",
     "Palette and sections",
   ],
-  status: "published",
-  featured: true,
+  status: "archived",
+  featured: false,
 };
 const records = z.array(templateSchema).parse([
   {
@@ -172,7 +183,7 @@ const records = z.array(templateSchema).parse([
   },
   {
     ...shared,
-    status: "published",
+    status: "archived",
     featured: false,
     id: "w4",
     slug: "the-house-of-hours",
@@ -299,8 +310,9 @@ const records = z.array(templateSchema).parse([
     ...shared,
     id: "w7",
     slug: "palace-garden-original",
+    status: "published",
     name: "Palace Garden Original",
-    featured: false,
+    featured: true,
     renderer: "original",
     names: [originalWedding.partner1.name, originalWedding.partner2.name],
     description:
@@ -314,6 +326,11 @@ const records = z.array(templateSchema).parse([
     tradition: "Traditional",
     medium: "Illustration",
     price: packages[1].price,
+    listing: {
+      image: "/art/listing-palace.webp",
+      caption: "A gilded palace courtyard",
+      alt: "An illustrated courtyard framed by carved palace arches",
+    },
     thumbnail: "/art/garden-velvet.webp",
     assets: [
       "/art/garden-palace.webp",
@@ -346,6 +363,7 @@ const records = z.array(templateSchema).parse([
     ...shared,
     id: "w8",
     slug: "the-river-in-the-hem",
+    status: "published",
     name: "The River in the Hem",
     renderer: "river",
     featured: false,
@@ -361,6 +379,11 @@ const records = z.array(templateSchema).parse([
     tradition: "Traditional",
     medium: "Illustration",
     price: packages[1].price,
+    listing: {
+      image: "/art/listing-river.webp",
+      caption: "Gold embroidery on deep silk",
+      alt: "A gold embroidered crane in flight on peacock silk",
+    },
     thumbnail: "/art/river-cranes.webp",
     assets: [
       "/art/river-cranes.webp",
@@ -399,7 +422,7 @@ const records = z.array(templateSchema).parse([
     name: "The Two O’Clock Roofs",
     renderer: "rooftops",
     status: "published",
-    featured: false,
+    featured: true,
     names: [rooftopWedding.partner1.name, rooftopWedding.partner2.name],
     description:
       "Send a lantern signal across a Jaipur lane. Explore a wedding from terrace to terrace, then light up the city beneath a tiny yellow kite.",
@@ -412,6 +435,11 @@ const records = z.array(templateSchema).parse([
     tradition: "Traditional",
     medium: "Illustration",
     price: packages[1].price,
+    listing: {
+      image: "/art/listing-rooftops.webp",
+      caption: "Two Jaipur rooftops at dusk",
+      alt: "An illustrated couple across two Jaipur rooftops at dusk",
+    },
     thumbnail: "/art/roofs-thumb.webp",
     assets: [
       "/art/roofs-across.webp",
@@ -459,6 +487,11 @@ const records = z.array(templateSchema).parse([
     tradition: "Traditional",
     medium: "Illustration",
     price: packages[1].price,
+    listing: {
+      image: "/art/listing-silk.webp",
+      caption: "Painted silk and marigolds",
+      alt: "An illustrated couple under a marigold canopy beside a lake",
+    },
     thumbnail: "/art/silk-thumb.webp",
     swatch: "/art/silk-swatch.webp",
     assets: [
@@ -499,7 +532,7 @@ const records = z.array(templateSchema).parse([
     name: "The Window Seat",
     renderer: "windowSeat",
     status: "published",
-    featured: false,
+    featured: true,
     names: [windowWedding.partner1.name, windowWedding.partner2.name],
     description:
       "A vermilion train crosses Lake Como. Scroll through the viaduct to a window seat saved for you, follow the wedding timetable and find your place at a candlelit villa supper.",
@@ -512,6 +545,11 @@ const records = z.array(templateSchema).parse([
     tradition: "Modern",
     medium: "Illustration",
     price: packages[1].price,
+    listing: {
+      image: "/art/listing-window.webp",
+      caption: "A railway romance on Lake Como",
+      alt: "A vermilion train crossing a stone bridge above Lake Como",
+    },
     thumbnail: "/art/como-thumb.webp",
     swatch: "/art/como-swatch.webp",
     assets: [
@@ -566,6 +604,10 @@ export const activeCollections = collections.filter(([name]) =>
 );
 export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
+// Archived designs stay available to saved drafts and retain their versions.
+export const archived = records.filter((d) => d.status === "archived");
+export const getDraftDesign = (slug: string) =>
+  getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
     d.renderer === "windowSeat"
@@ -596,7 +638,14 @@ const unique = (xs: string[]) => Array.from(new Set(xs));
 export const filters = {
   style: ["Style", unique(catalogue.flatMap((d) => d.tags))],
   collection: ["Collection", activeCollections.map((c) => c[0])],
-  price: ["Price range", ["Essential", "Signature"]],
+  price: [
+    "Price range",
+    unique(
+      catalogue.map((d) =>
+        d.price <= packages[0].price ? "Essential" : "Signature",
+      ),
+    ),
+  ],
   tradition: ["Design", unique(catalogue.map((d) => d.tradition))],
   medium: ["Imagery", unique(catalogue.map((d) => d.medium))],
   language: ["Language", unique(catalogue.flatMap((d) => d.languages))],
@@ -604,7 +653,8 @@ export const filters = {
 } satisfies Record<string, [string, string[]]>;
 export const cinematic = catalogue.filter((d) => d.tags.includes("Cinematic"));
 export const shortcuts = [
-  ["Cinematic", "style", "Cinematic"],
+  ["Hindu", "style", "Hindu"],
+  ["Jain", "style", "Jain"],
   ["Royal", "style", "Regal"],
   ["Floral", "style", "Botanical"],
   ["Minimal", "style", "Minimal"],
@@ -653,9 +703,7 @@ export function discover(params: URLSearchParams) {
       return result.sort((a, b) => a.name.localeCompare(b.name));
     default:
       return result.sort(
-        (a, b) =>
-          Number(cinematic.includes(b)) - Number(cinematic.includes(a)) ||
-          Number(b.featured) - Number(a.featured),
+        (a, b) => Number(cinematic.includes(b)) - Number(cinematic.includes(a)),
       );
   }
 }

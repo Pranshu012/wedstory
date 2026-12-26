@@ -1,6 +1,6 @@
 import { Hero } from "@/components/hero";
-import { Collections, Heading, Cards } from "@/components/cards";
-import { Steps, Prices, Finale } from "@/components/sections";
+import { Cards } from "@/components/cards";
+import { Steps, Finale } from "@/components/sections";
 import { brand } from "@/lib/brand";
 import { Tour } from "@/components/tour";
 import Link from "next/link";
@@ -41,29 +41,13 @@ export default function Home() {
           </Link>
         </div>
         <p>
-          Open a live preview to explore as a guest. Choose Personalise to start
-          with your own wedding details.
+          Find a setting that feels like you. Preview it as a guest, then add
+          your own wedding details.
         </p>
         <Cards items={cinematic} />
       </section>
-      <section className="wrap section featuredCollections">
-        <Heading
-          title="Explore by collection"
-          link="/collections"
-          action="View all collections"
-        />
-        <Collections home />
-      </section>
       <Tour />
       <Steps />
-      <section className="wrap section">
-        <Heading
-          title="One-time pricing"
-          link="/pricing"
-          action="Compare packages"
-        />
-        <Prices compact />
-      </section>
       <Finale />
     </>
   );

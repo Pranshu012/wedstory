@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D026
+Reviewed through D027
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -14,6 +14,11 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - **Make useful choices clear across ages.** Music starts only with explicit intent. Use familiar labels and generous touch areas for real choices, including event lookup, maps, contact, photos, calendar and RSVP where enabled. Group secondary actions near the relevant information. Keep practical details one understandable route away. D004, D007, D011, D018.
 - **Vary the art and storytelling.** Favour original, immersive Indian illustration and craft, strong colour relationships, an emotional opening and a personal close. Avoid repetitive layouts and decorative filler. Preserve a concept’s own character across devices and optional chapters. Current catalogue focus is Jain and Hindu, with host-confirmed language, ritual choices and a secular option. D002, D010–D012.
 - **Show the work.** Compare rendered mobile artwork, interaction, silent mode and the return visit. Treat a technical pass as evidence of operation. Ask for a scoped creative decision before production. Keep personalisation, consent and publication separate. F002, D001, D003–D007.
+
+## Launch collection
+
+- D027 keeps Palace Garden Original, The River in the Hem, The Two O’Clock Roofs, Two Keys on Cloth and The Window Seat as the current public offering. Review additions with the owner over time. Archived designs retain their saved draft paths.
+- Use one strong scene to sell each invitation. Keep the main subject visible on the phone and the catalogue image understandable at a glance. Let sample names appear in the actual invitation. Record the crop, provenance and visual checks when revising a listing.
 
 ## Decisions confined to one design
 

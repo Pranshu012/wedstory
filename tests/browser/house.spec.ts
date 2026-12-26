@@ -1,9 +1,10 @@
+import { openArchivedDraft } from "./archived-draft";
 import { test, expect, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { getDesign, sample } from "../../lib/catalogue";
+import { getDraftDesign, sample } from "../../lib/catalogue";
 import { createDraft, type Draft } from "../../lib/drafts";
 import { weddingSchema } from "../../lib/content";
-const house = getDesign("the-house-of-hours")!;
+const house = getDraftDesign("the-house-of-hours")!;
 const url = "/preview/the-house-of-hours";
 const save = async (page: Page, name: string) => {
   if (process.env.HOUSE_SHOTS) {
@@ -50,6 +51,8 @@ async function scan(page: Page) {
 test("Courtyard keyboard, motion, scene alignment, jump offsets and guest actions", async ({
   page,
 }) => {
+  await openArchivedDraft(page, url);
+  const draftUrl = page.url();
   for (const [width, height] of [
     [360, 580],
     [390, 844],
@@ -60,7 +63,7 @@ test("Courtyard keyboard, motion, scene alignment, jump offsets and guest action
     [844, 390],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.goto(url);
+    await page.goto(draftUrl);
     const open = page.locator(".hoursOpen");
     await expect(open).toBeInViewport();
     await expect(page.locator(".hoursCover .hoursJump")).toBeInViewport();
@@ -255,7 +258,7 @@ test("Fifteen custom events, single host, noncontiguous dates, identical times, 
 test("House sample, edits, upload, reload, switch and return with drafts intact", async ({
   page,
 }) => {
-  await page.goto("/create/" + house.slug);
+  await openArchivedDraft(page, "/create/" + house.slug);
   const name = page.getByLabel("First partner’s name");
   await name.fill("Aditi Anand");
   await page.getByRole("button", { name: "Photos & love story" }).click();
@@ -273,18 +276,16 @@ test("House sample, edits, upload, reload, switch and return with drafts intact"
   const original = page.url();
   await page.reload();
   await expect(name).toHaveValue("Aditi Anand");
-  for (const d of ["In Full Bloom", house.name]) {
-    await page.getByText("Change design").click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByText(d, { exact: true }).click();
-    await dialog.getByText("Create copy & edit").click();
-    await expect(dialog).toHaveCount(0);
-    await expect(page.locator(".inside")).toHaveClass(
-      d === house.name ? /hours/ : /bloom/,
-    );
-    await expect(page.locator(".gallery img")).toHaveCount(3);
-    await expect(name).toHaveValue("Aditi Anand");
-  }
+  await page.getByText("Change design").click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("button", { name: "In Full Bloom" }),
+  ).toHaveCount(0);
+  await dialog.getByText("The Window Seat", { exact: true }).click();
+  await dialog.getByText("Create copy & edit").click();
+  await expect(page.locator(".wsStage")).toBeVisible();
+  await expect(name).toHaveValue("Aditi Anand");
+  await expect(page.locator(".wsGallery")).toBeVisible();
   await name.fill("Aditi");
   await expect(page.getByRole("status")).toHaveText("Autosaved");
   await page.goto(original);

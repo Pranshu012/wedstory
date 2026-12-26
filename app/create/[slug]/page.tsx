@@ -1,9 +1,9 @@
-import { paths, resolveDesign, seo, type ProductProps } from "@/lib/seo";
+import { projectPaths, resolveDesign, seo, type ProductProps } from "@/lib/seo";
 import { Editor } from "@/components/editor";
 import { Suspense } from "react";
-export const generateStaticParams = paths;
+export const generateStaticParams = projectPaths;
 export async function generateMetadata(props: ProductProps) {
-  const d = await resolveDesign(props);
+  const d = await resolveDesign(props, true);
   return seo(
     "Personalise " + d.name,
     "Add your own wedding details and save a local project.",
@@ -15,7 +15,7 @@ export async function generateMetadata(props: ProductProps) {
 export default async function Page(props: ProductProps) {
   return (
     <Suspense fallback={<div className="loading">Loading editor…</div>}>
-      <Editor design={await resolveDesign(props)} />
+      <Editor design={await resolveDesign(props, true)} />
     </Suspense>
   );
 }

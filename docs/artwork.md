@@ -77,3 +77,15 @@ V009 r1, generated with OpenAI image generation on 26 December 2026. Four opaque
 | paper | 328 × 328 | Repeating print texture for the date, timetable and guest details. |
 
 The arch, window shade, timeline marker, edge glint and lamp highlights are runtime effects. The shared original Two Banks recording remains optional. Check rights, cultural details and customer approval before external commercial use. No client likeness, new recording or live venue confirmation is implied.
+
+## Five-template collection covers
+
+Each 5:4 WebP is a focal crop of the corresponding original Vowra art. The catalogue, share metadata and Explore menu use these images. Names remain live text in the invitation. Keep its existing composition when changing a storefront crop.
+
+| Storefront cover      | Source            | Focal subject                  |
+| --------------------- | ----------------- | ------------------------------ |
+| listing-palace.webp   | garden-wide.webp  | Courtyard and flanking arcades |
+| listing-river.webp    | river-cranes.webp | Gold crane on peacock silk     |
+| listing-rooftops.webp | roofs-across.webp | The two dusk terraces          |
+| listing-silk.webp     | silk-vows.webp    | Couple beneath the flowers     |
+| listing-window.webp   | como-rail.webp    | Red train and viaduct          |

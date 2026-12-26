@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Copy, Trash2, MoveRight, Plus } from "lucide-react";
 import { drafts, type Draft, createDraft } from "@/lib/drafts";
-import { getDesign } from "@/lib/catalogue";
+import { getDraftDesign } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
 import { Modal } from "./dialog";
 export function Dashboard() {
@@ -34,7 +34,8 @@ export function Dashboard() {
     notify("");
     wait(true);
     try {
-      if (duplicate) await drafts.save(createDraft(getDesign(d.slug)!, d.data));
+      if (duplicate)
+        await drafts.save(createDraft(getDraftDesign(d.slug)!, d.data));
       else await drafts.remove(d.id);
       confirm(undefined);
       setList(await drafts.all());
@@ -81,7 +82,7 @@ export function Dashboard() {
       ) : (
         <div className="drafts">
           {list?.map((d) => {
-            const design = getDesign(d.slug)!;
+            const design = getDraftDesign(d.slug)!;
             return (
               <article key={d.id}>
                 <Link

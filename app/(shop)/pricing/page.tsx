@@ -2,7 +2,7 @@ import { Intro, Prices, Finale } from "@/components/sections";
 import { seo } from "@/lib/seo";
 export const metadata = seo(
   "Wedding invitation pricing",
-  "Explore one-time pricing for Essential, Signature and Bespoke Studio wedding websites in India.",
+  "See the planned Signature price for Vowra wedding websites. Try any design and save drafts for free.",
   "/pricing",
 );
 export default function Page() {
@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <Intro
         title="Invitation pricing"
-        sub="Compare our planned one-time prices. For now, explore every design and save drafts for free."
+        sub="One plan for every invitation in the cinematic collection."
       />
       <div className="wrap section noTop">
         <Prices />

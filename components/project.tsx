@@ -23,7 +23,9 @@ export function Project({
   const [id] = useState(query.get("draft"));
   const [draft, loaded] = useState<Draft>(),
     [failed, fail] = useState(false);
+  const archived = design.status === "archived" && !id;
   useEffect(() => {
+    if (archived) return;
     let active = true;
     async function load() {
       try {
@@ -40,7 +42,25 @@ export function Project({
     return () => {
       active = false;
     };
-  }, [design, id]);
+  }, [archived, design, id]);
+  if (archived)
+    return (
+      <main className="intro">
+        <h1>This design is archived</h1>
+        <p>
+          Existing drafts are available in My Projects on the browser where you
+          saved them.
+        </p>
+        <div className="actions">
+          <Link className="btn" href="/templates">
+            Explore current invitations
+          </Link>
+          <Link className="link" href="/dashboard">
+            My Projects
+          </Link>
+        </div>
+      </main>
+    );
   if (failed)
     return (
       <div className="empty">

@@ -3,7 +3,7 @@ import { Intro, Finale } from "@/components/sections";
 import { seo } from "@/lib/seo";
 export const metadata = seo(
   "Wedding collections",
-  "Browse Indian wedding invitation collections by style, from palace illustrations to portrait photography.",
+  "Browse Indian wedding invitation collections by style, from palace courtyards to illustrated destination weddings.",
   "/collections",
 );
 export default function Page() {

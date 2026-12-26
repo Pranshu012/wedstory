@@ -205,10 +205,7 @@ export function Intake() {
                   value={design.slug}
                   onChange={(e) => choose(getDesign(e.target.value)!)}
                 >
-                  {[
-                    ...cinematic,
-                    ...catalogue.filter((d) => !cinematic.includes(d)),
-                  ].map((d) => (
+                  {catalogue.map((d) => (
                     <option key={d.id} value={d.slug}>
                       {d.name}
                     </option>

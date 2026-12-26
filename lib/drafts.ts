@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { weddingSchema, type WeddingContent } from "./content";
-import { getDesign, type Design } from "./catalogue";
+import { getDraftDesign, type Design } from "./catalogue";
 export const draftSchema = z
   .object({
     id: z.uuid(),
@@ -10,7 +10,7 @@ export const draftSchema = z
     data: weddingSchema,
   })
   .refine((d) => {
-    const design = getDesign(d.slug);
+    const design = getDraftDesign(d.slug);
     return (
       design &&
       design.version === d.version &&

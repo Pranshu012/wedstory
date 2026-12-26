@@ -1,3 +1,9 @@
+# D027 · Five-template storefront
+
+The public catalogue uses the five cinematic designs and dedicated listing covers. The draft workspace still supports archived designs. See docs/templates.md and docs/artwork.md for the listing fields and assets. Pages on the private source repository requires an eligible plan. Verify deployment separately from local tests. Next approval is needed for future template additions or a change of publishing repository.
+
+Next IDs D028, E021, L027, V012 and X01.
+
 # V009 · The Window Seat · w11 integrated
 
 D026 authorises development and platform integration of the reviewed r1. See E020 and L026, docs/templates.md and docs/product/window-seat.target.json. The existing cinematic catalogue now has five entries. Inspect the WindowSeat proofs alongside the r1 study. Check physical iOS and Android, speaker behaviour, actual guest comprehension and rights before commercial release. RSVP is local. Verify hosting separately. V010 and V011 remain alternatives. The pending review below is historical.

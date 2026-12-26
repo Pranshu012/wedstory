@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { directions, displayDate, weddingSchema, demo } from "../lib/content";
-import { getDesign, sample } from "../lib/catalogue";
+import { getDraftDesign, sample } from "../lib/catalogue";
 import { createDraft, draftSchema } from "../lib/drafts";
 import { guestTime } from "../lib/palace";
 import { originalWedding } from "../lib/original";
@@ -152,7 +152,7 @@ test("Original snapshot adapter maps groom-first data, contacts and fallbacks", 
 });
 
 test("draftSchema enforces slug, version and supported language", () => {
-  const editorial = getDesign("the-editorial")!;
+  const editorial = getDraftDesign("the-editorial")!;
   const draft = createDraft(editorial, sample(editorial));
   assert.ok(draftSchema.safeParse(draft).success);
   assert.ok(

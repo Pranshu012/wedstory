@@ -80,3 +80,9 @@ The cinematic catalogue, guided setup, switcher and product tour use `the-window
 - Europe/Rome joins the existing time zone choices. No stored IDs or versions changed. Old drafts have no required additions. Existing `rooftops` fields control optional chapters and sound. Guided setup starts silent. The demo offers Two Banks after explicit play. The guest receives local times and a calendar date. A shared location never collapses distinct timetable entries.
 - Guests scroll continuously or choose a time from Schedule. The phone arch follows scrolling in both directions. Wide readers pair each print with its letter. Reduced motion retains stills, native scrolling and direct links. The portrait, memories, story, gallery, help and RSVP can disappear independently. Share and RSVP use existing local demo behaviour. No reply is transmitted.
 - Run `tests/browser/window-seat.spec.ts` with the full suite, including the trail and layout matrix. Check the plate joins and the positions of the utility icons during partial scrolls. Compare a one-event invitation to the demo and verify all four timetable links.
+
+## Retire a listing without losing drafts
+
+Set its status to `archived` and retain its renderer, art, ID and version. The public catalogue, pricing entry points, picker, tours and sitemap use the published records. The workspace can still validate and open saved drafts for archived records. Direct editor or preview links without a matching local draft show an archive notice. When an archived project switches designs, Vowra saves the original and opens the copy in a current design.
+
+The launch catalogue features Palace Garden Original, The River in the Hem, The Two O’Clock Roofs, Two Keys on Cloth and The Window Seat. Each `listing` field specifies a separate storefront image, caption and alt text. Review its crop at a phone width and in the wide card grid.

@@ -80,49 +80,45 @@ export function Benefits() {
     </section>
   );
 }
-export function Prices({ compact = false }: { compact?: boolean }) {
+export function Prices() {
+  const signature = packages[1];
   return (
-    <>
-      <div className="prices">
-        {packages.map((p) => (
-          <article key={p.name}>
-            {!compact && (
-              <div className="packageArt">
-                <Image
-                  src={p.art}
-                  fill
-                  sizes="(max-width:740px) 90vw, 360px"
-                  alt=""
-                />
-              </div>
-            )}
-            <h3>{p.name}</h3>
-            <div className="amount">
-              {rupees(p.price)}
-              <small>{"from" in p ? " onwards" : " one-time"}</small>
-            </div>
-            <p>{p.description}</p>
-            {!compact && (
-              <ul>
-                {p.features.map((f) => (
-                  <li key={f}>
-                    <Check size={15} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link className="link" href={p.url}>
-              {p.action} <ArrowUpRight size={16} />
-            </Link>
-          </article>
-        ))}
+    <div className="signaturePlan">
+      <div className="signatureImage">
+        <Image
+          src="/art/listing-palace.webp"
+          fill
+          sizes="(max-width:740px) 90vw, 520px"
+          alt="Illustrated palace courtyard"
+        />
       </div>
-      <p className="notice">
-        Prices are provisional. Demos and drafts are free. Checkout, publishing
-        and bespoke commissions are planned for launch.
-      </p>
-    </>
+      <div className="signatureCopy">
+        <h2>{signature.name}</h2>
+        <div className="amount">
+          {rupees(signature.price)} <small>planned one-time price</small>
+        </div>
+        <ul>
+          {[
+            "Five illustrated invitation designs",
+            "Wedding details, photos and music",
+            "Ceremony schedules and venue directions",
+            "Local drafts and mobile preview",
+          ].map((feature) => (
+            <li key={feature}>
+              <Check size={16} aria-hidden />
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <p>
+          Explore any design and save a draft for free. Checkout and invitation
+          publishing are planned.
+        </p>
+        <Link className="btn" href="/templates">
+          Explore Signature <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </div>
   );
 }
 export function Finale() {

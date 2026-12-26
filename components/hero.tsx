@@ -37,8 +37,8 @@ export function Hero() {
             <i>in motion.</i>
           </h1>
           <p>
-            Create a wedding website with your photos, music and ceremonies.
-            Give guests one place to find every time, map and celebration.
+            Create a cinematic wedding invitation with your names, photos and
+            music. Give guests one place for every ceremony, time and direction.
           </p>
           <div className="actions">
             <Link className="btn" href="#cinematic">
@@ -89,7 +89,7 @@ export function Hero() {
                   aria-pressed={index === i}
                 >
                   <Image
-                    src={item.swatch ?? item.thumbnail}
+                    src={item.listing?.image ?? item.swatch ?? item.thumbnail}
                     alt=""
                     width={48}
                     height={48}

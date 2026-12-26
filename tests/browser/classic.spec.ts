@@ -1,3 +1,4 @@
+import { openArchivedDraft } from "./archived-draft";
 import { test, expect } from "@playwright/test";
 const slug = "palace-garden-classic";
 test("Classic opens privately and uses only the demo itinerary, family names and local media", async ({
@@ -10,7 +11,7 @@ test("Classic opens privately and uses only the demo itinerary, family names and
     if (/^https?:/.test(r.url()) && new URL(r.url()).hostname !== "127.0.0.1")
       external.push(r.url());
   });
-  await page.goto("/preview/" + slug);
+  await openArchivedDraft(page, "/preview/" + slug);
   await expect(page.locator(".pgPair")).toHaveText("Ira & Neel");
   await page.locator(".pgOpen").press("Enter");
   await page.getByRole("button", { name: "Reveal wedding date" }).click();
@@ -71,7 +72,7 @@ test("Classic opens privately and uses only the demo itinerary, family names and
 test("Classic personalised copy supports a Hindu welcome, custom bios and initials instead of sample portraits", async ({
   page,
 }) => {
-  await page.goto("/create/" + slug);
+  await openArchivedDraft(page, "/create/" + slug);
   await page.getByLabel("First partner’s name").fill("Anvi");
   const advance = () =>
     page.getByRole("button", { name: "Next", exact: true }).click();

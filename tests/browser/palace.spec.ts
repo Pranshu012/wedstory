@@ -1,3 +1,4 @@
+import { openArchivedDraft } from "./archived-draft";
 import { test, expect } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 const url = "/preview/palace-garden";
@@ -6,7 +7,7 @@ test("Guests can use visible actions without rubbing, swiping or playing music",
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await openArchivedDraft(page, url);
   await page.locator(".pgOpen").press("Enter");
   await expect(page.locator(".pgPrayer")).toContainText("आदिनाथाय");
   await page
@@ -54,7 +55,7 @@ test("Guests can use visible actions without rubbing, swiping or playing music",
 test("Palace Garden immediate entry, maps and accessible guest view", async ({
   page,
 }) => {
-  await page.goto(url);
+  await openArchivedDraft(page, url);
   await page.locator(".pgFast").click();
   await expect(page.locator(".schedule h3")).toBeInViewport();
   await expect(page.locator(".schedule a")).toHaveCount(4);
@@ -71,7 +72,7 @@ test("Palace Garden immediate entry, maps and accessible guest view", async ({
 test("Blessing choices preserve the itinerary and survive autosave", async ({
   page,
 }) => {
-  await page.goto("/create/palace-garden");
+  await openArchivedDraft(page, "/create/palace-garden");
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Hindu", exact: true }).click();
   await expect(page.locator(".pgOm")).toBeVisible();
@@ -91,7 +92,7 @@ test("Hindi guest paths omit disabled sections and accommodate long names", asyn
 }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/create/palace-garden");
+  await openArchivedDraft(page, "/create/palace-garden");
   await page.getByLabel("First partner’s name").fill("अनन्या श्रीवास्तव");
   await expect(page).toHaveURL(/draft=/);
   await expect(page.getByText(/Autosaved/).first()).toBeVisible();

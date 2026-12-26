@@ -13,42 +13,58 @@
   margin: 0 0 30px;
   max-width: 62ch;
 }
-.cinemaEdit .cards {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 26px 18px;
+.cinemaEdit .cards,
+.discovery .cards {
+  gap: 42px 24px;
 }
-.cinemaEdit .productCard {
+.productCard {
   display: flex;
   flex-direction: column;
 }
-.cinemaEdit .cardTitle {
+.productCard .listingArt {
+  aspect-ratio: 5/4;
+  background: #eae1d3;
+  border-radius: 8px;
+}
+.productCard .listingArt img {
+  object-fit: cover;
+}
+.productCard .listingArt > a:focus-visible {
+  outline-offset: -4px;
+}
+.productCard .cardTitle {
   flex: 1;
-  align-items: start;
-  gap: 6px;
+  align-items: flex-end;
+  gap: 8px;
 }
-.cinemaEdit .cardTitle h3 {
-  font-size: clamp(24px, 2vw, 32px);
+.productCard .cardTitle h3 {
+  font-size: clamp(25px, 2.5vw, 36px);
 }
-.cinemaEdit .cardTitle span {
-  font-size: 14px;
-  padding-top: 2px;
-}
-.cinemaEdit .cardActions {
-  flex-wrap: wrap;
-  gap: 3px;
+.productCard .cardTitle p {
+  font-weight: 600;
   font-size: 13px;
 }
-.cinemaEdit .cardActions a {
+.productCard .cardTitle span {
+  font-size: 14px;
+  padding-bottom: 3px;
+  white-space: nowrap;
+}
+.productCard .cardActions {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 14px;
+}
+.productCard .cardActions a {
   min-height: 44px;
 }
-.cinemaEdit .cardActions a:last-child {
+.productCard .cardActions a:last-child {
   border-radius: 30px;
   background: var(--wine);
   color: white;
   padding: 8px 14px;
   text-decoration: none;
 }
-.cinemaEdit .cardActions a:last-child:hover {
+.productCard .cardActions a:last-child:hover {
   background: #52202d;
 }
 .make {
@@ -264,20 +280,68 @@
   color: var(--wine);
   white-space: nowrap;
 }
-@media (min-width: 901px) and (max-width: 1240px) {
-  .cinemaEdit .cards {
+@media (min-width: 1024px) {
+  .cinemaEdit .cards,
+  .discovery .cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .cinemaEdit .productCard {
+  :is(.cinemaEdit, .discovery) .productCard {
     grid-column: span 2;
   }
-  .cinemaEdit .productCard:nth-child(4) {
+  :is(.cinemaEdit, .discovery)
+    .cards:has(> :nth-child(5):last-child)
+    > :nth-child(4) {
     grid-column: 2 / span 2;
   }
 }
-@media (max-width: 900px) {
-  .cinemaEdit .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.signaturePlan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1040px;
+  margin: auto;
+  background: #f3ebe0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.signatureImage {
+  position: relative;
+  min-height: 260px;
+}
+.signatureImage img {
+  object-fit: cover;
+}
+.signatureCopy {
+  padding: clamp(22px, 5vw, 65px);
+}
+.signatureCopy li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 8px;
+}
+.signatureCopy p {
+  margin-block: 24px;
+}
+@media (max-width: 740px) {
+  .discovery .tools .search {
+    flex: 1 1 60%;
+    width: auto;
+  }
+  .discovery .tools .filterBtn {
+    flex: 0 0 auto;
+  }
+  .discovery .tools select {
+    flex: 1 0 100%;
+  }
+  .signaturePlan {
+    grid-template-columns: 1fr;
+  }
+  .signatureImage {
+    aspect-ratio: 5/3;
+    min-height: 0;
+  }
+  :is(.cinemaEdit, .discovery) .cards {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 800px) {
@@ -342,9 +406,6 @@
   .cinemaEdit .cardActions {
     font-size: 14px;
     padding-top: 10px;
-  }
-  .cinemaEdit .display {
-    aspect-ratio: 1/1.06;
   }
 }
 @media (max-width: 365px) {

@@ -52,7 +52,10 @@ const views = [
 ];
 
 export function Tour({ product }: { product?: Design }) {
-  const design = product ?? featured[0];
+  const design =
+    product ??
+    featured.find((item) => item.renderer === "windowSeat") ??
+    featured[0];
   const [view, choose] = useState(product ? views[0] : views[1]);
   const [revision, reset] = useState(0);
   const container = useRef<HTMLDivElement>(null);

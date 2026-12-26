@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { filters, discover, shortcuts } from "@/lib/catalogue";
+import { catalogue, filters, discover, shortcuts } from "@/lib/catalogue";
 import { rupees, packages } from "@/lib/brand";
 import { Cards } from "./cards";
 import { Modal } from "./dialog";
@@ -27,27 +27,31 @@ export function Discovery() {
     else window.history.pushState(null, "", url);
   };
   const active = Object.keys(filters).filter((k) => params.has(k));
+  const variedPrices = new Set(catalogue.map((d) => d.price)).size > 1;
   const controls = (
     <div className="controls">
-      {Object.entries(filters).map(([key, [label, options]]) => (
-        <label key={key}>
-          {label}
-          <select
-            aria-label={label}
-            value={params.get(key) || ""}
-            onChange={(e) => update(key, e.target.value)}
-          >
-            <option value="">All</option>
-            {options.map((v, i) => (
-              <option key={v} value={v}>
-                {key === "price"
-                  ? (i === 0 ? "Up to " : "Above ") + rupees(packages[0].price)
-                  : v}
-              </option>
-            ))}
-          </select>
-        </label>
-      ))}
+      {Object.entries(filters)
+        .filter(([, [, options]]) => options.length > 1)
+        .map(([key, [label, options]]) => (
+          <label key={key}>
+            {label}
+            <select
+              aria-label={label}
+              value={params.get(key) || ""}
+              onChange={(e) => update(key, e.target.value)}
+            >
+              <option value="">All</option>
+              {options.map((v, i) => (
+                <option key={v} value={v}>
+                  {key === "price"
+                    ? (i === 0 ? "Up to " : "Above ") +
+                      rupees(packages[0].price)
+                    : v}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
       <button className="link" onClick={() => update()}>
         Reset filters
       </button>
@@ -79,8 +83,12 @@ export function Discovery() {
           onChange={(e) => update("sort", e.target.value)}
         >
           <option value="">Recommended</option>
-          <option value="asc">Price · low to high</option>
-          <option value="desc">Price · high to low</option>
+          {variedPrices && (
+            <>
+              <option value="asc">Price · low to high</option>
+              <option value="desc">Price · high to low</option>
+            </>
+          )}
           <option value="name">Name · A to Z</option>
         </select>
       </div>
@@ -99,7 +107,11 @@ export function Discovery() {
       )}
       <div className="shortcuts" role="group" aria-label="Popular styles">
         {shortcuts.map(([name, key, value]) => {
-          if (!filters[key][1].some((option) => option === value)) return null;
+          if (
+            filters[key][1].length < 2 ||
+            !filters[key][1].some((option) => option === value)
+          )
+            return null;
           const selected = params.get(key) === value;
           return (
             <button

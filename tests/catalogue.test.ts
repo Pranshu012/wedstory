@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import {
   catalogue,
-  collections,
+  activeCollections,
+  archived,
   discover,
   sample,
   templateSchema,
@@ -13,10 +14,11 @@ import {
 import { weddingSchema, midnight, demo } from "../lib/content";
 import { draftSchema, createDraft } from "../lib/drafts";
 test("All public artwork, collections, demos and drafts resolve", () => {
-  for (const design of catalogue) {
+  for (const design of [...catalogue, ...archived]) {
     assert.ok(templateSchema.safeParse(design).success);
     for (const asset of [
       design.thumbnail,
+      ...(design.listing ? [design.listing.image] : []),
       ...design.assets,
       ...sample(design).gallery,
     ])
@@ -27,7 +29,7 @@ test("All public artwork, collections, demos and drafts resolve", () => {
     assert.ok(draftSchema.safeParse(draft).success);
     assert.ok(!draftSchema.safeParse({ ...draft, version: 0 }).success);
   }
-  for (const [collection, art] of collections) {
+  for (const [collection, art] of activeCollections) {
     assert.ok(discover(new URLSearchParams({ collection })).length > 0);
     assert.ok(existsSync("public/art/" + art + ".webp"));
   }
@@ -36,18 +38,15 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
   const query = (q: string) => discover(new URLSearchParams(q));
   assert.equal(query("medium=Photo&language=Hindi").length, 0);
   assert.equal(
-    query(
-      "q=palace&tradition=Traditional&style=Regal&opening=Palace+doors&price=Signature",
-    )[0].slug,
-    "royal-affair",
+    query("q=palace&style=Heritage&collection=Royal+Heritage")[0].slug,
+    "palace-garden-original",
   );
-  assert.equal(query("sort=asc")[0].price, 699);
-  assert.equal(query("sort=desc")[0].price, 1499);
-  assert.equal(query("price=Essential")[0].slug, "the-editorial");
+  assert.equal(query("sort=asc")[0].price, packages[1].price);
+  assert.equal(query("sort=desc")[0].price, packages[1].price);
+  assert.equal(query("price=Essential").length, 0);
+  assert.ok(archived.length >= 6);
   assert.deepEqual(
-    query("")
-      .slice(0, 5)
-      .map((d) => d.slug),
+    query("").map((d) => d.slug),
     [
       "palace-garden-original",
       "the-river-in-the-hem",
@@ -56,7 +55,7 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
       "the-window-seat",
     ],
   );
-  assert.equal(catalogue[0].slug, "royal-affair");
+  assert.equal(catalogue[0].slug, "palace-garden-original");
 });
 test("Validate required content, URLs, section dependencies and dates", () => {
   for (const patch of [
@@ -98,7 +97,7 @@ test("Storefront shortcuts and package links point to available designs", () => 
     if (!filters[key][1].some((option) => option === value)) continue;
     assert.ok(discover(new URLSearchParams({ [key]: value })).length > 0);
   }
-  for (const tier of packages) {
+  for (const tier of packages.filter((tier) => tier.name !== "Essential")) {
     assert.ok(existsSync("public" + tier.art));
     assert.ok(
       discover(new URL(tier.url, "https://example.org").searchParams).length >

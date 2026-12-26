@@ -43,7 +43,13 @@ try {
   });
   for (const file of pages) {
     await page.goto(origin + prefix + file.replace(/index\.html$/, ""));
-    await page.locator("h1,.unseal").first().waitFor();
+    if (file === "preview/palace-garden-original/index.html") {
+      await page
+        .frameLocator('iframe[title="Palace Garden Original invitation"]')
+        .locator("h1")
+        .waitFor();
+    } else await page.locator("h1,.unseal").first().waitFor();
+
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(
@@ -69,43 +75,73 @@ try {
       );
     assert.deepEqual(escaped, [], file);
   }
+  assert(!pages.includes("templates/the-house-of-hours/index.html"));
+  assert(pages.includes("preview/the-house-of-hours/index.html"));
   await page.goto(origin + prefix + "preview/the-house-of-hours/");
-  await page.locator(".hoursCover .hoursJump").click();
-  for (const [index, band] of ["morning", "gold", "noon", "night"].entries()) {
-    await page.locator(".hoursDial button").nth(index).click();
-    await expect(page.locator(".hoursArt")).toHaveAttribute("data-light", band);
-  }
-  await page
-    .locator(".hoursArt img")
-    .evaluateAll((photos) =>
-      Promise.all(photos.map((photo) => photo.decode())),
-    );
-  await expect(page.locator(".gallery img")).toHaveCount(2);
+  await expect(
+    page.getByRole("heading", { name: "This design is archived" }),
+  ).toBeVisible();
+
   await page.goto(origin + prefix);
   await page.getByLabel("Open menu").click();
   await page.getByRole("button", { name: "Explore", exact: true }).click();
-  await page.getByText("All wedding websites").click();
-  await page.getByRole("button", { name: "Floral", exact: true }).click();
-  await expect(page.locator(".productCard h3")).toHaveText(["In Full Bloom"]);
+  await page.getByText("All invitations", { exact: true }).click();
+  await expect(page.locator(".productCard")).toHaveCount(5);
+  if (process.env.MOBILE_CATALOGUE_SHOT) {
+    await page.locator(".productCard img").evaluateAll((images) =>
+      Promise.all(
+        images.map((image) => {
+          image.loading = "eager";
+          return image.decode();
+        }),
+      ),
+    );
+    await page.screenshot({
+      path: process.env.MOBILE_CATALOGUE_SHOT,
+      fullPage: true,
+    });
+  }
+  await page.getByRole("button", { name: "Destination", exact: true }).click();
+  await expect(page.locator(".productCard h3")).toHaveText([
+    "The River in the Hem",
+    "The Two O’Clock Roofs",
+    "The Window Seat",
+  ]);
   await page.reload();
-  await page.getByRole("heading", { name: "In Full Bloom" }).click();
+  await page.getByRole("heading", { name: "The Window Seat" }).click();
   await page
     .getByRole("link", { name: "Live preview", exact: true })
     .first()
     .click();
-  await page.locator(".unseal").click();
-  await expect(page.locator(".reader")).toBeVisible();
+  await expect(page.locator(".wsPoster")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Schedule", exact: true })
+    .first()
+    .click();
+  await expect(page.getByRole("dialog")).toContainText("16:30");
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Personalise", exact: true }).click();
-  const first = page.getByLabel("First partner’s name");
-  await first.fill("Samar");
-  await expect(page.getByRole("status")).toHaveText("Autosaved");
+  await expect(page.getByLabel("Invitation design")).toHaveValue(
+    "the-window-seat",
+  );
+  const submit = page.locator("form button[type=submit]");
+  await page.getByLabel("First partner’s name").fill("Samar");
+  await page.getByLabel("Second partner’s name").fill("Naina");
+  await submit.click();
+  await page.getByLabel("Wedding date").fill("2031-09-12");
+  await page.getByLabel("Start time").fill("15:30");
+  await page.getByLabel("Venue").fill("The Orchard");
+  await page.getByLabel("Address").fill("Rose Lane, Pune");
+  await submit.click();
+  await submit.click();
+  await expect(page.locator(".wsPoster h1")).toContainText("Samar & Naina");
   await page.reload();
-  await expect(first).toHaveValue("Samar");
-  await page.getByText("My Projects").first().click();
+  await expect(page.locator(".wsPoster h1")).toContainText("Samar & Naina");
   await page.getByText("Continue editing").click();
-  await expect(first).toHaveValue("Samar");
+  await expect(page.getByLabel("First partner’s name")).toHaveValue("Samar");
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
-  assert.match(sitemap, /\/wedstory\/templates\/in-full-bloom/);
+  assert.match(sitemap, /\/wedstory\/templates\/the-window-seat/);
+  assert.doesNotMatch(sitemap, /\/templates\/in-full-bloom/);
   assert.deepEqual(issues, []);
   console.log(
     `Verified ${pages.length} static routes, local assets, navigation, filtering, preview and saved project under ${prefix}`,

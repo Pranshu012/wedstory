@@ -20,7 +20,7 @@ export async function generateMetadata(props: ProductProps) {
     d.name + " | Indian wedding invitation",
     d.description,
     "/templates/" + d.slug,
-    d.renderer === "hours" ? d.assets[1] : d.assets[0],
+    d.listing?.image ?? d.thumbnail,
   );
 }
 export default async function Detail(props: ProductProps) {
@@ -36,7 +36,7 @@ export default async function Detail(props: ProductProps) {
             name: d.name,
             description: d.description,
             image: new URL(
-              publicPath(d.renderer === "hours" ? d.assets[1] : d.assets[0]),
+              publicPath(d.listing?.image ?? d.thumbnail),
               brand.url,
             ).href,
             category: d.type,

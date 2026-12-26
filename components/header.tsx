@@ -75,12 +75,12 @@ export function Header() {
             {explore && (
               <div className="exploreMenu">
                 <Link href="/templates">
-                  All wedding websites <ArrowUpRight size={16} />
+                  All invitations <ArrowUpRight size={16} />
                 </Link>
                 {cinematic.map((d) => (
                   <Link href={"/templates/" + d.slug} key={d.id}>
                     <Image
-                      src={d.swatch ?? d.thumbnail}
+                      src={d.listing?.image ?? d.swatch ?? d.thumbnail}
                       width={44}
                       height={44}
                       alt=""

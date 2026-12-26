@@ -2,7 +2,7 @@ import { publicPath } from "@/lib/assets";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brand } from "./brand";
-import { getDesign, catalogue } from "./catalogue";
+import { getDesign, getDraftDesign, catalogue, archived } from "./catalogue";
 export const pages = [
   "/",
   "/templates",
@@ -35,11 +35,17 @@ export function seo(
   };
 }
 export type ProductProps = { params: Promise<{ slug: string }> };
-export async function resolveDesign({ params }: ProductProps) {
-  const design = getDesign((await params).slug);
+export async function resolveDesign(
+  { params }: ProductProps,
+  includeArchived = false,
+) {
+  const slug = (await params).slug;
+  const design = includeArchived ? getDraftDesign(slug) : getDesign(slug);
   if (!design) notFound();
   return design;
 }
 export const paths = () => catalogue.map((d) => ({ slug: d.slug }));
+export const projectPaths = () =>
+  [...catalogue, ...archived].map((d) => ({ slug: d.slug }));
 export const jsonLd = (value: unknown) =>
   JSON.stringify(value).replace(/</g, "\\u003c");

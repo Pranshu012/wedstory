@@ -1,5 +1,4 @@
 "use client";
-import { publicPath } from "@/lib/assets";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play, Eye } from "lucide-react";
@@ -12,44 +11,17 @@ export function ProductCard({ design: d }: { design: Design }) {
   const [open, setOpen] = useState(false);
   return (
     <article className="productCard">
-      <div
-        className={
-          "display " +
-          (d.renderer === "classic" ? "palace classic" : d.renderer)
-        }
-      >
-        <Link href={"/templates/" + d.slug}>
-          <span className="sr-only">View {d.name} details</span>
+      <div className="display listingArt">
+        <Link
+          href={"/templates/" + d.slug}
+          aria-label={"View " + d.name + " details"}
+        >
           <Image
-            src={
-              d.renderer === "windowSeat" ||
-              d.renderer === "register" ||
-              d.renderer === "rooftops" ||
-              d.renderer === "river" ||
-              d.renderer === "hours" ||
-              d.renderer === "palace" ||
-              d.renderer === "original" ||
-              d.renderer === "classic"
-                ? d.thumbnail
-                : d.assets[0]
-            }
+            src={d.listing?.image ?? d.thumbnail}
             fill
-            alt=""
-            sizes="(max-width:740px) 90vw, (max-width:1000px) 44vw, 410px"
+            alt={d.listing?.alt ?? ""}
+            sizes="(max-width:740px) 92vw, (max-width:1100px) 46vw, 400px"
           />
-          <div
-            className="sampleNames"
-            style={
-              d.renderer === "original"
-                ? {
-                    backgroundImage:
-                      "url(" + publicPath("/art/garden-seal.webp") + ")",
-                  }
-                : undefined
-            }
-          >
-            {d.names[0]} <em>&amp;</em> {d.names[1]}
-          </div>
         </Link>
         <button
           className="quickView"
@@ -62,9 +34,7 @@ export function ProductCard({ design: d }: { design: Design }) {
       </div>
       <div className="cardTitle">
         <div>
-          <p>
-            {d.tags.includes("Cinematic") ? d.opening.name : d.collections[0]}
-          </p>
+          <p>{d.listing?.caption ?? d.collections[0]}</p>
           <h3>
             <Link href={"/templates/" + d.slug}>{d.name}</Link>
           </h3>

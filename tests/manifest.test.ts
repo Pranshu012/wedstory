@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { getDesign, sample } from "../lib/catalogue";
+import { getDraftDesign, sample } from "../lib/catalogue";
 import { weddingSchema, type WeddingContent } from "../lib/content";
 import { legacyManifestSchema, resolveInvitation } from "../lib/manifest";
 
-const house = getDesign("the-house-of-hours")!;
+const house = getDraftDesign("the-house-of-hours")!;
 const fixture = legacyManifestSchema.parse(
   JSON.parse(readFileSync("docs/product/house.current.json", "utf8")),
 );
@@ -163,7 +163,7 @@ test("House resolver covers all 16 combinations of enabled flags", () => {
 });
 
 test("Manifest resolver rejects mismatched design identity", () => {
-  const royal = getDesign("royal-affair")!;
+  const royal = getDraftDesign("royal-affair")!;
   assert.throws(
     () => resolveInvitation(royal, sample(royal), fixture),
     /Manifest mismatch/,

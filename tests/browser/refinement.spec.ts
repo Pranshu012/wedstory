@@ -1,3 +1,4 @@
+import { openArchivedDraft } from "./archived-draft";
 import { discover } from "../../lib/catalogue";
 import { test, expect } from "@playwright/test";
 
@@ -6,15 +7,15 @@ test("A change of scene and the interactive invitation tour", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "The Editorial", exact: true })
+    .getByRole("button", { name: "The Window Seat", exact: true })
     .click();
   await expect(page.locator(".hero .lake")).toHaveAttribute(
     "src",
-    /arches\.webp/,
+    /como-seat\.webp/,
   );
   await expect(page.locator(".heroPhone img")).toHaveAttribute(
     "src",
-    /editorial\.webp/,
+    /como-rail\.webp/,
   );
   const tour = page.locator(".tour");
   await tour.scrollIntoViewIfNeeded();
@@ -30,9 +31,9 @@ test("A change of scene and the interactive invitation tour", async ({
     await expect(tour.locator(selector)).toBeInViewport();
   }
   await tour.getByRole("button", { name: "Open the invitation" }).click();
-  await expect(tour.locator(".unseal")).toBeVisible();
+  await expect(tour.locator(".wsPoster")).toBeVisible();
   await tour.getByRole("link", { name: "Open full preview" }).click();
-  await expect(page.locator(".fullPreview .unseal")).toBeVisible();
+  await expect(page.locator(".fullPreview .wsPoster")).toBeVisible();
   await page.getByLabel("Mobile preview").click();
   await expect(page.locator(".fullPreview")).toHaveClass(/narrowView/);
   await page.getByLabel("Desktop preview").click();
@@ -49,27 +50,34 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   await expect(page.locator(".productCard")).toHaveCount(
     discover(new URLSearchParams({ price: "Signature" })).length,
   );
-  const floral = page.getByRole("button", { name: "Floral", exact: true });
-  await floral.click();
-  await expect(page.locator(".productCard h3")).toHaveText(["In Full Bloom"]);
+  const destination = page.getByRole("button", {
+    name: "Destination",
+    exact: true,
+  });
+  await destination.click();
+  await expect(page.locator(".productCard h3")).toHaveText([
+    "The River in the Hem",
+    "The Two O’Clock Roofs",
+    "The Window Seat",
+  ]);
   await page.reload();
-  await expect(floral).toHaveAttribute("aria-pressed", "true");
-  await page.getByLabel("Remove Botanical").click();
+  await expect(destination).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Remove Destination Weddings").click();
   await expect(page.locator(".productCard")).toHaveCount(
     discover(new URLSearchParams({ price: "Signature" })).length,
   );
   await page.goBack();
-  await expect(page.locator(".productCard")).toHaveCount(1);
+  await expect(page.locator(".productCard")).toHaveCount(3);
   const quick = page.getByRole("button", {
-    name: "Quick view of In Full Bloom",
+    name: "Quick view of The Window Seat",
   });
   await quick.focus();
   await page.keyboard.press("Enter");
   const modal = page.getByRole("dialog");
-  await expect(modal.locator(".unseal")).toBeVisible();
+  await expect(modal.locator(".wsPoster")).toBeVisible();
   await expect(modal.getByText("Personalise this design")).toHaveAttribute(
     "href",
-    "/start?design=in-full-bloom",
+    "/start?design=the-window-seat",
   );
   await page.keyboard.press("Escape");
   await expect(quick).toBeFocused();
@@ -78,7 +86,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
 test("Changing design preserves multilingual content, photos and the original draft", async ({
   page,
 }) => {
-  await page.goto("/create/royal-affair");
+  await openArchivedDraft(page, "/create/royal-affair");
   const first = page.getByLabel("First partner’s name");
   await first.fill("अभिषेक श्रीवास्तव");
   const second = page.getByLabel("Second partner’s name");
@@ -95,30 +103,20 @@ test("Changing design preserves multilingual content, photos and the original dr
   await page.getByText("Change design").click();
   const choices = page.getByRole("dialog");
   await expect(
-    choices.getByRole("button", { name: /The Editorial/ }),
-  ).toBeDisabled();
-  await choices.getByText("In Full Bloom", { exact: true }).click();
+    choices.getByRole("button", { name: "The Editorial" }),
+  ).toHaveCount(0);
+  await choices.getByText("The Window Seat", { exact: true }).click();
   await choices.getByText("Create copy & edit").click();
-  await expect(page).toHaveURL(/create\/in-full-bloom\?draft=/);
+  await expect(page).toHaveURL(/create\/the-window-seat\?draft=/);
   await page.reload();
   await expect(first).toHaveValue("अभिषेक श्रीवास्तव");
-  await expect(page.locator(".inside")).toHaveAttribute("lang", "hi");
-  await expect(page.locator(".gallery img")).toHaveCount(4);
-  await expect(page.locator(".letter h2")).toContainText(
+  await expect(page.locator(".wsStage")).toHaveAttribute("lang", "hi");
+  await expect(page.locator(".wsTitle h1")).toContainText(
     "Ananyalakshmi Venkataraman",
   );
-  await page.evaluate(() => document.fonts.ready);
-  const lines = await page.locator(".letter h2").evaluate((h) => {
-    const word = "Ananyalakshmi";
-    const text = h.lastChild!;
-    const from = text.textContent!.indexOf(word);
-    const range = document.createRange();
-    range.setStart(text, from);
-    range.setEnd(text, from + word.length);
-    return new Set(Array.from(range.getClientRects(), (r) => Math.round(r.top)))
-      .size;
-  });
-  expect(lines).toBe(1);
+  await page.getByRole("button", { name: "Photos & love story" }).click();
+  await expect(page.locator(".thumbs img")).toHaveCount(4);
+  await page.getByRole("button", { name: "Couple details" }).click();
   await first.fill("सागर");
   await expect(page.getByRole("status")).toHaveText("Autosaved");
   await page.goto(original);
