@@ -1,3 +1,4 @@
+import { windowWedding } from "./window-seat";
 import { registerWedding } from "./register";
 import { rooftopWedding } from "./rooftops";
 import { riverWedding } from "./river";
@@ -71,6 +72,7 @@ export const templateSchema = z.object({
     "river",
     "rooftops",
     "register",
+    "windowSeat",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -490,6 +492,60 @@ const records = z.array(templateSchema).parse([
       "RSVP preview, music library, personal MP3 or silence",
     ],
   },
+  {
+    ...shared,
+    id: "w11",
+    slug: "the-window-seat",
+    name: "The Window Seat",
+    renderer: "windowSeat",
+    status: "published",
+    featured: false,
+    names: [windowWedding.partner1.name, windowWedding.partner2.name],
+    description:
+      "A vermilion train crosses Lake Como. Scroll through the viaduct to a window seat saved for you, follow the wedding timetable and find your place at a candlelit villa supper.",
+    collections: [
+      "Destination Weddings",
+      "Illustrated Love Stories",
+      "Modern Editorial",
+    ],
+    tags: ["Cinematic", "Italian lakes", "Bilingual", "Vintage travel"],
+    tradition: "Modern",
+    medium: "Illustration",
+    price: packages[1].price,
+    thumbnail: "/art/como-thumb.webp",
+    swatch: "/art/como-swatch.webp",
+    assets: [
+      "/art/como-rail.webp",
+      "/art/como-seat.webp",
+      "/art/como-lake.webp",
+      "/art/como-villa.webp",
+    ],
+    palettes: [
+      {
+        name: "Lake blue & poppy",
+        ink: "#092e48",
+        paper: "#fff2d7",
+        accent: "#a12b17",
+      },
+      {
+        name: "Cypress & terracotta",
+        ink: "#103f34",
+        paper: "#fff5df",
+        accent: "#913419",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Through the viaduct", duration: 1.65 },
+    customisation: [
+      "Personal travel note and farewell",
+      "Portrait and family introductions",
+      "Lakeside ceremony or carriage illustration",
+      "Local times, maps and downloadable itinerary",
+      "English and Hindi labels",
+      "Two Banks instrumental, your MP3 or silence",
+      "Optional RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -512,21 +568,23 @@ export const getDesign = (slug: string) =>
   catalogue.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "register"
-      ? registerWedding
-      : d.renderer === "rooftops"
-        ? rooftopWedding
-        : d.renderer === "river"
-          ? riverWedding
-          : d.renderer === "original"
-            ? originalWedding
-            : d.renderer === "classic"
-              ? classicWedding
-              : d.renderer === "palace"
-                ? palaceWedding
-                : d.renderer === "hours"
-                  ? houseWedding
-                  : demo,
+    d.renderer === "windowSeat"
+      ? windowWedding
+      : d.renderer === "register"
+        ? registerWedding
+        : d.renderer === "rooftops"
+          ? rooftopWedding
+          : d.renderer === "river"
+            ? riverWedding
+            : d.renderer === "original"
+              ? originalWedding
+              : d.renderer === "classic"
+                ? classicWedding
+                : d.renderer === "palace"
+                  ? palaceWedding
+                  : d.renderer === "hours"
+                    ? houseWedding
+                    : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

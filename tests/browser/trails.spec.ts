@@ -9,18 +9,21 @@ for (const { slug, renderer } of catalogue) {
       await page.goto("/preview/" + slug);
       const original = renderer === "original";
       const detail =
-        original || ["register", "river", "rooftops"].includes(renderer);
+        original ||
+        ["register", "river", "rooftops", "windowSeat"].includes(renderer);
       const scope = original ? page.frameLocator("iframe") : page;
       const scroll = scope.locator(
         original
           ? "html"
-          : renderer === "register"
-            ? ".rgScroll"
-            : renderer === "river"
-              ? ".rvScroll"
-              : renderer === "rooftops"
-                ? ".rtScroll"
-                : ".reader",
+          : renderer === "windowSeat"
+            ? ".wsScroll"
+            : renderer === "register"
+              ? ".rgScroll"
+              : renderer === "river"
+                ? ".rvScroll"
+                : renderer === "rooftops"
+                  ? ".rtScroll"
+                  : ".reader",
       );
       if (original) {
         const open = scope.getByRole("button", {

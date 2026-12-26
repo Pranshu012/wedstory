@@ -125,6 +125,7 @@ for (const d of catalogue.filter(
     design.sections.includes("rsvp") &&
     design.renderer !== "original" &&
     design.renderer !== "rooftops" &&
+    design.renderer !== "windowSeat" &&
     design.renderer !== "register",
 ))
   test("Full preview and RSVP · " + d.name, async ({ page }) => {

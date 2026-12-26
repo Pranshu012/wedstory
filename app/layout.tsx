@@ -8,6 +8,8 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
 import "@fontsource/great-vibes/400.css";
 import "@fontsource/bodoni-moda/400.css";
+import "@fontsource/bodoni-moda/500.css";
+import "@fontsource/lora/400.css";
 import "./globals.css";
 import "./invitation.css";
 import "./workspace.css";
@@ -16,6 +18,7 @@ import "./rooftops.css";
 import "./register.css";
 import "./margin-trail.css";
 import "./welcome.css";
+import "./window-seat.css";
 import { brand } from "@/lib/brand";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export const metadata: Metadata = {

@@ -160,6 +160,14 @@ function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
           <path d="M12 1V20L8 23H16L12 20M2 10Q12 4 22 10" fill="#fff1bc" />
         </g>
       );
+    case "windowSeat":
+      return (
+        <path
+          d="M12 0 15 9 23 12 15 15 12 24 9 15 1 12 9 9Z"
+          fill="#ce9140"
+          stroke="#ffda85"
+        />
+      );
     case "register":
       return (
         <g stroke="#a97033" strokeWidth="1">
@@ -182,6 +190,7 @@ const wakes = {
   original: "M8 0V35M8 43V60M8 68V84M8 90V104",
   river: "M8 0C-3 25 19 40 8 62S5 90 8 104M12 59Q3 77 11 92",
   rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
+  windowSeat: "M8 0V104",
   register: "M6 0V104M10 0V104",
 };
 
@@ -199,7 +208,13 @@ function EdgeDetail({ theme }: { theme: keyof typeof wakes }) {
           stroke="currentColor"
           strokeWidth=".9"
           strokeLinecap="round"
-          strokeDasharray={theme === "register" ? "3 4" : undefined}
+          strokeDasharray={
+            theme === "windowSeat"
+              ? "2 8"
+              : theme === "register"
+                ? "3 4"
+                : undefined
+          }
         />
         {theme === "original" &&
           [39, 64, 87].map((y) => (

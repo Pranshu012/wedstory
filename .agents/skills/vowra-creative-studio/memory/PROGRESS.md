@@ -1,3 +1,9 @@
+# V009 · The Window Seat · w11 integrated
+
+D026 authorises development and platform integration of the reviewed r1. See E020 and L026, docs/templates.md and docs/product/window-seat.target.json. The existing cinematic catalogue now has five entries. Inspect the WindowSeat proofs alongside the r1 study. Check physical iOS and Android, speaker behaviour, actual guest comprehension and rights before commercial release. RSVP is local. Verify hosting separately. V010 and V011 remain alternatives. The pending review below is historical.
+
+Next IDs D027, E021, L027, V012 and X01.
+
 # V009 · The Window Seat · r1 · awaiting owner review
 
 Read D025, E019 and L025. The private V009-r1 folder contains the pitch, direction with proposed manifest, four original illustrations, phone and desktop proofs, silent motion study and ordered packet. V010 and V011 are alternatives only. No production or publishing approval. Recheck the packet against the presented version before logging a decision. Keep revisions separate. Earlier physical phone checks on four developed invitations remain open.

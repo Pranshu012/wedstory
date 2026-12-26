@@ -1,0 +1,160 @@
+{
+  "manifestVersion": 1,
+  "profile": "target",
+  "designId": "w11",
+  "designVersion": 1,
+  "renderer": "windowSeat",
+  "content": {
+    "fields": [
+      "names",
+      "date",
+      "timezone",
+      "message",
+      "events",
+      "familyLines",
+      "blessing",
+      "eventLocations",
+      "story",
+      "gallery",
+      "contact",
+      "rsvp",
+      "portrait",
+      "bios"
+    ],
+    "eventLimit": 15,
+    "galleryLimit": 6,
+    "languages": ["English", "Hindi"]
+  },
+  "features": {
+    "countdown": "optionalOn",
+    "families": "optionalOn",
+    "timeline": "optionalOn",
+    "gallery": "optionalOn",
+    "blessing": "optionalOff",
+    "venue": "optionalOn",
+    "rsvp": "optionalOn",
+    "itinerary": "optionalOn",
+    "story": "optionalOn",
+    "assistance": "whenFilled"
+  },
+  "personalization": {
+    "palettes": "catalogue",
+    "visualControls": ["palette"],
+    "aiPolicy": "disabled"
+  },
+  "artworkSlots": {
+    "memories": {
+      "role": "gallery",
+      "inputs": ["upload"],
+      "crop": "cover",
+      "fallback": "omit",
+      "ai": "none",
+      "assetKey": "keepsakes"
+    },
+    "portrait": {
+      "role": "portrait",
+      "inputs": ["upload"],
+      "crop": "cover",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "portrait"
+    },
+    "rail": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "rail"
+    },
+    "seat": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "seat"
+    },
+    "lake": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "lake"
+    },
+    "villa": {
+      "role": "scene",
+      "inputs": ["studio"],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "villa"
+    }
+  },
+  "music": {
+    "sources": ["none", "library", "upload"],
+    "defaultSource": "none",
+    "controls": ["preview", "trim", "volume", "playPause", "mute", "fade"],
+    "start": "explicitPlay",
+    "transition": "fade"
+  },
+  "interactions": {
+    "open": {
+      "intent": "open",
+      "requires": [],
+      "inputs": ["scroll", "tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "eventJump": {
+      "intent": "timeline",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "dayJump": {
+      "intent": "day",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "textList",
+      "reducedMotion": "immediate"
+    },
+    "directions": {
+      "intent": "directions",
+      "requires": ["venue"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "reply": {
+      "intent": "reply",
+      "requires": ["rsvp"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "download": {
+      "intent": "download",
+      "requires": ["timeline", "itinerary"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "turnPrint": {
+      "intent": "browseMemories",
+      "requires": ["gallery"],
+      "inputs": ["tap", "keyboard", "swipe", "scroll"],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "selectStop": {
+      "intent": "selectEvent",
+      "requires": ["timeline"],
+      "inputs": ["tap", "keyboard"],
+      "alternative": "textList",
+      "reducedMotion": "still"
+    }
+  }
+}

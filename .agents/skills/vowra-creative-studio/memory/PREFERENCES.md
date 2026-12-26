@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D025
+Reviewed through D026
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -17,7 +17,7 @@ Use these defaults when directing an invitation. A later explicit request can ov
 
 ## Decisions confined to one design
 
-- D025 asks for a change in texture or setting and suggests Western styling for this exploration. V009 is one possible response. Keep future settings open.
+- D025 asks for a change in texture or setting and suggests Western styling for this exploration. V009 is one possible response. Keep future settings open. D026 authorises V009 r1 development and platform integration.
 
 - V006’s crane revision was rejected for its colour and interactions. The painted silk scenes were liked. Its button-driven journey was rejected. D020 requests completion of the painted silk scroll with all features. Preserve the paintings and seamless reading. D015–D017, D020.
 - V002’s earlier development approval belongs to that revision. Its lighting sequence is not a house style. D012–D013.

@@ -41,7 +41,10 @@ type Path = FieldPath<WeddingContent>;
 const stepLabels = ["Couple", "Date", "Events", "Photos", "Style", "Review"];
 const steps: [string, Path[]][] = [
   ["Couple details", ["partner1", "partner2", "contact"]],
-  ["Date & invitation", ["date", "message", "blessing", "timezone"]],
+  [
+    "Date & invitation",
+    ["date", "message", "blessing", "timezone", "windowSeat"],
+  ],
   ["Wedding ceremonies", ["events"]],
   ["Photos & love story", ["story", "gallery", "portrait"]],
   [
@@ -240,6 +243,7 @@ function Form({
   ) => {
     const error = getFieldState(path, formState).error;
     const optional =
+      path.startsWith("windowSeat.") ||
       path.startsWith("rooftops.") ||
       path.endsWith(".map") ||
       path.endsWith(".family") ||
@@ -280,7 +284,8 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "register" ||
+          ? design.renderer === "windowSeat" ||
+            design.renderer === "register" ||
             design.renderer === "rooftops" ||
             design.renderer === "river" ||
             design.renderer === "classic" ||
@@ -307,7 +312,8 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "register" ||
+        ? design.renderer === "windowSeat" ||
+          design.renderer === "register" ||
           design.renderer === "rooftops" ||
           design.renderer === "river" ||
           design.renderer === "classic" ||
@@ -463,6 +469,47 @@ function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
+                {design.renderer === "windowSeat" && (
+                  <>
+                    {field(
+                      "windowSeat.destination",
+                      "Destination on the cover",
+                      "text",
+                      60,
+                    )}
+                    {field(
+                      "windowSeat.heading",
+                      "Carriage welcome",
+                      "textarea",
+                      120,
+                      "We saved you the window seat.",
+                    )}
+                    {field(
+                      "windowSeat.farewell",
+                      "Closing title",
+                      "textarea",
+                      70,
+                    )}
+                    {field(
+                      "windowSeat.dedication",
+                      "Note at the table",
+                      "textarea",
+                      180,
+                    )}
+                    <label className="checkbox">
+                      <input
+                        type="checkbox"
+                        checked={data.windowSeat?.mandap !== false}
+                        onChange={(e) =>
+                          setValue("windowSeat.mandap", e.target.checked, {
+                            shouldDirty: true,
+                          })
+                        }
+                      />
+                      Show the illustrated couple and mandap at the ceremony
+                    </label>
+                  </>
+                )}
                 {design.renderer === "rooftops" && (
                   <>
                     {field("rooftops.city", "Wedding city", "text", 40)}
@@ -485,14 +532,15 @@ function Form({
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "windowSeat" ||
                   design.renderer === "register" ||
                   design.renderer === "rooftops" ||
                   design.renderer === "river") && (
                   <fieldset className="pgPresets">
                     <legend>Choose a welcome</legend>
                     <p className="note">
-                      Only the welcome and its symbol change. Edit the wording
-                      below and set your own ceremonies in the next step.
+                      Edit the welcome wording below and set your own ceremonies
+                      in the next step.
                     </p>
                     {Object.entries(greetings).map(([key, text]) => (
                       <button
@@ -612,6 +660,7 @@ function Form({
               <>
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "windowSeat" ||
                   design.renderer === "register" ||
                   design.renderer === "rooftops" ||
                   design.renderer === "river") && (
@@ -629,6 +678,7 @@ function Form({
                       240,
                     )}
                     {design.renderer === "rooftops" ||
+                    design.renderer === "windowSeat" ||
                     design.renderer === "register" ? (
                       <p className="note">
                         Your portrait appears beside your introductions. Remove
@@ -771,11 +821,13 @@ function Form({
                   </>
                 )}
                 {(design.renderer === "rooftops" ||
+                  design.renderer === "windowSeat" ||
                   design.renderer === "register") && (
                   <>
                     <fieldset className="optional">
                       <legend>
-                        {design.renderer === "register"
+                        {design.renderer === "windowSeat" ||
+                        design.renderer === "register"
                           ? "Invitation chapters"
                           : "Rooftop chapters"}
                       </legend>
@@ -810,6 +862,7 @@ function Form({
                   </>
                 )}
                 {(design.renderer === "rooftops" ||
+                  design.renderer === "windowSeat" ||
                   design.renderer === "register") && (
                   <>
                     <fieldset className="optional">

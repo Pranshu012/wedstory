@@ -111,6 +111,7 @@ export function Intake() {
       contact: "",
       language: design.languages[0],
       palette: 0,
+      ...(design.renderer === "windowSeat" && { rooftops: { track: "none" } }),
       rsvp: { deadline: "", guestLimit: 2 },
       enabled: {
         story: false,

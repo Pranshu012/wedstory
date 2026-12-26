@@ -32,6 +32,7 @@ export const zones = [
   "Asia/Dubai",
   "Asia/Singapore",
   "Europe/London",
+  "Europe/Rome",
   "America/New_York",
   "Australia/Sydney",
   "UTC",
@@ -54,6 +55,17 @@ export const weddingSchema = z
       guestLimit: z.number().int().min(1).max(10),
     }),
     language: z.enum(["English", "Hindi"]),
+    // Additive v1 settings. Existing drafts keep their original shape.
+    windowSeat: z
+      .object({
+        destination: z.string().max(60),
+        heading: z.string().max(120),
+        farewell: z.string().max(70),
+        dedication: z.string().max(180),
+        mandap: z.boolean(),
+      })
+      .partial()
+      .optional(),
     rooftops: z
       .object({
         city: z.string().max(40),

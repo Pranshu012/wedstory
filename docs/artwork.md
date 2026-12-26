@@ -61,3 +61,19 @@ Generation prompt
 ## The Two O’Clock Roofs
 
 The original V002 paintings were generated using OpenAI image generation. Keep the separate masters private. Optimised WebP derivatives in public/art are roofs-across (the two terraces), roofs-terraces (one continuous ceremony panorama), roofs-together (the closing portrait) and roofs-thumb (a catalogue crop of Across). The independently generated roofs-portrait sample depicts two fictional adults holding a kite spool in Jaipur. Customers can replace it or use initials. The gallery uses the fictional arches, hands and night photographs above. Check the generated subjects, market usage rights and cultural details before commercial distribution. The lighting canvas requires the same aspect ratio and visual anchors as the full artwork.
+
+## The Window Seat
+
+V009 r1, generated with OpenAI image generation on 26 December 2026. Four opaque original illustrations use no personal photos or reference dataset media. The private review packet holds the masters and prompts. The repository contains the following WebP derivatives under `public/art/como-`.
+
+| Suffix | Dimensions | Use and replacement check |
+| --- | --- | --- |
+| rail | 887 × 1774 | Print with a red train. Keep the upper sky clear for equal names and the nearest arch below the engine. |
+| seat | 887 × 1774 | The first interior also supplies a ceremony view without figures. Keep the poppy and both cups. |
+| lake | 1774 × 887 | Optional illustrated couple and mandap. Retain the canopy, silhouettes and terrace in the centre crop. |
+| villa | 887 × 1774 | Night supper. Re-register the lamp and candle highlights in WindowSeat if the painting changes. |
+| thumb, swatch | 730 × 718, 96 × 96 | Catalogue and picker crops of the train. |
+| sail, coffee, table | 720 × 540 each | Fictional album details from the carriage and villa prints. |
+| paper | 328 × 328 | Repeating print texture for the date, timetable and guest details. |
+
+The arch, window shade, timeline marker, edge glint and lamp highlights are runtime effects. The shared original Two Banks recording remains optional. Check rights, cultural details and customer approval before external commercial use. No client likeness, new recording or live venue confirmation is implied.

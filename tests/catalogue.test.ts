@@ -46,13 +46,14 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
   assert.equal(query("price=Essential")[0].slug, "the-editorial");
   assert.deepEqual(
     query("")
-      .slice(0, 4)
+      .slice(0, 5)
       .map((d) => d.slug),
     [
       "palace-garden-original",
       "the-river-in-the-hem",
       "the-two-oclock-roofs",
       "two-keys-on-cloth",
+      "the-window-seat",
     ],
   );
   assert.equal(catalogue[0].slug, "royal-affair");
