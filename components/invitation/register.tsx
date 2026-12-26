@@ -1,50 +1,34 @@
 "use client";
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Score } from "./score";
-import { useReducedMotion } from "motion/react";
+import { MarginTrail } from "./margin-trail";
+import { SilkMotion } from "./silk-motion";
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
-  ArrowUp,
+  CalendarDays,
   Check,
   Mail,
-  MapPin,
   Maximize2,
-  Menu,
   Navigation,
-  Pause,
-  Play,
 } from "lucide-react";
 import { directions, displayDate, type WeddingContent } from "@/lib/content";
 import { guestTime } from "@/lib/palace";
+
 import { publicPath } from "@/lib/assets";
 import { Modal } from "../dialog";
 import SiteImage from "../site-image";
-import { Names, Photo, theme, type InviteProps } from "./covers";
+import { Photo, theme, type InviteProps } from "./covers";
 import { Countdown } from "./inside";
 import { Plan } from "./palace";
-import { useDeviceFit, useTourAlignment } from "./device-fit";
+import { alignChapter, useDeviceFit, useTourAlignment } from "./device-fit";
 
 type Props = InviteProps & {
   step?: number;
   target?: string;
   startOpen?: boolean;
-  onPage?: (open: boolean) => void;
 };
-
-const stampAssets = (assets: string[]) => [
-  assets[2] || "/art/register-stamp-a.webp",
-  assets[3] || "/art/register-stamp-b.webp",
-  assets[4] || "/art/register-stamp-c.webp",
-];
 
 const initials = (data: WeddingContent) =>
   [data.partner1, data.partner2]
@@ -60,16 +44,6 @@ const initials = (data: WeddingContent) =>
           )[0]?.segment ?? "·");
     })
     .join(" · ");
-
-function shortDay(value: string, hi: boolean) {
-  const d = new Date(value + "T00:00:00Z");
-  if (Number.isNaN(d.getTime())) return value;
-  return new Intl.DateTimeFormat(hi ? "hi-IN" : "en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(d);
-}
 
 function firstName(value: string) {
   return value.trim().split(/\s+/)[0] || value;
@@ -110,15 +84,15 @@ function saveDate(data: WeddingContent) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-function RegisterVoices({ data }: { data: WeddingContent }) {
+function RegisterVoices({
+  data,
+  people,
+}: {
+  data: WeddingContent;
+  people: WeddingContent["partner1"][];
+}) {
   const hi = data.language === "Hindi";
-  const people = [data.partner1, data.partner2].filter(
-    (p) => p.bio?.trim() || p.family?.trim(),
-  );
-  const [selected, setSelected] = useState(0);
   const [large, setLarge] = useState(false);
-  const index = Math.min(selected, Math.max(0, people.length - 1));
-  const active = people[index];
   const portrait = data.portrait;
   return (
     <div className="rgVoices">
@@ -160,47 +134,15 @@ function RegisterVoices({ data }: { data: WeddingContent }) {
           </Modal>
         )}
       </div>
-      <div className="rgVoiceText">
-        <div className="rgKicker">
-          {hi ? "हम दोनों की ओर से" : "A note from each of us"}
+      {people.map((person, i) => (
+        <div key={i} className="rgQuote">
+          <h3>{person.name}</h3>
+          {person.family?.trim() && (
+            <div className="rgFamily">{person.family}</div>
+          )}
+          {person.bio?.trim() && <blockquote>“{person.bio}”</blockquote>}
         </div>
-        {people.length === 2 && (
-          <div
-            className="rgTabs"
-            role="group"
-            aria-label={hi ? "परिचय चुनें" : "Choose whose note to read"}
-          >
-            {people.map((person, i) => (
-              <button
-                key={i}
-                type="button"
-                className={i === 1 ? "rgTabMadder" : "rgTabIndigo"}
-                aria-pressed={index === i}
-                onClick={() => setSelected(i)}
-              >
-                {firstName(person.name)}
-                {" · "}
-                {i === 0 ? (hi ? "नील" : "Indigo") : hi ? "मजीठ" : "Madder"}
-              </button>
-            ))}
-          </div>
-        )}
-        {active && (
-          <div
-            key={index}
-            className={"rgQuote " + (index === 1 ? "madder" : "indigo")}
-            aria-live="polite"
-          >
-            {active.bio?.trim() && <blockquote>“{active.bio}”</blockquote>}
-            {active.family?.trim() && (
-              <div className="rgFamily">{active.family}</div>
-            )}
-            {people.length === 1 && (
-              <div className="rgSingleName">{active.name}</div>
-            )}
-          </div>
-        )}
-      </div>
+      ))}
     </div>
   );
 }
@@ -433,722 +375,399 @@ function RegisterReply({ data }: { data: WeddingContent }) {
   );
 }
 
+// Assign each painting once. Preserve the host's order, even for a one-day wedding.
+function paintings(data: WeddingContent) {
+  const { events } = data;
+  const vows = events.findIndex((e) =>
+    /\b(wedding|pheras?|vivah|shaadi)\b|विवाह|फेरे|शादी/i.test(e.title),
+  );
+  const wedding =
+    vows >= 0 ? vows : events.findIndex((e) => e.date === data.date);
+  const night = events.findIndex(
+    (e, i) => i !== wedding && /sangeet|संगीत|music|dance/i.test(e.title),
+  );
+  const evening =
+    night >= 0
+      ? night
+      : events.findIndex((e, i) => i !== wedding && e.time >= "17:00");
+  const tea = events.findIndex(
+    (e, i) => i !== wedding && i !== evening && /chai|tea|चाय/i.test(e.title),
+  );
+  const day =
+    tea >= 0 ? tea : events.findIndex((_, i) => i !== wedding && i !== evening);
+  return events.map((_, i) =>
+    i === wedding ? 3 : i === evening ? 2 : i === day ? 1 : 0,
+  );
+}
+
+function EventScene({
+  data,
+  design,
+  index,
+  scene,
+}: InviteProps & { index: number; scene: number }) {
+  const e = data.events[index],
+    hi = data.language === "Hindi";
+  const dense = e.title.length > 15 || hasIndic(e.title);
+  const venue = data.rooftops?.venue !== false;
+  const timeline = data.rooftops?.timeline !== false;
+  const extended = dense || (venue && e.address.length + e.venue.length > 50);
+  return (
+    <article
+      tabIndex={-1}
+      className={
+        scene
+          ? "rgPainting rgEventRow rgScene" +
+            scene +
+            (extended ? " rgExtended" : "")
+          : "rgEventRow rgExtra"
+      }
+    >
+      {scene > 0 && (
+        <SiteImage
+          className="rgPicture"
+          src={design.assets[scene]}
+          alt=""
+          fill
+          unoptimized
+        />
+      )}
+      <div className="rgHead">
+        {timeline ? (
+          <>
+            <div className="rgKicker">
+              {hi ? "समारोह" : "Celebration"} ·{" "}
+              {String(index + 1).padStart(2, "0")}
+            </div>
+            <h2 className={dense ? "rgDense" : undefined}>{e.title}</h2>
+            <div className="rgWhen">
+              {displayDate(e.date, hi)} · {hi ? e.time : guestTime(e.time)}
+            </div>
+          </>
+        ) : (
+          <h2>{hi ? "विवाह स्थल" : "Wedding venue"}</h2>
+        )}
+        {venue && (
+          <p className="rgVenue">
+            {e.venue}
+            <br />
+            {e.address}
+          </p>
+        )}
+      </div>
+      {scene === 1 && (
+        <div className="rgMonogram" aria-hidden="true">
+          {initials(data).replace(" · ", " & ")}
+        </div>
+      )}
+      {scene > 0 && <SilkMotion scene={scene} />}
+      {venue && (
+        <a
+          className="rgDirections"
+          href={directions(e)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Navigation size={15} />
+          {hi ? "रास्ता देखें" : "Get directions"}
+        </a>
+      )}
+    </article>
+  );
+}
+
 export function RegisterInvitation({
   design,
   data,
-  target,
   step,
+  target,
   startOpen = false,
-  onPage,
 }: Props) {
-  const hi = data.language === "Hindi";
-  const stage = useRef<HTMLDivElement>(null);
-  const reader = useRef<HTMLDivElement>(null);
-
+  const hi = data.language === "Hindi",
+    stage = useRef<HTMLDivElement>(null),
+    reader = useRef<HTMLDivElement>(null);
+  const [menu, show] = useState(false);
+  const couple = [data.partner1, data.partner2];
+  const names = couple.map((p) => firstName(p.name));
+  const long = Math.max(...names.map((n) => n.length));
+  const settings = data.rooftops;
+  const timeline = settings?.timeline !== false,
+    venue = settings?.venue !== false;
+  const itinerary = timeline && settings?.itinerary !== false;
+  const people = couple
+    .map((person) =>
+      settings?.families === false ? { ...person, family: undefined } : person,
+    )
+    .filter((p) => p.family?.trim() || p.bio?.trim());
+  const hasCouple = !!data.portrait || people.length > 0;
+  const hasStory = data.enabled.story && !!data.story.trim(),
+    hasGallery = data.enabled.gallery && data.gallery.length > 0;
+  const artworks = paintings(data);
+  const weddingIndex = Math.max(0, artworks.indexOf(3));
+  const jump =
+    target ||
+    (startOpen
+      ? step === 2 && (timeline || venue)
+        ? ".schedule"
+        : step === 3
+          ? hasStory
+            ? ".story"
+            : hasGallery
+              ? ".gallery"
+              : ".rgInvite"
+          : step === 4 && data.enabled.rsvp
+            ? ".rsvp"
+            : ".rgInvite"
+      : "");
   useDeviceFit(stage);
   useTourAlignment(reader, target);
-
-  const reduce = useReducedMotion();
-  const [paused, setPaused] = useState(false);
-  const still = !!reduce || paused;
-
-  const [menu, setMenu] = useState(false);
-  const [phase, setPhase] = useState<"proof" | "pressing" | "open">(
-    startOpen ? "open" : "proof",
-  );
-  const [datePulled, setDatePulled] = useState(false);
-  const [printed, print] = useState(false);
-
-  const stamps = stampAssets(design.assets);
-  const uniqueDays = Array.from(new Set(data.events.map((e) => e.date)));
-  const [selectedDay, setSelectedDay] = useState(uniqueDays[0] || data.date);
-  const activeDay = uniqueDays.includes(selectedDay)
-    ? selectedDay
-    : uniqueDays[0] || data.date;
-
-  const hasCouple = Boolean(
-    data.portrait ||
-    [data.partner1, data.partner2].some(
-      (p) => p.bio?.trim() || p.family?.trim(),
-    ),
-  );
-  const hasStory = data.enabled.story && Boolean(data.story.trim());
-  const hasGallery = data.enabled.gallery && data.gallery.length > 0;
-  const hasHelp = Boolean(data.contact?.trim());
-
-  const labels = {
-    welcome: hi ? "स्वागत" : "Welcome",
-    invite: hi ? "निमंत्रण" : "Invitation",
-    couple: hi ? "वर और वधू" : "Meet the couple",
-    events: hi ? "कार्यक्रम और नक्शे" : "Events & maps",
-    story: hi ? "हमारी कहानी" : "Our story",
-    gallery: hi ? "तस्वीरें" : "Photographs",
-    rsvp: hi ? "आरएसवीपी" : "RSVP",
-    colophon: hi ? "आभार" : "With love",
-  };
-
-  const chapters = [
-    labels.welcome,
-    labels.invite,
-    ...(hasCouple ? [labels.couple] : []),
-    labels.events,
-    ...(hasStory ? [labels.story] : []),
-    ...(hasGallery ? [labels.gallery] : []),
-    ...(data.enabled.rsvp ? [labels.rsvp] : []),
-    labels.colophon,
-  ];
-
-  const venueJump = target === ".schedule article:last-of-type";
-  const firstOpen = useRef(startOpen);
-
-  useEffect(() => {
-    if (phase !== "pressing") return;
-    const timer = window.setTimeout(
-      () => {
-        setPhase("open");
-        onPage?.(true);
-        const el = reader.current;
-        const chapter = el?.querySelector<HTMLElement>(".rgInvite");
-        if (el && chapter && el.scrollTop < 30) {
-          el.scrollTo({
-            top: chapter.offsetTop,
-            behavior: still ? "instant" : "smooth",
-          });
-          chapter.focus({ preventScroll: true });
-        }
-      },
-      still ? 0 : 720,
-    );
-    return () => clearTimeout(timer);
-  }, [phase, onPage, still]);
-
-  const shape = chapters.join("|");
   useLayoutEffect(() => {
-    const el = reader.current;
-    if (!el) return;
-    if (phase !== "open" && !startOpen) return;
-    const selector = venueJump
-      ? ".schedule article:last-of-type"
-      : target ||
-        (firstOpen.current
-          ? step === 2
-            ? ".schedule"
-            : step === 3
-              ? ".rgVoices,.story,.gallery"
-              : step === 4
-                ? ".rsvp"
-                : ".rgInvite"
-          : "");
-    const node = selector ? el.querySelector<HTMLElement>(selector) : null;
-    if (node) {
-      const section = node.closest<HTMLElement>("[data-reg]") ?? node;
-      const goal = venueJump ? node : section;
-      el.scrollTop +=
-        ((goal.getBoundingClientRect().top - el.getBoundingClientRect().top) *
-          el.offsetWidth) /
-        el.getBoundingClientRect().width;
-      if (venueJump && data.events.length) {
-        setSelectedDay(data.events[data.events.length - 1].date);
-      }
+    const el = reader.current!;
+    const section = jump && el.querySelector<HTMLElement>(jump);
+    if (section) alignChapter(el, section);
+  }, [jump]);
+  const go = (selector: string) => {
+    show(false);
+    const el = reader.current!,
+      section = el.querySelector<HTMLElement>(selector);
+    if (section) {
+      alignChapter(el, section);
+      requestAnimationFrame(() => section.focus({ preventScroll: true }));
     }
-    firstOpen.current = false;
-  }, [step, target, shape, venueJump, phase, startOpen, data.events]);
-
-  function scrollToChapter(label: string) {
-    setMenu(false);
-    setPhase(label === labels.welcome ? "proof" : "open");
-    onPage?.(label !== labels.welcome);
-    requestAnimationFrame(() => {
-      const el = reader.current;
-      if (!el) return;
-      const node = Array.from(
-        el.querySelectorAll<HTMLElement>("[data-reg]"),
-      ).find((section) => section.dataset.reg === label);
-      if (!node) return;
-      el.scrollTo({
-        top: node.offsetTop,
-        behavior: still ? "instant" : "smooth",
-      });
-      node.focus({ preventScroll: true });
-    });
-  }
-
-  function pressToOpen() {
-    if (still) {
-      setPhase("open");
-      onPage?.(true);
-      requestAnimationFrame(() => {
-        scrollToChapter(labels.invite);
-      });
-      return;
-    }
-    setPhase("pressing");
-  }
-
-  function selectDay(day: string, focusEvent = false) {
-    setSelectedDay(day);
-    if (!focusEvent) return;
-    const idx = data.events.findIndex((e) => e.date === day);
-    const el =
-      reader.current?.querySelectorAll<HTMLElement>(".schedule article")[idx];
-    if (el) {
-      el.scrollIntoView({
-        block: "nearest",
-        behavior: still ? "instant" : "smooth",
-      });
-      el.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-    }
-  }
-
-  function nextLink(currentLabel: string) {
-    const idx = chapters.indexOf(currentLabel);
-    const dest = chapters[idx + 1];
-    if (!dest) return null;
-    return (
-      <button
-        type="button"
-        className="rgNext"
-        onClick={() => scrollToChapter(dest)}
-      >
-        <span>
-          {hi ? "आगे" : "Next"} · {dest}
-        </span>
-        <ArrowDown size={15} />
-      </button>
-    );
-  }
-
-  function section(
-    label: string,
-    className: string,
-    body: ReactNode,
-    showNext = true,
-  ) {
-    return (
-      <section
-        tabIndex={-1}
-        data-reg={label}
-        aria-label={label}
-        className={"rgChapter " + className}
-      >
-        <div className="rgSelvedge" aria-hidden="true" />
-        <div className="rgSelvedgeFill" aria-hidden="true" />
-        <div className="rgChapterBody">
-          {body}
-          {showNext && nextLink(label)}
-        </div>
-      </section>
-    );
-  }
-
-  const nameText = data.partner1.name + data.partner2.name;
-  const indicNames = hasIndic(nameText);
-
+  };
+  const label = timeline
+    ? hi
+      ? "कार्यक्रम"
+      : "Schedule"
+    : hi
+      ? "विवरण"
+      : "Details";
   return (
     <div className="invitation registerFrame">
       <div
-        ref={stage}
+        className={"rgStage" + (data.palette ? " rgMadder" : "")}
         lang={hi ? "hi" : "en"}
-        className={
-          "rgStage" +
-          (data.palette === 1 ? " rgMadder" : "") +
-          (still ? " rgStill" : "") +
-          (phase !== "open" ? " rgUnaligned" : "")
-        }
+        ref={stage}
         style={
           {
             ...theme({ design, data }),
-            "--print": "url(" + publicPath(design.thumbnail) + ")",
-            "--cloth": "url(" + publicPath(design.assets[0]) + ")",
-            "--table": "url(" + publicPath(design.assets[1]) + ")",
+            "--rgCloth": "url(" + publicPath(design.assets[1]) + ")",
+            "--rgLandscape": "url(" + publicPath(design.assets[0]) + ")",
           } as CSSProperties
         }
       >
         <div className="rgBar">
           <button
             type="button"
-            className="rgChip"
-            onClick={() => setMenu(true)}
+            aria-haspopup="dialog"
+            onClick={() => show(true)}
           >
-            <Menu size={14} />
-            <span>{hi ? "सूची" : "Menu"}</span>
-          </button>
-          <button
-            type="button"
-            className="rgBarLink"
-            onClick={() => scrollToChapter(labels.events)}
-          >
-            <MapPin size={14} />
-            <span>{labels.events}</span>
+            <CalendarDays size={16} />
+            {label}
           </button>
           <Score settings={data.rooftops} hindi={hi} />
         </div>
-
         {menu && (
-          <Modal
-            label={hi ? "निमंत्रण सूची" : "Invitation menu"}
-            style="rgModal rgMenu"
-            close={() => setMenu(false)}
-          >
-            <h2>{hi ? "कहाँ जाना चाहेंगे?" : "Where to next?"}</h2>
-            {!reduce && (
-              <button type="button" onClick={() => setPaused(!paused)}>
-                {paused ? <Play size={15} /> : <Pause size={15} />}
-                <span>
-                  {paused
-                    ? hi
-                      ? "गति फिर से चालू करें"
-                      : "Resume motion"
-                    : hi
-                      ? "गति रोकें"
-                      : "Pause motion"}
-                </span>
-              </button>
-            )}
-            {chapters.map((ch) => (
-              <button
-                key={ch}
-                type="button"
-                onClick={() => scrollToChapter(ch)}
-              >
-                <span>{ch}</span>
-                <ArrowRight size={15} />
-              </button>
-            ))}
-          </Modal>
-        )}
-
-        <div
-          ref={reader}
-          className="rgScroll"
-          tabIndex={0}
-          role="region"
-          aria-label={hi ? "निमंत्रण विवरण" : "Invitation details"}
-        >
-          {/* S1–S3 COVER */}
-          <section
-            tabIndex={-1}
-            data-reg={labels.welcome}
-            aria-label={labels.welcome}
-            className={
-              "rgCover" +
-              (phase === "pressing" ? " rgPressing" : "") +
-              (phase === "open" ? " rgRegistered" : "")
-            }
-          >
-            <div className="rgCoverSafe">
-              <div className="rgSheet">
-                <div className="rgArt" aria-hidden="true">
-                  <span />
-                  <span />
-                </div>
-                <div className="rgCoverCore">
-                  <span className="rgKicker">
-                    {hi ? "शुभ विवाह" : "The wedding of"}
-                  </span>
-                  <h1
-                    className={
-                      (indicNames ? "rgNames hi" : "rgNames") +
-                      (nameText.length > 31 ? " compact" : "")
-                    }
-                  >
-                    <span>{data.partner1.name || "…"}</span>
-                    <em>&amp;</em>
-                    <span>{data.partner2.name || "…"}</span>
-                  </h1>
-                  <div className="rgMonthLine">
-                    {displayDate(data.date, hi)}
-                  </div>
-                </div>
-              </div>
-              <div className="rgCoverActions">
-                <div className="rgDeskNote">
-                  <SiteImage
-                    src={stamps[0]}
-                    alt=""
-                    width={68}
-                    loading="eager"
-                    height={68}
-                    unoptimized
-                  />
-                  <span className="rgKicker">
-                    {hi ? "सप्रेम निमंत्रण" : "With love"}
-                  </span>
-                  <p>{data.message}</p>
-                </div>
-                {phase === "pressing" ? (
-                  <button
-                    type="button"
-                    className="rgPrimary"
-                    onClick={() => {
-                      setPhase("open");
-                      onPage?.(true);
-                      scrollToChapter(labels.invite);
-                    }}
-                  >
-                    {hi ? "आगे बढ़ें" : "Skip opening"}
-                    <ArrowRight size={16} />
-                  </button>
-                ) : phase === "open" ? (
-                  <button
-                    type="button"
-                    className="rgPrimary"
-                    onClick={() => scrollToChapter(labels.invite)}
-                  >
-                    {hi ? "निमंत्रण देखें" : "Open invitation"}
-                    <ArrowDown size={16} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="rgPrimary"
-                    onClick={pressToOpen}
-                  >
-                    {hi ? "निमंत्रण खोलें" : "Open invitation"}
-                    <ArrowRight size={16} />
-                  </button>
-                )}
-                <div className="rgQuickRow">
-                  <button
-                    type="button"
-                    className="rgOutline"
-                    onClick={() => scrollToChapter(labels.events)}
-                  >
-                    <MapPin size={14} />
-                    {labels.events}
-                  </button>
-                  {data.enabled.rsvp && (
-                    <button
-                      type="button"
-                      className="rgOutline"
-                      onClick={() => scrollToChapter(labels.rsvp)}
-                    >
-                      <Mail size={14} />
-                      {labels.rsvp}
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* S4–S5 INVITATION + DATE PROOF STAMP */}
-          {section(
-            labels.invite,
-            "rgInvite",
-            <div className="rgInviteGrid">
-              <div className="rgInviteHeader">
-                {data.blessing?.trim() && (
-                  <p className="rgBlessing">{data.blessing}</p>
-                )}
-                <div className="rgKicker">
-                  {hi ? "सस्नेह निमंत्रण" : "With our families"}
-                </div>
-                <h2 tabIndex={-1} className={indicNames ? "hi" : undefined}>
-                  <Names data={data} />
-                </h2>
-                <p className="rgMessage">{data.message}</p>
-              </div>
-
-              <div className="rgDateCard">
-                <div className="rgDateText">
-                  <div className="rgKicker teal">
-                    {datePulled
-                      ? hi
-                        ? "विवाह की तारीख · मुद्रित"
-                        : "Wedding date · Stamped"
-                      : hi
-                        ? "विवाह की तारीख"
-                        : "Wedding date"}
-                  </div>
-                  <div className="rgFullDate">{displayDate(data.date, hi)}</div>
-                  {data.enabled.countdown && (
-                    <Countdown
-                      data={data}
-                      immediate={step !== undefined || !!target || startOpen}
-                    />
-                  )}
-                </div>
-                <button
-                  type="button"
-                  className={"rgDateStampBtn" + (datePulled ? " pulled" : "")}
-                  aria-pressed={datePulled}
-                  aria-label={
-                    datePulled
-                      ? hi
-                        ? "मुहर हटाएँ"
-                        : "Remove date stamp"
-                      : hi
-                        ? "तारीख की मुहर लगाएँ"
-                        : "Stamp the date"
-                  }
-                  onClick={() => setDatePulled(!datePulled)}
-                >
-                  <SiteImage
-                    className="rgStamp"
-                    src={stamps[2]}
-                    alt=""
-                    width={62}
-                    height={62}
-                    unoptimized
-                  />
-                  <span>
-                    {datePulled
-                      ? hi
-                        ? "मुद्रित ✓"
-                        : "Stamped ✓"
-                      : hi
-                        ? "मुहर लगाएँ"
-                        : "Stamp the date"}
-                  </span>
-                </button>
-                {datePulled && (
-                  <button
-                    className="rgCalendar"
-                    type="button"
-                    onClick={() => saveDate(data)}
-                  >
-                    {hi ? "कैलेंडर में जोड़ें" : "Save to calendar (.ics)"}
-                  </button>
-                )}
-              </div>
-            </div>,
-          )}
-
-          {/* TWO PRINTING BLOCKS (COUPLE & FAMILIES) */}
-          {hasCouple &&
-            section(labels.couple, "rgCouple", <RegisterVoices data={data} />)}
-
-          {/* S6 DAY-REGISTER SCHEDULE */}
-          {section(
-            labels.events,
-            "schedule rgSchedule",
-            <div className="rgEventsInner">
-              <div className="rgEventsHead">
-                <div className="rgKicker">
-                  {hi ? "विवाह के कार्यक्रम" : "Wedding celebrations"}
-                </div>
-                <h2>
-                  {hi ? "हर दिन अपनी छाप छोड़ता है" : "Every day leaves a mark"}
-                </h2>
-                <p className="rgMuted">
-                  {uniqueDays.length > 1 &&
-                    (hi ? "दिन चुनें · " : "Choose a date · ")}
+          <Modal label={label} style="rgMenu" close={() => show(false)}>
+            <h2>{label}</h2>
+            {timeline ? (
+              <>
+                {" "}
+                <p>
                   {hi ? "स्थानीय समय" : "Local time"} ·{" "}
                   {data.timezone.replaceAll("_", " ")}
                 </p>
-              </div>
-
-              {uniqueDays.length > 1 && uniqueDays.length <= 5 && (
-                <div
-                  className="rgStampRail"
-                  role="group"
-                  aria-label={hi ? "दिन चुनें" : "Choose a celebration day"}
-                >
-                  {uniqueDays.map((day, i) => (
-                    <button
-                      key={day}
-                      type="button"
-                      className={
-                        "rgStampPick" + (activeDay === day ? " active" : "")
-                      }
-                      aria-pressed={activeDay === day}
-                      onClick={() => selectDay(day, true)}
-                    >
-                      <SiteImage
-                        className="rgStamp"
-                        src={stamps[i % stamps.length]}
-                        alt=""
-                        width={46}
-                        height={46}
-                        unoptimized
-                      />
-                      <span>
-                        {shortDay(day, hi)}
-                        {activeDay === day ? " ✓" : ""}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {uniqueDays.length > 5 && (
-                <label className="rgDaySelect">
-                  <span>{hi ? "दिन चुनें" : "Jump to day"}</span>
-                  <select
-                    value={activeDay}
-                    onChange={(e) => selectDay(e.target.value, true)}
+                {data.events.map((event, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    onClick={() =>
+                      go(".rgEventRow:nth-of-type(" + (i + 1) + ")")
+                    }
                   >
-                    {uniqueDays.map((day, i) => (
-                      <option key={day} value={day}>
-                        {i + 1}. {displayDate(day, hi)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-
-              <div className="rgEventList">
-                {data.events.map((event, i) => {
-                  const dayIdx = Math.max(0, uniqueDays.indexOf(event.date));
-                  const isActive = event.date === activeDay;
-                  return (
-                    <article
-                      key={i}
-                      className={"rgEventRow" + (isActive ? " active" : "")}
-                      onClick={() => setSelectedDay(event.date)}
-                    >
-                      <span className="rgDayMark" aria-hidden="true">
-                        {String(dayIdx + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3 tabIndex={-1}>{event.title}</h3>
-                        <div className="rgEventTime">
-                          {displayDate(event.date, hi)} ·{" "}
-                          {hi ? event.time : guestTime(event.time)}
-                        </div>
-                        <div className="rgEventVenue">{event.venue}</div>
-                        <div className="rgEventAddr">{event.address}</div>
-                        <a
-                          href={directions(event)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="rgMapLink"
-                        >
-                          <Navigation size={14} />
-                          {hi ? "रास्ता देखें" : "Get directions"}
-                        </a>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div className="rgPlanWrap">
-                <Plan data={data} />
-              </div>
-            </div>,
-          )}
-
-          {/* STORY */}
-          {hasStory &&
-            section(
-              labels.story,
-              "story rgStory",
+                    <small>
+                      {displayDate(event.date, hi)} ·{" "}
+                      {hi ? event.time : guestTime(event.time)}
+                    </small>
+                    <strong>{event.title}</strong>
+                    {venue && <span>{event.venue}</span>}
+                  </button>
+                ))}
+              </>
+            ) : (
               <>
-                <button
-                  type="button"
-                  className="rgTableHero"
-                  onClick={() => print(!printed)}
-                  aria-pressed={printed}
-                >
-                  {printed && (
-                    <span className="rgMonogram">{initials(data)}</span>
-                  )}
-                  <span className="rgPrintLabel">
-                    {printed
-                      ? hi
-                        ? "फिर से छापें"
-                        : "Reset the cloth"
-                      : hi
-                        ? "अक्षर छापें"
-                        : "Print our initials"}
-                  </span>
-                </button>
-                <div className="rgStoryInner">
-                  <div className="rgKicker">
-                    {hi ? "हमारे शब्दों में" : "In our words"}
-                  </div>
-                  <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
-                  <p>{data.story}</p>
-                  <div className="rgSignature">
-                    <Names data={data} />
-                  </div>
-                </div>
-              </>,
-            )}
-
-          {/* S7 PROOF-STRIP ALBUM */}
-          {hasGallery &&
-            section(
-              labels.gallery,
-              "gallery rgAlbum",
-              <RegisterAlbum data={data} />,
-            )}
-
-          {/* RSVP */}
-          {data.enabled.rsvp &&
-            section(labels.rsvp, "rsvp rgReply", <RegisterReply data={data} />)}
-
-          {/* S8 CLOSING COLOPHON */}
-          <section
-            tabIndex={-1}
-            data-reg={labels.colophon}
-            aria-label={labels.colophon}
-            className="rgChapter rgColophon"
-          >
-            <div className="rgSelvedge" aria-hidden="true" />
-            <div className="rgSelvedgeFill" aria-hidden="true" />
-            <div className="rgChapterBody rgColophonBody">
-              <div className="rgColophonCard">
-                <div className="rgKicker teal">
-                  {hi
-                    ? "आपके आने से हमारी खुशियाँ पूरी होंगी"
-                    : "Our day will be complete with you there"}
-                </div>
-                <div className="rgColophonStamps">
-                  {uniqueDays.map((day, i) => (
-                    <SiteImage
-                      key={day}
-                      className="rgStamp"
-                      src={stamps[i % stamps.length]}
-                      alt={shortDay(day, hi)}
-                      width={52}
-                      height={52}
-                      unoptimized
-                    />
-                  ))}
-                </div>
-                <h2 className={indicNames ? "hi" : undefined}>
-                  <Names data={data} />
-                </h2>
-                <div className="rgColophonDate">
+                <button type="button" onClick={() => go(".rgInvite")}>
                   {displayDate(data.date, hi)}
+                </button>
+                {venue && (
+                  <button type="button" onClick={() => go(".rgEventRow")}>
+                    {data.events[weddingIndex]?.venue}
+                  </button>
+                )}
+              </>
+            )}
+            {itinerary && (
+              <button type="button" onClick={() => go(".rgPlan")}>
+                {hi ? "यात्रा कार्यक्रम" : "Itinerary & sharing"}
+              </button>
+            )}
+            {data.contact?.trim() && (
+              <button type="button" onClick={() => go(".rgHelp")}>
+                {hi ? "अतिथि सहायता" : "Guest assistance"}
+              </button>
+            )}
+            {data.enabled.rsvp && (
+              <button type="button" onClick={() => go(".rsvp")}>
+                {hi ? "जवाब दें" : "RSVP"}
+              </button>
+            )}
+          </Modal>
+        )}
+        <MarginTrail reader={reader} theme="register" />
+        <div
+          className="rgScroll"
+          role="region"
+          aria-label={hi ? "निमंत्रण" : "Invitation details"}
+          tabIndex={0}
+          ref={reader}
+        >
+          <div className="rgRoll">
+            <section
+              className={"rgCover rgPainting" + (long > 18 ? " rgLong" : "")}
+            >
+              <SiteImage
+                className="rgPicture"
+                src={design.assets[0]}
+                fill
+                alt=""
+                unoptimized
+                preload
+              />
+              <div className="rgHead">
+                <div className="rgKicker">
+                  {hi ? "शुभ विवाह" : "The wedding of"}
                 </div>
+                <h1
+                  aria-label={couple.map((p) => p.name).join(" & ")}
+                  style={
+                    {
+                      "--rg-name":
+                        Math.max(
+                          7,
+                          Math.min(
+                            hasIndic(names.join("")) ? 10 : 17.5,
+                            100 / long,
+                          ),
+                        ) + "cqw",
+                    } as CSSProperties
+                  }
+                >
+                  <span>{names[0]}</span>
+                  <em>&amp;</em>
+                  <span>{names[1]}</span>
+                </h1>
+                <div className="rgWhen">{displayDate(data.date, hi)}</div>
               </div>
-
-              {hasHelp && (
-                <div className="rgHelp">
-                  <div className="rgKicker teal">
-                    {hi ? "अतिथि सहायता" : "Guest assistance"}
-                  </div>
-                  <p>{data.contact}</p>
-                </div>
+              <p className="rgHint">
+                {hi ? "नीचे स्क्रॉल करें" : "Scroll to join the celebrations"}
+                <ArrowDown size={18} />
+              </p>
+              <SilkMotion scene={0} />
+            </section>
+            <section tabIndex={-1} className="rgInvite rgPaper">
+              {data.blessing?.trim() && (
+                <p className="rgBlessing">{data.blessing}</p>
               )}
-
-              <div className="rgQuickRow rgFootRow">
-                <button
-                  type="button"
-                  className="rgOutline"
-                  onClick={() => scrollToChapter(labels.events)}
-                >
-                  <MapPin size={14} />
-                  {labels.events}
-                </button>
-                <button
-                  type="button"
-                  className="rgOutline"
-                  onClick={() => {
-                    scrollToChapter(labels.welcome);
-                    setDatePulled(false);
-                  }}
-                >
-                  <ArrowUp size={14} />
-                  {hi ? "फिर से देखें" : "Back to cover"}
-                </button>
+              <div className="rgKicker">
+                {hi ? "सस्नेह निमंत्रण" : "With our families"}
               </div>
-            </div>
-          </section>
+              <h2>
+                {data.partner1.name}
+                <em> &amp; </em>
+                {data.partner2.name}
+              </h2>
+              <p className="rgMessage">{data.message}</p>
+              <div className="rgWhen">{displayDate(data.date, hi)}</div>
+              {data.enabled.countdown && <Countdown data={data} />}
+              <button
+                className="rgOutline"
+                type="button"
+                onClick={() => saveDate(data)}
+              >
+                <CalendarDays size={16} />
+                {hi ? "कैलेंडर में जोड़ें" : "Save to calendar"}
+              </button>
+            </section>
+            {(timeline || venue) && (
+              <section className="schedule rgSchedule" aria-label={label}>
+                {artworks.map(
+                  (scene, i) =>
+                    (timeline || i === weddingIndex) && (
+                      <EventScene
+                        key={i}
+                        {...{ design, data, scene, index: i }}
+                      />
+                    ),
+                )}
+              </section>
+            )}
+            {(itinerary || !!data.contact?.trim()) && (
+              <section tabIndex={-1} className="rgPlan rgPaper">
+                {itinerary && (
+                  <>
+                    {" "}
+                    <div className="rgKicker">
+                      {hi ? "स्थानीय समय" : "Local time"} ·{" "}
+                      {data.timezone.replaceAll("_", " ")}
+                    </div>
+                    <h2>{hi ? "यात्रा कार्यक्रम" : "Your itinerary"}</h2>
+                    <Plan data={data} venue={venue} />
+                  </>
+                )}{" "}
+                {data.contact?.trim() && (
+                  <div tabIndex={-1} className="rgHelp">
+                    <h3>{hi ? "अतिथि सहायता" : "Guest assistance"}</h3>
+                    <p>{data.contact}</p>
+                  </div>
+                )}
+              </section>
+            )}
+            {hasCouple && (
+              <section className="rgCouple rgPaper">
+                <div className="rgKicker">
+                  {hi ? "वर और वधू" : "The two of us"}
+                </div>
+                <RegisterVoices data={data} people={people} />
+              </section>
+            )}
+            {hasStory && (
+              <section className="rgStory story rgPaper">
+                <div className="rgKicker">
+                  {hi ? "हमारे शब्दों में" : "In our words"}
+                </div>
+                <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
+                <p>{data.story}</p>
+              </section>
+            )}
+            {hasGallery && (
+              <section className="rgAlbum gallery rgPaper">
+                <RegisterAlbum data={data} />
+              </section>
+            )}
+            {data.enabled.rsvp && (
+              <section tabIndex={-1} className="rgReply rsvp rgPaper">
+                <RegisterReply data={data} />
+              </section>
+            )}
+            <section className="rgColophon">
+              <SiteImage src={design.assets[3]} alt="" fill unoptimized />
+              <div>
+                <p>{hi ? "सप्रेम" : "With love,"}</p>
+                <h2>{names.join(" & ")}</h2>
+                <p>{displayDate(data.date, hi)}</p>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>

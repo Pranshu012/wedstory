@@ -1,4 +1,5 @@
 "use client";
+import { MarginTrail } from "./margin-trail";
 import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -61,9 +62,7 @@ export function Invitation({
   }, [step, phase, target, design.renderer]);
   if (design.renderer === "register")
     return (
-      <RegisterInvitation
-        {...{ design, data, step, target, startOpen, onPage }}
-      />
+      <RegisterInvitation {...{ design, data, step, target, startOpen }} />
     );
   if (design.renderer === "rooftops")
     return <Rooftops {...{ design, data, step, target, startOpen, onPage }} />;
@@ -105,6 +104,9 @@ export function Invitation({
       }
       style={theme({ design, data })}
     >
+      {phase === "open" && (
+        <MarginTrail reader={reader} theme={design.renderer} />
+      )}
       {phase !== "closed" && (
         <div
           className="reader"

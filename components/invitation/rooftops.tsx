@@ -1,4 +1,5 @@
 "use client";
+import { MarginTrail } from "./margin-trail";
 import {
   useState,
   useLayoutEffect,
@@ -414,6 +415,7 @@ export function Rooftops({
           } as CSSProperties
         }
       >
+        <MarginTrail theme="rooftops" reader={reader} paused={still} />
         <div className="rtBar">
           <Score settings={prefs} />
           {events && (

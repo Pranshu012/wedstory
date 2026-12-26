@@ -1,4 +1,5 @@
 @import "tailwindcss" source("./");
+@import "../app/margin-trail.css";
 
 .palaceSection {
   padding: clamp(48px, 9vw, 88px) clamp(16px, 4.5vw, 32px);

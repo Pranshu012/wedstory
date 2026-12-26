@@ -1,4 +1,5 @@
 "use client";
+import { MarginTrail } from "./margin-trail";
 import {
   useEffect,
   useLayoutEffect,
@@ -479,6 +480,7 @@ export function RiverInvitation({
           } as CSSProperties
         }
       >
+        <MarginTrail theme="river" reader={reader} paused={still} />
         <div className="rvBar">
           <Player hi={false} />
           <button

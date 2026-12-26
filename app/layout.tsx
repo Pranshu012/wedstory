@@ -14,6 +14,7 @@ import "./workspace.css";
 import "./hours.css";
 import "./rooftops.css";
 import "./register.css";
+import "./margin-trail.css";
 import "./welcome.css";
 import { brand } from "@/lib/brand";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };

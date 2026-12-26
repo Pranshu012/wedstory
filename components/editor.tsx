@@ -770,10 +770,15 @@ function Form({
                     </p>
                   </>
                 )}
-                {design.renderer === "rooftops" && (
+                {(design.renderer === "rooftops" ||
+                  design.renderer === "register") && (
                   <>
                     <fieldset className="optional">
-                      <legend>Rooftop chapters</legend>
+                      <legend>
+                        {design.renderer === "register"
+                          ? "Invitation chapters"
+                          : "Rooftop chapters"}
+                      </legend>
                       {(
                         [
                           ["families", "Family introductions"],

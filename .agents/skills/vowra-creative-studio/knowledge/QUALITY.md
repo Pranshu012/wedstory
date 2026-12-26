@@ -14,7 +14,7 @@ Cover, landing, an event and closing are individually resolved at phone size. Li
 
 ## Q02 · Cinematic choreography in motion · 18 points
 
-Inspect a rendered sequence at speed and at contact, occlusion, first readable frame, interruption and rest. Check material weight, fixed anchors, layered light and gesture response. Compare the still path.
+Inspect a rendered sequence at speed and at contact, occlusion, first readable frame, interruption and rest. Check material weight, fixed anchors, layered light and gesture response. Compare the still path. Check that the right margin develops a motif specific to this design as the guest scrolls, retraces on reversal and leaves the text and controls clear.
 
 **Blocker** — Reject a meaningless wipe, detaching object, unexplained zoom, visual flash, blocking prelude or persistent competing motion.
 

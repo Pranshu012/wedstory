@@ -61,3 +61,9 @@ The Classic renderer adapts the supplied palace courtyard, arched portraits, fam
 ## The Two O’Clock Roofs
 
 The [rooftop invitation](roofs.md) is w9, version 1. Use the slug `the-two-oclock-roofs` in the catalogue, preview and editor. Run the rooftop browser tests after a production build. Keep the illustrated terrace anchors and customer-editable memories together when revising this design.
+
+## Two Keys on Cloth and the invitation margins
+
+Read the [painted silk design and contract](register.md) for w10. Each published renderer supplies its own right-edge ornament in `components/invitation/margin-trail.tsx`. SVG marks are original project drawings. Royal uses kundan diamonds, Bloom opens flowers, Editorial advances a strip of frames and Hours moves from sun to moon. The three Palace Garden editions use peacock feathers, lit arches and lotus buds respectively. The River carries diyas, Roofs follows yellow kites and Two Keys stitches a gold and rose border.
+
+Add a new design's pigment, mark and path to the typed renderer map and place the component beside the actual scroll region. Supply its reader ref and any local motion pause flag. The standalone Palace Garden Original mounts inside its guest document and uses document scroll. Keep the ornament clear of content, pointer-inert and hidden from assistive technology. No wheel or touch gesture should be intercepted. Keep the browser scrollbar operational. Test start, partial reading, end, reversal, changing content, resize, reduced motion and the embedded viewer.

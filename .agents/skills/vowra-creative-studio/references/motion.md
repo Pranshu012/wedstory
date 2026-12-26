@@ -28,3 +28,7 @@ Classify each proposed interaction. Reading needs no button. Decoration belongs 
 For example, in the silk study, ink appears as the cloth enters view. For a different story, a shadow might move across a threshold before the family note. Choose a material and motion from that couple’s world. Never copy a sequence as a template default.
 
 Test resting between scenes, scrolling backwards, skipping a scene, a fast flick and removing the middle chapter. Preserve text immediately at all speeds. Use clean still compositions for reduced motion and silence.
+
+## Right margin · D021
+
+Choose a form taken from this invitation’s craft, landscape or personal story. Storyboard the first mark, the accumulating path, its leading movement and the last mark. Footprints suit a beach. A different setting needs its own drawing and rhythm. Use the actual guest scroll range, including embedded or standalone readers. Recompute after chapter changes, font loads and rotation. Let the guest reverse the marks and pause anywhere. Leave the native scrollbar and controls usable. Keep the ornament out of the reading column, tab order and accessibility tree. Remove the motion for reduced motion and honour in-template pause. Review Q02 at the start, middle, end and on reversal with short and long content.

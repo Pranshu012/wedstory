@@ -1,3 +1,9 @@
+# V006 · Painted silk integrated · right margins on all ten designs
+
+D020 asks for completion after SilkScroll. D021 introduces design-specific right-edge progress as the default for all invitations. E018 and L021 record the implementation and rendered checks. Read [current preferences](PREFERENCES.md) and the project guide. The catalogue now uses the painted silk reader at w10. The no-button requirement for decorative motion remains active. Use the private SilkComplete evidence for review. Next check physical phones, event artwork choices, guest comprehension and owner response. RSVP remains a demonstration. Next IDs D022, E019, L022, V009 and X01.
+
+Earlier review holds below are historical. D020 supersedes the r4 implementation hold only.
+
 # V006 · Painted silk r4 · private scroll review
 
 D017 accepts the paintings in r3 and requests a simpler journey. D018 and D019 are collection and workflow defaults. E017 and L020 cover the revised study. The owner has not reviewed r4. The current catalogue still serves the earlier design. Check the scroll study before changing production. Review [current preferences](PREFERENCES.md) first. Next IDs D020, E018, L021, V009 and X01.

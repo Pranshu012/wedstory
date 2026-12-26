@@ -4,7 +4,7 @@ import { PalaceRsvpSection } from "./sections/PalaceRsvpSection";
 import type { WeddingContent } from "../../../../lib/content";
 import React, { useState } from "react";
 import { ParchmentBackground } from "./components/ParchmentBackground";
-import { PalaceScrollProgress } from "./components/PalaceScrollProgress";
+import { MarginTrail } from "../../../../components/invitation/margin-trail";
 import { PalaceHeroSection } from "./sections/PalaceHeroSection";
 import { PalaceCountdownSection } from "./sections/PalaceCountdownSection";
 import { PalaceStorySection } from "./sections/PalaceStorySection";
@@ -50,8 +50,7 @@ export function PalaceGardenTemplate({
           fontFamily: "Cormorant Garamond, Georgia, serif",
         }}
       >
-        {/* Subtle Top Scroll Progress Hairline */}
-        <PalaceScrollProgress />
+        <MarginTrail theme="original" />
 
         {/* 1. Hero Opening (Preserved Rajasthani Courtyard Backdrop & Burgundy Curtain Entrance) */}
         <PalaceHeroSection content={content} />

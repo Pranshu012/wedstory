@@ -26,6 +26,15 @@ export function useDeviceFit(ref: RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
+// Nested sections can have a positioned ancestor inside a scaled preview.
+export function alignChapter(reader: HTMLElement, chapter: HTMLElement) {
+  const view = reader.getBoundingClientRect();
+  if (view.height)
+    reader.scrollTop +=
+      ((chapter.getBoundingClientRect().top - view.top) * reader.offsetHeight) /
+      view.height;
+}
+
 // The catalogue mounts a fresh miniature for each shortcut. Its column can
 // reflow after the initial layout when the device is scaled and fonts arrive.
 export function useTourAlignment(
@@ -40,7 +49,7 @@ export function useTourAlignment(
     if (!screen || !match) return;
     const chapter = match.closest<HTMLElement>("[data-roof]") ?? match;
     const align = () => {
-      reader.scrollTop = chapter.offsetTop;
+      alignChapter(reader, chapter);
     };
     const observer = new ResizeObserver(align);
     const events = [

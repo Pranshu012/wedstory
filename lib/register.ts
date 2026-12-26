@@ -2,11 +2,11 @@ import { weddingSchema } from "./content";
 
 const loom = {
   venue: "The Loom Courtyard",
-  address: "12 Navrangpura Lane, Ahmedabad, Gujarat",
+  address: "Navrangpura, Ahmedabad",
   map: "https://www.google.com/maps/search/?api=1&query=Navrangpura+Ahmedabad+Gujarat",
 };
 const gulmohar = {
-  address: "48 Sabarmati Walk, Ahmedabad, Gujarat",
+  address: "Sabarmati Walk, Ahmedabad",
   map: "https://www.google.com/maps/search/?api=1&query=Sabarmati+Riverfront+Ahmedabad+Gujarat",
 };
 
@@ -29,19 +29,19 @@ export const registerWedding = weddingSchema.parse({
   events: [
     {
       ...loom,
-      title: "Welcome Chai & Block Print",
+      title: "Welcome Chai",
       date: "2029-02-16",
       time: "16:00",
     },
     {
-      title: "Evening Music & Dinner",
+      title: "Sangeet",
       date: "2029-02-17",
       time: "19:00",
-      venue: "Terrace Hall · Gulmohar House",
+      venue: "Gulmohar Terrace",
       ...gulmohar,
     },
     {
-      title: "Wedding Ceremony & Lunch",
+      title: "The Wedding",
       date: "2029-02-18",
       time: "10:30",
       venue: "The Garden Pavilion",
@@ -49,7 +49,7 @@ export const registerWedding = weddingSchema.parse({
     },
   ],
   story:
-    "At a printing class in Ahmedabad, we were given two wooden blocks and one piece of cotton. Devika printed a red crane. Rohan placed his blue one so close that their beaks touched.\n\nOn the morning we got engaged, we took that piece of cloth back to the same table. This time we printed a border together. It took us all afternoon.",
+    "At a printing class in Ahmedabad, we were given two wooden blocks and one piece of cotton. Devika printed a tiny red flower. Rohan added a leaf beside it, slightly crooked.\n\nOn the morning we got engaged, we took that piece of cloth back to the same table. This time we printed a border together. It took us all afternoon.",
   portrait: "/art/register-couple.webp",
   gallery: [
     "/art/register-couple.webp",
