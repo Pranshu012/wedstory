@@ -1,3 +1,9 @@
+# V009 · The Window Seat · r1 · awaiting owner review
+
+Read D025, E019 and L025. The private V009-r1 folder contains the pitch, direction with proposed manifest, four original illustrations, phone and desktop proofs, silent motion study and ordered packet. V010 and V011 are alternatives only. No production or publishing approval. Recheck the packet against the presented version before logging a decision. Keep revisions separate. Earlier physical phone checks on four developed invitations remain open.
+
+Next IDs D026, E020, L026, V012 and X01.
+
 # D024 · Illustrated edges
 
 Four reader margins revised. See L024, [motion](../references/motion.md) and tests/browser/trails.spec.ts. The six earlier designs keep their prior treatment. Review the four on physical phones with the owner. Next IDs D025, E019, L025, V009 and X01.
