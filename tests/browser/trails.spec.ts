@@ -61,19 +61,38 @@ for (const { slug, renderer } of catalogue) {
                 .length,
           );
       };
+      const checkBounds = async () => {
+        const box = await page.locator(".invitation").boundingBox();
+        const rail = await trail.boundingBox();
+        expect(rail).toBeTruthy();
+        expect(rail!.y).toBeCloseTo(box!.y, 0);
+        expect(rail!.height).toBeCloseTo(box!.height, 0);
+        expect(rail!.x + rail!.width).toBeCloseTo(box!.x + box!.width, 0);
+        await expect(scroll).toHaveCSS("scrollbar-width", "none");
+      };
+      await move(0);
+      await checkBounds();
       const half = await move(0.5);
       expect(half).toBeGreaterThan(1);
-      if (process.env.TRAIL_SHOTS)
+      expect(await move(1)).toBeGreaterThan(half);
+      if (process.env.TRAIL_SHOTS) {
+        await page.waitForTimeout(850);
         await page.screenshot({
           path: process.env.TRAIL_SHOTS + "/" + renderer + ".jpg",
           quality: 90,
         });
-      expect(await move(1)).toBeGreaterThan(half);
+      }
       expect(await move(0.2)).toBeLessThan(half);
-      await page.setViewportSize({ width: 1440, height: 900 });
+      for (const width of [360, 430, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await checkBounds();
+      }
       await move(0.75);
+      await checkBounds();
+      await move(1);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect(trail).toBeHidden();
+      await expect(scroll).not.toHaveCSS("scrollbar-width", "none");
     },
   );
 }

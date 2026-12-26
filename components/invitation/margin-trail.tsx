@@ -185,9 +185,9 @@ export function MarginTrail({
     const source = reader ? root : window,
       motion = matchMedia("(prefers-reduced-motion: reduce)");
     const marks = Array.from(rail.querySelectorAll<SVGElement>("[data-mark]"));
-    const line = rail.querySelector<SVGPathElement>(".trailInk")!;
+    const thread = rail.querySelector<SVGElement>(".trailThread")!;
     const tip = rail.querySelector<HTMLElement>(".trailTip")!;
-    const beads = rail.querySelector<SVGPathElement>(".trailBeads");
+    root.setAttribute("data-illustrated-scroll", "");
     let frame = 0;
     function paint() {
       frame = 0;
@@ -195,19 +195,24 @@ export function MarginTrail({
       const range = root.scrollHeight - root.clientHeight;
       const p =
         range > 0 ? Math.max(0, Math.min(1, root.scrollTop / range)) : 0;
-      rail.hidden = range <= 1 || p <= 0;
+      rail.hidden = range <= 1;
       if (rail.hidden) return;
-      line.style.strokeDashoffset = String(1 - p);
+      // Clip by viewport height rather than path length on curved threads.
+      thread.style.clipPath = "inset(0 0 " + (100 - p * 100) + "% 0)";
       tip.style.top = 100 * p + "%";
-      if (flowing) {
-        const q = p * count,
-          t = q % 1;
-        tip.style.left =
-          50 + (Math.floor(q) % 2 ? 1 : -1) * 100 * t * (1 - t) + "%";
-      }
-      if (beads) beads.style.clipPath = "inset(0 0 " + (100 - p * 100) + "% 0)";
+      const corner = Math.max(0, 1 - Math.min(p, 1 - p) * 50);
+      tip.style.setProperty(
+        "--tip-shift",
+        -50 + (p < 0.5 ? 50 : -50) * corner + "%",
+      );
+      const q = Math.max(0, Math.min(1, (p - 0.02) / 0.96)) * count,
+        t = q % 1;
+      const bend = flowing
+        ? (Math.floor(q) % 2 ? 1 : -1) * 100 * t * (1 - t)
+        : 0;
+      tip.style.left = 50 + bend + 26 * corner + "%";
       marks.forEach((el, i) => {
-        const reach = Math.min(1, Math.max(0, p * count - i));
+        const reach = Math.min(1, Math.max(0, (q - i - 0.35) * 2));
         const eased = 1 - (1 - reach) ** 3;
         el.style.opacity = String(eased * 0.94);
         el.style.transform =
@@ -234,6 +239,7 @@ export function MarginTrail({
     source.addEventListener("scroll", queue, { passive: true });
     motion.addEventListener("change", queue);
     return () => {
+      root.removeAttribute("data-illustrated-scroll");
       source.removeEventListener("scroll", queue);
       motion.removeEventListener("change", queue);
       changes.disconnect();
@@ -241,13 +247,19 @@ export function MarginTrail({
       cancelAnimationFrame(frame);
     };
   }, [reader, theme, paused, count, flowing]);
-  const path = flowing
-    ? "M12 0" +
-      Array.from(
-        { length: count },
-        (_, i) => "q" + (i % 2 ? 12 : -12) + " 20 0 40",
-      ).join("")
-    : "M12 0V" + count * 40;
+  // Taper the two ends into the right corners, leaving the motifs inside the edge.
+  const height = count * 40;
+  const path =
+    "M23 0 L12 " +
+    height * 0.02 +
+    (flowing
+      ? Array.from(
+          { length: count },
+          (_, i) => "q" + (i % 2 ? 12 : -12) + " 19.2 0 38.4",
+        ).join("")
+      : "V" + height * 0.98) +
+    " L23 " +
+    height;
   return (
     <div
       aria-hidden="true"
@@ -263,6 +275,7 @@ export function MarginTrail({
       <svg
         className="trailThread"
         viewBox={"0 0 24 " + count * 40}
+        style={{ clipPath: "inset(0 0 100% 0)" }}
         preserveAspectRatio="none"
         fill="none"
       >
@@ -271,9 +284,6 @@ export function MarginTrail({
           d={path}
           stroke={style === "film" ? ink : gold}
           strokeWidth="1.6"
-          pathLength="1"
-          strokeDasharray="1"
-          strokeDashoffset="1"
         />
         {["stitch", "pearl", "film"].includes(style) && (
           <path
@@ -290,7 +300,7 @@ export function MarginTrail({
         <span
           key={i}
           style={{
-            top: ((i + 0.5) / count) * 100 + "%",
+            top: 2 + ((i + 0.5) / count) * 96 + "%",
             ...(flowing ? { left: i % 2 ? "68%" : "32%", width: "72%" } : {}),
           }}
         >

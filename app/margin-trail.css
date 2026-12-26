@@ -1,10 +1,8 @@
 .marginTrail {
   z-index: 9;
-  top: 18%;
-  height: 64%;
-  right: max(1px, env(safe-area-inset-right));
+  inset: 0 0 0 auto;
   width: clamp(16px, 5cqw, 28px);
-  max-height: 620px;
+  overflow: clip;
   max-width: 6%;
   pointer-events: none;
   user-select: none;
@@ -35,12 +33,28 @@
 .marginTrail > i {
   width: 42%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(45deg);
+  transform: translate(-50%, var(--tip-shift)) rotate(45deg);
   border: 1px solid;
   border-radius: 50% 0 50% 50%;
   box-shadow: 0 0 6px #ffdc85;
 }
 @media (prefers-reduced-motion: reduce) {
+  .marginTrail {
+    display: none !important;
+  }
+}
+
+/* Only the active invitation reader trades its scrollbar for the artwork. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-illustrated-scroll] {
+    scrollbar-width: none;
+  }
+  [data-illustrated-scroll]::-webkit-scrollbar {
+    display: none;
+    width: 0;
+  }
+}
+@media (forced-colors: active) {
   .marginTrail {
     display: none !important;
   }
