@@ -6,7 +6,14 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/dashboard", "/create/", "/preview/"].map(publicPath),
+      disallow: [
+        "/dashboard",
+        "/create/",
+        "/preview/",
+        "/finish",
+        "/invite",
+        "/start",
+      ].map(publicPath),
     },
     sitemap: brand.url + publicPath("/sitemap.xml"),
   };

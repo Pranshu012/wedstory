@@ -19,10 +19,6 @@ export default function Page() {
       <Suspense fallback={<p className="loading">Loading invitations…</p>}>
         <Discovery />
       </Suspense>
-      <p className="notice wrap pb-12">
-        Try every design for free. Prices are provisional, with checkout and
-        publishing planned for launch.
-      </p>
     </>
   );
 }

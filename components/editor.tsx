@@ -1,6 +1,5 @@
 "use client";
 import { Score } from "./invitation/score";
-import { rupees } from "@/lib/brand";
 import { greetings } from "@/lib/palace";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
@@ -1091,14 +1090,18 @@ function Form({
                   {displayDate(data.date)} · {data.events.length}{" "}
                   {data.events.length === 1 ? "ceremony" : "ceremonies"}
                 </p>
-                <p>
-                  {design.name} · {rupees(design.price)} planned price
-                </p>
                 <p className="note">
-                  Preview for free. Return to My Projects in this browser to
-                  edit your draft. Checkout, publishing and live replies aren’t
-                  available yet.
+                  Review your invitation as a guest. Your changes stay private
+                  until you publish.
                 </p>
+                {valid && design.status !== "archived" && (
+                  <Link
+                    className="link"
+                    href={"/preview/" + design.slug + "?draft=" + draft.id}
+                  >
+                    Open full preview <Eye size={18} />
+                  </Link>
+                )}
                 {steps.slice(0, 5).map(([name], i) => (
                   <button
                     type="button"
@@ -1132,6 +1135,10 @@ function Form({
               <button type="submit" disabled={uploading} className="btn small">
                 Next <ArrowRight size={16} />
               </button>
+            ) : valid && design.status !== "archived" ? (
+              <Link className="btn small" href={"/finish?draft=" + draft.id}>
+                Make it yours <ArrowRight size={16} />
+              </Link>
             ) : valid ? (
               <Link
                 className="btn small"

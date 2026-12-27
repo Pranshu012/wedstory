@@ -20,7 +20,6 @@ export default function Shop({ children }: { children: React.ReactNode }) {
             <div>
               <Link href="/templates">Invitations</Link>
               <Link href="/collections">Collections</Link>
-              <Link href="/pricing">Pricing</Link>
             </div>
             <div>
               <Link href="/about">About {brand.name}</Link>

@@ -98,7 +98,7 @@ export function Header() {
               </div>
             )}
           </div>
-          {["Collections", "How it works", "Pricing"].map((n) => {
+          {["Collections", "How it works"].map((n) => {
             const href = "/" + n.toLowerCase().replaceAll(" ", "-");
             return (
               <Link

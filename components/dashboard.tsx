@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Copy, Trash2, MoveRight, Plus } from "lucide-react";
+import { api, ownerKey, requestOrder } from "@/lib/owner";
 import { drafts, type Draft, createDraft } from "@/lib/drafts";
 import { getDraftDesign } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
@@ -36,7 +37,19 @@ export function Dashboard() {
     try {
       if (duplicate)
         await drafts.save(createDraft(getDraftDesign(d.slug)!, d.data));
-      else await drafts.remove(d.id);
+      else {
+        if (api && localStorage.getItem(ownerKey(d.id))) {
+          const receipt = await requestOrder(d, "status");
+          if (["paid", "published", "pending"].includes(receipt.state)) {
+            confirm(undefined);
+            fail(
+              "A purchase is linked to this project. Keep it to manage guest access under Review & share.",
+            );
+            return;
+          }
+        }
+        await drafts.remove(d.id);
+      }
       confirm(undefined);
       setList(await drafts.all());
       notify(duplicate ? "Draft duplicated." : "Draft deleted.");
@@ -105,6 +118,14 @@ export function Dashboard() {
                       })}
                     </time>
                   </p>
+                  {design.status !== "archived" && (
+                    <Link
+                      className="link manageLink"
+                      href={"/finish?draft=" + d.id}
+                    >
+                      Review &amp; share <MoveRight size={16} />
+                    </Link>
+                  )}
                   <div className="actions">
                     <Link
                       className="btn small"

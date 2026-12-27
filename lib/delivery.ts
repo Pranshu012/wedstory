@@ -1,0 +1,81 @@
+import { z } from "zod";
+import { weddingSchema, type WeddingContent } from "./content";
+import { getDesign } from "./catalogue";
+import { invitationPrice } from "./brand";
+
+export const offer = {
+  amount: invitationPrice * 100,
+  currency: "INR",
+} as const;
+export const snapshotSchema = z
+  .object({ slug: z.string(), version: z.number().int(), data: weddingSchema })
+  .refine((s) => {
+    const design = getDesign(s.slug);
+    return (
+      design &&
+      design.version === s.version &&
+      design.languages.includes(s.data.language)
+    );
+  });
+export type Snapshot = z.infer<typeof snapshotSchema>;
+export const receiptSchema = z.object({
+  mode: z.enum(["sandbox", "test", "live"]),
+  state: z.enum(["new", "pending", "paid", "published", "expired", "refunded"]),
+  amount: z.literal(offer.amount),
+  currency: z.literal(offer.currency),
+  reference: z.uuid().optional(),
+  guest: z.uuid().optional(),
+  published: z
+    .object({ first: z.string(), second: z.string(), date: z.iso.date() })
+    .optional(),
+  revision: z.number().int().nonnegative(),
+  checkout: z.url({ protocol: /^https$/ }).optional(),
+});
+export type Receipt = z.infer<typeof receiptSchema>;
+export const commandSchema = z
+  .object({
+    action: z.enum(["status", "checkout", "simulate", "publish", "withdraw"]),
+    slug: z.string().min(1).max(120),
+    revision: z.number().int().nonnegative(),
+    snapshot: snapshotSchema.optional(),
+    consent: z.literal(true).optional(),
+  })
+  .strict();
+export type Command = z.infer<typeof commandSchema>;
+
+// Never copy an editor record wholesale into a guest response.
+export function guestSnapshot(input: Snapshot): Snapshot {
+  const { slug, version, data } = snapshotSchema.parse(input);
+  const { rooftops: prefs } = data;
+  const clean: WeddingContent = {
+    ...data,
+    enabled: { ...data.enabled, rsvp: false },
+    rsvp: { deadline: "", guestLimit: 1 },
+  };
+  delete clean.music;
+  if (!data.enabled.gallery) clean.gallery = [];
+  if (!data.enabled.story) clean.story = "";
+  if (prefs?.track !== "upload" && prefs) delete prefs.mp3;
+  if (prefs?.families === false) {
+    delete clean.partner1.family;
+    delete clean.partner2.family;
+  }
+  if (prefs?.venue === false) {
+    for (const item of clean.events) {
+      item.venue = "—";
+      item.address = "—";
+      item.map = "";
+    }
+    if (clean.windowSeat) delete clean.windowSeat.destination;
+  }
+  if (prefs?.timeline === false) {
+    clean.events = clean.events.map((e) => ({
+      ...e,
+      title: "Wedding",
+      date: data.date,
+      time: "00:00",
+    }));
+    if (prefs.venue === false) clean.events = clean.events.slice(0, 1);
+  }
+  return { slug, version, data: clean };
+}

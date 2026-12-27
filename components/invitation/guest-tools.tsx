@@ -1,11 +1,12 @@
 "use client";
-import { useState, useRef } from "react";
+import { createContext, useContext, useState, useRef } from "react";
 import { Share2 } from "lucide-react";
 import { directions, displayDate, type WeddingContent } from "@/lib/content";
 import { guestTime } from "@/lib/palace";
 import { Modal } from "../dialog";
 import { Score } from "./score";
 
+export const GuestLink = createContext<string | undefined>(undefined);
 export function invitationText(
   data: WeddingContent,
   venue = true,
@@ -48,8 +49,11 @@ export function GuestTools({
     : hi
       ? "निमंत्रण साझा करें"
       : "Share invitation";
+  const link = useContext(GuestLink);
   const text = sharing
-    ? invitationText(data, settings?.venue !== false, schedule)
+    ? [invitationText(data, settings?.venue !== false, schedule), link]
+        .filter(Boolean)
+        .join("\n\n")
     : "";
   return (
     <>

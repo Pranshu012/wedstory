@@ -1,6 +1,7 @@
 "use client";
 import { useDeviceFit } from "./device-fit";
-import { useEffect, useRef, useCallback } from "react";
+import { GuestLink } from "./guest-tools";
+import { useContext, useEffect, useRef, useCallback } from "react";
 import { publicPath } from "@/lib/assets";
 import type { WeddingContent } from "@/lib/content";
 type Props = {
@@ -17,6 +18,7 @@ export function OriginalInvitation({
   target,
   onPage,
 }: Props) {
+  const guestLink = useContext(GuestLink);
   const frame = useRef<HTMLIFrameElement>(null);
   const sync = useCallback(() => {
     const guest = frame.current?.contentWindow;
@@ -28,16 +30,17 @@ export function OriginalInvitation({
       )
         return;
       guest.shareURL =
-        step !== undefined || new URLSearchParams(location.search).has("draft")
+        guestLink ??
+        (step !== undefined || new URLSearchParams(location.search).has("draft")
           ? ""
-          : new URL(publicPath("/folio/guest.html"), location.origin).href;
+          : new URL(publicPath("/folio/guest.html"), location.origin).href);
       guest.onInvitationOpen = () => onPage?.(true);
       guest.showInvitation(data, startOpen, step, target);
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "SecurityError"))
         throw error;
     }
-  }, [data, startOpen, step, target, onPage]);
+  }, [data, startOpen, step, target, onPage, guestLink]);
   useEffect(sync, [sync]);
   useDeviceFit(frame);
   return (

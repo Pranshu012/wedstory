@@ -1,19 +1,21 @@
-import { Intro, Prices, Finale } from "@/components/sections";
+import { Intro, Signature, Finale } from "@/components/sections";
 import { seo } from "@/lib/seo";
 export const metadata = seo(
-  "Wedding invitation pricing",
-  "See the planned Signature price for Vowra wedding websites. Try any design and save drafts for free.",
+  "Signature invitations",
+  "Explore Signature designs and preview your wedding invitation.",
   "/pricing",
+  "/art/lake.webp",
+  true,
 );
 export default function Page() {
   return (
     <>
       <Intro
-        title="Invitation pricing"
-        sub="One plan for every invitation in the cinematic collection."
+        title="Your wedding website"
+        sub="Choose a design, add your details and see your invitation for free."
       />
       <div className="wrap section noTop">
-        <Prices />
+        <Signature />
       </div>
       <Finale />
     </>

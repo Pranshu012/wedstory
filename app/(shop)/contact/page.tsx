@@ -31,7 +31,7 @@ export default function Page() {
             ],
             [
               "Can I send the invitation to my guests?",
-              "Sharing, payments and publishing are in development. A preview link cannot share your private draft with another device.",
+              "Choose Make it yours after previewing your details. Publish to get a guest link for WhatsApp or other apps. Demo mode shares only a fictional wedding. Never send your editing or preview address.",
             ],
             [
               "How do I contact the studio?",

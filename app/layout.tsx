@@ -19,6 +19,7 @@ import "./register.css";
 import "./margin-trail.css";
 import "./welcome.css";
 import "./window-seat.css";
+import "./delivery.css";
 import { brand } from "@/lib/brand";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export const metadata: Metadata = {

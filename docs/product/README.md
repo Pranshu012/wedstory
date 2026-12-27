@@ -13,6 +13,7 @@ The ten requirements below are owner direction. The design of the contract, serv
 |[Contract and shared engine](contract.md)|What a design promises, how switches behave and how old drafts survive|
 |[Manifest schema](manifest.schema.json) · [House today](house.current.json) · [House target](house.target.json)|Two machine-readable examples for the same existing artwork. Neither is imported by the application.|
 |[Sound, AI, media and publication](media.md)|Permissions, controls, failures, delivery and withdrawal|
+|[Purchase and guest sharing](publishing.md)|Updated checkout and publishing implementation, local testing and launch requirements|
 |[Implementation priorities](../roadmap.md)|Smallest experiment, acceptance tests and deferred work|
 
 ## What the customer should experience

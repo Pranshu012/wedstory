@@ -35,8 +35,12 @@ Discovery synchronises the search, sort, page and filter keys with browser histo
 
 The editor validates the current fields before showing DesignPicker. Only designs of the same type are offered and language-incompatible choices are disabled. When confirmed, `saveWithCopy` validates both records and performs a put for the source and an add for the new UUID in one IndexedDB transaction. Navigation happens after completion. The copy retains the original wording, event order, uploads, section toggles and palette index. A portrait remains stored even under an illustrated cover. The existing store, schema version and original project URL stay available.
 
+## Checkout and guest delivery
+
+The public static build runs in sample mode. The optional Node service in server/ provides a separate order and publication boundary. See [purchase and guest delivery](product/publishing.md) for the contract, local setup, tests, limitations and hosted rollout. A private draft stays separate from the published guest snapshot. The publishing service authorises one project per purchase.
+
 ## Future integrations
 
 Keep the local adapter for offline prototypes. Add a server boundary with verified account ownership before using a remote implementation of DraftRepository. Supabase Auth and PostgreSQL can back the customer services, scoped guest lists and versioned invitation snapshots. Use private Cloudflare R2 storage and expiring upload access for approved photos. Store typed asset identifiers in future snapshots and resolve them through an image adapter.
 
-Checkout should reference an owned draft and a server-side price. Create Razorpay orders on the server, verify provider events there, record idempotent order transitions and expose read-only order summaries to the dashboard. Publish a versioned snapshot only when explicitly authorised. Invite URLs, access rules, deletion, guest replies and order retention need dedicated review. Keep catalogue management separate from customer permissions. Introduce additional product types only after each has a matching editor, preview and fulfilment path.
+Migrate browser-scoped ownership to accounts and add webhook reconciliation to the server-side Razorpay adapter. Invite URLs, access rules, deletion, guest replies and order retention need dedicated review. Keep catalogue management separate from customer permissions. Introduce additional product types only after each has a matching editor, preview and fulfilment path.

@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+import { catalogue } from "../../lib/catalogue";
+test("Show ₹999 only after personalisation, then share a sample without disclosing the draft", async ({
+  page,
+  browser,
+}) => {
+  test.skip(!!process.env.NEXT_PUBLIC_VOWRA_API, "Static demonstration flow");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const url of [
+    "/",
+    "/templates",
+    "/pricing",
+    "/templates/the-window-seat",
+    "/start?design=the-window-seat",
+  ]) {
+    await page.goto(url);
+    await expect(page.locator("body")).not.toContainText(
+      /₹|Pricing|planned price/i,
+      { useInnerText: true },
+    );
+  }
+  const submit = page.locator(".makeNav button[type=submit]");
+  await page.getByLabel("First partner’s name").fill("Ira");
+  await page.getByLabel("Second partner’s name").fill("Arjun");
+  await submit.click();
+  await page.getByLabel("Wedding date").fill("2030-10-12");
+  await page.getByLabel("Start time").fill("12:30");
+  await page.getByLabel("Venue").fill("The Orchard");
+  await page.getByLabel("Address").fill("Pune");
+  await submit.click();
+  await expect(page.locator("body")).not.toContainText("₹");
+  await submit.click();
+  await page.getByText("Make it yours", { exact: true }).click();
+  await expect(page.locator(".offerTotal")).toContainText("₹999");
+  await page.getByText("Try guest sharing").click();
+  const link = await page
+    .getByLabel("Guest link", { exact: true })
+    .inputValue();
+  expect(link).toMatch(/\/invite\/\?sample=the-window-seat$/);
+  const text = await page
+    .getByRole("link", { name: "Share on WhatsApp" })
+    .getAttribute("href");
+  expect(decodeURIComponent(text!)).toContain(link);
+  expect(decodeURIComponent(text!)).not.toMatch(/Ira|Arjun|draft=|preview=/);
+  await page.getByText("QR code", { exact: true }).click();
+  await expect(page.locator(".qrDialog img")).toHaveAttribute(
+    "src",
+    /^data:image\/png/,
+  );
+  const guest = await browser.newPage({
+    viewport: { width: 360, height: 740 },
+  });
+  try {
+    await guest.goto(link);
+    await expect(guest.locator(".wsPoster")).toContainText("Mira");
+    await expect(guest.locator(".sitehead,.previewNav,.rsvp")).toHaveCount(0);
+  } finally {
+    await guest.close();
+  }
+});
+test("All five samples open as independent invitations without store or editor controls", async ({
+  page,
+}) => {
+  for (const design of catalogue) {
+    await page.goto("/invite?sample=" + design.slug);
+    await expect(page.locator(".guestVisit>.invitation")).toBeVisible();
+    await expect(page.locator(".previewNav,.sitehead,.studioBar")).toHaveCount(
+      0,
+    );
+  }
+  await page.goto("/invite");
+  await expect(
+    page.getByRole("heading", { name: "Invitation unavailable" }),
+  ).toBeVisible();
+});

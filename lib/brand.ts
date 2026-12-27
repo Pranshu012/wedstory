@@ -10,6 +10,7 @@ export const brand = {
   description:
     "Discover and personalise digital Indian wedding invitations with illustrated openings, ceremony schedules, venue directions and a live preview.",
 };
+export const invitationPrice = 999;
 export const packages = [
   {
     name: "Essential",
@@ -26,7 +27,7 @@ export const packages = [
   },
   {
     name: "Signature",
-    price: 1499,
+    price: invitationPrice,
     art: "/art/palace.webp",
     description:
       "For an illustrated invitation with a little theatre in the opening.",

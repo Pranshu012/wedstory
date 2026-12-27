@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowUpRight, Play, Eye } from "lucide-react";
 import Image from "./site-image";
 import { type Design } from "@/lib/catalogue";
-import { rupees } from "@/lib/brand";
 import { Demo } from "./demo";
 
 export function ProductCard({ design: d }: { design: Design }) {
@@ -39,10 +38,6 @@ export function ProductCard({ design: d }: { design: Design }) {
             <Link href={"/templates/" + d.slug}>{d.name}</Link>
           </h3>
         </div>
-        <span>
-          <small>Planned price</small>
-          {rupees(d.price)}
-        </span>
       </div>
       <div className="cardActions">
         <Link href={"/preview/" + d.slug}>

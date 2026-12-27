@@ -1,0 +1,295 @@
+.guestVisit {
+  height: 100dvh;
+  overflow: hidden;
+}
+.guestVisit > .invitation {
+  height: 100%;
+  width: 100%;
+}
+.ownerPreview .keepEditing svg {
+  display: none;
+}
+.ownerPreview .btn,
+.handoff .btn,
+.qrDialog .btn {
+  border-radius: 40px;
+}
+.ownerPreview .previewSize {
+  margin-inline: auto;
+}
+@media (max-width: 840px) {
+  .previewNav.ownerPreview .previewSize,
+  .ownerPreview .previewExitText,
+  .ownerPreview .keepEditing + .btn svg {
+    display: none;
+  }
+  .ownerPreview > div:first-child {
+    gap: 0;
+  }
+  .ownerPreview > div:first-child a {
+    height: 44px;
+    width: 34px;
+  }
+  .previewNav.ownerPreview {
+    gap: 6px;
+    padding: 6px 3%;
+  }
+  .previewNav.ownerPreview .keepEditing {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .previewNav.ownerPreview .btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .ownerPreview .icon {
+    display: none;
+  }
+}
+.manageLink {
+  min-height: 44px;
+}
+.handoff {
+  padding: 0 5% 56px;
+  min-height: 100svh;
+  background: #f7f2eb;
+}
+.handoff header {
+  max-width: 1040px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+.handoffSheet {
+  max-width: 1040px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fffefb;
+  box-shadow: 0 20px 55px #5415230b;
+}
+.keepsake {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 560px;
+  text-align: center;
+}
+.keepsake img {
+  object-fit: cover;
+  z-index: -2;
+}
+.keepsake:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, #2e152036 50%, #26111ce8);
+  z-index: -1;
+}
+.keepsake > div {
+  width: 100%;
+  padding: 40px 22px;
+  color: #fffcf5;
+  overflow-wrap: anywhere;
+}
+.keepsake small {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+}
+.keepsake h2 {
+  font-size: clamp(40px, 4.5vw, 63px);
+  margin: 14px auto;
+}
+.keepsake h2 i,
+.keepsake p {
+  color: #ffeed3;
+}
+.handoffSheet section,
+.sharePanel,
+.qrDialog .modalContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 15px;
+}
+.handoffSheet section {
+  padding: clamp(25px, 4vw, 58px);
+}
+.handoffSheet h1 {
+  font-size: clamp(38px, 4vw, 56px);
+  color: var(--wine);
+  line-height: 1.02;
+}
+.handoffSheet li,
+.offerTotal,
+.manageGuest,
+.shareOptions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.handoffSheet li {
+  padding: 5px 0;
+  line-height: 1.45;
+}
+.handoffSheet li svg {
+  color: var(--wine);
+  flex: none;
+}
+.offerTotal,
+.manageGuest {
+  justify-content: space-between;
+}
+.offerTotal {
+  border-block: 1px solid var(--line);
+  padding-block: 13px;
+  font-weight: 700;
+}
+.offerTotal strong {
+  font-size: 26px;
+  color: var(--wine);
+}
+.handoff .btn {
+  font-size: 16px;
+  min-height: 52px;
+}
+.handoff .link {
+  min-height: 44px;
+}
+.deliveryNote {
+  background: var(--ivory);
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--brown);
+  line-height: 1.5;
+}
+.handoff label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.handoff input:not([type="checkbox"]),
+.handoff textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b8aaa0;
+  background: white;
+  border-radius: 9px;
+  min-height: 48px;
+  font: 500 16px/1.5 var(--sans);
+  display: block;
+  margin-top: 6px;
+}
+.confirmGuest {
+  display: flex;
+  gap: 12px;
+}
+.confirmGuest input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--wine);
+  flex: none;
+}
+.sharePanel .sendWedding {
+  background: #185a49;
+}
+.shareOptions {
+  display: flex;
+  gap: 8px;
+}
+.shareOptions button {
+  flex: 1;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font: 650 14px var(--sans);
+  color: var(--wine);
+}
+.sharePanel [role="status"]:empty {
+  display: none;
+}
+.sharePanel [role="status"] {
+  text-align: center;
+  color: #185a49;
+}
+.ownerNote,
+.orderInfo {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.orderInfo summary {
+  font-weight: 650;
+}
+.qrDialog {
+  width: min(400px, 92vw);
+  text-align: center;
+}
+.qrDialog .modalContent {
+  padding: 48px 24px 24px;
+}
+.qrDialog img {
+  margin: auto;
+}
+@media (max-width: 760px) {
+  .handoff {
+    padding: 0;
+  }
+  .handoff header {
+    padding: 10px 5%;
+  }
+  .handoffSheet {
+    border: none;
+    border-radius: 0;
+    display: block;
+  }
+  .keepsake {
+    min-height: 144px;
+    align-items: center;
+  }
+  .keepsake:after {
+    background: #28131c91;
+  }
+  .keepsake > div {
+    padding: 20px 5%;
+  }
+  .keepsake h2 {
+    font-size: clamp(30px, 9vw, 45px);
+    margin: 5px auto;
+  }
+  .keepsake small {
+    font-size: 11px;
+  }
+  .handoffSheet section {
+    padding: 24px 6% max(30px, env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+  .handoffSheet h1 {
+    font-size: 39px;
+  }
+  .handoffSheet .btn {
+    padding-inline: 10px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .sharePanel {
+    gap: 12px;
+  }
+  .shareOptions button {
+    gap: 4px;
+    flex-direction: column;
+    min-height: 60px;
+    font-size: 13px;
+  }
+}

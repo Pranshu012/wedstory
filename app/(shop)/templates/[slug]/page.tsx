@@ -6,7 +6,7 @@ import {
   type ProductProps,
   jsonLd,
 } from "@/lib/seo";
-import { brand, rupees } from "@/lib/brand";
+import { brand } from "@/lib/brand";
 import { catalogue } from "@/lib/catalogue";
 import { Tour } from "@/components/tour";
 import { FAQ } from "@/components/sections";
@@ -53,9 +53,6 @@ export default async function Detail(props: ProductProps) {
           <div className="eyebrow">{d.collections[0]}</div>
           <h1>{d.name}</h1>
 
-          <div className="amount">
-            {rupees(d.price)} <small>planned one-time price</small>
-          </div>
           <div className="actions">
             <Link className="btn" href={"/start?design=" + d.slug}>
               Personalise this design <MoveRight size={18} />
@@ -66,8 +63,8 @@ export default async function Detail(props: ProductProps) {
           </div>
           <p className="description">{d.description}</p>
           <p className="notice">
-            Preview and save a draft for free. Checkout and publishing aren’t
-            available yet.
+            Preview for free. Your draft stays in this browser until you choose
+            to publish.
           </p>
           <h3>Inside this design</h3>
           <ul>
@@ -123,7 +120,7 @@ export default async function Detail(props: ProductProps) {
             ],
             [
               "How do I share my invitation?",
-              "For now you can open a preview on this device. Public links, guest replies and checkout will be available in a future release.",
+              "From the last preview, choose Make it yours. Published invitations have a separate guest link. In demo mode you can share a sample wedding only.",
             ],
           ]}
         />

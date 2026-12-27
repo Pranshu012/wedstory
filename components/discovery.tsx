@@ -2,8 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { catalogue, filters, discover, shortcuts } from "@/lib/catalogue";
-import { rupees, packages } from "@/lib/brand";
+import { filters, discover, shortcuts } from "@/lib/catalogue";
 import { Cards } from "./cards";
 import { Modal } from "./dialog";
 export function Discovery() {
@@ -26,8 +25,9 @@ export function Discovery() {
     if (key === "q") window.history.replaceState(null, "", url);
     else window.history.pushState(null, "", url);
   };
-  const active = Object.keys(filters).filter((k) => params.has(k));
-  const variedPrices = new Set(catalogue.map((d) => d.price)).size > 1;
+  const active = Object.keys(filters).filter(
+    (k) => k !== "price" && params.has(k),
+  );
   const sort = (
     <select
       aria-label="Sort by"
@@ -35,19 +35,13 @@ export function Discovery() {
       onChange={(e) => update("sort", e.target.value)}
     >
       <option value="">Recommended</option>
-      {variedPrices && (
-        <>
-          <option value="asc">Price · low to high</option>
-          <option value="desc">Price · high to low</option>
-        </>
-      )}
       <option value="name">Name · A to Z</option>
     </select>
   );
   const controls = (
     <div className="controls">
       {Object.entries(filters)
-        .filter(([, [, options]]) => options.length > 1)
+        .filter(([key, [, options]]) => key !== "price" && options.length > 1)
         .map(([key, [label, options]]) => (
           <label key={key}>
             {label}
@@ -57,12 +51,9 @@ export function Discovery() {
               onChange={(e) => update(key, e.target.value)}
             >
               <option value="">All</option>
-              {options.map((v, i) => (
+              {options.map((v) => (
                 <option key={v} value={v}>
-                  {key === "price"
-                    ? (i === 0 ? "Up to " : "Above ") +
-                      rupees(packages[0].price)
-                    : v}
+                  {v}
                 </option>
               ))}
             </select>

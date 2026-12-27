@@ -1,8 +1,12 @@
+# D029 · Make it yours and sharing
+
+See docs/product/publishing.md for customer screens, service setup and activation gaps. The five designs expose the one-time ₹999 offer at final review only. Pages shares samples. Separate local service tests cover simulated payment, two-browser guest access, updates and revocation. No verified provider transaction, cloud owner accounts or production guest hosting. Next validate on a commercial test host with Razorpay test credentials and the launch safeguards in that guide.
+
+Next IDs D030, E021, L027, V012 and X01.
+
 # D028 · Mobile storefront and guided setup
 
 A first-time visitor can choose a design, try a sample, personalise it and return to My Projects in the same browser. Test the journey from the homepage through review, correcting a name or venue, opening the saved preview and editing optional details. See tests/browser/intake.spec.ts. Verify on physical iPhone Safari and with first-time customers before drawing conclusions about comprehension or conversion. Planned prices are indicative. Payments, publishing and live guest responses remain future work.
-
-Next IDs D029, E021, L027, V012 and X01.
 
 # D027 · Five-template storefront
 

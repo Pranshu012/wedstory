@@ -1,4 +1,4 @@
-import { packages, rupees } from "@/lib/brand";
+import { packages } from "@/lib/brand";
 import { MoveRight, ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 import Image from "@/components/site-image";
@@ -60,8 +60,8 @@ export function Benefits() {
           follow each ceremony, find directions and try the RSVP form.
         </p>
         <p>
-          Live replies, WhatsApp sharing and matching wedding stationery are
-          planned for launch.
+          Choose Make it yours when your invitation is ready. In demo mode, try
+          sending a sample guest link without sharing your private draft.
         </p>
         <Link className="link" href="/templates">
           Discover the designs <MoveRight size={20} />
@@ -78,7 +78,7 @@ export function Benefits() {
     </section>
   );
 }
-export function Prices() {
+export function Signature() {
   const signature = packages[1];
   return (
     <div className="signaturePlan">
@@ -92,9 +92,7 @@ export function Prices() {
       </div>
       <div className="signatureCopy">
         <h2>{signature.name}</h2>
-        <div className="amount">
-          {rupees(signature.price)} <small>planned one-time price</small>
-        </div>
+
         <ul>
           {[
             "Five illustrated invitation designs",
@@ -109,8 +107,7 @@ export function Prices() {
           ))}
         </ul>
         <p>
-          Explore any design and save a draft for free. Checkout and invitation
-          publishing are planned.
+          Choose your favourite, then preview it with your own names and date.
         </p>
         <Link className="btn" href="/templates">
           Explore Signature <ArrowUpRight size={16} />

@@ -18,3 +18,7 @@ next-env.d.ts
 /Training DataSet/
 /Training Dataset/
 /public/folio/
+
+# Owner orders and private published data
+*.sqlite
+*.sqlite-*

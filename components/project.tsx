@@ -89,13 +89,21 @@ export function Preview({ design }: { design: Design }) {
     <Project design={design}>
       {(draft, existing) => (
         <main className={mobile ? "fullPreview narrowView" : "fullPreview"}>
-          <div className="previewNav">
+          <div
+            className={
+              existing && design.status !== "archived"
+                ? "previewNav ownerPreview"
+                : "previewNav"
+            }
+          >
             <div>
               <Link
                 className="link"
+                aria-label="Exit preview"
                 href={existing ? "/dashboard" : "/templates/" + design.slug}
               >
-                <ArrowLeft size={16} /> Exit preview
+                <ArrowLeft size={16} />{" "}
+                <span className="previewExitText">Exit preview</span>
               </Link>
               <button
                 className="icon"
@@ -128,7 +136,11 @@ export function Preview({ design }: { design: Design }) {
               </button>
             </div>
             <Link
-              className="btn small"
+              className={
+                existing && design.status !== "archived"
+                  ? "link keepEditing"
+                  : "btn small"
+              }
               href={
                 existing
                   ? "/create/" + design.slug + "?draft=" + draft.id
@@ -138,6 +150,11 @@ export function Preview({ design }: { design: Design }) {
               {existing ? "Continue editing" : "Personalise"}{" "}
               <MoveRight size={17} />
             </Link>
+            {existing && design.status !== "archived" && (
+              <Link href={"/finish?draft=" + draft.id} className="btn small">
+                Make it yours <MoveRight size={17} />
+              </Link>
+            )}
           </div>
           <Invitation design={design} data={draft.data} key={key} />
         </main>
