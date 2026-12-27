@@ -1,7 +1,8 @@
 "use client";
 import { ContactFields } from "./contact-fields";
 import { contactsSchema, type Contact } from "@/lib/contacts";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { z } from "zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, LockKeyhole } from "lucide-react";
@@ -50,6 +51,45 @@ function formatCustomBlessing(raw: string, wrap: boolean) {
     .trim();
   return inner ? `॥ ${inner} ॥` : "";
 }
+const intakeDraftSchema = z.object({
+  step: z.number().int().min(0).max(2),
+  entry: z.object({
+    first: z.string(),
+    second: z.string(),
+    date: z.string(),
+    time: z.string(),
+    venue: z.string(),
+    address: z.string(),
+    zone: z.string(),
+    message: z.string(),
+    blessing: z.string(),
+    reply: z.boolean(),
+  }),
+  contacts: contactsSchema,
+  custom: z.boolean(),
+  ownBlessing: z.string(),
+  wrapDanda: z.boolean(),
+});
+function hasProgress(
+  entry: typeof initial,
+  contacts: Contact[],
+  ownBlessing: string,
+) {
+  return Boolean(
+    entry.first ||
+      entry.second ||
+      entry.date ||
+      entry.time ||
+      entry.venue ||
+      entry.address ||
+      entry.blessing ||
+      entry.message !== initial.message ||
+      entry.zone !== initial.zone ||
+      entry.reply !== initial.reply ||
+      contacts.length ||
+      ownBlessing,
+  );
+}
 export function Intake() {
   const params = useSearchParams(),
     router = useRouter();
@@ -59,6 +99,7 @@ export function Intake() {
   const [wrapDanda, setWrapDanda] = useState(true);
   const requested = getDesign(params.get("design") || "");
   const compare = !requested;
+  const storageKey = "vowra-intake:" + (compare ? "compare" : requested.slug);
   const [design, choose] = useState(requested ?? catalogue[0]);
   const [step, move] = useState(0),
     [entry, update] = useState(initial),
@@ -66,7 +107,54 @@ export function Intake() {
     [invalid, flag] = useState(""),
     [error, warn] = useState(""),
     [busy, lock] = useState(false);
+  const [restored, setRestored] = useState(false);
+  const hydrated = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = intakeDraftSchema.safeParse(JSON.parse(saved));
+        if (parsed.success) {
+          const data = parsed.data;
+          if (hasProgress(data.entry, data.contacts, data.ownBlessing)) {
+            update(data.entry);
+            setContacts(data.contacts);
+            setCustom(data.custom);
+            setOwnBlessing(data.ownBlessing);
+            setWrapDanda(data.wrapDanda);
+            move(Math.min(data.step, compare ? 1 : 2));
+            setRestored(true);
+          }
+        }
+      }
+    } catch {
+      // Ignore unavailable or invalid browser storage.
+    }
+    hydrated.current = true;
+  }, [storageKey, compare]);
+  useEffect(() => {
+    if (!hydrated.current) return;
+    try {
+      if (!hasProgress(entry, contacts, ownBlessing) && step === 0) {
+        window.localStorage.removeItem(storageKey);
+        return;
+      }
+      window.localStorage.setItem(
+        storageKey,
+        JSON.stringify({
+          step,
+          entry,
+          contacts,
+          custom,
+          ownBlessing,
+          wrapDanda,
+        }),
+      );
+    } catch {
+      // Ignore storage quota or privacy-mode errors.
+    }
+  }, [storageKey, step, entry, contacts, custom, ownBlessing, wrapDanda]);
   const original = design.renderer === "original";
   const showReply = design.sections.includes("rsvp");
   const art =
@@ -262,6 +350,11 @@ export function Intake() {
     try {
       const draft = createDraft(design, result.data);
       await drafts.save(compare ? { ...draft, compareFirst: true } : draft);
+      try {
+        window.localStorage.removeItem(storageKey);
+      } catch {
+        // Ignore storage cleanup errors after successful draft save.
+      }
       router.replace(
         compare
           ? "/compare?draft=" + draft.id
@@ -360,6 +453,43 @@ export function Intake() {
           <h1 tabIndex={-1} ref={title}>
             {titles[step]}
           </h1>
+          {restored && (
+            <p
+              className="makePrivacy"
+              role="status"
+              style={{
+                justifyContent: "space-between",
+                padding: "8px 12px",
+                background: "#f6eae5",
+                borderRadius: 8,
+                color: "var(--brown)",
+              }}
+            >
+              <span>Your earlier details were restored.</span>
+              <button
+                type="button"
+                className="link"
+                style={{ fontSize: 13, minHeight: 0 }}
+                onClick={() => {
+                  update(initial);
+                  setContacts([]);
+                  setCustom(false);
+                  setOwnBlessing("");
+                  setWrapDanda(true);
+                  setRestored(false);
+                  setEditing(false);
+                  try {
+                    window.localStorage.removeItem(storageKey);
+                  } catch {
+                    // Ignore storage cleanup errors.
+                  }
+                  go(0);
+                }}
+              >
+                Start over
+              </button>
+            </p>
+          )}
           {step === 0 && (
             <>
               <p>
