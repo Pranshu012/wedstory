@@ -54,7 +54,7 @@ export default async function Detail(props: ProductProps) {
           <h1>{d.name}</h1>
 
           <div className="amount">
-            {rupees(d.price)} <small>one-time · provisional</small>
+            {rupees(d.price)} <small>planned one-time price</small>
           </div>
           <div className="actions">
             <Link className="btn" href={"/start?design=" + d.slug}>
@@ -66,8 +66,8 @@ export default async function Detail(props: ProductProps) {
           </div>
           <p className="description">{d.description}</p>
           <p className="notice">
-            Try it free and save a draft in this browser. Checkout and
-            publishing are planned for launch.
+            Preview and save a draft for free. Checkout and publishing aren’t
+            available yet.
           </p>
           <h3>Inside this design</h3>
           <ul>

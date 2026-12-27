@@ -28,6 +28,22 @@ export function Discovery() {
   };
   const active = Object.keys(filters).filter((k) => params.has(k));
   const variedPrices = new Set(catalogue.map((d) => d.price)).size > 1;
+  const sort = (
+    <select
+      aria-label="Sort by"
+      value={params.get("sort") || ""}
+      onChange={(e) => update("sort", e.target.value)}
+    >
+      <option value="">Recommended</option>
+      {variedPrices && (
+        <>
+          <option value="asc">Price · low to high</option>
+          <option value="desc">Price · high to low</option>
+        </>
+      )}
+      <option value="name">Name · A to Z</option>
+    </select>
+  );
   const controls = (
     <div className="controls">
       {Object.entries(filters)
@@ -52,6 +68,7 @@ export function Discovery() {
             </select>
           </label>
         ))}
+      <label className="mobileSort">Sort by{sort}</label>
       <button className="link" onClick={() => update()}>
         Reset filters
       </button>
@@ -66,7 +83,7 @@ export function Discovery() {
             type="search"
             aria-label="Search invitations"
             value={params.get("q") || ""}
-            placeholder="Search invitations"
+            placeholder="Search"
             onChange={(e) => update("q", e.target.value)}
           />
         </label>
@@ -77,20 +94,7 @@ export function Discovery() {
         >
           <SlidersHorizontal size={16} /> Filters {active.length || ""}
         </button>
-        <select
-          aria-label="Sort by"
-          value={params.get("sort") || ""}
-          onChange={(e) => update("sort", e.target.value)}
-        >
-          <option value="">Recommended</option>
-          {variedPrices && (
-            <>
-              <option value="asc">Price · low to high</option>
-              <option value="desc">Price · high to low</option>
-            </>
-          )}
-          <option value="name">Name · A to Z</option>
-        </select>
+        {sort}
       </div>
       {show && (
         <Modal

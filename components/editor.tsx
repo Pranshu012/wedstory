@@ -1,5 +1,6 @@
 "use client";
 import { Score } from "./invitation/score";
+import { rupees } from "@/lib/brand";
 import { greetings } from "@/lib/palace";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
@@ -32,6 +33,7 @@ import { Logo } from "./ornament";
 import { type Design } from "@/lib/catalogue";
 import {
   displayDate,
+  zoneLabel,
   weddingSchema,
   zones,
   type WeddingContent,
@@ -262,9 +264,18 @@ function Form({
     };
     return (
       <label className="field">
-        {label}
+        <span className="fieldLabel">{label}</span>
         {type === "textarea" ? (
           <textarea rows={4} {...props} />
+        ) : type === "date" || type === "time" ? (
+          <span className="pickerInput">
+            <input {...props} type={type} />
+            {!getValues(path) && (
+              <span aria-hidden="true">
+                {type === "date" ? "Pick date" : "Pick time"}
+              </span>
+            )}
+          </span>
         ) : (
           <input {...props} type={type} />
         )}
@@ -425,11 +436,13 @@ function Form({
             {step === 0 && (
               <>
                 <p>
-                  {design.renderer === "original"
-                    ? "Enter the groom’s name first and the bride’s name second."
-                    : design.renderer === "classic"
-                      ? "Enter the bride’s name first and the groom’s name second to match the portrait and family labels."
-                      : "Enter your names as you’d like them to appear on the invitation."}
+                  {existing
+                    ? "Choose a step above to edit it. Open Photos to add pictures or Style to change colours."
+                    : design.renderer === "original"
+                      ? "Enter the groom’s name first and the bride’s name second."
+                      : design.renderer === "classic"
+                        ? "Enter the bride’s name first and the groom’s name second to match the portrait and family labels."
+                        : "Enter your names as you’d like them to appear on the invitation."}
                 </p>
                 {field("partner1.name", "First partner’s name", "text", 35)}
                 {field("partner2.name", "Second partner’s name", "text", 35)}
@@ -464,7 +477,9 @@ function Form({
                   Time zone
                   <select {...register("timezone")}>
                     {zones.map((z) => (
-                      <option key={z}>{z}</option>
+                      <option key={z} value={z}>
+                        {zoneLabel(z)}
+                      </option>
                     ))}
                   </select>
                 </label>
@@ -578,10 +593,9 @@ function Form({
             )}
             {step === 2 && (
               <>
-                <p>
-                  Use the arrows to arrange ceremonies in the order guests will
-                  see them.
-                </p>
+                {fields.length > 1 && (
+                  <p>Use the arrows to change the order of ceremonies.</p>
+                )}
                 <span className="sr-only" aria-live="polite">
                   {ordering}
                 </span>
@@ -590,35 +604,36 @@ function Form({
                     <legend>
                       Ceremony {i + 1} <span>{data.events[i]?.title}</span>
                     </legend>
-                    <div className="row">
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label="Move up"
-                        disabled={!i}
-                        onClick={() => reorder(i, i - 1)}
-                      >
-                        <ArrowUp size={16} />
-                      </button>
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label="Move down"
-                        disabled={i === fields.length - 1}
-                        onClick={() => reorder(i, i + 1)}
-                      >
-                        <ArrowDown size={16} />
-                      </button>
-                      <button
-                        type="button"
-                        className="icon"
-                        aria-label="Remove ceremony"
-                        disabled={fields.length === 1}
-                        onClick={() => remove(i)}
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
+                    {fields.length > 1 && (
+                      <div className="row">
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label="Move up"
+                          disabled={!i}
+                          onClick={() => reorder(i, i - 1)}
+                        >
+                          <ArrowUp size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label="Move down"
+                          disabled={i === fields.length - 1}
+                          onClick={() => reorder(i, i + 1)}
+                        >
+                          <ArrowDown size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon"
+                          aria-label="Remove ceremony"
+                          onClick={() => remove(i)}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                    )}
                     {field(`events.${i}.title`, "Ceremony name", "text", 60)}
                     <div className="pair">
                       {field(`events.${i}.date`, "Date", "date")}
@@ -1077,9 +1092,12 @@ function Form({
                   {data.events.length === 1 ? "ceremony" : "ceremonies"}
                 </p>
                 <p>
-                  Check your invitation from the opening to the final message.
-                  Your draft is private to this browser. Publishing and live
-                  replies are unavailable.
+                  {design.name} · {rupees(design.price)} planned price
+                </p>
+                <p className="note">
+                  Preview for free. Return to My Projects in this browser to
+                  edit your draft. Checkout, publishing and live replies aren’t
+                  available yet.
                 </p>
                 {steps.slice(0, 5).map(([name], i) => (
                   <button
@@ -1093,14 +1111,6 @@ function Form({
                     <span>Edit</span>
                   </button>
                 ))}
-                {valid && (
-                  <Link
-                    className="btn"
-                    href={"/preview/" + design.slug + "?draft=" + draft.id}
-                  >
-                    Open full preview <Eye size={18} />
-                  </Link>
-                )}
               </>
             )}
           </div>
@@ -1112,7 +1122,7 @@ function Form({
           <div className="editBottom">
             <button
               type="button"
-              disabled={step === 0}
+              hidden={step === 0}
               className="link"
               onClick={() => go(step - 1)}
             >
@@ -1122,10 +1132,21 @@ function Form({
               <button type="submit" disabled={uploading} className="btn small">
                 Next <ArrowRight size={16} />
               </button>
-            ) : (
-              <Link className="link" href="/dashboard">
-                My Projects <ArrowRight size={16} />
+            ) : valid ? (
+              <Link
+                className="btn small"
+                href={"/preview/" + design.slug + "?draft=" + draft.id}
+              >
+                Open full preview <Eye size={18} />
               </Link>
+            ) : (
+              <button
+                type="submit"
+                disabled={uploading || status === "Saving…"}
+                className="btn small"
+              >
+                {status === "Saving…" ? "Saving…" : "Save changes"}
+              </button>
             )}
           </div>
         </form>

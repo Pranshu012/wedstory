@@ -384,17 +384,9 @@
 .event legend {
   overflow-wrap: anywhere;
 }
-.field:has([required]) {
-  position: relative;
-}
-.field:has([required])::before {
-  content: "Required";
-  position: absolute;
-  right: 0;
-  top: 1px;
-  font-size: 12px;
-  color: var(--sub);
-  font-weight: 500;
+.field:has([required]) .fieldLabel:after {
+  content: " *";
+  color: var(--wine);
 }
 .stepLine {
   gap: 12px;
@@ -584,9 +576,7 @@
   .stepLine .changeDesign span {
     font-size: 13px;
   }
-  .field:has([required])::before {
-    font-size: 11px;
-  }
+
   .picker .modalContent {
     padding: 22px 16px;
   }
@@ -742,5 +732,85 @@
   }
   .draftCopy .actions .link {
     min-height: 38px;
+  }
+}
+
+.workspace .editBottom [hidden] {
+  display: none;
+}
+.workspace .editBottom .btn {
+  margin-left: auto;
+  min-height: 48px;
+  border-radius: 28px;
+}
+.workspace .fields .field textarea {
+  min-height: 104px;
+}
+.workspace .fields summary {
+  min-height: 44px;
+  padding-block: 10px;
+}
+.workspace .fields .checkbox {
+  min-height: 44px;
+  line-height: 1.5;
+}
+@media (max-width: 740px) {
+  .workspace .fields {
+    gap: 17px;
+  }
+  .studioBar .btn.small {
+    border-radius: 24px;
+    min-height: 44px;
+  }
+  .workspace .editBottom {
+    padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .workspace .editBottom .btn {
+    padding: 10px 19px;
+    font-size: 15px;
+    flex: 1;
+    max-width: 65%;
+    justify-content: center;
+  }
+  .workspace .editBottom button[hidden] + .btn {
+    max-width: none;
+  }
+  .workspace .progress small {
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .workspace .progress button[aria-current] small {
+    color: var(--wine);
+  }
+  .workspace .event {
+    padding-inline: 14px;
+  }
+  .workspace .fields .reviewRow {
+    min-height: 44px;
+  }
+  .workspace .stepLine .changeDesign {
+    font-size: 0;
+    gap: 0;
+    min-height: 44px;
+  }
+  .workspace .stepLine .changeDesign span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .studioBar {
+    padding-inline: 3%;
+    column-gap: 5px;
+  }
+  .studioBar .logo {
+    font-size: 26px;
+    gap: 3px;
+  }
+  .studioBar .logo .lotus {
+    width: 21px;
+  }
+  .workspace .editBottom .btn {
+    padding-inline: 10px;
+    font-size: 14px;
   }
 }

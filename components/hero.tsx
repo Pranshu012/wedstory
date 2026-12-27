@@ -29,20 +29,19 @@ export function Hero() {
         <div className="pitch">
           <div className="eyebrow">
             <span className="rule" />
-            Digital wedding invitations
+            Animated wedding websites
           </div>
           <h1>
-            Your wedding,
+            Create your
             <br />
-            <i>in motion.</i>
+            <i>wedding invitation.</i>
           </h1>
           <p>
-            Create a cinematic wedding invitation with your names, photos and
-            music. Give guests one place for every ceremony, time and direction.
+            Add your names, photos and music. Preview your invitation for free.
           </p>
           <div className="actions">
             <Link className="btn" href="#cinematic">
-              Explore invitations <MoveRight size={21} />
+              Choose a design <MoveRight size={21} />
             </Link>
             <button className="play" onClick={() => show(true)}>
               <span>
@@ -58,6 +57,9 @@ export function Hero() {
             <div className="artScreen" key={design.id}>
               <Cover data={sample(design)} design={design} priority />
             </div>
+          </button>
+          <button className="phoneDemo" onClick={() => show(true)}>
+            <Play size={14} fill="currentColor" /> Try a live invitation
           </button>
           <span className="annotation" aria-hidden="true">
             Tap to open

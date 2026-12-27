@@ -39,7 +39,10 @@ export function ProductCard({ design: d }: { design: Design }) {
             <Link href={"/templates/" + d.slug}>{d.name}</Link>
           </h3>
         </div>
-        <span>{rupees(d.price)}</span>
+        <span>
+          <small>Planned price</small>
+          {rupees(d.price)}
+        </span>
       </div>
       <div className="cardActions">
         <Link href={"/preview/" + d.slug}>

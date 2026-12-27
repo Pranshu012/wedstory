@@ -4,14 +4,27 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, LockKeyhole } from "lucide-react";
 import { catalogue, getDesign, cinematic } from "@/lib/catalogue";
-import { weddingSchema, displayDate, zones } from "@/lib/content";
+import { weddingSchema, displayDate, zones, zoneLabel } from "@/lib/content";
 import { greetings, guestTime } from "@/lib/palace";
 import { createDraft, drafts } from "@/lib/drafts";
 import Image from "./site-image";
 import { Logo } from "./ornament";
 
-const titles = ["Who’s getting married?", "When and where?", "Your invitation"];
-const steps = ["Couple", "Wedding", "Review"];
+const titles = [
+  "Who’s getting married?",
+  "When and where?",
+  "Check your invitation",
+];
+const steps = ["Names", "Wedding", "Preview"];
+const guidance: Record<string, string> = {
+  first: "Add the first partner’s name.",
+  second: "Add the second partner’s name.",
+  date: "Choose the wedding date.",
+  time: "Choose a start time.",
+  venue: "Enter the venue name.",
+  address: "Add the address for directions.",
+  message: "Write a short invitation message.",
+};
 const initial = {
   first: "",
   second: "",
@@ -36,6 +49,8 @@ export function Intake() {
   );
   const [step, move] = useState(0),
     [entry, update] = useState(initial),
+    [editing, setEditing] = useState(false),
+    [invalid, flag] = useState(""),
     [error, warn] = useState(""),
     [busy, lock] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
@@ -45,7 +60,9 @@ export function Intake() {
     original || design.renderer === "rooftops"
       ? design.assets[0]
       : design.thumbnail;
-  function go(i: number) {
+  function go(i: number, edit = false) {
+    flag("");
+    setEditing(edit);
     warn("");
     move(i);
     requestAnimationFrame(() => {
@@ -60,33 +77,48 @@ export function Intake() {
     max: number,
     type = "text",
   ) {
+    const picker = type === "date" || type === "time";
     return (
       <label>
         {label}
-        <input
-          required
-          type={type}
-          name={key}
-          maxLength={max}
-          placeholder={placeholder}
-          value={entry[key]}
-          pattern={type === "text" ? ".*\\S.*" : undefined}
-          onChange={(e) => {
-            update({ ...entry, [key]: e.target.value });
-            warn("");
-          }}
-        />
+        <span className={picker ? "pickerInput" : undefined}>
+          <input
+            aria-invalid={invalid === key}
+            aria-describedby={invalid === key ? "intake-error" : undefined}
+            enterKeyHint={
+              key === "second" || key === "address" ? "done" : "next"
+            }
+            required
+            type={type}
+            name={key}
+            maxLength={max}
+            placeholder={placeholder}
+            value={entry[key]}
+            pattern={type === "text" ? ".*\\S.*" : undefined}
+            onChange={(e) => {
+              update({ ...entry, [key]: e.target.value });
+              if (invalid === key) flag("");
+              warn("");
+            }}
+          />
+          {picker && !entry[key] && (
+            <span aria-hidden="true">
+              {type === "date" ? "Pick date" : "Pick time"}
+            </span>
+          )}
+        </span>
+        {invalid === key && (
+          <span className="error" id="intake-error" role="alert">
+            {guidance[key]}
+          </span>
+        )}
       </label>
     );
   }
   async function finish() {
     if (busy) return;
     if (step < 2) {
-      go(step + 1);
-      return;
-    }
-    if (!entry.message.trim()) {
-      warn("Write a short invitation message to continue.");
+      go(editing ? 2 : step + 1);
       return;
     }
     const result = weddingSchema.safeParse({
@@ -170,11 +202,21 @@ export function Intake() {
           </div>
         </aside>
         <form
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
+            const problem = Array.from(
+              e.currentTarget.querySelectorAll<
+                HTMLInputElement | HTMLTextAreaElement
+              >("[required]"),
+            ).find((field) => !field.validity.valid || !field.value.trim());
+            if (problem) {
+              flag(problem.name);
+              problem.focus();
+              return;
+            }
             void finish();
           }}
-          onInvalid={() => warn("Complete the highlighted field to continue.")}
         >
           <ol aria-label="Invitation progress">
             {steps.map((label, i) => (
@@ -196,47 +238,50 @@ export function Intake() {
           {step === 0 && (
             <>
               <p>
-                Start with the essentials. You can add family, photos and more
-                ceremonies after your first preview.
+                {original
+                  ? "Enter the groom’s name first, then the bride’s."
+                  : design.renderer === "classic"
+                    ? "Enter the bride’s name first, then the groom’s."
+                    : "Use the names you want on your invitation."}
               </p>
-              <label>
-                Invitation design
-                <select
-                  value={design.slug}
-                  onChange={(e) => choose(getDesign(e.target.value)!)}
-                >
-                  {catalogue.map((d) => (
-                    <option key={d.id} value={d.slug}>
-                      {d.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {original && (
-                <p>
-                  For this design, enter the groom first and the bride second.
-                </p>
-              )}
-              {design.renderer === "classic" && (
-                <p>
-                  For this design, enter the bride first and the groom second.
-                </p>
-              )}
+              <div className="chosenArt">
+                <Image
+                  src={design.listing?.image ?? design.thumbnail}
+                  width={76}
+                  height={62}
+                  alt=""
+                />
+                <label>
+                  Invitation design
+                  <select
+                    value={design.slug}
+                    onChange={(e) => choose(getDesign(e.target.value)!)}
+                  >
+                    {catalogue.map((d) => (
+                      <option key={d.id} value={d.slug}>
+                        {d.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
               {input(
                 "first",
                 "First partner’s name",
-                "Name as it should appear",
+                original ? "e.g. Rohan" : "e.g. Aditi",
                 35,
               )}
-              {input("second", "Second partner’s name", "Partner’s name", 35)}
+              {input(
+                "second",
+                "Second partner’s name",
+                original ? "e.g. Aditi" : "e.g. Rohan",
+                35,
+              )}
             </>
           )}
           {step === 1 && (
             <>
-              <p>
-                Use the local start time of the wedding ceremony. Guests can
-                open directions using the address below.
-              </p>
+              <p>Start with the wedding. Add other ceremonies later.</p>
               <div className="makePair">
                 {input("date", "Wedding date", "", 10, "date")}
                 {input("time", "Start time", "", 5, "time")}
@@ -249,7 +294,7 @@ export function Intake() {
                 >
                   {zones.map((z) => (
                     <option key={z} value={z}>
-                      {z.replaceAll("_", " ")}
+                      {zoneLabel(z)}
                     </option>
                   ))}
                 </select>
@@ -260,23 +305,19 @@ export function Intake() {
           )}
           {step === 2 && (
             <>
-              <p>
-                Check your details before creating a private draft. Choose
-                Continue editing in your preview to add the finishing touches.
-              </p>
               <div className="makeReview">
-                <button type="button" onClick={() => go(0)}>
+                <button type="button" onClick={() => go(0, true)}>
                   <span>
                     {entry.first} &amp; {entry.second}
                     <small>{design.name}</small>
                   </span>
                   <u>Edit couple</u>
                 </button>
-                <button type="button" onClick={() => go(1)}>
+                <button type="button" onClick={() => go(1, true)}>
                   <span>
                     {displayDate(entry.date)} · {guestTime(entry.time)}
                     <small>
-                      {entry.venue} · {entry.address} · {entry.zone}
+                      {entry.venue} · {entry.address} · {zoneLabel(entry.zone)}
                     </small>
                   </span>
                   <u>Edit event</u>
@@ -286,17 +327,28 @@ export function Intake() {
                 Invitation message
                 <textarea
                   rows={3}
+                  name="message"
+                  aria-invalid={invalid === "message"}
+                  aria-describedby={
+                    invalid === "message" ? "intake-error" : undefined
+                  }
                   required
                   value={entry.message}
                   maxLength={600}
                   onChange={(e) => {
                     update({ ...entry, message: e.target.value });
+                    flag("");
                     warn("");
                   }}
                 />
+                {invalid === "message" && (
+                  <span className="error" id="intake-error" role="alert">
+                    {guidance.message}
+                  </span>
+                )}
               </label>
               <label>
-                Welcome
+                Blessing (optional)
                 <select
                   value={entry.blessing}
                   onChange={(e) =>
@@ -331,7 +383,7 @@ export function Intake() {
             </p>
           )}
           <div className="makeNav">
-            {step > 0 && (
+            {step > 0 && !editing && (
               <button
                 type="button"
                 className="link"
@@ -345,15 +397,17 @@ export function Intake() {
             <button className="btn" type="submit" disabled={busy}>
               {busy
                 ? "Saving…"
-                : ["Wedding details", "Review invitation", "Create & preview"][
-                    step
-                  ]}
+                : editing
+                  ? "Back to review"
+                  : ["Continue", "Review details", "Preview for free"][step]}
               <ArrowRight size={18} />
             </button>
           </div>
           <small className="makePrivacy">
             <LockKeyhole size={14} />
-            Your draft stays in this browser. Nothing is sent to guests.
+            {step === 2
+              ? "Your draft saves in this browser. Tap “Continue editing” in the preview to add photos."
+              : "Your preview is private. Nothing is sent to guests."}
           </small>
         </form>
       </div>

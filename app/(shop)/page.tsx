@@ -3,7 +3,7 @@ import { Cards } from "@/components/cards";
 import { Steps, Finale } from "@/components/sections";
 import { brand } from "@/lib/brand";
 import { Tour } from "@/components/tour";
-import Link from "next/link";
+
 import { cinematic } from "@/lib/catalogue";
 import { seo, jsonLd } from "@/lib/seo";
 export const metadata = seo(
@@ -31,18 +31,14 @@ export default function Home() {
         id="cinematic"
         aria-labelledby="cinemaTitle"
       >
-        <div className="eyebrow">The cinematic collection</div>
         <div className="cinemaHead">
           <h2 id="cinemaTitle">
-            Choose your <i>invitation</i>
+            Find your <i>design</i>
           </h2>
-          <Link className="link" href="/templates">
-            View all invitations →
-          </Link>
         </div>
         <p>
-          Find a setting that feels like you. Preview it as a guest, then add
-          your own wedding details.
+          Try a live preview as a guest. Tap <strong>Personalise</strong> to see
+          your names in the design.
         </p>
         <Cards items={cinematic} />
       </section>

@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D027
+Reviewed through D028
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -16,6 +16,8 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - **Show the work.** Compare rendered mobile artwork, interaction, silent mode and the return visit. Treat a technical pass as evidence of operation. Ask for a scoped creative decision before production. Keep personalisation, consent and publication separate. F002, D001, D003–D007.
 
 ## Launch collection
+
+- **First visit on a phone.** Make the product, next step and value of trying a design clear at a glance. Prefer a live example and one primary choice. Ask only for what the first personal preview needs. Make corrections local and keep optional work easy to find later. State which features and prices are planned. Check Safari-sized controls, first-screen actions, label clarity and draft recovery in a rendered flow. D028 applies to the platform and customer forms. Guest invitations keep continuous scrolling.
 
 - D027 keeps Palace Garden Original, The River in the Hem, The Two O’Clock Roofs, Two Keys on Cloth and The Window Seat as the current public offering. Review additions with the owner over time. Archived designs retain their saved draft paths.
 - Use one strong scene to sell each invitation. Keep the main subject visible on the phone and the catalogue image understandable at a glance. Let sample names appear in the actual invitation. Record the crop, provenance and visual checks when revising a listing.

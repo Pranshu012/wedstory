@@ -37,6 +37,11 @@ export const zones = [
   "Australia/Sydney",
   "UTC",
 ] as const;
+export function zoneLabel(zone: string) {
+  return zone === "Asia/Kolkata"
+    ? "India (IST)"
+    : zone.split("/").at(-1)!.replaceAll("_", " ");
+}
 export const weddingSchema = z
   .object({
     partner1: partner,

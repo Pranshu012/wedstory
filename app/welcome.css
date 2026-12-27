@@ -207,7 +207,9 @@
   font-weight: 700;
   min-width: 0;
 }
-.make :is(input:not([type="checkbox"]), textarea, select) {
+.make input:not([type="checkbox"]),
+.make textarea,
+.make select {
   width: 100%;
   min-width: 0;
   background: white;
@@ -219,9 +221,9 @@
   padding: 11px 13px;
   box-sizing: border-box;
 }
-.make input:user-invalid,
-.make textarea:user-invalid {
-  border: 2px solid var(--wine);
+.make :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--wine);
+  background-color: #fff6f3;
 }
 .make .makeReply {
   display: flex;
@@ -235,7 +237,7 @@
 }
 .makePair {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 12px;
   min-width: 0;
 }
@@ -352,30 +354,27 @@
     border-inline: none;
   }
   .makeArt {
-    padding: 22px 5%;
-    min-height: 164px;
-    align-content: center;
+    display: none;
   }
-  .makeArt img {
-    object-position: center 53%;
+  .chosenArt {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: end;
+    gap: 14px;
   }
-  .makeArt:after {
-    background: #10172596;
-  }
-  .makeArt p,
-  .makeArt p.longNames {
-    font-size: clamp(29px, 8vw, 42px);
-    margin: 6px;
-  }
-  .makeArt span {
-    font-size: 19px;
+  .chosenArt img {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
   }
   .make form {
-    padding: 24px 6% 42px;
+    padding: 12px 6% max(26px, env(safe-area-inset-bottom));
     gap: 14px;
   }
   .make li button {
-    font-size: 12px;
+    font-size: 13px;
+    min-height: 44px;
     gap: 5px;
     padding: 3px;
   }
@@ -386,8 +385,8 @@
   .make header {
     padding: 10px 5%;
   }
-  .makeNav .btn:only-child {
-    width: 100%;
+  .makeNav .btn {
+    flex: 1;
   }
 }
 @media (max-width: 620px) {
@@ -409,13 +408,370 @@
   }
 }
 @media (max-width: 365px) {
-  .makePair {
-    grid-template-columns: 1fr;
-  }
   .make form {
     padding-inline: 4%;
   }
   .make li button {
     font-size: 11px;
+  }
+}
+
+/* Shared customer controls. Keep native iOS pickers and an explicit hit area. */
+.make form label select,
+.workspace .fields select,
+.tools select,
+.filterModal .controls select {
+  appearance: none;
+  height: 50px;
+  min-width: 0;
+  padding: 0 36px 0 12px;
+  text-overflow: ellipsis;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23742c3c' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  border: 1px solid #b8aaa0;
+  border-radius: 9px;
+  color: var(--brown);
+  font-size: 16px;
+}
+.make label,
+.workspace .fields .field,
+.filterModal .controls label {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pickerInput {
+  min-width: 0;
+  position: relative;
+}
+.make :is(input, textarea),
+.fields .field :is(input, textarea) {
+  border-radius: 9px;
+  scroll-margin-block: 105px;
+}
+:is(.make, .workspace, .filterModal)
+  :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 1px;
+}
+:is(.make, .workspace .fields) input:is([type="date"], [type="time"]) {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding-inline: 9px;
+  text-align: left;
+}
+:is(.make, .workspace) input::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+  min-width: 0;
+}
+.pickerInput:not(:focus-within) input:has(+ span) {
+  color: transparent;
+}
+.pickerInput span {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #70635d;
+  font: 500 16px var(--sans);
+  pointer-events: none;
+}
+.pickerInput:focus-within span {
+  display: none;
+}
+.make label .error {
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0;
+}
+.make .makeReply,
+.makeNav .link {
+  min-height: 44px;
+}
+.makePrivacy svg {
+  flex-shrink: 0;
+}
+.makePrivacy {
+  font-size: 13px;
+}
+.makeReview button + button {
+  border-top: 1px solid var(--line);
+}
+.makeReview button {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.makeReview small {
+  font-size: 14px;
+}
+.makeReview u {
+  font-size: 14px;
+}
+.make form > p {
+  font-size: 15px;
+}
+.makeNav .btn {
+  border-radius: 28px;
+  font-size: 16px;
+}
+.make .makePair {
+  align-items: start;
+}
+.make .makePair input {
+  font-variant-numeric: tabular-nums;
+}
+.make :is(input, textarea)::placeholder {
+  color: #766c66;
+  opacity: 1;
+}
+.productCard .cardTitle span small {
+  display: block;
+  font: 500 12px var(--sans);
+  color: var(--sub);
+  text-align: right;
+}
+
+@media (min-width: 801px) {
+  .chosenArt img {
+    display: none;
+  }
+}
+.demoHead .expandSample,
+.phoneDemo,
+.mobileProjects,
+.controls .mobileSort {
+  display: none;
+}
+@media (max-width: 990px) {
+  .headrow .mobileProjects {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 650;
+    font-size: 14px;
+    color: var(--wine);
+    margin-left: auto;
+    min-height: 44px;
+  }
+  .headrow nav .projects {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .headrow {
+    height: 60px;
+    gap: 8px;
+  }
+  .hero .switcher,
+  .pitch .play,
+  .showcase .annotation,
+  .cinemaEdit + .tour {
+    display: none;
+  }
+  .sampleDemo .deviceTools,
+  .sampleDemo .demoHead p {
+    display: none;
+  }
+  .sampleDemo .demoHead h2 {
+    font-size: clamp(24px, 6.6vw, 32px);
+  }
+  .sampleDemo .expandSample {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--wine);
+    font-size: 14px;
+    font-weight: 650;
+    min-height: 44px;
+  }
+  .sampleDemo .device {
+    margin: 0;
+    padding-bottom: 14px;
+  }
+  .sampleDemo .modalContent > .link {
+    min-height: 48px;
+    width: 100%;
+    justify-content: center;
+    border-radius: 28px;
+    background: var(--wine);
+    color: white;
+    padding-inline: 8px;
+  }
+  .hero .pitch {
+    padding-top: 24px;
+  }
+  .hero .pitch h1 {
+    font-size: clamp(36px, 10.9vw, 58px);
+    margin: 12px 0;
+    line-height: 1.02;
+  }
+  .hero .pitch p {
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: balance;
+    max-width: 23em;
+  }
+  .hero .pitch .actions {
+    margin-top: 18px;
+  }
+  .hero .pitch .btn {
+    min-height: 50px;
+    border-radius: 32px;
+    font-size: 16px;
+    width: min(85%, 320px);
+    gap: 18px;
+  }
+  .hero .pitch .btn svg {
+    display: inline;
+  }
+  .hero .showcase {
+    padding: 22px 0 18px;
+    transform: none;
+  }
+  .hero .heroPhone {
+    width: clamp(130px, min(42vw, 18.5svh), 194px);
+  }
+  .hero .phoneDemo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    position: relative;
+    background: var(--ivory);
+    border-radius: 30px;
+    box-shadow: 0 4px 24px #3b1b1240;
+    margin-top: -18px;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-weight: 700;
+    color: var(--wine);
+    font-size: 14px;
+  }
+  .cinemaEdit {
+    padding-top: 24px;
+    scroll-margin-top: 6px;
+  }
+  .cinemaEdit .cinemaHead {
+    margin-top: 0;
+  }
+  .cinemaEdit > p {
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  .productCard .listingArt {
+    border-radius: 14px;
+  }
+  .productCard .cardActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .productCard .cardActions a {
+    justify-content: center;
+    min-height: 48px;
+    font-size: 14px;
+    padding: 8px;
+  }
+  .productCard .cardActions a:first-child {
+    border-radius: 30px;
+    border: 1px solid var(--wine);
+    color: var(--wine);
+  }
+  .shopTitle .intro {
+    padding: 22px 0 20px;
+  }
+  .shopTitle h1 {
+    font-size: clamp(33px, 10vw, 42px);
+  }
+  .shopTitle .intro p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .tools > select {
+    display: none;
+  }
+  .controls .mobileSort {
+    display: grid;
+  }
+  .discovery .shortcuts {
+    margin-top: 12px;
+    gap: 6px;
+  }
+  .discovery .shortcuts button {
+    min-height: 44px;
+    padding-inline: 12px;
+    flex-grow: 1;
+  }
+  .discovery .results {
+    min-height: 42px;
+  }
+  .productCopy {
+    display: contents;
+  }
+  .product .productCopy h1 {
+    order: -1;
+    font-size: clamp(32px, 9vw, 42px);
+    margin: 0;
+  }
+  .productCopy .eyebrow {
+    display: none;
+  }
+  .product .productCopy .amount {
+    font-size: 31px;
+    margin: 0;
+  }
+  .product .productCopy .actions {
+    padding: 0;
+    position: static;
+  }
+  .product .productCopy .btn {
+    border-radius: 28px;
+  }
+  .product .productCopy p {
+    margin-block: 0;
+  }
+  .makeGrid {
+    min-height: calc(100svh - 60px);
+  }
+  .make form {
+    gap: 13px;
+  }
+  .make h1 {
+    margin-top: 0;
+  }
+  .make .makeNav {
+    gap: 14px;
+  }
+  .make .makeNav .btn {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .make .makePrivacy {
+    justify-content: center;
+  }
+}
+@media (max-width: 365px) {
+  .make .chosenArt {
+    display: block;
+  }
+  .make .chosenArt img {
+    display: none;
+  }
+  .productCard .cardActions a:last-child {
+    padding-inline: 7px;
+  }
+  .productCard .cardActions a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .hero .pitch .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .makeNav .btn {
+    font-size: 14px;
   }
 }

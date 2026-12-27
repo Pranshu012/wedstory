@@ -1,8 +1,12 @@
+# D028 · Mobile storefront and guided setup
+
+A first-time visitor can choose a design, try a sample, personalise it and return to My Projects in the same browser. Test the journey from the homepage through review, correcting a name or venue, opening the saved preview and editing optional details. See tests/browser/intake.spec.ts. Verify on physical iPhone Safari and with first-time customers before drawing conclusions about comprehension or conversion. Planned prices are indicative. Payments, publishing and live guest responses remain future work.
+
+Next IDs D029, E021, L027, V012 and X01.
+
 # D027 · Five-template storefront
 
-The public catalogue uses the five cinematic designs and dedicated listing covers. The draft workspace still supports archived designs. See docs/templates.md and docs/artwork.md for the listing fields and assets. Pages on the private source repository requires an eligible plan. Verify deployment separately from local tests. Next approval is needed for future template additions or a change of publishing repository.
-
-Next IDs D028, E021, L027, V012 and X01.
+The public catalogue uses the five cinematic designs and dedicated listing covers. The draft workspace still supports archived designs. See docs/templates.md and docs/artwork.md for the listing fields and assets. The repository is now public and deploys to GitHub Pages from main. Verify deployment separately from local tests. Review future additions with the owner.
 
 # V009 · The Window Seat · w11 integrated
 

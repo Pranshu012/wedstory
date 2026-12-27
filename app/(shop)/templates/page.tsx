@@ -13,7 +13,7 @@ export default function Page() {
       <div className="shopTitle">
         <Intro
           title="Wedding invitations"
-          sub="Explore a live preview, then personalise your favourite with your names, dates and photos."
+          sub="Preview any design for free. Tap Personalise to make it yours."
         />
       </div>
       <Suspense fallback={<p className="loading">Loading invitations…</p>}>

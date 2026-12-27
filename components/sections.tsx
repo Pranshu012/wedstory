@@ -18,22 +18,20 @@ export function Steps() {
         <div>
           <div className="eyebrow">How it works</div>
           <h2>
-            From your first look
-            <br />
-            to the <i>last dance.</i>
+            Your invitation in <i>three steps</i>
           </h2>
           {[
             [
-              "Discover your design",
-              "Try the opening on your phone, from a pair of palace doors to a drift of petals.",
+              "Choose a design",
+              "Open a live preview to see what your guests will experience.",
             ],
             [
               "Make it yours",
-              "Add your photos, words and ceremony details. See each change as you type.",
+              "Start with your names, date and venue. Add photos and more ceremonies whenever you like.",
             ],
             [
               "Review your invitation",
-              "Check the maps and timings in your phone preview. Return to My Projects on this device to keep editing.",
+              "Check the times and directions. Your draft stays in My Projects in this browser.",
             ],
           ].map(([title, text], i) => (
             <div className="step" key={title}>

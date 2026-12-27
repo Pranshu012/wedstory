@@ -49,6 +49,10 @@ export function Header() {
     >
       <div className="wrap headrow">
         <Logo />
+        <Link className="mobileProjects" href="/dashboard">
+          <FolderHeart size={18} />
+          My Projects
+        </Link>
         <button
           ref={toggle}
           className="menuToggle icon"
