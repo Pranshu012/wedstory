@@ -63,22 +63,51 @@ const sectionLabels = {
   rsvp: "RSVP demo",
   countdown: "Countdown",
 };
+const imageTypes = new Set(["image/jpeg", "image/webp", "image/png"]);
+const imageName = /\.(jpe?g|png|webp)$/i;
 function picture(file: File) {
   return new Promise<string>((resolve, reject) => {
-    if (
-      file.size > 2 * 1024 * 1024 ||
-      !["image/jpeg", "image/webp", "image/png"].includes(file.type)
-    ) {
+    if (!imageTypes.has(file.type) && !imageName.test(file.name)) {
       reject();
       return;
     }
+    const maxBytes = 2 * 1024 * 1024;
+    const maxDataUrl = 2900000;
     const reader = new FileReader();
     reader.onerror = () => reject();
     reader.onload = () => {
+      const raw = String(reader.result);
       const image = new window.Image();
       image.onerror = () => reject();
-      image.onload = () => resolve(String(reader.result));
-      image.src = String(reader.result);
+      image.onload = () => {
+        if (file.size <= maxBytes && raw.length <= maxDataUrl) {
+          resolve(raw);
+          return;
+        }
+        const scale = Math.min(
+          1,
+          1600 / Math.max(image.naturalWidth || 1, image.naturalHeight || 1),
+        );
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject();
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const jpeg = canvas.toDataURL("image/jpeg", 0.86);
+        const result =
+          jpeg.length <= maxDataUrl
+            ? jpeg
+            : canvas.toDataURL("image/jpeg", 0.72);
+        if (result.length <= maxDataUrl) resolve(result);
+        else reject();
+      };
+      image.src = raw;
     };
     reader.readAsDataURL(file);
   });
@@ -146,6 +175,7 @@ function Form({
   const [step, jump] = useState(0),
     [mobile, preview] = useState(false),
     [photoError, photoFail] = useState(""),
+    [photoTarget, setPhotoTarget] = useState<"portrait" | "gallery">("gallery"),
     [uploading, upload] = useState(false);
   const [status, feedback] = useState(
       existing ? "Saved on this device" : "Autosave ready",
@@ -312,6 +342,7 @@ function Form({
     );
   };
   async function addPhoto(file: File, portrait = false) {
+    setPhotoTarget(portrait ? "portrait" : "gallery");
     photoFail("");
     reportUpload("Reading photo…");
     upload(true);
@@ -329,12 +360,20 @@ function Form({
             : "Cover portrait added."
           : "Photo added to your gallery.",
       );
-      if (portrait) setValue("portrait", result, { shouldValidate: true });
+      if (portrait)
+        setValue("portrait", result, {
+          shouldValidate: true,
+          shouldDirty: true,
+        });
       else {
         setValue("gallery", [...getValues("gallery"), result], {
           shouldValidate: true,
+          shouldDirty: true,
         });
-        setValue("enabled.gallery", true, { shouldValidate: true });
+        setValue("enabled.gallery", true, {
+          shouldValidate: true,
+          shouldDirty: true,
+        });
       }
     } catch {
       reportUpload("");
@@ -762,19 +801,33 @@ function Form({
                     ) : (
                       <p className="note">
                         For the two portrait arches, choose a landscape photo
-                        with
+                        with{" "}
                         {design.renderer === "original"
                           ? "the groom on the left and the bride on the right."
-                          : "the first partner on the right and the second on the left."}
+                          : "the first partner on the right and the second on the left."}{" "}
                         Remove the photo to use initials.
                       </p>
                     )}
                     {fileInput(true)}
+                    {photoTarget === "portrait" && photoError && (
+                      <span role="alert" className="error">
+                        {photoError}
+                      </span>
+                    )}
+                    {photoTarget === "portrait" &&
+                      !photoError &&
+                      uploadStatus && (
+                        <p className="note" aria-live="polite">
+                          {uploadStatus}
+                        </p>
+                      )}
                     {data.portrait && (
                       <button
                         className="link"
                         type="button"
                         onClick={() => {
+                          setPhotoTarget("portrait");
+                          photoFail("");
                           setValue("portrait", undefined, {
                             shouldDirty: true,
                           });
@@ -812,9 +865,11 @@ function Form({
                     )}
                   </>
                 )}
-                <p className="note" aria-live="polite">
-                  {uploadStatus}
-                </p>
+                {photoTarget === "gallery" && (
+                  <p className="note" aria-live="polite">
+                    {uploadStatus}
+                  </p>
+                )}
                 {!data.gallery.length && (
                   <p>The gallery is hidden until you add a photo.</p>
                 )}
@@ -855,7 +910,7 @@ function Form({
                     All six photos are in place. Remove one to add another.
                   </p>
                 )}
-                {photoError && (
+                {photoTarget === "gallery" && photoError && (
                   <span role="alert" className="error">
                     {photoError}
                   </span>
