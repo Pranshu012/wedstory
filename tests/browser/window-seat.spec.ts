@@ -172,6 +172,9 @@ test("Window Seat guided setup omits every demo detail and accepts one wedding",
 
   await expect(page.locator(".wsPoster h1")).toContainText("Isha & Manav");
   await expect(page.locator(".wsPlace")).toHaveText("The Orchard");
+  await expect(page.locator(".wsStation")).toHaveCount(3);
+  await expect(page.locator(".wsGallery")).toHaveCount(1);
+  await page.getByText("My details only").click();
   await expect(page.locator(".wsStation")).toHaveCount(1);
   await expect(page.locator(".wsMap")).toContainText("Rose Lane");
   await expect(page.locator(".wsScroll")).not.toContainText(

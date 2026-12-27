@@ -144,5 +144,8 @@ test("A saved wedding can add contacts once, change designs and remove contacts"
   await page.getByText("All designs", { exact: true }).click();
   await page.getByRole("link", { name: "Preview The Window Seat" }).click();
   await expect(page.locator(".wsPoster")).toBeVisible();
+  await expect(page.locator(".wsHelp")).toContainText("00000");
+  await expect(page.locator(".wsHelp")).not.toContainText("Ananya");
+  await page.getByText("My details only").click();
   await expect(page.locator(".wsHelp")).toHaveCount(0);
 });

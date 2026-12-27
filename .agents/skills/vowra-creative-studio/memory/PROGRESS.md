@@ -1,8 +1,12 @@
+# D033 · Full first preview
+
+Compare all designs after entering one wedding. Verify the story, gallery, introductions, sample celebrations and assistance in full mode, then switch to My details only. Recheck the saved project and the final guest view for sample leakage.
+
+Next IDs D034, E021, L027, V012 and X01.
+
 # D032 · Get in touch
 
 All five templates share guest contact details from setup and the editor. W01.33 documents the original reference. For every new design verify a contact edit across designs, a guest view with two roles, removal, international phone handling, legibility on small screens and safe demo behaviour. Inspect destinations without placing calls or sending messages.
-
-Next IDs D033, E021, L027, V012 and X01.
 
 # D031 · One wedding across the collection
 

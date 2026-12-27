@@ -363,3 +363,32 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.previewMode {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 25px);
+  background: #f6ead9;
+  color: #62422d;
+  border-top: 1px solid #6f46241c;
+  font-size: 13px;
+  line-height: 1.25;
+  padding-inline: 6px;
+}
+.previewMode button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 360px) {
+  .previewMode {
+    font-size: 12px;
+  }
+}

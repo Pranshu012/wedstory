@@ -1,4 +1,6 @@
 "use client";
+import { PreviewMode } from "./preview-mode";
+import { fullPreview } from "@/lib/full-preview";
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -76,6 +78,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   const router = useRouter();
   const [busy, wait] = useState(false),
     [error, warn] = useState("");
+  const [full, setFull] = useState(true);
   const [selected, select] = useState(view?.slug);
   const main = comparePath(draft.id);
   const data = draft.data;
@@ -179,7 +182,12 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           </p>
         )}
         {alert}
-        <Invitation key={view.slug} design={view} data={details} />
+        <PreviewMode full={full} change={setFull} />
+        <Invitation
+          key={view.slug + String(full)}
+          design={view}
+          data={full ? fullPreview(details, view) : details}
+        />
       </main>
     );
   }
@@ -217,7 +225,10 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
         <h2>
           Choose your <i>favourite</i>
         </h2>
-        <p>Tap a cover to try the full invitation.</p>
+        <p>
+          Preview every design with your details and samples for missing
+          sections.
+        </p>
       </div>
       {alert}
       <div className="personalGrid">

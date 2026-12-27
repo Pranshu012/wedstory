@@ -35,6 +35,9 @@ test("Cinematic designs open a clean required form and create private editable i
   await expect(page.locator(".rtScene h1")).toContainText("Isha & Manav");
   await expect(page.locator(".rtScroll")).not.toContainText("Jaipur");
   await expect(page.locator(".rtDetails")).toContainText("The Orchard");
+  await expect(page.locator(".rtAlbum")).toHaveCount(1);
+  await expect(page.locator(".rtReply")).toHaveCount(0);
+  await page.getByText("My details only").click();
   await expect(page.locator(".rtReply,.rtAlbum")).toHaveCount(0);
   await page.getByText("Continue editing").click();
   await expect(page.getByLabel("Second partner’s name")).toHaveValue("Manav");

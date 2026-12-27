@@ -164,7 +164,7 @@ export function Intake() {
       router.replace(
         compare
           ? "/compare?draft=" + draft.id
-          : "/preview/" + design.slug + "?draft=" + draft.id,
+          : "/preview/" + design.slug + "?draft=" + draft.id + "&full=1",
       );
     } catch {
       lock(false);

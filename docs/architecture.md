@@ -56,3 +56,7 @@ Migrate browser-scoped ownership to accounts and add webhook reconciliation to t
 ## Guest contacts in existing projects
 
 The v1 wedding record gains an optional `contacts` array of up to four name, relationship and phone entries. No store upgrade or ID changes are needed. Read existing Palace Garden delimited rows through the shared adapter and move valid rows into editable fields on the next editor save. Preserve free-text `contact` as a guest note. Empty contact lists produce no guest actions. The same optional fields travel with a confirmed published snapshot. Refresh the publisher alongside the client to accept the new fields.
+
+## Personalised discovery previews
+
+Comparison and the first design-specific setup preview start in full mode. The preview switch remounts the renderer so state and audio stay within the chosen version. The editor and final guest checks use the saved version by default. The preview helper enriches only the renderer input with fictional content for missing sections. Preserve real entries, including family, media and event choices. Label fictional ceremonies because preview itinerary exports can include them. A customer can switch to My details only before downloading. Never call this helper from the draft repository, design chooser, payment service or published guest route.
