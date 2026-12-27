@@ -136,18 +136,98 @@
 .compareHeading h2 {
   font-size: clamp(32px, 3vw, 46px);
 }
+.compareSlider {
+  position: relative;
+  max-width: 1380px;
+  margin: auto;
+}
 .personalGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 36px clamp(16px, 2vw, 28px);
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  padding: 6px 24px 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.personalGrid::-webkit-scrollbar {
+  display: none;
 }
 .personalGrid article {
+  flex: 0 0 clamp(250px, 28vw, 310px);
+  scroll-snap-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   text-align: center;
   scroll-margin: 24px;
+}
+.sliderArrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fffaf2;
+  color: var(--wine);
+  border: 1px solid #d9cbb8;
+  box-shadow: 0 6px 20px #3b1b121f;
+}
+.sliderArrow:hover:not(:disabled) {
+  background: var(--wine);
+  color: white;
+  border-color: var(--wine);
+}
+.sliderArrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.sliderArrow.prev {
+  left: -14px;
+}
+.sliderArrow.next {
+  right: -14px;
+}
+.sliderDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sliderDot {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.sliderDot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: #cfc0af;
+  transition:
+    width 0.2s,
+    background-color 0.2s;
+}
+.sliderDot[aria-pressed="true"]::before {
+  width: 22px;
+  background: var(--wine);
+}
+.sliderCount {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
 }
 .personalCover {
   display: block;
@@ -228,14 +308,8 @@
   border-radius: 32px;
 }
 @media (max-width: 1050px) and (min-width: 681px) {
-  .personalGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
   .personalGrid article {
-    grid-column: span 2;
-  }
-  .personalGrid article:nth-child(4):nth-last-child(2) {
-    grid-column: 2 / span 2;
+    flex-basis: clamp(240px, 38vw, 300px);
   }
 }
 @media (max-width: 740px) {
@@ -300,16 +374,17 @@
 }
 @media (max-width: 680px) {
   .personalGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
+    gap: 18px;
+    padding: 4px 12px 12px;
+    scroll-padding-inline: 12px;
   }
   .personalGrid article {
+    flex: 0 0 76vw;
+    max-width: 290px;
     gap: 12px;
   }
-  .personalGrid article:nth-last-child(1):nth-child(odd) {
-    grid-column: 1/-1;
-    width: calc(50% - 7px);
-    justify-self: center;
+  .sliderArrow {
+    display: none;
   }
   .personalGrid article h3 {
     font-size: clamp(21px, 5.6vw, 26px);

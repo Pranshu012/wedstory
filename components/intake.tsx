@@ -629,7 +629,7 @@ export function Intake() {
                 : editing
                   ? "Back to review"
                   : compare && step === 1
-                    ? "See all " + catalogue.length + " designs"
+                    ? "Continue"
                     : ["Continue", "Review details", "Preview for free"][step]}
               <ArrowRight size={18} />
             </button>
