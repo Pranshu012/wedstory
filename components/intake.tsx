@@ -99,7 +99,7 @@ export function Intake() {
   const [wrapDanda, setWrapDanda] = useState(true);
   const requested = getDesign(params.get("design") || "");
   const compare = !requested;
-  const storageKey = "vowra-intake:" + (compare ? "compare" : requested.slug);
+  const storageKey = "vowra-intake:session";
   const [design, choose] = useState(requested ?? catalogue[0]);
   const [step, move] = useState(0),
     [entry, update] = useState(initial),
@@ -112,7 +112,7 @@ export function Intake() {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(storageKey);
+      const saved = window.sessionStorage.getItem(storageKey);
       if (saved) {
         const parsed = intakeDraftSchema.safeParse(JSON.parse(saved));
         if (parsed.success) {
@@ -137,10 +137,10 @@ export function Intake() {
     if (!hydrated.current) return;
     try {
       if (!hasProgress(entry, contacts, ownBlessing) && step === 0) {
-        window.localStorage.removeItem(storageKey);
+        window.sessionStorage.removeItem(storageKey);
         return;
       }
-      window.localStorage.setItem(
+      window.sessionStorage.setItem(
         storageKey,
         JSON.stringify({
           step,
@@ -334,11 +334,6 @@ export function Intake() {
     try {
       const draft = createDraft(design, result.data);
       await drafts.save(compare ? { ...draft, compareFirst: true } : draft);
-      try {
-        window.localStorage.removeItem(storageKey);
-      } catch {
-        // Ignore storage cleanup errors after successful draft save.
-      }
       router.replace(
         compare
           ? "/compare?draft=" + draft.id
@@ -452,7 +447,7 @@ export function Intake() {
                   setRestored(false);
                   setEditing(false);
                   try {
-                    window.localStorage.removeItem(storageKey);
+                    window.sessionStorage.removeItem(storageKey);
                   } catch {
                     // Ignore storage cleanup errors.
                   }
