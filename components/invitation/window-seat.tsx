@@ -48,6 +48,9 @@ function Timetable({ data, design, last }: { last: boolean } & InviteProps) {
     last ? data.events.length - 1 : Math.max(0, initial),
   );
   const active = Math.min(choice, data.events.length - 1);
+  const hour = Number(data.events[active].time.slice(0, 2));
+  const light =
+    hour >= 18 || hour < 6 ? "evening" : hour >= 15 ? "golden" : "day";
   const glider = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -88,6 +91,7 @@ function Timetable({ data, design, last }: { last: boolean } & InviteProps) {
         </h2>
       </header>
       <div
+        data-light={timeline ? light : "day"}
         className={
           "wsScene" + (data.windowSeat?.mandap === false ? " wsView" : "")
         }
@@ -334,11 +338,11 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
       },
       { root: el, threshold: 0.17 },
     );
-    el.querySelectorAll(".wsWindow,.wsFamilies,.wsNight").forEach((n) =>
-      observer.observe(n),
-    );
+    el.querySelectorAll(
+      ".wsRail,.wsWindow,.wsFamilies,.wsNight,.wsDate,.wsLetter",
+    ).forEach((n) => observer.observe(n));
     return () => observer.disconnect();
-  }, [people]);
+  }, [people, schedule]);
   function go(selector: string) {
     show(false);
     const el = reader.current!,
@@ -395,6 +399,14 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
           <div className="wsBook">
             <section className="wsPoster" tabIndex={-1}>
               <div className="wsRail">
+                <div className="wsFlight" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <svg key={i} viewBox="0 0 48 22">
+                      <path d="M24 16Q13 1 0 6Q13 6 24 20Z" />
+                      <path d="M24 16Q33 2 48 5Q33 7 24 20Z" />
+                    </svg>
+                  ))}
+                </div>
                 <Photo
                   priority
                   src={design.assets[0]}
@@ -464,6 +476,23 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
               </div>
             </section>
             <section className="wsDate">
+              <div className="wsPostmark" aria-hidden="true">
+                <svg viewBox="0 0 120 56" fill="none" stroke="currentColor">
+                  <circle cx="60" cy="28" r="26" />
+                  <circle cx="60" cy="28" r="22" strokeDasharray="1 2" />
+                  {[21, 28, 35].map((y) => (
+                    <path
+                      key={y}
+                      d={`M0 ${y} q8 -5 16 0 t16 0 M88 ${y} q8 -5 16 0 t16 0`}
+                    />
+                  ))}
+                  <path
+                    d="M47 31h26l-4-7H49zM46 35h28M53 24v7m6-7v7m6-7v7M55 21h8"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
               <div className="wsLabel">{hi ? "हमारी शादी" : "Our wedding"}</div>
               <h2>{displayDate(data.date, hi)}</h2>
               {data.enabled.countdown && (

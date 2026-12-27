@@ -1,5 +1,4 @@
 "use client";
-import { PreviewMode } from "./preview-mode";
 import { fullPreview } from "@/lib/full-preview";
 import Link from "next/link";
 import { useState, useEffect, type ReactNode } from "react";
@@ -86,8 +85,6 @@ export function Project({
   );
 }
 export function Preview({ design }: { design: Design }) {
-  const initialFull = useSearchParams().get("full") === "1";
-  const [full, setFull] = useState(initialFull);
   const [key, restart] = useState(0);
   const [mobile, setMobile] = useState(false);
   return (
@@ -175,17 +172,14 @@ export function Preview({ design }: { design: Design }) {
               </Link>
             )}
           </div>
-          {existing && design.status !== "archived" && (
-            <PreviewMode full={full} change={setFull} />
-          )}
           <Invitation
             design={design}
             data={
-              existing && design.status !== "archived" && full
+              existing && design.status !== "archived"
                 ? fullPreview(draft.data, design)
                 : draft.data
             }
-            key={key + String(full)}
+            key={key}
           />
         </main>
       )}

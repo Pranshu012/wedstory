@@ -1,4 +1,11 @@
 /* A single starting point, with a sample invitation alongside. */
+.firstLook .lake {
+  object-fit: cover;
+  object-position: right 62%;
+}
+.firstLook .heroGrid {
+  padding-block: clamp(40px, 3.6vw, 60px);
+}
 .firstLook .pitch {
   grid-row: 1/3;
   align-self: center;
@@ -42,10 +49,16 @@
   min-height: 44px;
 }
 .sampleCaption {
-  margin-top: -18px;
+  margin-top: 16px;
 }
 .firstLook .heroPhone {
-  width: clamp(225px, 18vw, 280px);
+  width: clamp(216px, 16.5vw, 258px);
+}
+.firstLook .heroPhone:after {
+  width: 22%;
+  height: 2.7%;
+  left: 39%;
+  top: 2.5%;
 }
 .personalGallery {
   min-height: 100svh;
@@ -239,6 +252,9 @@
   .firstLook .showcase .heroPhone {
     width: clamp(130px, min(42vw, 18svh), 188px);
   }
+  .firstLook .sampleCaption {
+    margin-top: 12px;
+  }
   .firstLook .heroGrid .showcase {
     padding-top: 18px;
   }
@@ -362,33 +378,4 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.previewMode {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 3vw, 25px);
-  background: #f6ead9;
-  color: #62422d;
-  border-top: 1px solid #6f46241c;
-  font-size: 13px;
-  line-height: 1.25;
-  padding-inline: 6px;
-}
-.previewMode button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  font-weight: 700;
-  color: var(--wine);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@media (max-width: 360px) {
-  .previewMode {
-    font-size: 12px;
-  }
 }

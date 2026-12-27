@@ -37,8 +37,12 @@ test("Cinematic designs open a clean required form and create private editable i
   await expect(page.locator(".rtDetails")).toContainText("The Orchard");
   await expect(page.locator(".rtAlbum")).toHaveCount(1);
   await expect(page.locator(".rtReply")).toHaveCount(0);
-  await page.getByText("My details only").click();
+  await expect(page.getByText("My details only")).toHaveCount(0);
+  const projectId = new URL(page.url()).searchParams.get("draft");
+  await page.goto("/invite?preview=" + projectId);
+  await page.locator(".guestVisit .invitation").waitFor();
   await expect(page.locator(".rtReply,.rtAlbum")).toHaveCount(0);
+  await page.goBack();
   await page.getByText("Continue editing").click();
   await expect(page.getByLabel("Second partner’s name")).toHaveValue("Manav");
 });

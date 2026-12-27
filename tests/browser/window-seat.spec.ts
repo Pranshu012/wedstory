@@ -179,6 +179,11 @@ test("Window Seat guided setup omits every demo detail and accepts one wedding",
   await page.getByLabel("Address").fill("Rose Lane, Pune");
   await submit.click();
   await expect(page.locator(".makeReview")).toContainText("The Orchard");
+  const blessings = page.getByLabel("Blessing (optional)");
+  await blessings.selectOption("custom");
+  await page.getByLabel("Custom blessing").fill("शुभ मंगल");
+  await blessings.selectOption("ॐ नमः शिवाय");
+  await blessings.selectOption("custom");
   await page.getByLabel("Include RSVP preview").uncheck();
   await submit.click();
 
@@ -186,7 +191,11 @@ test("Window Seat guided setup omits every demo detail and accepts one wedding",
   await expect(page.locator(".wsPlace")).toHaveText("The Orchard");
   await expect(page.locator(".wsStation")).toHaveCount(3);
   await expect(page.locator(".wsGallery")).toHaveCount(1);
-  await page.getByText("My details only").click();
+  await expect(page.getByText("My details only")).toHaveCount(0);
+  const projectId = new URL(page.url()).searchParams.get("draft");
+  await page.goto("/invite?preview=" + projectId);
+  await page.locator(".guestVisit .invitation").waitFor();
+  await expect(page.locator(".wsLetter")).toContainText("शुभ मंगल");
   await expect(page.locator(".wsStation")).toHaveCount(1);
   await expect(page.locator(".wsMap")).toContainText("Rose Lane");
   await expect(page.locator(".wsScroll")).not.toContainText(

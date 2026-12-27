@@ -146,6 +146,9 @@ test("A saved wedding can add contacts once, change designs and remove contacts"
   await expect(page.locator(".wsPoster")).toBeVisible();
   await expect(page.locator(".wsHelp")).toContainText("00000");
   await expect(page.locator(".wsHelp")).not.toContainText("Ananya");
-  await page.getByText("My details only").click();
+  await expect(page.getByText("My details only")).toHaveCount(0);
+  const projectId = new URL(page.url()).searchParams.get("draft");
+  await page.goto("/invite?preview=" + projectId);
+  await page.locator(".guestVisit .invitation").waitFor();
   await expect(page.locator(".wsHelp")).toHaveCount(0);
 });

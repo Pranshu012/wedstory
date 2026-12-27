@@ -1,5 +1,4 @@
 "use client";
-import { PreviewMode } from "./preview-mode";
 import { fullPreview } from "@/lib/full-preview";
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -78,7 +77,6 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   const router = useRouter();
   const [busy, wait] = useState(false),
     [error, warn] = useState("");
-  const [full, setFull] = useState(true);
   const [selected, select] = useState(view?.slug);
   const main = comparePath(draft.id);
   const data = draft.data;
@@ -182,11 +180,10 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           </p>
         )}
         {alert}
-        <PreviewMode full={full} change={setFull} />
         <Invitation
-          key={view.slug + String(full)}
+          key={view.slug}
           design={view}
-          data={full ? fullPreview(details, view) : details}
+          data={fullPreview(details, view)}
         />
       </main>
     );

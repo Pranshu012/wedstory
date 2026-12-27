@@ -40,10 +40,23 @@ const initial = {
   blessing: "",
   reply: true,
 };
+function formatCustomBlessing(raw: string, wrap: boolean) {
+  const clean = raw.trim();
+  if (!clean) return "";
+  if (!wrap) return clean;
+  const inner = clean
+    .replace(/^(\|{1,2}|॥)+\s*/, "")
+    .replace(/\s*(\|{1,2}|॥)+$/, "")
+    .trim();
+  return inner ? `॥ ${inner} ॥` : "";
+}
 export function Intake() {
   const params = useSearchParams(),
     router = useRouter();
   const [contacts, setContacts] = useState<Contact[]>([]);
+  const [custom, setCustom] = useState(false);
+  const [ownBlessing, setOwnBlessing] = useState("");
+  const [wrapDanda, setWrapDanda] = useState(true);
   const requested = getDesign(params.get("design") || "");
   const compare = !requested;
   const [design, choose] = useState(requested ?? catalogue[0]);
@@ -60,6 +73,94 @@ export function Intake() {
     original || design.renderer === "rooftops"
       ? design.assets[0]
       : design.thumbnail;
+  const formattedOwnBlessing = formatCustomBlessing(ownBlessing, wrapDanda);
+  const blessingField = (
+    <>
+      <label>
+        Blessing (optional)
+        <select
+          value={custom ? "custom" : entry.blessing}
+          onChange={(event) => {
+            const choice = event.target.value;
+            setCustom(choice === "custom");
+            update({
+              ...entry,
+              blessing: choice === "custom" ? formattedOwnBlessing : choice,
+            });
+          }}
+        >
+          <option value="">No blessing</option>
+          <option value="custom">Write your own blessing</option>
+          {Object.entries(greetings).map(([label, value]) => (
+            <option value={value} key={label}>
+              {label} · {value}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            flexWrap: "wrap",
+          }}
+        >
+          <label htmlFor="custom-blessing">Custom blessing</label>
+          <label
+            className="makeReply"
+            style={{
+              fontSize: 13,
+              fontWeight: 600,
+              minHeight: 0,
+              gap: 6,
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={wrapDanda}
+              onChange={(event) => {
+                const checked = event.target.checked;
+                setWrapDanda(checked);
+                if (custom || ownBlessing.trim()) {
+                  update({
+                    ...entry,
+                    blessing: formatCustomBlessing(ownBlessing, checked),
+                  });
+                }
+              }}
+            />
+            Show inside ॥ … ॥
+          </label>
+        </div>
+        <input
+          id="custom-blessing"
+          type="text"
+          maxLength={wrapDanda ? 176 : 180}
+          placeholder="Type your blessing (shown inside ॥ … ॥)"
+          value={ownBlessing}
+          onChange={(event) => {
+            const next = event.target.value;
+            setOwnBlessing(next);
+            const hasText = Boolean(next.trim());
+            setCustom(hasText);
+            update({
+              ...entry,
+              blessing: hasText ? formatCustomBlessing(next, wrapDanda) : "",
+            });
+          }}
+        />
+        {(ownBlessing.length > 0 || formattedOwnBlessing) && (
+          <small>
+            {ownBlessing.length} / {wrapDanda ? 176 : 180}
+            {formattedOwnBlessing ? ` · Preview: ${formattedOwnBlessing}` : ""}
+          </small>
+        )}
+      </div>
+    </>
+  );
   function go(i: number, edit = false) {
     flag("");
     setEditing(edit);
@@ -164,7 +265,7 @@ export function Intake() {
       router.replace(
         compare
           ? "/compare?draft=" + draft.id
-          : "/preview/" + design.slug + "?draft=" + draft.id + "&full=1",
+          : "/preview/" + design.slug + "?draft=" + draft.id,
       );
     } catch {
       lock(false);
@@ -329,6 +430,7 @@ export function Intake() {
               </label>
               {input("venue", "Venue", "Hall or venue name", 100)}
               {input("address", "Address", "Street, city and postcode", 240)}
+              {compare && blessingField}
               <ContactFields
                 value={contacts}
                 onChange={setContacts}
@@ -386,22 +488,7 @@ export function Intake() {
                   </span>
                 )}
               </label>
-              <label>
-                Blessing (optional)
-                <select
-                  value={entry.blessing}
-                  onChange={(e) =>
-                    update({ ...entry, blessing: e.target.value })
-                  }
-                >
-                  <option value="">No blessing</option>
-                  {Object.entries(greetings).map(([k, v]) => (
-                    <option value={v} key={k}>
-                      {k} · {v}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {blessingField}
               {showReply && (
                 <label className="makeReply">
                   <input
