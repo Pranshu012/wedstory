@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "@/components/site-image";
 import { ArrowUpRight, MoveRight } from "lucide-react";
-import { type Design, activeCollections, catalogue } from "@/lib/catalogue";
+import { type Design, activeCollections } from "@/lib/catalogue";
 import { ProductCard } from "./product-card";
 export function Heading({
   title,
@@ -35,13 +35,7 @@ export function Collections({ home = false }: { home?: boolean }) {
           >
             <div className="tile">
               <Image
-                src={
-                  catalogue.find((design) => design.collections[0] === name)
-                    ?.listing?.image ??
-                  catalogue.find((design) => design.collections.includes(name))
-                    ?.listing?.image ??
-                  "/art/" + asset + ".webp"
-                }
+                src={"/art/" + asset + ".webp"}
                 alt=""
                 fill
                 sizes="(max-width: 740px) 90vw, 40vw"
