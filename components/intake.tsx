@@ -77,17 +77,17 @@ function hasProgress(
 ) {
   return Boolean(
     entry.first ||
-      entry.second ||
-      entry.date ||
-      entry.time ||
-      entry.venue ||
-      entry.address ||
-      entry.blessing ||
-      entry.message !== initial.message ||
-      entry.zone !== initial.zone ||
-      entry.reply !== initial.reply ||
-      contacts.length ||
-      ownBlessing,
+    entry.second ||
+    entry.date ||
+    entry.time ||
+    entry.venue ||
+    entry.address ||
+    entry.blessing ||
+    entry.message !== initial.message ||
+    entry.zone !== initial.zone ||
+    entry.reply !== initial.reply ||
+    contacts.length ||
+    ownBlessing,
   );
 }
 export function Intake() {
@@ -186,26 +186,10 @@ export function Intake() {
           ))}
         </select>
       </label>
-      <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 8,
-            flexWrap: "wrap",
-          }}
-        >
+      <div className="makeCustomBlessing">
+        <div className="makeBlessingHead">
           <label htmlFor="custom-blessing">Custom blessing</label>
-          <label
-            className="makeReply"
-            style={{
-              fontSize: 13,
-              fontWeight: 600,
-              minHeight: 0,
-              gap: 6,
-            }}
-          >
+          <label className="makeReply makeWrapToggle">
             <input
               type="checkbox"
               checked={wrapDanda}
@@ -454,22 +438,11 @@ export function Intake() {
             {titles[step]}
           </h1>
           {restored && (
-            <p
-              className="makePrivacy"
-              role="status"
-              style={{
-                justifyContent: "space-between",
-                padding: "8px 12px",
-                background: "#f6eae5",
-                borderRadius: 8,
-                color: "var(--brown)",
-              }}
-            >
+            <p className="makePrivacy makeRestored" role="status">
               <span>Your earlier details were restored.</span>
               <button
                 type="button"
                 className="link"
-                style={{ fontSize: 13, minHeight: 0 }}
                 onClick={() => {
                   update(initial);
                   setContacts([]);
