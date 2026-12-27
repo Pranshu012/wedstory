@@ -986,171 +986,167 @@ function Form({
                     </fieldset>
                   </>
                 )}
-                {(design.renderer === "rooftops" ||
-                  design.renderer === "windowSeat" ||
-                  design.renderer === "register") && (
-                  <>
-                    <fieldset className="optional">
-                      <legend>Music</legend>
+                <fieldset className="optional">
+                  <legend>Music</legend>
+                  <label className="field">
+                    Soundtrack
+                    <select
+                      name="rooftops.track"
+                      value={data.rooftops?.track ?? "library"}
+                      onChange={(e) => {
+                        setValue(
+                          "rooftops.track",
+                          e.target.value as "library" | "none" | "upload",
+                          { shouldDirty: true, shouldValidate: true },
+                        );
+                        setValue("rooftops.start", 0);
+                        setValue("rooftops.end", 0, {
+                          shouldValidate: true,
+                        });
+                      }}
+                    >
+                      <option value="library">
+                        Two Banks · Vowra instrumental
+                      </option>
+                      <option value="none">No music</option>
+                      {data.rooftops?.mp3 && (
+                        <option value="upload">My MP3</option>
+                      )}
+                    </select>
+                  </label>
+                  <label className="fileButton">
+                    Choose MP3
+                    <input
+                      type="file"
+                      accept="audio/mpeg,audio/mp3,.mp3"
+                      disabled={uploading}
+                      onChange={async (e) => {
+                        const file = e.currentTarget.files?.[0];
+                        e.currentTarget.value = "";
+                        if (!file) return;
+                        upload(true);
+                        reportUpload("Checking music…");
+                        const url = URL.createObjectURL(file);
+                        try {
+                          if (
+                            file.size > 6 * 1024 * 1024 ||
+                            !(
+                              file.type === "audio/mpeg" ||
+                              file.type === "audio/mp3" ||
+                              /\.mp3$/i.test(file.name)
+                            )
+                          )
+                            throw Error();
+                          const test = new Audio();
+                          await new Promise<void>((ok, bad) => {
+                            test.onloadedmetadata = () => ok();
+                            test.onerror = bad;
+                            test.preload = "metadata";
+                            test.src = url;
+                          });
+                          const encoded = await new Promise<string>(
+                            (ok, bad) => {
+                              const reader = new FileReader();
+                              reader.onload = () => ok(String(reader.result));
+                              reader.onerror = bad;
+                              reader.readAsDataURL(file);
+                            },
+                          );
+                          setValue("rooftops.duration", test.duration);
+                          setValue("rooftops.mp3", encoded);
+                          setValue("rooftops.track", "upload", {
+                            shouldValidate: true,
+                          });
+                          setValue("rooftops.start", 0);
+                          setValue("rooftops.end", 0);
+                          reportUpload("Your MP3 is ready on this device.");
+                        } catch {
+                          reportUpload("Choose a playable MP3 up to 6 MB.");
+                        } finally {
+                          URL.revokeObjectURL(url);
+                          upload(false);
+                        }
+                      }}
+                    />
+                  </label>
+                  <p className="note">
+                    Use only music you have rights to share. MP3 files up to 6
+                    MB stay in this browser’s draft. Guests choose when to play.
+                  </p>
+                  {data.rooftops?.mp3 && (
+                    <button
+                      type="button"
+                      className="link"
+                      onClick={() => {
+                        setValue("rooftops.track", "none");
+                        setValue("rooftops.mp3", undefined);
+                        setValue("rooftops.duration", undefined);
+                        setValue("rooftops.start", 0);
+                        setValue("rooftops.end", 0, {
+                          shouldValidate: true,
+                        });
+                        reportUpload("Audio removed.");
+                      }}
+                    >
+                      Remove MP3
+                    </button>
+                  )}
+                  <p role="status">{uploadStatus}</p>
+                  {data.rooftops?.track !== "none" && (
+                    <>
                       <label className="field">
-                        Soundtrack
-                        <select
-                          name="rooftops.track"
-                          value={data.rooftops?.track ?? "library"}
-                          onChange={(e) => {
-                            setValue(
-                              "rooftops.track",
-                              e.target.value as "library" | "none" | "upload",
-                              { shouldDirty: true, shouldValidate: true },
-                            );
-                            setValue("rooftops.start", 0);
-                            setValue("rooftops.end", 0, {
-                              shouldValidate: true,
-                            });
-                          }}
-                        >
-                          <option value="library">
-                            Two Banks · Vowra instrumental
-                          </option>
-                          <option value="none">No music</option>
-                          {data.rooftops?.mp3 && (
-                            <option value="upload">My MP3</option>
-                          )}
-                        </select>
-                      </label>
-                      <label className="fileButton">
-                        Choose MP3
+                        Volume · {data.rooftops?.volume ?? 52}%
                         <input
-                          type="file"
-                          accept="audio/mpeg,.mp3"
-                          disabled={uploading}
-                          onChange={async (e) => {
-                            const file = e.currentTarget.files?.[0];
-                            e.currentTarget.value = "";
-                            if (!file) return;
-                            upload(true);
-                            reportUpload("Checking music…");
-                            const url = URL.createObjectURL(file);
-                            try {
-                              if (
-                                file.size > 6 * 1024 * 1024 ||
-                                file.type !== "audio/mpeg"
-                              )
-                                throw Error();
-                              const test = new Audio();
-                              await new Promise<void>((ok, bad) => {
-                                test.onloadedmetadata = () => ok();
-                                test.onerror = bad;
-                                test.preload = "metadata";
-                                test.src = url;
-                              });
-                              const encoded = await new Promise<string>(
-                                (ok, bad) => {
-                                  const reader = new FileReader();
-                                  reader.onload = () =>
-                                    ok(String(reader.result));
-                                  reader.onerror = bad;
-                                  reader.readAsDataURL(file);
-                                },
-                              );
-                              setValue("rooftops.duration", test.duration);
-                              setValue("rooftops.mp3", encoded);
-                              setValue("rooftops.track", "upload", {
-                                shouldValidate: true,
-                              });
-                              setValue("rooftops.start", 0);
-                              setValue("rooftops.end", 0);
-                              reportUpload("Your MP3 is ready on this device.");
-                            } catch {
-                              reportUpload("Choose a playable MP3 up to 6 MB.");
-                            } finally {
-                              URL.revokeObjectURL(url);
-                              upload(false);
-                            }
-                          }}
+                          type="range"
+                          min={0}
+                          max={100}
+                          defaultValue={52}
+                          {...register("rooftops.volume", {
+                            valueAsNumber: true,
+                          })}
+                        />
+                      </label>
+                      <label className="field">
+                        Start in seconds
+                        <input
+                          type="number"
+                          min="0"
+                          max="3600"
+                          defaultValue={0}
+                          {...register("rooftops.start", {
+                            setValueAs: (v) => Number(v),
+                          })}
+                        />
+                      </label>
+                      <label className="field">
+                        End in seconds · 0 plays to the end
+                        <input
+                          type="number"
+                          min="0"
+                          max="3600"
+                          defaultValue={0}
+                          {...register("rooftops.end", {
+                            setValueAs: (v) => Number(v),
+                          })}
                         />
                       </label>
                       <p className="note">
-                        Use only music you have rights to share. MP3 files up to
-                        6 MB stay in this browser’s draft. Guests choose when to
-                        play.
+                        Track length ·{" "}
+                        {data.rooftops?.track === "upload"
+                          ? Math.floor(data.rooftops.duration ?? 0)
+                          : 144}{" "}
+                        seconds
                       </p>
-                      {data.rooftops?.mp3 && (
-                        <button
-                          type="button"
-                          className="link"
-                          onClick={() => {
-                            setValue("rooftops.track", "none");
-                            setValue("rooftops.mp3", undefined);
-                            setValue("rooftops.duration", undefined);
-                            setValue("rooftops.start", 0);
-                            setValue("rooftops.end", 0, {
-                              shouldValidate: true,
-                            });
-                            reportUpload("Audio removed.");
-                          }}
-                        >
-                          Remove MP3
-                        </button>
-                      )}
-                      <p role="status">{uploadStatus}</p>
-                      {data.rooftops?.track !== "none" && (
-                        <>
-                          <label className="field">
-                            Volume · {data.rooftops?.volume ?? 52}%
-                            <input
-                              type="range"
-                              min={0}
-                              max={100}
-                              defaultValue={52}
-                              {...register("rooftops.volume", {
-                                valueAsNumber: true,
-                              })}
-                            />
-                          </label>
-                          <label className="field">
-                            Start in seconds
-                            <input
-                              type="number"
-                              min="0"
-                              max="3600"
-                              defaultValue={0}
-                              {...register("rooftops.start", {
-                                setValueAs: (v) => Number(v),
-                              })}
-                            />
-                          </label>
-                          <label className="field">
-                            End in seconds · 0 plays to the end
-                            <input
-                              type="number"
-                              min="0"
-                              max="3600"
-                              defaultValue={0}
-                              {...register("rooftops.end", {
-                                setValueAs: (v) => Number(v),
-                              })}
-                            />
-                          </label>
-                          <p className="note">
-                            Track length ·{" "}
-                            {data.rooftops?.track === "upload"
-                              ? Math.floor(data.rooftops.duration ?? 0)
-                              : 144}{" "}
-                            seconds
-                          </p>
-                          <p className="error">
-                            {formState.errors.rooftops?.start?.message ??
-                              formState.errors.rooftops?.end?.message}
-                          </p>
-                          <div className="fileButton">
-                            <Score settings={data.rooftops} />
-                          </div>
-                        </>
-                      )}
-                    </fieldset>
-                  </>
-                )}
+                      <p className="error">
+                        {formState.errors.rooftops?.start?.message ??
+                          formState.errors.rooftops?.end?.message}
+                      </p>
+                      <div className="fileButton">
+                        <Score settings={data.rooftops} />
+                      </div>
+                    </>
+                  )}
+                </fieldset>
                 <fieldset className="optional">
                   <legend>Optional sections</legend>
                   {design.sections.map((s) => (

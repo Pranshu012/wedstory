@@ -126,8 +126,14 @@ export function snapshot(data: WeddingContent): PublicWeddingSnapshot {
       envelopeSealText: "",
       scratchDateText: data.date,
       invocationText: data.blessing,
-      backgroundMusicUrl: "/audio/two-banks.mp3",
-      musicTitle: "Two Banks",
+      backgroundMusicUrl:
+        data.rooftops?.track === "none"
+          ? undefined
+          : data.rooftops?.track === "upload" && data.rooftops.mp3
+            ? data.rooftops.mp3
+            : "/audio/two-banks.mp3",
+      musicTitle:
+        data.rooftops?.track === "upload" ? "Custom music" : "Two Banks",
     },
   };
 }
