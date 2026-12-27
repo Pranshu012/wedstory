@@ -125,8 +125,6 @@ test("Roof viewport fit, reduced motion, editor audio, optional content and reop
     .locator('input[accept*="audio/mpeg"]')
     .setInputFiles("public/audio/two-banks.mp3");
   await expect(page.getByLabel("Soundtrack")).toHaveValue("upload");
-  await page.getByLabel("Start in seconds").fill("2");
-  await page.getByLabel("End in seconds").fill("5");
   await page
     .locator(".guestTools")
     .getByRole("button", { name: "Play music" })
@@ -137,7 +135,7 @@ test("Roof viewport fit, reduced motion, editor audio, optional content and reop
         .locator(".guestTools audio")
         .evaluate((a: HTMLAudioElement) => a.currentTime),
     )
-    .toBeGreaterThan(2);
+    .toBeGreaterThan(0);
   await page.getByLabel("Soundtrack").selectOption("none");
   for (const name of [
     "Countdown",
