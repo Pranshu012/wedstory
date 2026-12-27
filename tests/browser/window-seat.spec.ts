@@ -182,7 +182,7 @@ test("Window Seat guided setup omits every demo detail and accepts one wedding",
   const blessings = page.getByLabel("Blessing (optional)");
   await blessings.selectOption("custom");
   await page.getByLabel("Custom blessing").fill("शुभ मंगल");
-  await blessings.selectOption("ॐ नमः शिवाय");
+  await blessings.selectOption("॥ श्री गणेशाय नमः ॥");
   await blessings.selectOption("custom");
   await page.getByLabel("Include RSVP preview").uncheck();
   await submit.click();

@@ -3,28 +3,10 @@ import { weddingSchema } from "./content";
 export const greetings = {
   Jain: "॥ श्री आदिनाथाय नमः ॥",
   Hindu: "॥ श्री गणेशाय नमः ॥",
-  "Jain · Mahavir": "॥ श्री महावीराय नमः ॥",
-  "Jain · Parshvanath": "॥ श्री पार्श्वनाथाय नमः ॥",
-  "Jain · Shantinath": "॥ श्री शान्तिनाथाय नमः ॥",
-  "Jain · Navkar":
-    "णमो अरिहंताणं । णमो सिद्धाणं । णमो आयरियाणं । णमो उवज्झायाणं । णमो लोए सव्वसाहूणं ।",
-  "Hindu · Shubh Vivah": "॥ शुभ विवाह ॥",
-  "Hindu · Shiva": "ॐ नमः शिवाय",
-  "Hindu · Radha Krishna": "॥ श्री राधाकृष्णाभ्यां नमः ॥",
-  "Hindu · Lakshmi Narayan": "॥ श्री लक्ष्मीनारायणाभ्यां नमः ॥",
-  "Hindu · Ram Sita": "॥ श्री सीतारामचंद्राभ्यां नमः ॥",
-  "Hindu · Durga": "॥ श्री दुर्गायै नमः ॥",
-  "Hindu · Kuldevta": "॥ श्री कुलदेवतायै नमः ॥",
-  "Hindu · Sai": "॥ ॐ साईं राम ॥",
-  "Hindu · Vakratunda": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥",
-  "Sikh · Ik Onkar": "॥ ੴ सतिनामु करता पुरखु ॥",
-  "Muslim · Bismillah": "बिस्मिल्लाहिर्रहमानिर्रहीम",
-  "Christian · Grace":
-    "By the grace of God, we invite you to celebrate our union",
-  "Buddhist · Peace": "॥ नमो बुद्धाय ॥",
-  Family: "With the blessings of our parents and grandparents",
-  "Family · Hindi": "बड़ों के आशीर्वाद और अपनों के स्नेह से",
-  "Family · Warm": "With love and blessings from both families",
+  Sikh: "॥ ੴ सतिनामु करता पुरखु ॥",
+  Muslim: "बिस्मिल्लाहिर्रहमानिर्रहीम",
+  Christian: "By the grace of God, we invite you to celebrate our union",
+  Buddhist: "॥ नमो बुद्धाय ॥",
 };
 export const palaceWedding = weddingSchema.parse({
   partner1: { name: "Kavya", family: "Daughter of Deepa and Nitin Shah" },
