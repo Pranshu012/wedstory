@@ -2,20 +2,15 @@ import { openArchivedDraft } from "./archived-draft";
 import { discover } from "../../lib/catalogue";
 import { test, expect } from "@playwright/test";
 
-test("A change of scene and the interactive invitation tour", async ({
-  page,
-}) => {
+test("Palace sample and the interactive invitation tour", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByRole("button", { name: "The Window Seat", exact: true })
-    .click();
   await expect(page.locator(".hero .lake")).toHaveAttribute(
     "src",
-    /como-seat\.webp/,
+    /garden-wide\.webp/,
   );
   await expect(page.locator(".heroPhone img")).toHaveAttribute(
     "src",
-    /como-rail\.webp/,
+    /garden-palace\.webp/,
   );
   const tour = page.locator(".tour");
   await tour.scrollIntoViewIfNeeded();

@@ -45,7 +45,7 @@ test("A first-time visitor can correct details without repeating setup", async (
 }) => {
   await page.setViewportSize({ width: 360, height: 760 });
   await page.goto("/");
-  await page.getByRole("link", { name: "Choose a design" }).click();
+  await page.locator("#cinematic").scrollIntoViewIfNeeded();
   const listing = page
     .locator("#cinematic .productCard")
     .filter({ hasText: "The Window Seat" });

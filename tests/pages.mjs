@@ -139,6 +139,14 @@ try {
   await expect(page.locator(".wsPoster h1")).toContainText("Samar & Naina");
   await page.getByText("Continue editing").click();
   await expect(page.getByLabel("First partner’s name")).toHaveValue("Samar");
+  const draftId = new URL(page.url()).searchParams.get("draft");
+  assert(draftId);
+  await page.goto(origin + prefix + "compare/?draft=" + draftId);
+  await expect(page.locator(".personalCover")).toHaveCount(5);
+  await page.getByRole("link", { name: "Preview The Window Seat" }).click();
+  await expect(page.locator(".wsPoster h1")).toContainText("Samar & Naina");
+  await page.getByRole("link", { name: "All designs" }).click();
+  await expect(page.locator(".personalGrid")).toContainText("Naina");
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
   assert.match(sitemap, /\/wedstory\/templates\/the-window-seat/);
   assert.doesNotMatch(sitemap, /\/templates\/in-full-bloom/);

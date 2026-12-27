@@ -1,4 +1,4 @@
-import { publicPath } from "./assets";
+import { basePath, publicPath } from "./assets";
 import {
   receiptSchema,
   type Command,
@@ -12,6 +12,12 @@ export const ownerKey = (id: string) => "vowra.owner." + id;
 const orderKey = (ref: string) => "vowra.order." + ref;
 export function returnDraft(ref: string) {
   return localStorage.getItem(orderKey(ref));
+}
+export function publishedUrl(guest: string) {
+  return new URL(
+    basePath ? publicPath("/invite/") + "?id=" + guest : "/i/" + guest,
+    location.origin,
+  ).href;
 }
 export function guestUrl(query: string) {
   return new URL(publicPath("/invite/") + "?" + query, location.origin).href;
@@ -30,7 +36,8 @@ export async function requestOrder(
     secret = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>
       v.toString(16).padStart(2, "0"),
     ).join("");
-    localStorage.setItem(storageKey, secret);
+    // Checking a new project must not bind it to a design before checkout.
+    if (action === "checkout") localStorage.setItem(storageKey, secret);
   }
   const body: Command = {
     action,

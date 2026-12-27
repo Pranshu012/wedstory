@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D029
+Reviewed through D031
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -16,6 +16,9 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - **Show the work.** Compare rendered mobile artwork, interaction, silent mode and the return visit. Treat a technical pass as evidence of operation. Ask for a scoped creative decision before production. Keep personalisation, consent and publication separate. F002, D001, D003–D007.
 
 ## Launch collection
+
+- **Start with the couple (D031).** Make entering details once the obvious first action. Show the same wedding across every active design before selection. Preserve the individual artwork and guest experience. Verify an edit, a full preview, the return to comparison, and Make it yours with pricing only at final review.
+- **One address per invitation (D030).** The customer can share a guest link or QR on the platform domain. Test an update and withdrawal. Keep sample sharing clearly labelled and private previews separate.
 
 - D029 sets one price of ₹999 at **Make it yours** after personalisation. Keep browsing and editing free of pricing. Provide the guest view before publishing, a guest link separate from editor access, an editable sharing message and a way back to link management. Keep test checkout clearly labelled. Check the repository guide in docs/product/publishing.md for current availability.
 

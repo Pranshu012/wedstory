@@ -5,6 +5,7 @@ import { Copy, Trash2, MoveRight, Plus } from "lucide-react";
 import { api, ownerKey, requestOrder } from "@/lib/owner";
 import { drafts, type Draft, createDraft } from "@/lib/drafts";
 import { getDraftDesign } from "@/lib/catalogue";
+import { comparePath } from "@/lib/comparison";
 import { Cover } from "./invitation/covers";
 import { Modal } from "./dialog";
 export function Dashboard() {
@@ -64,7 +65,7 @@ export function Dashboard() {
     <div className="wrap dashboard section">
       <div className="sectionHeading">
         <h1>My invitations</h1>
-        <Link href="/templates" className="btn small">
+        <Link href="/start" className="btn small">
           <Plus size={17} />
           New invitation
         </Link>
@@ -86,9 +87,9 @@ export function Dashboard() {
         <div className="empty emptyDesk">
           <div>
             <h2>Your first invitation awaits.</h2>
-            <p>Choose a design and add your names to begin.</p>
-            <Link className="btn" href="/templates">
-              Explore invitations <MoveRight size={20} />
+            <p>Add your details once to see every design with your names.</p>
+            <Link className="btn" href="/start">
+              Add wedding details <MoveRight size={20} />
             </Link>
           </div>
         </div>
@@ -100,12 +101,20 @@ export function Dashboard() {
               <article key={d.id}>
                 <Link
                   className="draftArt"
-                  href={"/preview/" + d.slug + "?draft=" + d.id}
+                  href={
+                    d.compareFirst
+                      ? comparePath(d.id)
+                      : "/preview/" + d.slug + "?draft=" + d.id
+                  }
                 >
                   <Cover design={design} data={d.data} />
                 </Link>
                 <div className="draftCopy">
-                  <div className="eyebrow">Draft · {design.name}</div>
+                  <div className="eyebrow">
+                    {d.compareFirst
+                      ? "Your wedding designs"
+                      : "Draft · " + design.name}
+                  </div>
                   <h2>
                     {d.data.partner1.name} &amp; {d.data.partner2.name}
                   </h2>
@@ -129,16 +138,28 @@ export function Dashboard() {
                   <div className="actions">
                     <Link
                       className="btn small"
-                      href={"/create/" + d.slug + "?draft=" + d.id}
+                      href={
+                        "/create/" +
+                        d.slug +
+                        "?draft=" +
+                        d.id +
+                        (d.compareFirst ? "&compare=1" : "")
+                      }
                     >
                       Continue editing
                     </Link>
-                    <Link
-                      className="link"
-                      href={"/preview/" + d.slug + "?draft=" + d.id}
-                    >
-                      Open preview
-                    </Link>
+                    {design.status !== "archived" ? (
+                      <Link className="link" href={comparePath(d.id)}>
+                        Compare designs
+                      </Link>
+                    ) : (
+                      <Link
+                        className="link"
+                        href={"/preview/" + d.slug + "?draft=" + d.id}
+                      >
+                        Open preview
+                      </Link>
+                    )}
                   </div>
                 </div>
                 <div className="draftTools">

@@ -22,7 +22,8 @@ import {
   FolderHeart,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { comparePath } from "@/lib/comparison";
+import { useRouter, useSearchParams } from "next/navigation";
 import { DesignPicker } from "./design-picker";
 import Image from "@/components/site-image";
 import { Project } from "./project";
@@ -104,6 +105,8 @@ function Form({
   existing: boolean;
 }) {
   const router = useRouter();
+  const comparing =
+    useSearchParams().get("compare") === "1" && design.status !== "archived";
   const [picking, setPicking] = useState(false);
   const [uploadStatus, reportUpload] = useState("");
   const [ordering, announce] = useState("");
@@ -362,10 +365,27 @@ function Form({
     <main className="studio">
       <div className="studioBar">
         <Logo />
-        <Link className="link" href="/dashboard">
-          <FolderHeart size={18} />
-          My Projects
-        </Link>
+        {comparing ? (
+          <button
+            className="link"
+            disabled={uploading}
+            onClick={async () => {
+              if (!(await trigger())) {
+                await save();
+                return;
+              }
+              if (await persist(true)) router.replace(comparePath(draft.id));
+            }}
+          >
+            <ArrowLeft size={16} />
+            All designs
+          </button>
+        ) : (
+          <Link className="link" href="/dashboard">
+            <FolderHeart size={18} />
+            My Projects
+          </Link>
+        )}
         <span
           role="status"
           className={status.includes("failed") ? "error" : ""}
@@ -387,20 +407,24 @@ function Form({
         >
           <div className="stepLine">
             <span>Step {step + 1} of 6</span>
-            <button
-              type="button"
-              className="changeDesign"
-              disabled={uploading}
-              onClick={async () => {
-                if (!weddingSchema.safeParse(getValues()).success) {
-                  await save();
-                  return;
-                }
-                setPicking(true);
-              }}
-            >
-              {design.name} <span>Change design</span>
-            </button>
+            {comparing ? (
+              <span>Editing your details</span>
+            ) : (
+              <button
+                type="button"
+                className="changeDesign"
+                disabled={uploading}
+                onClick={async () => {
+                  if (!weddingSchema.safeParse(getValues()).success) {
+                    await save();
+                    return;
+                  }
+                  setPicking(true);
+                }}
+              >
+                {design.name} <span>Change design</span>
+              </button>
+            )}
             <button
               className="link mobilePreview"
               type="button"
@@ -1135,6 +1159,10 @@ function Form({
               <button type="submit" disabled={uploading} className="btn small">
                 Next <ArrowRight size={16} />
               </button>
+            ) : valid && comparing ? (
+              <Link className="btn small" href={comparePath(draft.id)}>
+                See all designs <ArrowRight size={16} />
+              </Link>
             ) : valid && design.status !== "archived" ? (
               <Link className="btn small" href={"/finish?draft=" + draft.id}>
                 Make it yours <ArrowRight size={16} />

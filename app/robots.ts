@@ -11,6 +11,8 @@ export default function robots() {
         "/create/",
         "/preview/",
         "/finish",
+        "/compare",
+        "/i/",
         "/invite",
         "/start",
       ].map(publicPath),

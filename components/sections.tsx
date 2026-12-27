@@ -22,16 +22,16 @@ export function Steps() {
           </h2>
           {[
             [
-              "Choose a design",
-              "Open a live preview to see what your guests will experience.",
+              "Add your details once",
+              "Start with your names, wedding date, time and venue.",
+            ],
+            [
+              "Compare your invitations",
+              "See your wedding in every design. Open any invitation to explore it as a guest.",
             ],
             [
               "Make it yours",
-              "Start with your names, date and venue. Add photos and more ceremonies whenever you like.",
-            ],
-            [
-              "Review your invitation",
-              "Check the times and directions. Your draft stays in My Projects in this browser.",
+              "Choose your favourite. Add photos and ceremonies, or come back to My Projects later.",
             ],
           ].map(([title, text], i) => (
             <div className="step" key={title}>
@@ -106,9 +106,7 @@ export function Signature() {
             </li>
           ))}
         </ul>
-        <p>
-          Choose your favourite, then preview it with your own names and date.
-        </p>
+        <p>Compare all five invitations with your own names and date.</p>
         <Link className="btn" href="/templates">
           Explore Signature <ArrowUpRight size={16} />
         </Link>
@@ -123,8 +121,8 @@ export function Finale() {
       <h2>
         Invite them into <i>your story.</i>
       </h2>
-      <Link href="/templates" className="btn">
-        Explore invitations <MoveRight size={20} />
+      <Link href="/start" className="btn">
+        Add my details <MoveRight size={20} />
       </Link>
     </section>
   );

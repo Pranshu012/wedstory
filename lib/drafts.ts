@@ -8,6 +8,8 @@ export const draftSchema = z
     version: z.number().int().positive(),
     updated: z.number(),
     data: weddingSchema,
+    // Optional in v1. Earlier design-specific drafts keep their original design.
+    compareFirst: z.literal(true).optional(),
   })
   .refine((d) => {
     const design = getDraftDesign(d.slug);

@@ -1,0 +1,365 @@
+/* A single starting point, with a sample invitation alongside. */
+.firstLook .pitch {
+  grid-row: 1/3;
+  align-self: center;
+  padding-block: 0;
+}
+.firstLook .pitch p {
+  max-width: 27em;
+}
+.firstLook .pitch .btn {
+  border-radius: 38px;
+  min-width: 236px;
+  font-size: 16px;
+}
+.firstLook .pitch small {
+  display: block;
+  font-size: 14px;
+  color: var(--sub);
+  margin-top: 13px;
+}
+.sampleOpener {
+  display: grid;
+  justify-items: center;
+  position: relative;
+}
+.sampleOpener .artScreen {
+  display: block;
+}
+.sampleCaption,
+.tryCover {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+  background: #fffaf2;
+  color: var(--wine);
+  border-radius: 30px;
+  box-shadow: 0 4px 24px #3b1b1238;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  min-height: 44px;
+}
+.sampleCaption {
+  margin-top: -18px;
+}
+.firstLook .heroPhone {
+  width: clamp(225px, 18vw, 280px);
+}
+.personalGallery {
+  min-height: 100svh;
+  padding: 0 5vw 44px;
+  background: var(--ivory);
+}
+.personalGallery > header,
+.galleryIntro,
+.compareHeading,
+.personalGrid,
+.galleryFoot {
+  max-width: 1380px;
+  margin: auto;
+}
+.personalGallery > header,
+.compareHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+}
+.personalGallery > header .link,
+.galleryIntro .link {
+  min-height: 44px;
+}
+.galleryIntro {
+  text-align: center;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e2d5c3;
+  border-radius: 18px;
+  background: #fffaf2;
+  padding: 32px 5% 16px;
+  overflow-wrap: anywhere;
+}
+.galleryIntro:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #fffaf233, #fffaf2 35%, #fffaf2 65%, #fffaf266),
+    var(--art-lake) center 61% / cover;
+  opacity: 0.74;
+}
+.galleryIntro .eyebrow {
+  justify-content: center;
+}
+.galleryIntro h1 {
+  font-weight: 600;
+  font-size: clamp(42px, 4.8vw, 72px);
+  margin: 10px 0;
+  color: var(--wine);
+  line-height: 1.05;
+}
+.galleryIntro h1 i {
+  font-weight: 500;
+}
+.galleryIntro p {
+  font-size: 16px;
+  color: var(--brown);
+}
+.galleryIntro .link {
+  gap: 6px;
+  margin-top: 3px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compareHeading {
+  padding: 34px 0 22px;
+  align-items: baseline;
+}
+.compareHeading h2 {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.personalGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 36px clamp(16px, 2vw, 28px);
+}
+.personalGrid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  scroll-margin: 24px;
+}
+.personalCover {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 305px;
+  border-radius: 14px;
+}
+.personalArt {
+  aspect-ratio: 1/1.94;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow:
+    0 6px 18px #39251918,
+    0 0 0 1px #593a2414;
+}
+.tryCover {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 38px;
+  font-size: 13px;
+  padding: 7px 15px;
+}
+.personalCover:hover .tryCover {
+  background: var(--wine);
+  color: white;
+}
+.personalGrid article h3 {
+  font-weight: 600;
+  font-size: clamp(24px, 1.8vw, 30px);
+  text-wrap: balance;
+}
+.personalGrid .btn {
+  min-height: 46px;
+  margin-top: auto;
+  padding-inline: 14px;
+  gap: 10px;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 280px;
+}
+.languageNote {
+  text-align: center;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.galleryFoot {
+  text-align: center;
+  margin-top: 36px;
+  font-size: 14px;
+}
+.galleryFoot a {
+  color: var(--wine);
+  text-decoration: underline;
+}
+.pickError {
+  text-align: center;
+  background: #fff4dd;
+  color: var(--wine);
+  padding: 12px;
+}
+.comparePreview .previewNav {
+  padding: 7px 4%;
+  gap: 18px;
+}
+.comparePreview .previewNav .link {
+  min-height: 44px;
+  gap: 6px;
+}
+.comparePreview .previewNav span {
+  margin: auto;
+  font: 600 22px var(--serif);
+}
+.comparePreview .btn {
+  border-radius: 32px;
+}
+@media (max-width: 1050px) and (min-width: 681px) {
+  .personalGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .personalGrid article {
+    grid-column: span 2;
+  }
+  .personalGrid article:nth-child(4):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (max-width: 740px) {
+  .firstLook .heroGrid .pitch {
+    padding-top: 20px;
+  }
+  .firstLook .pitch p {
+    max-width: 22em;
+  }
+  .firstLook .pitch small {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .firstLook .showcase .heroPhone {
+    width: clamp(130px, min(42vw, 18svh), 188px);
+  }
+  .firstLook .heroGrid .showcase {
+    padding-top: 18px;
+  }
+  .personalGallery > header {
+    padding: 9px 0;
+  }
+  .galleryIntro {
+    padding: 19px 14px 6px;
+    border-radius: 12px;
+  }
+  .galleryIntro:before {
+    opacity: 0.32;
+  }
+  .galleryIntro h1 {
+    font-size: clamp(32px, 9.6vw, 48px);
+  }
+  .galleryIntro p {
+    font-size: 14px;
+  }
+  .compareHeading {
+    display: block;
+    padding: 22px 0 17px;
+  }
+  .compareHeading p {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .comparePreview .previewNav {
+    gap: 6px;
+    padding: 6px 3%;
+  }
+  .comparePreview .previewNav span {
+    display: none;
+  }
+  .comparePreview .previewNav .link {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .comparePreview .btn.small {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+}
+@media (max-width: 680px) {
+  .personalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+  .personalGrid article {
+    gap: 12px;
+  }
+  .personalGrid article:nth-last-child(1):nth-child(odd) {
+    grid-column: 1/-1;
+    width: calc(50% - 7px);
+    justify-self: center;
+  }
+  .personalGrid article h3 {
+    font-size: clamp(21px, 5.6vw, 26px);
+    line-height: 1.09;
+  }
+  .personalGrid .btn {
+    padding: 0 9px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .personalGrid .btn svg {
+    display: none;
+  }
+  .tryCover {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 355px) {
+  .comparePreview .btn.small {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .comparePreview .previewNav .link {
+    font-size: 12px;
+  }
+}
+@media (max-width: 840px) {
+  .previewNav.ownerPreview:has(.compareBack) > div:first-child a {
+    width: auto;
+    gap: 4px;
+  }
+  .previewNav.ownerPreview:has(.compareBack) .icon {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .previewNav.ownerPreview:has(.compareBack)
+    :is(.link, .keepEditing, .btn.small) {
+    font-size: 12px;
+  }
+  .previewNav.ownerPreview:has(.compareBack) .btn.small {
+    padding-inline: 9px;
+  }
+  .previewNav.ownerPreview:has(.compareBack) > div:first-child a svg {
+    display: none;
+  }
+}
+
+.sampleCaption::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+}
+.sampleOpener:hover .sampleCaption {
+  color: white;
+  background: var(--wine);
+}
+
+.coverTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

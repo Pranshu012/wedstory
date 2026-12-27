@@ -2,12 +2,18 @@
 
 ## What customers see
 
-1. Browse, personalise and preview without prices. The five listed designs use the same one-time offer. A saved invitation opens **Make it yours** from the preview toolbar or editor review. My Projects offers **Review & share**.
-2. Only the final screen shows ₹999 for one project. It explains what opens for guests. A duplicate or a design switch creates a separate project. The buyer can still return to editing or preview.
+1. Add details once, compare all five personalised covers and open full previews without prices. The five listed designs use the same one-time offer. A saved invitation opens **Make it yours** from the preview toolbar or editor review. My Projects offers **Review & share**.
+2. Only the final screen shows ₹999 for one project. It explains what opens for guests. A new comparison draft can change designs until checkout. Changing an ordered design creates a separate project. The buyer can still return to editing or preview.
 3. On a connected site, a hosted Razorpay Payment Link takes the payment. Returning customers can check the same pending order before paying again. Payment alone publishes nothing.
 4. After confirmation, review the guest version. Confirm the right to share details, locations, photos, contact information and audio. Publishing makes the selected version available to anyone with the link. No guest accounts. The guest website opens directly in the invitation art. It has no store, editing controls or demo RSVP collection.
 5. Edit the accompanying message. Copy the guest link, open WhatsApp, use native sharing where supported, or save the QR as a 1024 px PNG. QR generation runs in the browser. Text and link are sent to WhatsApp only when opening the WhatsApp action. Sending still requires the customer's choice of recipients and confirmation.
 6. Return to **My Projects → Review & share** in the same browser. Edits stay local until Publish changes. The share message uses the published names and date, even when the draft has newer edits. Updating keeps the link and printed QR. Disable link removes the guest snapshot and invalidates that address. Republishing creates a fresh address. Already open pages, downloaded files and forwarded copies cannot be recalled.
+
+## One domain for the store and guest invitations
+
+Host the storefront and guest reader together on the chosen HTTPS domain. Route `/i/<guest-id>` through the server rewrite to the invitation reader and retain `/invite?id=<guest-id>` for older links. Use an opaque publication ID per invitation. Never put the owner credential, local draft ID, names or contact information in the public path. Anyone with the link can view the publication. The QR, copy and share actions use the same guest URL. Keep that domain and route stable for printed cards. A customer with several weddings can manage separate addresses. Guests need no new account.
+
+The static export uses query routes and sample sharing. Buying a domain alone does not activate publication. Before live sales configure DNS, TLS, a durable publisher with recovery and backups, payment verification, private media delivery and customer access recovery. Verify a real-device QR scan, publish an update and withdraw the test address before sending invitations.
 
 ## Modes and local verification
 

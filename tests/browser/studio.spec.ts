@@ -50,17 +50,26 @@ async function fit(page: Page) {
     page.url(),
   ).toBeLessThanOrEqual(0);
 }
-test("Homepage demo, carousel, keyboard and mobile navigation", async ({
+test("Homepage setup, sample, keyboard and mobile navigation", async ({
   page,
 }) => {
   await page.goto("/");
   await capture(page, "homepage-desktop");
-  await page.getByRole("button", { name: "Next design" }).click();
   await expect(
-    page.getByRole("button", { name: "The Two O’Clock Roofs", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await page.getByText("Experience a live demo").click();
+    page.getByRole("link", { name: "Add wedding details" }),
+  ).toHaveAttribute("href", "/start");
+  await page.getByRole("button", { name: "Open sample invitation" }).click();
   const modal = page.getByRole("dialog");
+  await expect(
+    modal
+      .frameLocator('iframe[title="Palace Garden Original invitation"]')
+      .getByRole("button", { name: /Open Aarav & Mahi wedding invitation/i }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(modal).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Quick view of The Two O’Clock Roofs" })
+    .press("Enter");
   await expect(modal.locator(".rtScene h1")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(modal).toHaveCount(0);

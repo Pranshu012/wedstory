@@ -12,7 +12,7 @@ export default function Page() {
     <>
       <Intro
         title="Your wedding website"
-        sub="Choose a design, add your details and see your invitation for free."
+        sub="Add your details once and preview all five designs for free."
       />
       <div className="wrap section noTop">
         <Signature />

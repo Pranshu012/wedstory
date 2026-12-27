@@ -2,6 +2,14 @@
 
 This page describes the existing implementation. Start with the [self-service product audit](product/README.md), [template contract](product/contract.md) and [private media and delivery design](product/media.md) for proposed changes. The first proof keeps the draft format unchanged. The provider examples below remain options only.
 
+## One wedding across the catalogue
+
+The default `/start` asks for names and ceremony details in two steps. The query `?design=<slug>` keeps direct personalisation from a product page. Both flows build validated wedding content without a sample couple. The default path stores one local project using the first active renderer for initial settings. Its optional `compareFirst: true` field is additive to the version 1 IndexedDB record. Older projects have no flag and keep their existing IDs, design versions and behaviour. No database upgrade or backfill is required.
+
+`/compare?draft=<id>` reads the local record. The optional `view` selects a full guest preview. Only the opaque local ID and a catalogue slug enter this URL. Opening a preview writes no drafts. The editor saves changes to the same record. Each card and preview uses the same projection from `lib/comparison.ts`, with a valid palette and heading language for that design. Entered text stays in its original language. Unsupported sections stay in the data for other renderers.
+
+**Make it yours** checks for stale data before applying a design. A different selection updates an unbound comparison project in place. When the source is a design-specific draft, already has a local order key, or requires a language fallback, the new design gets its own ID. This protects earlier projects and avoids reusing their payment or publication state. The activation service independently checks the purchase against the design.
+
 ## Boundaries
 
 | Location                                        | Responsibility                                                                                                                |

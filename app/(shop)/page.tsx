@@ -33,13 +33,10 @@ export default function Home() {
       >
         <div className="cinemaHead">
           <h2 id="cinemaTitle">
-            Find your <i>design</i>
+            Explore the <i>designs</i>
           </h2>
         </div>
-        <p>
-          Try a live preview as a guest. Tap <strong>Personalise</strong> to see
-          your names in the design.
-        </p>
+        <p>Open a sample to see how it feels for your guests.</p>
         <Cards items={cinematic} />
       </section>
       <Tour />

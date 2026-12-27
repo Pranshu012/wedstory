@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, LockKeyhole } from "lucide-react";
-import { catalogue, getDesign, cinematic } from "@/lib/catalogue";
+import { catalogue, getDesign } from "@/lib/catalogue";
 import { weddingSchema, displayDate, zones, zoneLabel } from "@/lib/content";
 import { greetings, guestTime } from "@/lib/palace";
 import { createDraft, drafts } from "@/lib/drafts";
@@ -41,12 +41,9 @@ const initial = {
 export function Intake() {
   const params = useSearchParams(),
     router = useRouter();
-  const [design, choose] = useState(
-    () =>
-      getDesign(params.get("design") || "") ||
-      cinematic.find((d) => d.renderer === "rooftops") ||
-      catalogue[0],
-  );
+  const requested = getDesign(params.get("design") || "");
+  const compare = !requested;
+  const [design, choose] = useState(requested ?? catalogue[0]);
   const [step, move] = useState(0),
     [entry, update] = useState(initial),
     [editing, setEditing] = useState(false),
@@ -117,7 +114,7 @@ export function Intake() {
   }
   async function finish() {
     if (busy) return;
-    if (step < 2) {
+    if (step < (compare ? 1 : 2)) {
       go(editing ? 2 : step + 1);
       return;
     }
@@ -159,8 +156,12 @@ export function Intake() {
     lock(true);
     try {
       const draft = createDraft(design, result.data);
-      await drafts.save(draft);
-      router.replace("/preview/" + design.slug + "?draft=" + draft.id);
+      await drafts.save(compare ? { ...draft, compareFirst: true } : draft);
+      router.replace(
+        compare
+          ? "/compare?draft=" + draft.id
+          : "/preview/" + design.slug + "?draft=" + draft.id,
+      );
     } catch {
       lock(false);
       warn(
@@ -198,7 +199,13 @@ export function Intake() {
               {entry.first.trim() || "Your name"} <em>&amp;</em>{" "}
               {entry.second.trim() || "Your partner"}
             </p>
-            <span>{entry.date ? displayDate(entry.date) : design.name}</span>
+            <span>
+              {entry.date
+                ? displayDate(entry.date)
+                : compare
+                  ? "Your wedding"
+                  : design.name}
+            </span>
           </div>
         </aside>
         <form
@@ -219,18 +226,20 @@ export function Intake() {
           }}
         >
           <ol aria-label="Invitation progress">
-            {steps.map((label, i) => (
-              <li key={label} aria-current={i === step ? "step" : undefined}>
-                <button
-                  type="button"
-                  disabled={busy || i >= step}
-                  onClick={() => go(i)}
-                >
-                  <span>{step > i ? <Check size={15} /> : i + 1}</span>
-                  {label}
-                </button>
-              </li>
-            ))}
+            {(compare ? ["Your names", "Wedding details"] : steps).map(
+              (label, i) => (
+                <li key={label} aria-current={i === step ? "step" : undefined}>
+                  <button
+                    type="button"
+                    disabled={busy || i >= step}
+                    onClick={() => go(i)}
+                  >
+                    <span>{step > i ? <Check size={15} /> : i + 1}</span>
+                    {label}
+                  </button>
+                </li>
+              ),
+            )}
           </ol>
           <h1 tabIndex={-1} ref={title}>
             {titles[step]}
@@ -238,33 +247,37 @@ export function Intake() {
           {step === 0 && (
             <>
               <p>
-                {original
-                  ? "Enter the groom’s name first, then the bride’s."
-                  : design.renderer === "classic"
-                    ? "Enter the bride’s name first, then the groom’s."
-                    : "Use the names you want on your invitation."}
+                {compare
+                  ? "We’ll use these names on every design. For Palace Garden, enter the groom first."
+                  : original
+                    ? "Enter the groom’s name first, then the bride’s."
+                    : design.renderer === "classic"
+                      ? "Enter the bride’s name first, then the groom’s."
+                      : "Use the names you want on your invitation."}
               </p>
-              <div className="chosenArt">
-                <Image
-                  src={design.listing?.image ?? design.thumbnail}
-                  width={76}
-                  height={62}
-                  alt=""
-                />
-                <label>
-                  Invitation design
-                  <select
-                    value={design.slug}
-                    onChange={(e) => choose(getDesign(e.target.value)!)}
-                  >
-                    {catalogue.map((d) => (
-                      <option key={d.id} value={d.slug}>
-                        {d.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+              {!compare && (
+                <div className="chosenArt">
+                  <Image
+                    src={design.listing?.image ?? design.thumbnail}
+                    width={76}
+                    height={62}
+                    alt=""
+                  />
+                  <label>
+                    Invitation design
+                    <select
+                      value={design.slug}
+                      onChange={(e) => choose(getDesign(e.target.value)!)}
+                    >
+                      {catalogue.map((d) => (
+                        <option key={d.id} value={d.slug}>
+                          {d.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              )}
               {input(
                 "first",
                 "First partner’s name",
@@ -399,15 +412,19 @@ export function Intake() {
                 ? "Saving…"
                 : editing
                   ? "Back to review"
-                  : ["Continue", "Review details", "Preview for free"][step]}
+                  : compare && step === 1
+                    ? "See all " + catalogue.length + " designs"
+                    : ["Continue", "Review details", "Preview for free"][step]}
               <ArrowRight size={18} />
             </button>
           </div>
           <small className="makePrivacy">
             <LockKeyhole size={14} />
-            {step === 2
-              ? "Your draft saves in this browser. Tap “Continue editing” in the preview to add photos."
-              : "Your preview is private. Nothing is sent to guests."}
+            {compare
+              ? "Saved privately in this browser. You can edit these details later."
+              : step === 2
+                ? "Your draft saves in this browser. Tap “Continue editing” in the preview to add photos."
+                : "Your preview is private. Nothing is sent to guests."}
           </small>
         </form>
       </div>

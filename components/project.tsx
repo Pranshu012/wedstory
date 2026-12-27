@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { type Design, sample } from "@/lib/catalogue";
 import { createDraft, drafts, type Draft } from "@/lib/drafts";
+import { comparePath } from "@/lib/comparison";
 import { Invitation } from "./invitation/viewer";
 export function Project({
   design,
@@ -99,11 +100,25 @@ export function Preview({ design }: { design: Design }) {
             <div>
               <Link
                 className="link"
-                aria-label="Exit preview"
-                href={existing ? "/dashboard" : "/templates/" + design.slug}
+                aria-label={
+                  existing && design.status !== "archived"
+                    ? "All designs"
+                    : "Exit preview"
+                }
+                href={
+                  existing
+                    ? design.status !== "archived"
+                      ? comparePath(draft.id)
+                      : "/dashboard"
+                    : "/templates/" + design.slug
+                }
               >
                 <ArrowLeft size={16} />{" "}
-                <span className="previewExitText">Exit preview</span>
+                {existing && design.status !== "archived" ? (
+                  <span className="compareBack">All designs</span>
+                ) : (
+                  <span className="previewExitText">Exit preview</span>
+                )}
               </Link>
               <button
                 className="icon"

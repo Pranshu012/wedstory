@@ -1,16 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { getDesign, sample } from "@/lib/catalogue";
 import { drafts } from "@/lib/drafts";
 import { guestSnapshot, snapshotSchema, type Snapshot } from "@/lib/delivery";
-import { api } from "@/lib/owner";
+import { api, guestUrl, publishedUrl } from "@/lib/owner";
 import { Invitation } from "./invitation/viewer";
 import { GuestLink } from "./invitation/guest-tools";
 
 export function GuestVisit() {
   const params = useSearchParams();
-  const id = params.get("id"),
+  const id =
+      /^\/i\/([a-f0-9-]{36})$/.exec(usePathname())?.[1] ?? params.get("id"),
     example = params.get("sample"),
     local = params.get("preview");
   const [record, set] = useState<Snapshot | null>(),
@@ -87,12 +88,7 @@ export function GuestVisit() {
     <main className="guestVisit">
       <GuestLink.Provider
         value={
-          local
-            ? ""
-            : location.origin +
-              location.pathname +
-              "?" +
-              (example ? "sample=" + design.slug : "id=" + id)
+          id ? publishedUrl(id) : local ? "" : guestUrl("sample=" + design.slug)
         }
       >
         <Invitation data={record.data} design={design} />

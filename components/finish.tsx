@@ -14,6 +14,7 @@ import {
   FolderHeart,
   QrCode,
 } from "lucide-react";
+import { comparePath } from "@/lib/comparison";
 import { Logo } from "./ornament";
 import Image from "./site-image";
 import { Modal } from "./dialog";
@@ -22,7 +23,13 @@ import { getDesign, sample } from "@/lib/catalogue";
 import { displayDate, type WeddingContent } from "@/lib/content";
 import { invitationPrice, rupees } from "@/lib/brand";
 import { guestSnapshot, type Command, type Receipt } from "@/lib/delivery";
-import { api, guestUrl, requestOrder, returnDraft } from "@/lib/owner";
+import {
+  api,
+  guestUrl,
+  publishedUrl,
+  requestOrder,
+  returnDraft,
+} from "@/lib/owner";
 
 function SharePanel({
   url,
@@ -250,7 +257,7 @@ export function Finish() {
   const guest = example
     ? guestUrl("sample=" + design.slug)
     : order?.guest
-      ? guestUrl("id=" + order.guest)
+      ? publishedUrl(order.guest)
       : "";
   const trial = order?.mode === "sandbox";
   async function act(action: Command["action"]) {
@@ -572,9 +579,14 @@ export function Finish() {
               </Link>
               <Link
                 className="link"
-                href={"/preview/" + draft.slug + "?draft=" + draft.id}
+                href={
+                  paid || pending
+                    ? "/preview/" + draft.slug + "?draft=" + draft.id
+                    : comparePath(draft.id)
+                }
               >
-                Preview draft <Eye size={16} />
+                {paid || pending ? "Preview draft" : "Compare designs"}{" "}
+                <Eye size={16} />
               </Link>
             </div>
           )}
