@@ -39,6 +39,10 @@ export const windowWedding = weddingSchema.parse({
     "/art/como-coffee.webp",
     "/art/como-table.webp",
   ],
+  contacts: [
+    { name: "Neha", relation: "Sister", phone: "0000000000" },
+    { name: "Aman", relation: "Travel help", phone: "0000000000" },
+  ],
   contact:
     "For step-free access or help finding the terrace, ask for Neha at the villa entrance.",
   rsvp: { deadline: "2028-08-01", guestLimit: 4 },

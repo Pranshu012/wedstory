@@ -1,4 +1,6 @@
 "use client";
+import { ContactFields } from "./contact-fields";
+import { contactDetails } from "@/lib/contacts";
 import { Score } from "./invitation/score";
 import { greetings } from "@/lib/palace";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -42,7 +44,7 @@ import { drafts, createDraft, type Draft } from "@/lib/drafts";
 type Path = FieldPath<WeddingContent>;
 const stepLabels = ["Couple", "Date", "Events", "Photos", "Style", "Review"];
 const steps: [string, Path[]][] = [
-  ["Couple details", ["partner1", "partner2", "contact"]],
+  ["Couple details", ["partner1", "partner2", "contact", "contacts"]],
   [
     "Date & invitation",
     ["date", "message", "blessing", "timezone", "windowSeat"],
@@ -107,6 +109,15 @@ function Form({
   const router = useRouter();
   const comparing =
     useSearchParams().get("compare") === "1" && design.status !== "archived";
+  const focusContacts = useSearchParams().get("focus") === "contacts";
+  useEffect(() => {
+    if (!focusContacts) return;
+    const button = document.querySelector<HTMLButtonElement>(
+      "#guest-contacts .addContact",
+    );
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [focusContacts]);
   const [picking, setPicking] = useState(false);
   const [uploadStatus, reportUpload] = useState("");
   const [ordering, announce] = useState("");
@@ -121,7 +132,10 @@ function Form({
     subscribe,
   } = useForm<WeddingContent>({
     resolver: zodResolver(weddingSchema),
-    defaultValues: draft.data,
+    defaultValues:
+      design.status === "archived"
+        ? draft.data
+        : { ...draft.data, ...contactDetails(draft.data) },
     mode: "onChange",
   });
   const { fields, append, remove, move } = useFieldArray({
@@ -212,7 +226,15 @@ function Form({
     const path = errors?.issues[0].path[0];
     const i = steps.findIndex((s) => s[1].some((f) => f === path));
     if (i >= 0) go(i);
-    alert(errors?.issues[0].message || "Check the highlighted fields.");
+    if (path === "contacts") {
+      alert("Check the highlighted guest contact.");
+      const name = errors?.issues[0].path.join(".");
+      requestAnimationFrame(() =>
+        document
+          .querySelector<HTMLInputElement>('input[name="' + name + '"]')
+          ?.focus(),
+      );
+    } else alert(errors?.issues[0].message || "Check the highlighted fields.");
   }
   async function switchDesign(next: Design) {
     const content = weddingSchema.parse(getValues());
@@ -471,22 +493,32 @@ function Form({
                 {field("partner2.name", "Second partner’s name", "text", 35)}
                 <details>
                   <summary>
-                    Family & contact details <span>Optional</span>
+                    Family & guest notes <span>Optional</span>
                   </summary>
                   {field("partner1.family", "First family")}
                   {field("partner2.family", "Second family")}
-                  {design.renderer === "original" ? (
-                    <>
-                      {field("contact", "Contact for guests", "textarea", 120)}
-                      <p className="note">
-                        One person per line. Enter a name, relation and number
-                        separated by |. Use 0000000000 for a demo contact.
-                      </p>
-                    </>
-                  ) : (
-                    field("contact", "Contact for guests", "text", 120)
+                  {field(
+                    "contact",
+                    design.status === "archived"
+                      ? "Contact for guests"
+                      : "Guest assistance note",
+                    "textarea",
+                    120,
                   )}
                 </details>
+                {design.status !== "archived" && (
+                  <ContactFields
+                    value={data.contacts || []}
+                    onChange={(items) => {
+                      if (invalid) alert("");
+                      setValue("contacts", items, {
+                        shouldDirty: true,
+                        shouldValidate: true,
+                      });
+                    }}
+                    showErrors={!!invalid}
+                  />
+                )}
                 <p className="note">
                   Drafts stay in this browser. Use sample details on shared
                   devices.

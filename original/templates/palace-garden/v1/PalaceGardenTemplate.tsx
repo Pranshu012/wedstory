@@ -103,7 +103,10 @@ export function PalaceGardenTemplate({
 
         {rsvp && <PalaceRsvpSection rsvp={rsvp} coupleNames={coupleNames} />}
         {/* 8. Contact / Get in Touch (Champagne Ivory #FFF6E9) */}
-        <PalaceContactSection contacts={content.contacts} />
+        <PalaceContactSection
+          contacts={content.contacts}
+          note={content.contactNote}
+        />
 
         {/* 9. Deep Burgundy Palace Arch Footer */}
         <PalaceFooterSection coupleNames={coupleNames} />

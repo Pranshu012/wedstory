@@ -55,6 +55,10 @@ export const rooftopWedding = weddingSchema.parse({
     "One Sunday the string snapped. Kabir ran three streets in his slippers and came back with a torn kite, two paper cups of chai and the widest grin.\n\nYears later, when I moved away, he posted me that same kite. He’d mended it with a strip from the edge of a train ticket.\n\nOn the back he’d written, “I’m coming home on Sunday. Upstairs at two?”",
   portrait: "/art/roofs-portrait.webp",
   gallery: ["/art/arches.webp", "/art/hands.webp", "/art/night.webp"],
+  contacts: [
+    { name: "Mira", relation: "Cousin", phone: "0000000000" },
+    { name: "Rohan", relation: "Brother", phone: "0000000000" },
+  ],
   contact:
     "Ask for Mira at the haveli gate. She can show you the lift to the terrace and help arrange a ride home.",
   rsvp: { deadline: "2029-02-01", guestLimit: 4 },

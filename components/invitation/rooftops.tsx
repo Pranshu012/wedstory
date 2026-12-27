@@ -1,4 +1,6 @@
 "use client";
+import { hasContact } from "@/lib/contacts";
+import { GuestContacts } from "./guest-contacts";
 import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import {
@@ -321,7 +323,7 @@ export function Rooftops({
     ...(story ? ["Our story"] : []),
     ...(album ? ["Photographs"] : []),
     ...(data.enabled.rsvp ? ["RSVP"] : []),
-    ...(data.contact?.trim() ? ["Guest help"] : []),
+    ...(hasContact(data) ? ["Guest help"] : []),
     "Wedding wish",
   ];
   const first = useRef(startOpen);
@@ -570,14 +572,14 @@ export function Rooftops({
             chapter("Photographs", "rtAlbum", <Album data={data} rooftops />)}
           {data.enabled.rsvp &&
             chapter("RSVP", "rtReply", <Reply data={data} />)}
-          {data.contact?.trim() &&
+          {hasContact(data) &&
             chapter(
               "Guest help",
               "rtHelp",
               <div>
                 <div className="rtLabel">Guest assistance</div>
-                <h2>Need a hand?</h2>
-                <p>{data.contact}</p>
+                <h2>Get in touch</h2>
+                <GuestContacts data={data} />
                 {events && (
                   <button
                     type="button"

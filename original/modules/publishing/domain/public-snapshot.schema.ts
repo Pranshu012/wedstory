@@ -98,6 +98,7 @@ export const PublicWeddingSnapshotSchema = z.object({
       message: z.string().min(1),
     })
     .optional(),
+  contactNote: z.string().optional(),
   contacts: z.array(PublicContactPersonSchema).default([]),
   gallery: z.array(PublicGalleryItemSchema).default([]),
   interactive: PublicInteractiveConfigSchema.default({

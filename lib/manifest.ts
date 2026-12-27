@@ -137,7 +137,7 @@ export function resolveInvitation(
   const hasBlessing = Boolean(data.blessing?.trim());
   const hasStory = Boolean(data.story.trim());
   const hasGallery = data.gallery.length > 0;
-  const hasAssistance = Boolean(data.contact?.trim());
+  const hasAssistance = Boolean(data.contacts?.length || data.contact?.trim());
   const hasEvents = data.events.length > 0;
   const days = Array.from(new Set(data.events.map((e) => e.date)));
 

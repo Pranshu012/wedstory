@@ -56,6 +56,10 @@ export const registerWedding = weddingSchema.parse({
     "/art/register-table.webp",
     "/art/hands.webp",
   ],
+  contacts: [
+    { name: "Ananya", relation: "Cousin", phone: "0000000000" },
+    { name: "Yash", relation: "Brother", phone: "0000000000" },
+  ],
   contact:
     "Need step-free access or directions to Gulmohar House? Ask for Ananya at the welcome desk.",
   rsvp: { deadline: "2029-02-01", guestLimit: 4 },

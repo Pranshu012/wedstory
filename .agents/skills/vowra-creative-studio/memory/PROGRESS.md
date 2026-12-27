@@ -1,8 +1,12 @@
+# D032 · Get in touch
+
+All five templates share guest contact details from setup and the editor. W01.33 documents the original reference. For every new design verify a contact edit across designs, a guest view with two roles, removal, international phone handling, legibility on small screens and safe demo behaviour. Inspect destinations without placing calls or sending messages.
+
+Next IDs D033, E021, L027, V012 and X01.
+
 # D031 · One wedding across the collection
 
 D030 covers a single platform domain with a guest address and matching QR for each published invitation. D031 starts from the couple’s details, compares personalised invitations side by side and lets customers open each full design before Make it yours. Keep D029 pricing at final review. New designs need the same comparison test with a saved edit. Verify the release on a physical phone and validate customer recovery before accepting live orders.
-
-Next IDs D032, E021, L027, V012 and X01.
 
 # D029 · Make it yours and sharing
 

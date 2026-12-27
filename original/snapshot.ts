@@ -1,3 +1,9 @@
+import {
+  contactDetails,
+  dialNumber,
+  showPhone,
+  demoPhone,
+} from "../lib/contacts";
 import { directions, type WeddingContent } from "../lib/content";
 import { guestTime } from "../lib/palace";
 import type {
@@ -58,24 +64,14 @@ export function snapshot(data: WeddingContent): PublicWeddingSnapshot {
         ? ["5:00 PM – Mayra", "6:00 PM – Binola"]
         : undefined,
   }));
-  const contacts = (data.contact || "")
-    .split("\n")
-    .filter((line) => line.trim())
-    .map((line, i) => {
-      const [name, relation = "Family", number = ""] = line
-        .split("|")
-        .map((s) => s.trim());
-      const phone = /^\+?[1-9][0-9]{9,14}$/.test(number)
-        ? number
-        : "0000000000";
-      return {
-        id: String(i),
-        name,
-        relation,
-        phone,
-        displayPhone: phone === "0000000000" ? "+91 00000 00000" : phone,
-      };
-    });
+  const details = contactDetails(data);
+  const contacts = details.contacts.map((person, i) => ({
+    id: String(i),
+    name: person.name,
+    relation: person.relation || "Family",
+    phone: dialNumber(person.phone) || demoPhone,
+    displayPhone: showPhone(person.phone),
+  }));
   const city =
     ceremony?.address === "Near Fateh Sagar Lake, Udaipur, Rajasthan"
       ? "Udaipur"
@@ -94,6 +90,7 @@ export function snapshot(data: WeddingContent): PublicWeddingSnapshot {
     family,
     schedule,
     contacts,
+    contactNote: details.contact,
     gallery: data.enabled.gallery
       ? data.gallery.map((url) => ({
           url,

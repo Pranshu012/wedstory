@@ -52,3 +52,7 @@ The public static build runs in sample mode. The optional Node service in server
 Keep the local adapter for offline prototypes. Add a server boundary with verified account ownership before using a remote implementation of DraftRepository. Supabase Auth and PostgreSQL can back the customer services, scoped guest lists and versioned invitation snapshots. Use private Cloudflare R2 storage and expiring upload access for approved photos. Store typed asset identifiers in future snapshots and resolve them through an image adapter.
 
 Migrate browser-scoped ownership to accounts and add webhook reconciliation to the server-side Razorpay adapter. Invite URLs, access rules, deletion, guest replies and order retention need dedicated review. Keep catalogue management separate from customer permissions. Introduce additional product types only after each has a matching editor, preview and fulfilment path.
+
+## Guest contacts in existing projects
+
+The v1 wedding record gains an optional `contacts` array of up to four name, relationship and phone entries. No store upgrade or ID changes are needed. Read existing Palace Garden delimited rows through the shared adapter and move valid rows into editable fields on the next editor save. Preserve free-text `contact` as a guest note. Empty contact lists produce no guest actions. The same optional fields travel with a confirmed published snapshot. Refresh the publisher alongside the client to accept the new fields.

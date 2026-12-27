@@ -9,10 +9,12 @@ import {
   ChevronRight,
   FolderHeart,
   Pencil,
+  Phone,
   Play,
 } from "lucide-react";
 import { catalogue, getDesign, type Design } from "@/lib/catalogue";
 import { comparePath, personalisedView } from "@/lib/comparison";
+import { contactDetails } from "@/lib/contacts";
 import { displayDate } from "@/lib/content";
 import { createDraft, drafts, type Draft } from "@/lib/drafts";
 import { ownerKey } from "@/lib/owner";
@@ -77,6 +79,8 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   const [selected, select] = useState(view?.slug);
   const main = comparePath(draft.id);
   const data = draft.data;
+  const editPath =
+    "/create/" + draft.slug + "?draft=" + draft.id + "&compare=1";
   useEffect(() => {
     if (view) window.scrollTo({ top: 0, behavior: "instant" });
     if (!view && selected) {
@@ -197,12 +201,17 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           {data.events.find((e) => e.date === data.date)?.venue ||
             data.events[0].venue}
         </p>
-        <Link
-          className="link"
-          href={"/create/" + draft.slug + "?draft=" + draft.id + "&compare=1"}
-        >
-          <Pencil size={15} /> Edit wedding details
-        </Link>
+        <div className="editWeddingLinks">
+          <Link className="link" href={editPath}>
+            <Pencil size={15} /> Edit wedding details
+          </Link>
+          {!contactDetails(data).contacts.length && (
+            <Link className="link" href={editPath + "&focus=contacts"}>
+              <Phone size={14} />
+              Add contacts
+            </Link>
+          )}
+        </div>
       </section>
       <div className="compareHeading">
         <h2>

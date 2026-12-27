@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useState, useRef } from "react";
+import { contactDetails } from "@/lib/contacts";
 import { Share2 } from "lucide-react";
 import { directions, displayDate, type WeddingContent } from "@/lib/content";
 import { guestTime } from "@/lib/palace";
@@ -23,7 +24,7 @@ export function invitationText(
         ...(venue ? [e.venue, e.address, directions(e)] : []),
       ].join("\n"),
     ),
-    schedule ? data.contact : "",
+    schedule ? contactDetails(data).contact : "",
   ]
     .filter(Boolean)
     .join("\n\n");

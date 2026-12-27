@@ -11,6 +11,7 @@ import {
 
 interface PalaceContactSectionProps {
   contacts?: PublicContactPerson[];
+  note?: string;
 }
 
 /**
@@ -47,8 +48,11 @@ function WhatsAppIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
-export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
-  if (!contacts || contacts.length === 0) return null;
+export function PalaceContactSection({
+  contacts = [],
+  note,
+}: PalaceContactSectionProps) {
+  if (!contacts.length && !note) return null;
 
   const gridColumnsClass =
     contacts.length === 1
@@ -76,7 +80,7 @@ export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
           </h2>
           <SectionDivider animated={false} />
           <p className="text-base sm:text-lg font-cormorant italic text-[#49352E] max-w-md mx-auto">
-            Our family is just a call away.
+            {note || "Our family is just a call away."}
           </p>
         </div>
 
@@ -106,12 +110,12 @@ export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
 
                 <div className="relative z-10 w-full flex flex-col items-center">
                   {/* Compact User Icon Crest + Identity */}
-                  <div className="flex sm:flex-col items-center gap-3 sm:gap-0 w-full sm:w-auto justify-center">
+                  <div className="flex sm:flex-col items-center gap-3 sm:gap-0 w-full justify-center">
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#54172C] border border-[#C5A052] flex items-center justify-center shadow-xs sm:mb-3 flex-shrink-0">
                       <User className="w-4 h-4 text-[#E8D4A4]" />
                     </div>
 
-                    <div className="text-left sm:text-center">
+                    <div className="min-w-0 [overflow-wrap:anywhere] text-left sm:text-center">
                       <span className="block font-cinzel text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] font-semibold text-[#A17C43]">
                         {person.relation}
                       </span>

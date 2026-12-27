@@ -1,3 +1,4 @@
+import { contactsSchema } from "./contacts";
 import { z } from "zod";
 const required = (max: number) =>
   z.string().trim().min(1, "Please complete this field.").max(max);
@@ -54,6 +55,7 @@ export const weddingSchema = z
     story: z.string().max(1600),
     gallery: z.array(photo).max(6),
     portrait: photo.optional(),
+    contacts: contactsSchema.optional(),
     contact: z.string().max(120).optional(),
     rsvp: z.object({
       deadline: z.union([date, z.literal("")]),

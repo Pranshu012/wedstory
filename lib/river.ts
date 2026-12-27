@@ -37,6 +37,10 @@ export const riverWedding = weddingSchema.parse({
     "/art/classic-walk.webp",
     "/art/classic-couple.webp",
   ],
+  contacts: [
+    { name: "Rhea", relation: "Sister", phone: "0000000000" },
+    { name: "Kabir", relation: "Brother", phone: "0000000000" },
+  ],
   contact: "Rhea · Meet me by the garden gate for help finding the pavilion.",
   rsvp: { deadline: "2028-01-25", guestLimit: 4 },
   language: "English",

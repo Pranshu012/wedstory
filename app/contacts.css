@@ -1,0 +1,178 @@
+.contactFields {
+  min-width: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.contactIntro > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 16px/1.4 var(--sans);
+  color: var(--wine);
+}
+.contactIntro small {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.contactIntro p {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.contactFields fieldset {
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+  margin: 16px 0 0;
+  padding: 12px 14px 4px;
+  border: 1px solid #dacabb;
+  border-radius: 12px;
+  background: #fffaf3;
+}
+.contactFields legend {
+  font-size: 14px;
+  color: var(--wine);
+  font-weight: 700;
+  padding: 0 6px;
+}
+.contactFields input {
+  font-size: 16px;
+  width: 100%;
+  scroll-margin-block: 120px;
+}
+.contactFields .link {
+  font-size: 14px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  justify-self: start;
+}
+.contactFields .addContact {
+  text-decoration: none;
+  gap: 5px;
+}
+.guestContacts {
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.guestContacts ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 20px auto;
+  gap: 18px;
+}
+.guestContacts li {
+  flex: 1 1 258px;
+  max-width: 350px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  border-block: 1px solid var(--contact-rule, #b9854f99);
+  padding: 22px 0 16px;
+  gap: 5px;
+}
+.guestContacts li:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--contact-rule, #bb8a4d);
+}
+.guestContacts li small {
+  font: 650 13px/1.45 var(--sans);
+  letter-spacing: 0.05em;
+}
+.guestContacts li strong {
+  font: 600 clamp(26px, 7cqw, 36px)/1.13 var(--serif);
+  color: inherit;
+}
+.guestContacts li span {
+  font: 600 16px/1.45 var(--sans);
+  letter-spacing: 0.04em;
+}
+.guestContacts li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 9px;
+}
+.guestContacts li a {
+  display: inline-flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 24px;
+  padding: 7px 14px;
+  min-height: 44px;
+  color: inherit;
+  font: 700 14px/1.4 var(--sans);
+  text-decoration: none;
+}
+.guestContacts li a:first-child {
+  background: var(--contact-bg, var(--ink));
+  color: var(--contact-fg, #fff9e8);
+  border-color: transparent;
+}
+.guestContacts li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guestContacts .demoContact {
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.rtHelp .guestContacts {
+  --contact-bg: #ffdb98;
+  --contact-fg: #181b38;
+  --contact-rule: #ecbc76;
+}
+.rvHelp .guestContacts {
+  --contact-bg: #143d38;
+}
+.rvHelp p {
+  color: inherit;
+  margin: 14px auto 0;
+  max-width: 42ch;
+}
+.rgHelp .guestContacts {
+  --contact-bg: #073f41;
+}
+.wsHelp .guestContacts {
+  --contact-bg: #15374b;
+}
+.wsHelp .guestContacts li strong {
+  font-family: var(--display);
+}
+
+.editWeddingLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 420px) {
+  .editWeddingLinks .link {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .editWeddingLinks {
+    column-gap: 14px;
+  }
+}

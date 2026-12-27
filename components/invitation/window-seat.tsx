@@ -1,4 +1,6 @@
 "use client";
+import { hasContact } from "@/lib/contacts";
+import { GuestContacts } from "./guest-contacts";
 
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import {
@@ -310,9 +312,7 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
     ...(people ? [[".wsPeople", hi ? "हम दोनों" : "The two of us"]] : []),
     ...(story ? [[".story", hi ? "हमारी कहानी" : "Our story"]] : []),
     ...(gallery ? [[".gallery", hi ? "तस्वीरें" : "Album"]] : []),
-    ...(data.contact?.trim()
-      ? [[".wsHelp", hi ? "सहायता" : "Guest assistance"]]
-      : []),
+    ...(hasContact(data) ? [[".wsHelp", hi ? "संपर्क करें" : "Get in touch"]] : []),
     ...(data.enabled.rsvp ? [[".rsvp", "RSVP"]] : []),
   ];
   useDeviceFit(stage);
@@ -553,10 +553,10 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
                 <GuestAlbum data={data} />
               </section>
             )}
-            {data.contact?.trim() && (
+            {hasContact(data) && (
               <section className="wsHelp" tabIndex={-1}>
-                <h2>{hi ? "अतिथि सहायता" : "Guest assistance"}</h2>
-                <p>{data.contact}</p>
+                <h2>{hi ? "संपर्क करें" : "Get in touch"}</h2>
+                <GuestContacts data={data} />
               </section>
             )}
             {data.enabled.rsvp && (

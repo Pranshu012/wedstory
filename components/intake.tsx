@@ -1,4 +1,6 @@
 "use client";
+import { ContactFields } from "./contact-fields";
+import { contactsSchema, type Contact } from "@/lib/contacts";
 import { useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -41,6 +43,7 @@ const initial = {
 export function Intake() {
   const params = useSearchParams(),
     router = useRouter();
+  const [contacts, setContacts] = useState<Contact[]>([]);
   const requested = getDesign(params.get("design") || "");
   const compare = !requested;
   const [design, choose] = useState(requested ?? catalogue[0]);
@@ -138,6 +141,7 @@ export function Intake() {
       gallery: [],
       story: "",
       contact: "",
+      contacts,
       language: design.languages[0],
       palette: 0,
       ...(design.renderer === "windowSeat" && { rooftops: { track: "none" } }),
@@ -221,6 +225,17 @@ export function Intake() {
               flag(problem.name);
               problem.focus();
               return;
+            }
+            if (step === 1) {
+              const issue = contactsSchema.safeParse(contacts).error?.issues[0];
+              if (issue) {
+                const name = "contacts." + issue.path.join(".");
+                flag(name);
+                e.currentTarget
+                  .querySelector<HTMLInputElement>('input[name="' + name + '"]')
+                  ?.focus();
+                return;
+              }
             }
             void finish();
           }}
@@ -314,6 +329,11 @@ export function Intake() {
               </label>
               {input("venue", "Venue", "Hall or venue name", 100)}
               {input("address", "Address", "Street, city and postcode", 240)}
+              <ContactFields
+                value={contacts}
+                onChange={setContacts}
+                showErrors={invalid.startsWith("contacts.")}
+              />
             </>
           )}
           {step === 2 && (
@@ -331,6 +351,12 @@ export function Intake() {
                     {displayDate(entry.date)} · {guestTime(entry.time)}
                     <small>
                       {entry.venue} · {entry.address} · {zoneLabel(entry.zone)}
+                      {contacts.map((c, i) => (
+                        <span key={i}>
+                          <br />
+                          {c.name} · {c.phone}
+                        </span>
+                      ))}
                     </small>
                   </span>
                   <u>Edit event</u>

@@ -1,4 +1,6 @@
 "use client";
+import { hasContact } from "@/lib/contacts";
+import { GuestContacts } from "./guest-contacts";
 import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import {
@@ -384,7 +386,8 @@ export function RiverInvitation({
     ...(story ? ["Our story"] : []),
     ...(photos ? ["Photographs"] : []),
     ...(data.enabled.rsvp ? ["RSVP"] : []),
-    data.contact?.trim() ? "Guest help & farewell" : "With love",
+    ...(hasContact(data) ? ["Get in touch"] : []),
+    "With love",
   ];
   const idx = Math.min(labels.length - 1, current);
   const shape = [
@@ -393,6 +396,7 @@ export function RiverInvitation({
     story,
     photos,
     data.enabled.rsvp,
+    hasContact(data),
   ].join("-");
   const stops = () =>
     Array.from(reader.current!.querySelectorAll<HTMLElement>("[data-stop]"));
@@ -603,6 +607,15 @@ export function RiverInvitation({
           )}
           {photos && <Album data={data} />}
           {data.enabled.rsvp && <Reply data={data} />}
+          {hasContact(data) && (
+            <section className="rvPaper rvHelp" data-stop="Get in touch">
+              <div>
+                <span className="rvKicker">Guest assistance</span>
+                <h2>Get in touch</h2>
+                <GuestContacts data={data} />
+              </div>
+            </section>
+          )}
           <section data-stop="Farewell" className="rvEnd rvSilk">
             <div>
               <span className="rvKicker">With love</span>
@@ -615,12 +628,6 @@ export function RiverInvitation({
               <h3>
                 <Names data={data} />
               </h3>
-              {data.contact?.trim() && (
-                <>
-                  <span className="rvKicker">Guest assistance</span>
-                  <p>{data.contact}</p>
-                </>
-              )}
               <div className="rvButtons">
                 <button
                   type="button"

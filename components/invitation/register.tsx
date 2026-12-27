@@ -1,4 +1,6 @@
 "use client";
+import { hasContact } from "@/lib/contacts";
+import { GuestContacts } from "./guest-contacts";
 import { saveDate, GuestAlbum, GuestReply } from "./guest-sections";
 import { GuestTools } from "./guest-tools";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
@@ -343,9 +345,9 @@ export function RegisterInvitation({
                 {hi ? "यात्रा कार्यक्रम" : "Itinerary"}
               </button>
             )}
-            {data.contact?.trim() && (
+            {hasContact(data) && (
               <button type="button" onClick={() => go(".rgHelp")}>
-                {hi ? "अतिथि सहायता" : "Guest assistance"}
+                {hi ? "संपर्क करें" : "Get in touch"}
               </button>
             )}
             {data.enabled.rsvp && (
@@ -444,7 +446,7 @@ export function RegisterInvitation({
                 )}
               </section>
             )}
-            {(itinerary || !!data.contact?.trim()) && (
+            {(itinerary || hasContact(data)) && (
               <section tabIndex={-1} className="rgPlan rgPaper">
                 {itinerary && (
                   <>
@@ -457,10 +459,10 @@ export function RegisterInvitation({
                     <Plan data={data} venue={venue} />
                   </>
                 )}{" "}
-                {data.contact?.trim() && (
+                {hasContact(data) && (
                   <div tabIndex={-1} className="rgHelp">
-                    <h3>{hi ? "अतिथि सहायता" : "Guest assistance"}</h3>
-                    <p>{data.contact}</p>
+                    <h3>{hi ? "संपर्क करें" : "Get in touch"}</h3>
+                    <GuestContacts data={data} />
                   </div>
                 )}
               </section>

@@ -1,10 +1,12 @@
 # Owner preferences for Vowra
 
-Reviewed through D031
+Reviewed through D032
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
 ## Collection defaults confirmed by the owner
+
+- **Get in touch (D032).** Include a discoverable guest assistance section with names and readable phone numbers across designs. Follow W01.33 for optional roles and direct Call and WhatsApp actions. Use the shared contact data, respect permission and keep the artwork and navigation natural when contacts are omitted.
 
 - **An invitation first.** Let the guest see who, when, where and why they are invited. Give the names equal prominence. Use illustration, space, typography and a personal detail to carry the story. Choose legible text for times and locations. Let motion settle so a guest can pause and reread. F001, D002, D007, D018.
 - **Read continuously.** Use ordinary vertical scrolling by default. Compose each transition so the next scene becomes apparent. Permit slow reading, a short flick, reversal and direct access. No mandatory opening, repeated Next or Back prompts, scroll locks, timed advances, forced snapping or effect controls. One understated cue can help on the cover. D009 as refined by D018.

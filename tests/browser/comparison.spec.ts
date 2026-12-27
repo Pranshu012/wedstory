@@ -96,3 +96,53 @@ test("Selecting another design from a saved single-design project preserves the 
   await page.goto(original);
   await expect(page.locator(".wsPoster")).toContainText("Amar & Tara");
 });
+
+test("A saved wedding can add contacts once, change designs and remove contacts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page);
+  await page.getByRole("link", { name: "Add contacts" }).click();
+  const add = page.getByRole("button", { name: "Add contact", exact: true });
+  await expect(add).toBeInViewport();
+  await add.click();
+  await page.getByLabel("Contact name").fill("Ananya");
+  await page.getByLabel("Relationship (optional)").fill("Sister");
+  await page.getByLabel("Phone number").fill("1234");
+  await page.getByText("All designs", { exact: true }).click();
+  await expect(
+    page.locator(".contactFields").getByText(/Enter 10 digits/),
+  ).toBeVisible();
+  await page.getByLabel("Phone number").fill("+1 202 555 0142");
+  await page.getByText("Add another contact").click();
+  await page.getByLabel("Contact name").nth(1).fill("Rohan");
+  await page.getByLabel("Phone number").nth(1).fill("+1 202 555 0119");
+  await page.getByText("All designs", { exact: true }).click();
+  await expect(page.locator(".personalCover")).toHaveCount(5);
+  await page.reload();
+  for (const design of catalogue) {
+    await page.locator("#design-" + design.slug + " .personalCover").click();
+    const original = design.renderer === "original";
+    const scope = original ? page.frameLocator("iframe") : page;
+    if (original)
+      await scope.getByRole("button", { name: /Open Amar/ }).click();
+    const section = scope.locator(original ? "#contact" : ".guestContacts");
+    await expect(
+      scope.getByRole("heading", { name: /get in touch/i }),
+    ).toBeVisible();
+    await expect(section).toContainText("Ananya");
+    await expect(section).toContainText("Sister");
+    await expect(section.locator('a[href="tel:+12025550142"]')).toHaveCount(1);
+    await expect(
+      section.locator('a[href="https://wa.me/12025550119"]'),
+    ).toHaveCount(1);
+    await page.getByText("All designs", { exact: true }).click();
+  }
+  await page.getByText("Edit wedding details").click();
+  await page.getByLabel("Remove contact 2").click();
+  await page.getByLabel("Remove contact 1").click();
+  await page.getByText("All designs", { exact: true }).click();
+  await page.getByRole("link", { name: "Preview The Window Seat" }).click();
+  await expect(page.locator(".wsPoster")).toBeVisible();
+  await expect(page.locator(".wsHelp")).toHaveCount(0);
+});
