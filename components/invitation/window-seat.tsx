@@ -323,55 +323,7 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
     if (node) alignChapter(el, node);
   }, [jump]);
   useLayoutEffect(() => {
-    const el = reader.current!,
-      poster = el.querySelector<HTMLElement>(".wsPoster")!,
-      seat = el.querySelector<HTMLElement>(".wsArrival")!;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    // Only the view is masked. The letter follows in normal flow, so text can grow.
-    const paint = () => {
-      frame = 0;
-      const height = poster.offsetHeight,
-        top = el.scrollTop;
-      if (
-        reduce.matches ||
-        top <= 0 ||
-        top >= height ||
-        el.clientWidth >= 760
-      ) {
-        seat.style.removeProperty("--arch");
-        seat.style.removeProperty("--lift");
-        poster.style.removeProperty("--hint");
-        return;
-      }
-      const p = top / height;
-      poster.style.setProperty("--hint", String(Math.max(0, 1 - p * 14)));
-      const radius = Math.max(0, 1 - p * 1.9);
-      const side = Math.max(0, 46 - p * 130);
-      seat.style.setProperty(
-        "--arch",
-        "inset(0 " +
-          side +
-          "% 0 round " +
-          50 * radius +
-          "% " +
-          50 * radius +
-          "% 0 0 / " +
-          Math.round(radius * poster.offsetWidth * 0.48) +
-          "px " +
-          Math.round(radius * poster.offsetWidth * 0.48) +
-          "px 0 0)",
-      );
-      seat.style.setProperty(
-        "--lift",
-        -Math.min(1, p * 16) * (height - top) * 0.2 + "px",
-      );
-    };
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const resize = new ResizeObserver(queue);
-    resize.observe(poster);
+    const el = reader.current!;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries)
@@ -385,16 +337,7 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
     el.querySelectorAll(".wsWindow,.wsFamilies,.wsNight").forEach((n) =>
       observer.observe(n),
     );
-    el.addEventListener("scroll", queue, { passive: true });
-    reduce.addEventListener("change", queue);
-    paint();
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("scroll", queue);
-      reduce.removeEventListener("change", queue);
-      resize.disconnect();
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [people]);
   function go(selector: string) {
     show(false);
@@ -499,6 +442,9 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
               </div>
             </section>
             <section className="wsArrival" tabIndex={-1}>
+              <div className="wsArrivalMarker wsLabel">
+                {hi ? "खिड़की से झील का नज़ारा" : "A view from the carriage"}
+              </div>
               <div className="wsWindow">
                 <Photo
                   src={design.assets[1]}

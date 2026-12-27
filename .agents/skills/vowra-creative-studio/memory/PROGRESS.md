@@ -1,8 +1,12 @@
+# D034 · The Window Seat opening
+
+The train poster and the carriage now meet in normal scroll flow. Test the seam in both directions and verify the interior motion at phone widths and on desktop.
+
+Next IDs D035, E021, L027, V012 and X01.
+
 # D033 · Full first preview
 
 Compare all designs after entering one wedding. Verify the story, gallery, introductions, sample celebrations and assistance in full mode, then switch to My details only. Recheck the saved project and the final guest view for sample leakage.
-
-Next IDs D034, E021, L027, V012 and X01.
 
 # D032 · Get in touch
 

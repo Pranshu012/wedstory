@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D033
+Reviewed through D034
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -32,6 +32,9 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - Use one strong scene to sell each invitation. Keep the main subject visible on the phone and the catalogue image understandable at a glance. Let sample names appear in the actual invitation. Record the crop, provenance and visual checks when revising a listing.
 
 ## Decisions confined to one design
+
+- **The Window Seat (D034).** Give the train poster a clear ending before the carriage appears. The carriage sits inside its own navy and gold frame. Keep the slow-scroll boundary clean and the scene’s motion inside the artwork.
+
 
 - D025 asks for a change in texture or setting and suggests Western styling for this exploration. V009 is one possible response. Keep future settings open. D026 authorises V009 r1 development and platform integration.
 

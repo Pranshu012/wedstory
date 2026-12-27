@@ -12,8 +12,20 @@ test("Rail journey reverses, jumps to each ceremony, plays by consent and closes
   await expect(reader.locator("h1")).toContainText("Mira & Kabir");
   await expect(page.locator(".wsStage audio")).toHaveJSProperty("paused", true);
   await page.getByRole("button", { name: "Play music" }).click();
-  await reader.evaluate((el) => (el.scrollTop = 135));
-  await expect(arrival).not.toHaveCSS("clip-path", "none");
+  const poster = reader.locator(".wsPoster");
+  for (const fraction of [0.15, 0.5, 0.9, 1]) {
+    await poster.evaluate((el, part) => {
+      el.closest(".wsScroll")!.scrollTop = el.clientHeight * part;
+    }, fraction);
+    await expect
+      .poll(async () => {
+        const posterBottom = (await poster.boundingBox())!;
+        const next = (await arrival.boundingBox())!;
+        return next.y - (posterBottom.y + posterBottom.height);
+      })
+      .toBeGreaterThanOrEqual(-0.5);
+  }
+  await expect(arrival.locator(".wsWindow")).toHaveClass(/wsSeen/);
   await reader.evaluate((el) => (el.scrollTop = 0));
   await expect(arrival).toHaveCSS("clip-path", "none");
   await expect(page.locator(".wsStage audio")).toHaveJSProperty(

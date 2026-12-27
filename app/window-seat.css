@@ -185,17 +185,7 @@
   display: block;
   min-height: 133cqw;
 }
-.wsPoster:before {
-  content: "";
-  position: absolute;
-  top: calc(100% - 1px);
-  width: 100%;
-  height: 55cqw;
-  background: var(--ink);
-  z-index: -1;
-}
 .wsHint {
-  opacity: var(--hint, 1);
   color: white;
   position: absolute;
   inset: auto 0 0;
@@ -215,27 +205,36 @@
   background: var(--ink);
 }
 .wsArrival {
-  clip-path: var(--arch, none);
-  transform: translateY(var(--lift, 0px));
-  z-index: 1;
+  border-top: 1px solid #c68c37;
+}
+.wsArrivalMarker {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 8cqw, 42px) 6% 18px;
+}
+.wsArrival .wsArrivalMarker {
+  color: #ffd49b;
+}
+.wsArrivalMarker::before,
+.wsArrivalMarker::after {
+  content: "";
+  width: clamp(20px, 10cqw, 60px);
+  height: 1px;
+  background: #bc8d59;
 }
 .wsWindow {
-  height: clamp(93cqw, 62cqh, 143cqw);
+  height: clamp(94cqw, 57cqh, 130cqw);
+  margin-inline: 6%;
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid #cc9651;
+  border: 1px solid #cc9651;
+  border-radius: 26px 26px 6px 6px;
 }
 .wsWindow img {
   object-fit: cover;
   object-position: 50% 76%;
-}
-.wsWindow:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-top: 2px solid #e2b371;
-  pointer-events: none;
-  z-index: 1;
 }
 .wsWindow:after,
 .wsFamilies:after {
@@ -641,15 +640,18 @@
   color: #c68c37;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .wsSeen.wsWindow:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-top: 2px solid #e2b371;
-    pointer-events: none;
-    z-index: 1;
+  .wsSeen.wsWindow img {
+    animation: wsLakeView 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) both;
   }
-  .wsWindow:after,
+  @keyframes wsLakeView {
+    from {
+      transform: scale(1.045);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .wsSeen.wsWindow:after,
   .wsSeen.wsFamilies:after {
     animation: wsSun 2.8s ease-in-out both;
   }
@@ -735,16 +737,17 @@
   }
   .wsWindow {
     border: 0;
+    margin: 0;
+    border-radius: 0;
+  }
+  .wsArrivalMarker {
+    display: none;
   }
   .wsNightArt {
     inset: auto auto 0 50%;
     transform: translateX(-50%);
     width: max(100%, 50cqh, 245px);
     aspect-ratio: 1/2;
-  }
-  .wsPoster:before,
-  .wsWindow:before {
-    display: none;
   }
 
   .wsHint {
