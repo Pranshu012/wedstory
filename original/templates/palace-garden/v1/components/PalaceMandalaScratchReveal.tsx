@@ -403,9 +403,12 @@ export function PalaceMandalaScratchReveal({
     ) {
       return;
     }
-    const timer = setTimeout(() => {
-      handleRevealAll();
-    }, autoRevealDelayMs);
+    const timer = setTimeout(
+      () => {
+        handleRevealAll();
+      },
+      shouldReduceMotion ? 0 : autoRevealDelayMs,
+    );
 
     return () => clearTimeout(timer);
   }, [
@@ -414,6 +417,7 @@ export function PalaceMandalaScratchReveal({
     isRevealed,
     isScratching,
     autoRevealDelayMs,
+    shouldReduceMotion,
     handleRevealAll,
   ]);
 
@@ -487,7 +491,9 @@ export function PalaceMandalaScratchReveal({
     }
   };
 
+  const tapOrigin = useRef<{ x: number; y: number } | null>(null);
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    tapOrigin.current = { x: e.clientX, y: e.clientY };
     setIsScratching(true);
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -496,11 +502,21 @@ export function PalaceMandalaScratchReveal({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (
+      tapOrigin.current &&
+      Math.hypot(
+        tapOrigin.current.x - e.clientX,
+        tapOrigin.current.y - e.clientY,
+      ) > 8
+    )
+      tapOrigin.current = null;
     if (!isScratching) return;
     scratchAt(e.clientX, e.clientY);
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.type === "pointerup" && tapOrigin.current) handleRevealAll();
+    tapOrigin.current = null;
     setIsScratching(false);
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -534,6 +550,9 @@ export function PalaceMandalaScratchReveal({
         <h2 className="font-cormorant text-[26px] min-[390px]:text-[29px] sm:text-[34px] font-semibold text-[#781B32] tracking-wide leading-tight mt-1.5">
           {mainHeading}
         </h2>
+        <span className="font-lato text-sm text-[#781B32] mt-1">
+          {dateLine1} {dateLine2}
+        </span>
 
         {/* Restrained Antique-Gold Hairline Divider */}
         <div
@@ -607,6 +626,7 @@ export function PalaceMandalaScratchReveal({
               ref={canvasRef}
               width={320}
               height={320}
+              role="button"
               tabIndex={isRevealed ? -1 : 0}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
@@ -614,10 +634,10 @@ export function PalaceMandalaScratchReveal({
               onPointerCancel={handlePointerUp}
               onKeyDown={handleCanvasKeyDown}
               className={cn(
-                "absolute inset-0 w-full h-full cursor-crosshair touch-none z-10 transition-opacity duration-700 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#781B32]",
+                "absolute inset-0 w-full h-full cursor-pointer touch-pan-y z-10 transition-opacity duration-700 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#781B32]",
                 isRevealed ? "opacity-0 pointer-events-none" : "opacity-100",
               )}
-              aria-label="Interactive scratch card. Drag pointer across or press Enter to reveal wedding date."
+              aria-label="Interactive scratch card. Tap, scratch or press Enter to reveal wedding date."
             />
 
             {/* Subtle Gold Shimmer Sweep on Hover or Active Touch (Restrained, Not Continuous) */}

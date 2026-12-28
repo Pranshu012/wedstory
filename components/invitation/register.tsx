@@ -1,7 +1,8 @@
 "use client";
+import { WeddingWeek } from "./wedding-week";
 import { hasContact } from "@/lib/contacts";
 import { GuestContacts } from "./guest-contacts";
-import { saveDate, GuestAlbum, GuestReply } from "./guest-sections";
+import { GuestAlbum, GuestReply } from "./guest-sections";
 import { GuestTools } from "./guest-tools";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { MarginTrail } from "./margin-trail";
@@ -424,14 +425,7 @@ export function RegisterInvitation({
               <p className="rgMessage">{data.message}</p>
               <div className="rgWhen">{displayDate(data.date, hi)}</div>
               {data.enabled.countdown && <Countdown data={data} />}
-              <button
-                className="rgOutline"
-                type="button"
-                onClick={() => saveDate(data)}
-              >
-                <CalendarDays size={16} />
-                {hi ? "कैलेंडर में जोड़ें" : "Save to calendar"}
-              </button>
+              <WeddingWeek scene="register" data={data} />
             </section>
             {(timeline || venue) && (
               <section className="schedule rgSchedule" aria-label={label}>

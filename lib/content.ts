@@ -63,6 +63,15 @@ export const weddingSchema = z
     }),
     language: z.enum(["English", "Hindi"]),
     // Additive v1 settings. Existing drafts keep their original shape.
+    tide: z
+      .object({
+        destination: z.string().max(60),
+        heading: z.string().max(120),
+        farewell: z.string().max(70),
+        travel: z.string().max(240),
+      })
+      .partial()
+      .optional(),
     windowSeat: z
       .object({
         destination: z.string().max(60),

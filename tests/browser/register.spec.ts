@@ -295,7 +295,8 @@ test("Silk reflows for one or fifteen custom events, no photos, long names and e
         }),
       record,
     );
-    await page.goto("/preview/two-keys-on-cloth?draft=" + record.id);
+    // Check the exact guest projection, since discovery fills in sample events and photos.
+    await page.goto("/invite?preview=" + record.id);
     await expect(page.locator(".rgEventRow")).toHaveCount(count);
     await expect(page.locator(".rgCouple,.rgAlbum")).toHaveCount(0);
     await expect(page.locator(".rgBlessing")).toContainText(data.blessing);

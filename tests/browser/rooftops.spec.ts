@@ -47,7 +47,7 @@ test("Roof signal, music, invitations, three terraces, album, RSVP and city ligh
       new RegExp(area),
     );
   }
-  await reader.locator("summary").click();
+  await reader.locator(".rtPlan summary").click();
   const file = page.waitForEvent("download");
   await reader.getByText("Download itinerary").click();
   expect((await file).suggestedFilename()).toBe("Wedding-itinerary.txt");

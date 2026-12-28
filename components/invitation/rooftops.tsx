@@ -1,4 +1,5 @@
 "use client";
+import { WeddingWeek } from "./wedding-week";
 import { hasContact } from "@/lib/contacts";
 import { GuestContacts } from "./guest-contacts";
 import { GuestTools } from "./guest-tools";
@@ -537,6 +538,7 @@ export function Rooftops({
                   immediate={step !== undefined || !!target}
                 />
               )}
+              <WeddingWeek scene="rooftops" data={data} still={still} />
             </div>,
           )}
           {couple &&

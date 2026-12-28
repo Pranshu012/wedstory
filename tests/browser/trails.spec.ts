@@ -10,20 +10,24 @@ for (const { slug, renderer } of catalogue) {
       const original = renderer === "original";
       const detail =
         original ||
-        ["register", "river", "rooftops", "windowSeat"].includes(renderer);
+        ["register", "river", "rooftops", "windowSeat", "tide"].includes(
+          renderer,
+        );
       const scope = original ? page.frameLocator("iframe") : page;
       const scroll = scope.locator(
         original
           ? "html"
-          : renderer === "windowSeat"
-            ? ".wsScroll"
-            : renderer === "register"
-              ? ".rgScroll"
-              : renderer === "river"
-                ? ".rvScroll"
-                : renderer === "rooftops"
-                  ? ".rtScroll"
-                  : ".reader",
+          : renderer === "tide"
+            ? ".tideScroll"
+            : renderer === "windowSeat"
+              ? ".wsScroll"
+              : renderer === "register"
+                ? ".rgScroll"
+                : renderer === "river"
+                  ? ".rvScroll"
+                  : renderer === "rooftops"
+                    ? ".rtScroll"
+                    : ".reader",
       );
       if (original) {
         const open = scope.getByRole("button", {
@@ -85,7 +89,10 @@ for (const { slug, renderer } of catalogue) {
         expect(rail).toBeTruthy();
         expect(rail!.y).toBeCloseTo(box!.y, 0);
         expect(rail!.height).toBeCloseTo(box!.height, 0);
-        if (renderer === "register") {
+        if (renderer === "tide") {
+          const beach = (await page.locator(".tideBook").boundingBox())!;
+          expect(rail!.x + rail!.width).toBeCloseTo(beach.x + beach.width, 0);
+        } else if (renderer === "register") {
           const silk = (await page.locator(".rgRoll").boundingBox())!;
           const seam = Math.min(box!.x + box!.width, silk.x + silk.width + 10);
           expect(rail!.x + rail!.width).toBeCloseTo(seam, 0);

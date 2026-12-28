@@ -1,0 +1,223 @@
+.invitation .weddingWeek {
+  width: min(100%, 380px);
+  margin: 12px auto 0;
+  text-align: center;
+  font: 600 13px/1.45 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.weddingWeek[data-scene="river"],
+.weddingWeek[data-scene="rooftops"] {
+  color: #793914;
+}
+.weddingWeek[data-scene="tide"] {
+  color: #ffda9d;
+}
+.weddingWeek .dateMark {
+  display: block;
+  width: min(62%, 180px);
+  margin: 0 auto;
+}
+.weddingWeek details {
+  display: inline-block;
+  vertical-align: middle;
+}
+.invitation .weddingWeek :is(summary, .weekSave) {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: inherit;
+  min-height: 44px;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0;
+  background: none;
+  padding: 0 7px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.weddingWeek summary::-webkit-details-marker {
+  display: none;
+}
+.weddingWeek details[open] {
+  display: block;
+}
+.weddingWeek details[open] summary svg {
+  transform: rotate(180deg);
+}
+.weekInner {
+  margin: 0 auto 6px;
+  padding: 12px 0;
+  border-block: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.weekDates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+.weekDates b {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 100%;
+  margin: 4px auto 0;
+  font-size: 15px;
+  width: min(100%, 32px);
+  aspect-ratio: 1;
+}
+.weekDates [data-wedding="true"] b {
+  outline: 1.5px solid;
+  outline-offset: -1px;
+}
+.weekDates [data-event="true"] b:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.weekInner ul {
+  padding: 0;
+  list-style: none;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.weekInner li {
+  display: grid;
+  text-align: left;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+.weekInner time {
+  text-align: right;
+  font-weight: 500;
+  font-size: 13px;
+}
+.weekZone {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.weddingWeek[data-scene="tide"] {
+  --unfold: shoreWeek;
+}
+.weddingWeek[data-scene="river"] {
+  --unfold: riverWeek;
+}
+.weddingWeek[data-scene="rooftops"] {
+  --unfold: lampWeek;
+}
+.weddingWeek[data-scene="register"] {
+  --unfold: clothWeek;
+}
+.weddingWeek[data-scene="windowSeat"] {
+  --unfold: railWeek;
+}
+@keyframes shoreWeek {
+  0% {
+    transform: translateY(7px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes riverWeek {
+  0% {
+    transform: translateX(-12px);
+  }
+  60% {
+    transform: translateX(1px);
+  }
+}
+@keyframes lampWeek {
+  50% {
+    text-shadow: 0 0 8px #dd9429;
+    background: #ffdc8766;
+    border-radius: 35%;
+  }
+}
+@keyframes clothWeek {
+  0% {
+    transform: perspective(140px) rotateY(70deg);
+  }
+}
+@keyframes railWeek {
+  0% {
+    transform: perspective(140px) rotateX(-65deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weddingWeek[data-still="false"] details[open] .weekDates > div {
+    animation: var(--unfold) 0.58s ease-out both;
+  }
+  .weekIn[data-still="false"] .weekBoat {
+    animation: weekSail 1.9s ease-out both;
+  }
+  .weekIn[data-still="false"] .weekThread {
+    stroke-dasharray: 1;
+    animation: weekSew 1.55s ease-out both;
+  }
+  .weekIn[data-still="false"] .weekStamp {
+    transform-origin: center;
+    animation: weekPrint 0.64s both;
+  }
+  .weekIn[data-still="false"] .weekLight {
+    animation: weekGlow 0.8s ease-out both;
+  }
+  .weddingWeek[data-still="false"] details[open] .weekInner {
+    transform-origin: top;
+    animation: weekLift 0.38s ease-out;
+  }
+  .weddingWeek[data-still="false"] details[open] [data-wedding="true"] b {
+    animation: weekPrint 0.7s ease-out;
+  }
+}
+@keyframes weekLift {
+  from {
+    transform: perspective(400px) rotateX(-22deg);
+  }
+}
+@keyframes weekGlow {
+  from {
+    opacity: 0.08;
+  }
+  65% {
+    filter: drop-shadow(0 0 5px #e7940c);
+  }
+}
+@keyframes weekSail {
+  from {
+    transform: translateX(-64px);
+  }
+  60% {
+    transform: translate(-16px, -2px);
+  }
+}
+@keyframes weekSew {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes weekPrint {
+  0% {
+    transform: scale(1.45) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.9) rotate(-5deg);
+  }
+}

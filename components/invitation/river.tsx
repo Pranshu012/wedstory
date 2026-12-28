@@ -1,4 +1,5 @@
 "use client";
+import { WeddingWeek } from "./wedding-week";
 import { hasContact } from "@/lib/contacts";
 import { GuestContacts } from "./guest-contacts";
 import { GuestTools } from "./guest-tools";
@@ -585,6 +586,7 @@ export function RiverInvitation({
                   immediate={step !== undefined || !!target}
                 />
               )}
+              <WeddingWeek scene="river" data={data} still={still} />
             </div>
             <RiverWater src={design.assets[1]} still={still} />
           </section>

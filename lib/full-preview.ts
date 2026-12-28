@@ -53,11 +53,13 @@ export function fullPreview(
     const date = day.toISOString().slice(0, 10);
     const titles = hi
       ? ["हल्दी", "संगीत"]
-      : design.renderer === "windowSeat"
-        ? ["Welcome lunch", "Dinner & dancing"]
-        : design.renderer === "register"
-          ? ["Welcome chai", "Sangeet"]
-          : ["Haldi", "Sangeet"];
+      : design.renderer === "tide"
+        ? ["Mehendi & chai", "Dinner by the sea"]
+        : design.renderer === "windowSeat"
+          ? ["Welcome lunch", "Dinner & dancing"]
+          : design.renderer === "register"
+            ? ["Welcome chai", "Sangeet"]
+            : ["Haldi", "Sangeet"];
     if (date < main.date && date.length === 10)
       events = [
         ...titles.map((title, i) => ({

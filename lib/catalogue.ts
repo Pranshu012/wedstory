@@ -1,3 +1,4 @@
+import { tideWedding } from "./tide";
 import { windowWedding } from "./window-seat";
 import { registerWedding } from "./register";
 import { rooftopWedding } from "./rooftops";
@@ -84,6 +85,7 @@ export const templateSchema = z.object({
     "rooftops",
     "register",
     "windowSeat",
+    "tide",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -584,6 +586,60 @@ const records = z.array(templateSchema).parse([
       "Optional RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w12",
+    slug: "where-the-tide-meets-us",
+    name: "Where the Tide Meets Us",
+    renderer: "tide",
+    status: "published",
+    names: [tideWedding.partner1.name, tideWedding.partner2.name],
+    description:
+      "Follow two trails of footprints across a Goan beach. A personal note emerges in the shallows, coral silk catches the sunset and a lantern-lit table waits for your guests.",
+    collections: ["Destination Weddings", "Illustrated Love Stories"],
+    tags: ["Beach", "Cinematic", "Bilingual", "Goa"],
+    tradition: "Modern",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-tide.webp",
+      caption: "From the shore to a lantern-lit dinner",
+      alt: "A couple walking beside turquoise surf, trailing red silk and two sets of footprints",
+    },
+    thumbnail: "/art/tide-walk.webp",
+    swatch: "/art/tide-swatch.webp",
+    assets: [
+      "/art/tide-walk.webp",
+      "/art/tide-sun.webp",
+      "/art/tide-night.webp",
+    ],
+    palettes: [
+      {
+        name: "Sea glass & hibiscus",
+        ink: "#073d40",
+        paper: "#fff3df",
+        accent: "#892e24",
+      },
+      {
+        name: "Indigo & rosewood",
+        ink: "#112e51",
+        paper: "#ffefe4",
+        accent: "#82264a",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Follow the tide", duration: 4 },
+    customisation: [
+      "Personal welcome and farewell",
+      "Optional blessing, portrait and families",
+      "Wedding week and calendar",
+      "Ceremony days, travel, maps and itinerary",
+      "Story and photo album",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -610,23 +666,25 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "windowSeat"
-      ? windowWedding
-      : d.renderer === "register"
-        ? registerWedding
-        : d.renderer === "rooftops"
-          ? rooftopWedding
-          : d.renderer === "river"
-            ? riverWedding
-            : d.renderer === "original"
-              ? originalWedding
-              : d.renderer === "classic"
-                ? classicWedding
-                : d.renderer === "palace"
-                  ? palaceWedding
-                  : d.renderer === "hours"
-                    ? houseWedding
-                    : demo,
+    d.renderer === "tide"
+      ? tideWedding
+      : d.renderer === "windowSeat"
+        ? windowWedding
+        : d.renderer === "register"
+          ? registerWedding
+          : d.renderer === "rooftops"
+            ? rooftopWedding
+            : d.renderer === "river"
+              ? riverWedding
+              : d.renderer === "original"
+                ? originalWedding
+                : d.renderer === "classic"
+                  ? classicWedding
+                  : d.renderer === "palace"
+                    ? palaceWedding
+                    : d.renderer === "hours"
+                      ? houseWedding
+                      : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

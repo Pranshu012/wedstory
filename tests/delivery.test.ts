@@ -134,3 +134,16 @@ test("Razorpay adapter confirms the matching captured INR payment through server
   payment.amount_refunded = 99900;
   assert.equal(await gateway.check(created.id, "fixture"), "refunded");
 });
+
+test("Tide travel details stay out of disabled venues and other designs", () => {
+  const design = catalogue.find((item) => item.renderer === "tide")!;
+  const data = sample(design);
+  const resolve = (slug: string) =>
+    guestSnapshot({ slug, version: 1, data }).data;
+  assert.ok(resolve(design.slug).tide?.travel);
+  data.rooftops = { venue: false };
+  assert.equal(resolve(design.slug).tide?.destination, undefined);
+  assert.equal(resolve(design.slug).tide?.travel, undefined);
+  assert.equal(resolve(catalogue[0].slug).tide, undefined);
+  assert.ok(data.tide?.travel);
+});

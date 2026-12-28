@@ -106,7 +106,7 @@ export function Signature() {
             </li>
           ))}
         </ul>
-        <p>Compare all five invitations with your own names and date.</p>
+        <p>Compare every invitation with your own names and date.</p>
         <Link className="btn" href="/templates">
           Explore Signature <ArrowUpRight size={16} />
         </Link>

@@ -1,3 +1,13 @@
+# D036 and D037 · V012 Where the Tide Meets Us · r1
+
+The owner approved development after reviewing the Tide/r1 proof. Integrated the beach invitation on the main baseline through eacb801 and added small date interactions to all six active designs. See E022, L028, the target manifest and the private Tide-live review. The latest request concerns date discovery, with no requirement to hide the date. Future work should keep practical actions independent of any effect.
+
+Next review the published demo on physical phones and record the owner’s response. Real checkout and delivery remain separate work. Keep the original proof and use a new revision for any replacement direction.
+
+Next IDs D038, E023, L029, V013 and X01.
+
+## Earlier work
+
 # D034 · The Window Seat opening
 
 The train poster and the carriage now meet in normal scroll flow. Test the seam in both directions and verify the interior motion at phone widths and on desktop.

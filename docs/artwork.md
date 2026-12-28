@@ -89,3 +89,17 @@ Each 5:4 WebP is a focal crop of the corresponding original Vowra art. The catal
 | listing-rooftops.webp | roofs-across.webp | The two dusk terraces          |
 | listing-silk.webp     | silk-vows.webp    | Couple beneath the flowers     |
 | listing-window.webp   | como-rail.webp    | Red train and viaduct          |
+
+## Where the Tide Meets Us
+
+The OpenAI image generation tool produced two original triptychs for this demonstration. The master sheets remain in private studio storage. Only the local WebP crops ship. No reference videos, real customer photographs, embedded lettering or private audio were used.
+
+| Public artwork under `public/art/` | Dimensions | Production use |
+| --- | --- | --- |
+| tide-walk.webp | 510 × 1024 | Top-down Goan shore, two figures and red silk. Live type occupies the sand. Foam is drawn in a bounded foreground canvas. |
+| tide-sun.webp | 510 × 1024 | Coral mandap and low sun. A 53% vertical crop keeps the canopy, horizon and foot of the mandap together. |
+| tide-night.webp | 510 × 1024 | Moonlit farewell. Lamp coordinates and reflections are registered in tide-art.tsx. |
+| listing-tide.webp and tide-swatch.webp | 510 × 664 and 96 × 96 | Focal crops from the walk for discovery. |
+| tide-chai.webp, tide-boat.webp and tide-rings.webp | 507 × 1024 each | Fictional album illustrations of two chai cups, the returning fishing boat and paired rings. Host photographs replace this album. |
+
+The first brief asked for adjoining tactile gouache paintings from overhead sand through eye-level sunset to a candlelit meal. The second used that original sheet as a colour and material reference for empty still lifes. If a plate changes, re-register the light anchors, check the text-safe space, and recapture at full phone and desktop size. These are mobile web derivatives. Review full-density replacements and commercial usage before selling the final collection. No new audio is bundled. The demo uses the existing Two Banks instrumental on guest request.

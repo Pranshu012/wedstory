@@ -190,7 +190,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             smallHeading="A SPECIAL MOMENT"
             mainHeading="A Date to Remember"
             supportingLabel="OUR WEDDING DATE"
-            foilInstruction="Scratch to reveal"
+            foilInstruction="Tap or scratch"
           />
         </motion.div>
       </motion.div>

@@ -86,7 +86,7 @@ try {
   await page.getByLabel("Open menu").click();
   await page.getByRole("button", { name: "Explore", exact: true }).click();
   await page.getByText("All invitations", { exact: true }).click();
-  await expect(page.locator(".productCard")).toHaveCount(5);
+  await expect(page.locator(".productCard")).toHaveCount(6);
   if (process.env.MOBILE_CATALOGUE_SHOT) {
     await page.locator(".productCard img").evaluateAll((images) =>
       Promise.all(
@@ -106,6 +106,7 @@ try {
     "The River in the Hem",
     "The Two O’Clock Roofs",
     "The Window Seat",
+    "Where the Tide Meets Us",
   ]);
   await page.reload();
   await page.getByRole("heading", { name: "The Window Seat" }).click();
@@ -142,13 +143,22 @@ try {
   const draftId = new URL(page.url()).searchParams.get("draft");
   assert(draftId);
   await page.goto(origin + prefix + "compare/?draft=" + draftId);
-  await expect(page.locator(".personalCover")).toHaveCount(5);
+  await expect(page.locator(".personalCover")).toHaveCount(6);
   await page.getByRole("link", { name: "Preview The Window Seat" }).click();
   await expect(page.locator(".wsPoster h1")).toContainText("Samar & Naina");
   await page.getByRole("link", { name: "All designs" }).click();
   await expect(page.locator(".personalGrid")).toContainText("Naina");
+  await page
+    .getByRole("link", { name: "Preview Where the Tide Meets Us" })
+    .click();
+  await expect(page.locator(".tideCover h1")).toContainText("Samar & Naina");
+  await page.locator(".tideCover").getByText("View schedule").click();
+  await expect(page.locator(".tidePlan")).toContainText("The Orchard");
+  await page.locator(".weddingWeek summary").click();
+  await expect(page.locator(".weekInner")).toContainText("12 September 2031");
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
   assert.match(sitemap, /\/wedstory\/templates\/the-window-seat/);
+  assert.match(sitemap, /\/wedstory\/templates\/where-the-tide-meets-us/);
   assert.doesNotMatch(sitemap, /\/templates\/in-full-bloom/);
   assert.deepEqual(issues, []);
   console.log(

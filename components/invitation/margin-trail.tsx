@@ -160,6 +160,13 @@ function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
           <path d="M12 1V20L8 23H16L12 20M2 10Q12 4 22 10" fill="#fff1bc" />
         </g>
       );
+    case "tide":
+      return (
+        <path
+          fill="currentColor"
+          d="M7 9C7 4 16 4 16 9C16 12 13 13 14 15H9ZM9 17H14Q15 23 11 22Q7 22 9 17M6 4a2 2 0 1 1 4 0a2 2 0 1 1 -4 0M11 3a1.5 1.5 0 1 1 3 0a1.5 1.5 0 1 1 -3 0M15 4a1 1 0 1 1 2 0a1 1 0 1 1 -2 0M17 6a1 1 0 1 1 2 0a1 1 0 1 1 -2 0"
+        />
+      );
     case "windowSeat":
       return (
         <path
@@ -191,6 +198,7 @@ const wakes = {
   river: "M8 0C-3 25 19 40 8 62S5 90 8 104M12 59Q3 77 11 92",
   rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
   windowSeat: "M8 0V104",
+  tide: "",
   register: "M6 0V104M10 0V104",
 };
 
@@ -216,6 +224,23 @@ function EdgeDetail({ theme }: { theme: keyof typeof wakes }) {
                 : undefined
           }
         />
+        {theme === "tide" &&
+          [0, 1, 2, 3].map((i) => (
+            <g
+              key={i}
+              transform={
+                "translate(" +
+                (i % 2 ? 16 : 0) +
+                " " +
+                (12 + i * 24) +
+                ") scale(" +
+                (i % 2 ? -0.54 : 0.54) +
+                " .65)"
+              }
+            >
+              <EdgeMark theme="tide" />
+            </g>
+          ))}
         {theme === "original" &&
           [39, 64, 87].map((y) => (
             <circle key={y} cx="8" cy={y} r="1.65" fill="currentColor" />

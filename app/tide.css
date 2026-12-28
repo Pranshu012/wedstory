@@ -1,0 +1,525 @@
+/* Where the Tide Meets Us. Match the waterline on the 510 × 1024 plates. */
+.cover.tide .inscription,
+.display.tide .sampleNames {
+  inset: 0 4% 58%;
+  color: #71241e;
+  text-shadow: none;
+  text-align: center;
+  font: italic 500 12cqw/1.05 var(--editorial);
+}
+.cover.tide .coverNames {
+  font: italic 500 max(6cqw, min(13cqw, var(--cover-size)))/1.12
+    var(--editorial);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.cover.tide .coverNames em,
+.display.tide .sampleNames em {
+  display: block;
+  font: italic 500 0.72em/1 var(--serif);
+  color: #934521;
+}
+.cover.tide.indicNames .coverNames {
+  font:
+    500 min(8cqw, var(--cover-size))/1.48 "Noto Serif Devanagari",
+    serif;
+  letter-spacing: 0;
+}
+.cover.tide .coverDate {
+  font: 750 4cqw/1.4 var(--sans);
+  margin-top: 3cqw;
+  color: #073d40;
+}
+.display.tide img {
+  object-position: 50% 52%;
+}
+.tideFrame {
+  background: #e7dacc;
+}
+.tideStage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: top left;
+  container: beach / size;
+  --tideFont: "Bodoni Moda", "Noto Serif Devanagari", Georgia, serif;
+  --tideWidth: min(100%, max(460px, min(58cqh, 550px)));
+  font: 500 16px/1.6 var(--sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.tideStage > .edgeDetail {
+  right: calc((100% - var(--tideWidth)) / 2);
+  color: #aa6a3c;
+  opacity: 0.85;
+}
+.tideStage .trailTip {
+  filter: drop-shadow(0 0 1px #fff1be);
+}
+.tideScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 72px;
+  overflow-anchor: none;
+}
+.tideScroll:focus-visible {
+  outline-offset: -4px;
+}
+.tideBook {
+  width: var(--tideWidth);
+  margin: auto;
+  container-type: inline-size;
+  isolation: isolate;
+  background: var(--paper);
+  box-shadow: 0 0 55px #602e1f24;
+}
+.tideBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.tideBook section {
+  position: relative;
+  isolation: isolate;
+}
+.tideBook :is(h1, h2, h3, p) {
+  color: inherit;
+  margin: 0;
+  white-space: pre-line;
+}
+.tideBook :is(h1, h2, h3) {
+  font: 500 9cqw/1.18 var(--tideFont);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.tideBook h2 {
+  font-style: italic;
+  color: var(--accent);
+  font-size: 9.6cqw;
+}
+.tideBook :is(button, a) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 750 14px/1.4 var(--sans);
+  text-underline-offset: 5px;
+}
+.tideBook :is(button, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.tideLabel,
+.tideStage .rgKicker {
+  font: 800 clamp(11px, 2.85cqw, 14px)/1.6 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.tideCover,
+.tideClose {
+  background: #ffdaae;
+  overflow: hidden;
+}
+.tideCover header {
+  padding: 9cqw 6cqw 0;
+  position: relative;
+  z-index: 1;
+  min-height: clamp(75cqw, 100cqh - 126cqw, 96cqw);
+}
+.tideCover h1 {
+  font: italic 500 max(7cqw, var(--cover-size))/0.99 var(--tideFont);
+  letter-spacing: -0.06em;
+  margin: 4cqw 0;
+  color: #71241e;
+}
+.tideCover h1 em {
+  display: block;
+  font: italic 500 9cqw/0.9 var(--serif);
+  color: #943823;
+}
+.tideCover h1 em:before,
+.tideCover h1 em:after {
+  content: "";
+  width: 9cqw;
+  border-bottom: 1px solid #a4502b;
+  display: inline-block;
+  margin: 0 3.6cqw;
+  vertical-align: middle;
+}
+.tideCover h1.tideIndic {
+  font: 500 max(6.6cqw, min(10cqw, var(--cover-size)))/1.5 var(--tideFont);
+  letter-spacing: 0;
+}
+.tideCover strong {
+  font-size: max(13px, 3.6cqw);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.tideDirect {
+  display: flex;
+  justify-content: center;
+  gap: 5cqw;
+  margin: 1cqw auto 0;
+}
+.tideDirect button,
+.tideBook .tideReturn {
+  text-decoration: underline;
+  font-size: 13px;
+}
+.tideArt {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tideArt img {
+  object-fit: cover;
+}
+.tideArt canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tide-shore {
+  height: 201cqw;
+  margin-top: -75cqw;
+  mask-image: linear-gradient(transparent, black 28%);
+}
+.tideCover {
+  background: #ffdaae var(--shore) center top/100% 390cqw no-repeat;
+}
+.tideCover:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 31cqw;
+  background: linear-gradient(transparent, var(--ink));
+}
+.tideHint {
+  position: absolute;
+  z-index: 2;
+  top: min(
+    calc(100% - 63px),
+    max(
+      calc(100cqh - max(63px, 48px + env(safe-area-inset-bottom))),
+      calc(100% - 54cqw)
+    )
+  );
+  width: 100%;
+  color: white;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  font: 700 13px var(--sans);
+  text-shadow:
+    0 1px 4px #032b2e,
+    0 0 8px #032b2e;
+}
+.tideNote,
+.tidePeople,
+.tideAlbum {
+  color: #fff4df;
+  background: var(--ink);
+}
+.tideNote {
+  padding: 10cqw 7cqw 7cqw;
+}
+.tideNote:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--shore) left bottom/290% auto;
+  opacity: 0.27;
+  mask-image: linear-gradient(transparent, #000 33%, #000 70%, transparent);
+}
+.tideNote h2,
+.tidePeople blockquote,
+.tideFare p {
+  font: italic 500 8.2cqw/1.13 var(--serif);
+  letter-spacing: 0;
+  color: inherit;
+}
+.tideNote p {
+  margin: 5cqw auto 8cqw;
+  max-width: 32ch;
+  font-size: max(15px, 3.9cqw);
+  text-wrap: pretty;
+}
+.tideNote .tidePrayer {
+  margin: 0 auto 6cqw;
+  font: 500 5cqw/1.6 var(--tideFont);
+}
+.tideNote .tideLabel,
+.tidePeople .tideLabel,
+.tideFare .tideLabel,
+.tideAlbum .rgKicker {
+  color: #ffda9d;
+}
+.tideDay {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 4cqw;
+  align-items: center;
+  margin: 2cqw 0;
+}
+.tideDay span {
+  padding-block: 6px;
+  font-size: max(13px, 3.5cqw);
+  position: relative;
+}
+.tideDay span:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-block: 1px solid #e0b98585;
+  transform-origin: right;
+}
+.tideDay span:last-child:before {
+  transform-origin: left;
+}
+.tideDay b {
+  font: 500 22cqw/1.18 var(--tideFont);
+  color: #ffd296;
+}
+.tideNote .countdown {
+  margin: 6cqw auto 0;
+}
+.tideNote .countdown small {
+  font-size: 12px;
+}
+.tideInset {
+  padding: 9cqw 7.5cqw 12cqw;
+}
+.tidePeople {
+  padding-top: 4cqw;
+}
+.tidePeople h3 {
+  margin: 7cqw auto 2cqw;
+}
+.tidePeople p {
+  font-size: 14px;
+  color: #ffda9d;
+}
+.tidePeople blockquote {
+  font-size: max(22px, 5.9cqw);
+  margin: 3cqw 0 0;
+  text-wrap: pretty;
+}
+.tidePortrait {
+  position: relative;
+  margin: 7cqw auto;
+  width: 82%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 50% 50% 3px 3px / 39% 39% 3px 3px;
+  outline: 1px solid #ffda9d;
+  outline-offset: 5px;
+}
+.tidePortrait img,
+.tideAlbum .rgPrint img {
+  object-fit: cover;
+}
+.tide-sun {
+  height: 89cqw;
+  background: #f8c898;
+}
+.tide-sun img {
+  object-position: 50% 53%;
+}
+.tide-sun[data-light="day"] img {
+  filter: saturate(0.82) brightness(1.09) hue-rotate(9deg);
+}
+.tide-sun[data-light="dusk"] img {
+  filter: brightness(0.79) saturate(1.2) hue-rotate(-12deg);
+}
+.tidePlan .tideInset {
+  padding-top: 7cqw;
+}
+.tideDays {
+  margin-top: 4cqw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 7cqw;
+  border-bottom: 1px solid #b3805c60;
+}
+.tideDays button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: 0 2px currentColor;
+}
+.tidePlan article {
+  border: 0;
+  padding: 7cqw 0 3cqw;
+  margin: 0;
+}
+.tidePlan article + article,
+.tidePlan .pgPlan {
+  border-top: 1px solid #b3805c60;
+}
+.tidePlan article .tideLabel {
+  letter-spacing: 0.075em;
+  color: var(--accent);
+}
+.tidePlan article h3 {
+  margin: 2cqw 0 3.5cqw;
+  font-size: 8.8cqw;
+}
+.tidePlan article p {
+  margin: 0;
+}
+.tidePlan p.tideTravel {
+  font-size: 14px;
+  margin: 4cqw 0;
+  text-wrap: pretty;
+}
+.tidePlan article a,
+.tidePlan .pgPlan button {
+  color: var(--accent);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tidePlan .pgPlan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: center;
+  padding-top: 5cqw;
+  margin: 0;
+}
+.tideStory,
+.tideHelp {
+  background:
+    linear-gradient(#ffecd4ed, #ffecd4fa),
+    var(--shore) top center/200% auto;
+}
+.tideStory h2,
+.tideAlbum h2,
+.tideReply h2 {
+  margin: 4cqw 0;
+}
+.tideStory p {
+  font: italic 500 max(23px, 6.3cqw)/1.27 var(--serif);
+  text-wrap: pretty;
+}
+.tideAlbum.gallery {
+  display: block;
+}
+.tideAlbum.gallery > .rgAlbumInner:first-child {
+  aspect-ratio: auto;
+}
+.tideAlbum h2 {
+  color: inherit;
+}
+.tideAlbum .rgPrint {
+  aspect-ratio: 4/5;
+  position: relative;
+  background: var(--paper);
+  outline: 5px solid var(--paper);
+  margin: 8cqw auto;
+  width: 84%;
+}
+.tideAlbum .rgOutline {
+  color: #ffda9d;
+  padding: 6px;
+  text-decoration: underline;
+}
+.tideReply .rgReplyCard {
+  display: block;
+}
+.tideReply .rgReplyCard :is(input, select, button.rgOutline) {
+  color: var(--ink);
+}
+.tideReply fieldset {
+  min-width: 0;
+}
+.tideReply .rgReplyDone svg {
+  margin: auto;
+}
+.tideReply .rgReplyChoice button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tideClose {
+  color: #fff3df;
+  background: #0a2240;
+}
+.tide-night {
+  height: 201cqw;
+  margin-top: -75cqw;
+}
+.tideFare {
+  position: relative;
+  z-index: 1;
+  padding: 21cqw 7cqw 6cqw;
+  min-height: 75cqw;
+  background: linear-gradient(transparent, #04173144, transparent);
+}
+.tideFare h2 {
+  margin: 5cqw auto 4cqw;
+  max-width: 60%;
+  color: inherit;
+  font-size: 9.7cqw;
+  line-height: 1.1;
+  text-shadow: 0 1px 8px #061834;
+}
+.tideFare p {
+  color: #ffda9d;
+  text-shadow: 0 1px 6px #03171f;
+  font-size: 7.7cqw;
+}
+.tideBook .tideReturn {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 14px;
+  border-radius: 30px;
+  background: #0a2240e8;
+}
+.tideStage:lang(hi) :is(h1, h2, h3, p, button, .tideLabel, .rgKicker, strong) {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+@container beach (height < 810px) {
+  .tideCover header {
+    padding-top: 5.8cqw;
+  }
+  .tideCover h1 {
+    font-size: max(7cqw, min(15cqw, var(--cover-size)));
+    margin: 3cqw auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tide-sun img {
+    transition: filter 0.55s;
+  }
+  .tideDay.tideIn span:before {
+    animation: tideLine 0.9s ease-out;
+  }
+  .tidePeople.tideIn h3,
+  .tideStory.tideIn h2 {
+    animation: tideLand 0.8s ease-out;
+  }
+  .tidePeople.tideIn div:last-child h3 {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes tideLine {
+  from {
+    transform: scaleX(0.07);
+  }
+}
+@keyframes tideLand {
+  from {
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .tideArt canvas {
+    display: none;
+  }
+}

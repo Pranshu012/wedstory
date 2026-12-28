@@ -47,7 +47,7 @@ const steps: [string, Path[]][] = [
   ["Couple details", ["partner1", "partner2", "contact", "contacts"]],
   [
     "Date & invitation",
-    ["date", "message", "blessing", "timezone", "windowSeat"],
+    ["date", "message", "blessing", "timezone", "tide", "windowSeat"],
   ],
   ["Wedding ceremonies", ["events"]],
   ["Photos & love story", ["story", "gallery", "portrait"]],
@@ -300,6 +300,7 @@ function Form({
   ) => {
     const error = getFieldState(path, formState).error;
     const optional =
+      path.startsWith("tide.") ||
       path.startsWith("windowSeat.") ||
       path.startsWith("rooftops.") ||
       path.endsWith(".map") ||
@@ -351,7 +352,8 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "windowSeat" ||
+          ? design.renderer === "tide" ||
+            design.renderer === "windowSeat" ||
             design.renderer === "register" ||
             design.renderer === "rooftops" ||
             design.renderer === "river" ||
@@ -387,7 +389,8 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "windowSeat" ||
+        ? design.renderer === "tide" ||
+          design.renderer === "windowSeat" ||
           design.renderer === "register" ||
           design.renderer === "rooftops" ||
           design.renderer === "river" ||
@@ -579,6 +582,29 @@ function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
+                {design.renderer === "tide" && (
+                  <>
+                    {field(
+                      "tide.destination",
+                      "Location on the cover",
+                      "text",
+                      60,
+                    )}
+                    {field(
+                      "tide.heading",
+                      "Welcome by the water",
+                      "textarea",
+                      120,
+                    )}
+                    {field(
+                      "tide.travel",
+                      "Travel note for guests",
+                      "textarea",
+                      240,
+                    )}
+                    {field("tide.farewell", "Closing words", "textarea", 70)}
+                  </>
+                )}
                 {design.renderer === "windowSeat" && (
                   <>
                     {field(
@@ -642,6 +668,7 @@ function Form({
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
                   design.renderer === "register" ||
                   design.renderer === "rooftops" ||
@@ -770,6 +797,7 @@ function Form({
               <>
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
                   design.renderer === "register" ||
                   design.renderer === "rooftops" ||
@@ -788,6 +816,7 @@ function Form({
                       240,
                     )}
                     {design.renderer === "rooftops" ||
+                    design.renderer === "tide" ||
                     design.renderer === "windowSeat" ||
                     design.renderer === "register" ? (
                       <p className="note">
@@ -947,12 +976,14 @@ function Form({
                   </>
                 )}
                 {(design.renderer === "rooftops" ||
+                  design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
                   design.renderer === "register") && (
                   <>
                     <fieldset className="optional">
                       <legend>
-                        {design.renderer === "windowSeat" ||
+                        {design.renderer === "tide" ||
+                        design.renderer === "windowSeat" ||
                         design.renderer === "register"
                           ? "Invitation chapters"
                           : "Rooftop chapters"}

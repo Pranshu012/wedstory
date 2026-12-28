@@ -1,4 +1,5 @@
 "use client";
+import { WeddingWeek } from "./wedding-week";
 import { hasContact } from "@/lib/contacts";
 import { GuestContacts } from "./guest-contacts";
 
@@ -16,7 +17,7 @@ import { Modal } from "../dialog";
 import { Names, Photo, theme, type InviteProps } from "./covers";
 import { Countdown } from "./inside";
 import { Plan } from "./palace";
-import { GuestAlbum, GuestReply, saveDate } from "./guest-sections";
+import { GuestAlbum, GuestReply } from "./guest-sections";
 import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import { alignChapter, useDeviceFit, useTourAlignment } from "./device-fit";
@@ -501,12 +502,7 @@ export function WindowSeat({ data, design, startOpen, step, target }: Props) {
                   immediate={step !== undefined || !!target}
                 />
               )}
-              {data.date && (
-                <button type="button" onClick={() => saveDate(data)}>
-                  <CalendarDays size={16} />
-                  {hi ? "कैलेंडर में जोड़ें" : "Save to calendar"}
-                </button>
-              )}
+              <WeddingWeek scene="windowSeat" data={data} />
             </section>
             {schedule && (
               <Timetable

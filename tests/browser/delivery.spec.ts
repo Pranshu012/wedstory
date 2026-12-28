@@ -58,7 +58,7 @@ test("Show ₹999 only after personalisation, then share a sample without disclo
     await guest.close();
   }
 });
-test("All five samples open as independent invitations without store or editor controls", async ({
+test("All active samples open as independent invitations without store or editor controls", async ({
   page,
 }) => {
   for (const design of catalogue) {

@@ -86,3 +86,17 @@ The cinematic catalogue, guided setup, switcher and product tour use `the-window
 Set its status to `archived` and retain its renderer, art, ID and version. The public catalogue, pricing entry points, picker, tours and sitemap use the published records. The workspace can still validate and open saved drafts for archived records. Direct editor or preview links without a matching local draft show an archive notice. When an archived project switches designs, Vowra saves the original and opens the copy in a current design.
 
 The launch catalogue features Palace Garden Original, The River in the Hem, The Two O’Clock Roofs, Two Keys on Cloth and The Window Seat. Each `listing` field specifies a separate storefront image, caption and alt text. Review its crop at a phone width and in the wide card grid.
+
+## Where the Tide Meets Us · w12
+
+V012 r1 is the sixth active invitation. Its catalogue slug is `where-the-tide-meets-us`. Use `/preview/where-the-tide-meets-us/` for the full sample, `/create/where-the-tide-meets-us/` for a local editable copy and `/start/` for a single wedding across designs. The proposed capabilities are in [the target manifest](product/tide.target.json). The existing catalogue and editor remain the runtime contract.
+
+The cover dates, story, venues, family and event fields are live text. The optional v1 `WeddingContent.tide` namespace contains destination, heading, travel and farewell. Earlier drafts need no migration. Missing fields fall back to a neutral note and the event venue. Preserve dormant fields on editor switches. Strip renderer-only copy on outgoing guest projections for other designs, withhold travel without timeline or venue, and withhold the cover destination when venue is off. The early comparison retains the existing sample fill. The exact guest projection never uses it.
+
+The cover can jump to the schedule or response and assistance. Day selection changes the local list and illumination using the first ceremony’s local time. The map and itinerary follow venue settings. With the timeline off, only unique venues appear. When both are off, the schedule and its shortcuts disappear. The gallery, contacts, guest reply preview, countdown, floating sound and share controls, opt-in playback, MP3 edits, calendar export and print flow use the shared invitation components. Guest replies are local demonstrations. The publication adapter strips demo RSVP.
+
+## Date discoveries
+
+The day stays visible before interaction. Palace Garden Original accepts a single tap, sideways scratch or keyboard activation, and allows vertical scrolling across the foil. On the other five invitations, Wedding week uses a native disclosure. It marks three civil days on each side of the wedding, labels the wedding weekday and shows only events within that interval, with the local zone. It uses UTC only for civil date arithmetic. The complete schedule and the all-day calendar file remain independent of this disclosure.
+
+The boat, lamps, stitches, ticket stamp and wave are scoped to their scenes. One entrance and short responses to a deliberate choice keep the reading path still between visits. Reduced motion leaves the final pose. Test a keyboard toggle, a calendar file, changing a day, a hidden timeline and a draft in a different time zone.

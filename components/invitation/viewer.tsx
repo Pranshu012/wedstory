@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
+import { Tide } from "./tide";
 import { WindowSeat } from "./window-seat";
 import { RegisterInvitation } from "./register";
 import { Rooftops } from "./rooftops";
@@ -62,6 +63,8 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "tide")
+    return <Tide {...{ design, data, step, target, startOpen }} />;
   if (design.renderer === "windowSeat")
     return <WindowSeat {...{ design, data, step, target, startOpen }} />;
   if (design.renderer === "register")
