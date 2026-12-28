@@ -19,6 +19,7 @@ test("The cinematic invitations are selectable, with working miniature tours", a
     "The Ivory Ascent",
     "The Jasmine Swing",
     "The Moonlit Baraat",
+    "One More Round",
   ]);
   await page
     .getByRole("button", { name: "Quick view of The River in the Hem" })

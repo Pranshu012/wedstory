@@ -11,7 +11,7 @@ export type BookOptions = {
 };
 export function useBookReader(
   data: WeddingContent,
-  prefix: "ba" | "js",
+  prefix: "ga" | "ba" | "js",
   { target, step, startOpen }: BookOptions,
 ) {
   const stage = useRef<HTMLDivElement>(null),

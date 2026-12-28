@@ -317,7 +317,8 @@ export function Intake() {
       contacts,
       language: design.languages[0],
       palette: 0,
-      ...((design.renderer === "baraat" ||
+      ...((design.renderer === "garba" ||
+        design.renderer === "baraat" ||
         design.renderer === "jasmine" ||
         design.renderer === "ivory" ||
         design.renderer === "tide" ||

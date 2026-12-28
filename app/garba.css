@@ -1,0 +1,791 @@
+/* One More Round. Each pair of facing panels stacks into one long textile on phones. */
+.cover.garba,
+.display.garba {
+  background: #ffe8ae;
+}
+.cover.garba > img,
+.display.garba > img {
+  object-fit: contain;
+  object-position: bottom;
+}
+.cover.garba .inscription,
+.display.garba .sampleNames {
+  inset: 0 4% 58%;
+  color: #82052b;
+  justify-content: center;
+  text-align: center;
+  text-shadow: none;
+}
+.cover.garba .coverNames,
+.display.garba .sampleNames {
+  font:
+    500 min(12cqw, var(--cover-size, 12cqw))/1.14 "Bodoni Moda",
+    "Noto Sans Gujarati Variable",
+    serif;
+  overflow-wrap: anywhere;
+}
+.cover.garba .coverDate {
+  font: 750 3.8cqw/1.6 var(--sans);
+  color: #57300e;
+}
+.gaFrame {
+  background: #380619;
+}
+.gaStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+  container: garba/size;
+  --measure: min(100%, 1140px);
+  --head:
+    "Bodoni Moda", "Noto Serif Devanagari", "Noto Sans Gujarati Variable", serif;
+  --sans:
+    "Manrope Variable", "Noto Sans Devanagari Variable",
+    "Noto Sans Gujarati Variable", sans-serif;
+  --serif:
+    "Cormorant Garamond", "Noto Serif Devanagari",
+    "Noto Sans Gujarati Variable", serif;
+  background:
+    linear-gradient(#300619b0, #36041ab0),
+    var(--stitch) center/265px;
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 500 16px/1.6 var(--sans);
+}
+.gaStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #dd8424;
+}
+.gaScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding-bottom: 76px;
+}
+.gaScroll:focus-visible {
+  outline-offset: -4px;
+}
+.gaBook {
+  width: var(--measure);
+  margin: auto;
+  background: var(--paper);
+  box-shadow: 0 0 55px #19010eb3;
+  isolation: isolate;
+}
+.gaBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.gaSpread > *,
+.gaAlbum {
+  container-type: inline-size;
+  min-width: 0;
+}
+.gaBook :is(h1, h2, h3, p, blockquote) {
+  color: inherit;
+  margin: 0;
+  white-space: pre-line;
+}
+.gaBook :is(h1, h2, h3) {
+  font: 500 clamp(28px, 9cqw, 50px)/1.16 var(--head);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.gaBook h2 {
+  margin: 0 auto 18px;
+}
+.gaBook :is(button, a, summary) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font: 700 14px/1.35 var(--sans);
+  text-underline-offset: 4px;
+}
+.gaBook :is(button, a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.gaBook :is(.gaLabel, .rgKicker) {
+  font: 750 12px/1.5 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.gaPage {
+  padding: clamp(36px, 6cqw, 62px) clamp(23px, 6cqw, 46px);
+}
+.gaCover {
+  position: relative;
+  background: #ffe5a0;
+  color: #720b25;
+}
+.gaCover:before,
+.gaBand,
+.gaEnd:after {
+  content: "";
+  display: block;
+  height: clamp(22px, 6cqw, 38px);
+  background: var(--stitch) center 56%/210px;
+  border-block: 2px solid #e6ad42;
+}
+.gaTitle {
+  padding: 26px 15px 10px;
+  background: radial-gradient(ellipse at center, #fff3c8, transparent 86%);
+}
+.gaTitle .gaPrayer {
+  font-weight: 700;
+  font-size: clamp(16px, 4.3cqw, 22px);
+  margin-bottom: 12px;
+}
+.gaTitle h1 {
+  font-size: clamp(18px, var(--cover-size), 86px);
+  margin: 7px 0 12px;
+  line-height: 1.28;
+}
+.gaTitle h1 em {
+  font-family: var(--serif);
+  font-size: 0.76em;
+}
+.gaTitle strong {
+  font: 750 clamp(15px, 4.3cqw, 23px)/1.3 var(--sans);
+  letter-spacing: 0.06em;
+}
+.gaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+  margin-top: 6px;
+}
+.gaLinks button,
+.gaEnd button,
+.gaBook .pgPlan button,
+.gaBook .rgOutline {
+  text-decoration: underline;
+}
+.gaPanel,
+.gaPortrait {
+  position: relative;
+  aspect-ratio: 623/599;
+  overflow: hidden;
+}
+.gaPanel > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gaPanel:not(.ga-dance) {
+  aspect-ratio: 623/647;
+}
+.gaFlash {
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+  filter: drop-shadow(0 0 8px #fff8c7);
+}
+.gaCue {
+  background: var(--ink);
+  color: #ffe8a2;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 24px;
+  gap: 4px;
+  font: 650 13px var(--sans);
+}
+.gaLetter {
+  color: var(--paper);
+  background: var(--ink);
+}
+.gaNote {
+  padding-top: 42px;
+  padding-bottom: 16px;
+}
+.gaNote h2 {
+  color: #ffdb83;
+  line-height: 1.42;
+  font-size: clamp(26px, 9cqw, 46px);
+}
+.gaNote > p,
+.gaStory > p {
+  font: 500 clamp(21px, 6.6cqw, 30px)/1.37 var(--serif);
+}
+.gaBook .countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-width: 320px;
+  margin: 24px auto 0;
+  padding: 16px 0;
+  border-block: 1px dashed #ffce75a6;
+  color: #ffdf9b;
+}
+.gaBook .countdown span {
+  font: 500 29px/1.15 var(--head);
+}
+.gaBook .countdown small {
+  font: 650 12px/1.65 var(--sans);
+}
+.gaLetter .weddingWeek {
+  width: min(94%, 462px);
+  margin: auto;
+  padding: 6px 0 48px;
+  color: #ffe6a4;
+}
+.gaRing {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  font-size: 15px;
+}
+.gaBook .gaRing button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 94%;
+  aspect-ratio: 1;
+  padding: 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 50%;
+  cursor: grab;
+
+  isolation: isolate;
+  background: #002630;
+}
+.gaRing button > * {
+  pointer-events: none;
+  position: absolute;
+}
+.gaWheel {
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #d69945,
+    0 0 0 6px #ffffff09,
+    0 8px 28px #0006;
+}
+.gaMirror {
+  width: 39%;
+  aspect-ratio: 1;
+}
+.gaMirror span {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 26% 12%,
+    #fffaf0,
+    #ffdd8f 65%,
+    #c87919
+  );
+  border: 3px double #832c07;
+  box-shadow: 0 0 0 3px #faac38;
+  color: #74172a;
+  font: 750 clamp(13px, 4cqw, 18px)/1.4 var(--sans);
+}
+
+.gaMirror b {
+  font: 500 10cqw/1 var(--head);
+}
+.gaMirror small {
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+}
+.gaRing [aria-live] {
+  min-height: 25px;
+  padding-inline: 8px;
+}
+.gaBook .schedule {
+  background: var(--paper);
+  color: var(--ink);
+}
+.gaProgram h2,
+.gaVoice h3,
+.gaReply h2,
+.gaStory h2,
+.gaHelp h2 {
+  color: var(--accent);
+}
+.gaDays {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 12px 0 25px;
+}
+.gaDays:has(button:nth-child(5)) {
+  max-height: 145px;
+  overflow: auto;
+}
+.gaDays button {
+  border-block: 2px solid transparent;
+  font-size: clamp(13px, 4cqw, 16px);
+}
+.gaDays [aria-pressed="true"] {
+  border-bottom-color: currentColor;
+  color: var(--accent);
+}
+.gaProgram .schedule article {
+  position: relative;
+  padding: 0 0 0 24px;
+  text-align: left;
+  border-left: 2px dashed #c78739;
+  margin: 0 0 0 9px;
+  border-top: 0;
+}
+.gaProgram article:before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  aspect-ratio: 1;
+  top: 20px;
+  left: -9px;
+  transform: rotate(45deg);
+  background: var(--accent);
+  border: 3px double #ffcf51;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.gaProgram article:has([open]):before {
+  background: #fff7d6;
+  border: 4px solid var(--accent);
+  outline: 2px solid #ce8c31;
+}
+.gaProgram article :is(summary, h3) {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 16px 0;
+  list-style: none;
+  font: 500 clamp(22px, 7.1cqw, 32px)/1.25 var(--head);
+  gap: 6px;
+}
+.gaProgram summary::-webkit-details-marker {
+  display: none;
+}
+.gaProgram summary svg {
+  flex: none;
+}
+.gaProgram [open] svg:not(a svg) {
+  transform: rotate(180deg);
+}
+.gaProgram small {
+  display: block;
+  font: 750 14px/1.5 var(--sans);
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.gaProgram details > div {
+  padding-bottom: 10px;
+}
+.gaProgram a,
+.gaAlbum .rgOutline {
+  color: var(--accent);
+}
+.gaProgram .pgPlan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+  margin: 16px auto 0;
+}
+.gaKin {
+  background: #ffe8b2;
+}
+.gaPortrait {
+  aspect-ratio: 1;
+}
+.gaPortrait img,
+.gaAlbum .rgPrint img {
+  object-fit: cover;
+}
+.gaPeople .gaPage {
+  padding-block: 28px;
+}
+.gaVoice h3 {
+  font-size: clamp(27px, 7.5cqw, 41px);
+}
+.gaVoice blockquote {
+  margin-top: 10px;
+  font: italic 500 clamp(21px, 5.7cqw, 27px)/1.32 var(--serif);
+}
+.gaVoice + .gaVoice:before {
+  content: "❖";
+  display: block;
+  color: var(--accent);
+  margin: 12px auto;
+}
+.gaStory {
+  background: var(--paper);
+}
+.gaStitch {
+  width: 100%;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.gaStory p {
+  text-align: left;
+}
+.gaBook .gaAlbum.gallery {
+  display: block;
+  background: var(--ink);
+  color: var(--paper);
+  padding-top: 36px;
+}
+.gaAlbum .rgAlbumInner {
+  max-width: 470px;
+  margin: auto;
+  aspect-ratio: auto;
+}
+.gaAlbum h2 {
+  margin-top: 8px;
+}
+.gaAlbum .rgPrint {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  transform: none;
+  border: 0;
+  overflow: hidden;
+  outline: 2px dashed #ffd893;
+  outline-offset: 5px;
+  margin: 24px auto 12px;
+}
+.gaAlbum :is(.rgKicker, .rgOutline, .rgCount) {
+  color: #ffe2a0;
+}
+.gaHospitality {
+  border-top: 18px solid transparent;
+  border-image: var(--stitch) 100 repeat;
+}
+.gaReply .rgReplyCard {
+  display: block;
+}
+.gaReply button.rgOutline {
+  color: var(--ink);
+}
+.gaReply .rgReplyChoice button {
+  border: 1px solid var(--ink);
+}
+.gaReply .rgReplyChoice [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.gaReply .rgReplyDone svg {
+  margin: auto;
+}
+.gaReply fieldset {
+  min-width: 0;
+}
+.gaReply h2 {
+  margin: 14px 0;
+}
+.gaHelp {
+  background: #ffdf94;
+}
+.gaEnd {
+  background: var(--accent);
+  color: #fff1d1;
+}
+.gaEnd h2 {
+  font: italic 500 clamp(29px, 9.5cqw, 53px)/1.16 var(--serif);
+}
+.gaEnd p {
+  font: 500 clamp(26px, 7cqw, 45px)/1.34 var(--head);
+  color: #ffe19c;
+  margin-bottom: 16px;
+}
+.gaEnd footer {
+  background: var(--accent);
+  padding-bottom: 72px;
+}
+.gaBook:lang(hi) :is(h1, h2, h3, button, summary, p, small, .gaLabel) {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+}
+@container garba (max-width:760px) {
+  .gaBook {
+    max-width: 530px;
+  }
+  .gaStage > .edgeDetail {
+    right: max(0px, calc((100% - 530px) / 2));
+  }
+  .gaCover {
+    display: flex;
+    flex-direction: column;
+    min-height: 100cqh;
+  }
+  .gaTitle {
+    flex: auto;
+    display: grid;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container garba (min-width:761px) {
+  .gaSpread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .gaSpread > :only-child,
+  .gaCover:before,
+  .gaEnd:after,
+  .gaCue,
+  .gaKin:not(:has(.gaStory)) .gaPeople {
+    grid-column: 1/-1;
+  }
+  .gaCover {
+    min-height: min(100cqh, 850px);
+    grid-template-rows: auto 1fr auto;
+  }
+  .gaTitle {
+    padding: 36px;
+  }
+  .gaPanel {
+    box-shadow: 0 0 0 3px #d99b42;
+  }
+  .gaLetter {
+    padding-block: 46px;
+  }
+  .gaLetter .weddingWeek {
+    padding-block: 12px;
+  }
+  .gaProgram {
+    align-items: start;
+    background: var(--accent);
+  }
+  .ga-pheras {
+    position: sticky;
+    top: max(0px, calc((100cqh - 50cqw) / 2));
+  }
+  .gaKin {
+    background: var(--paper);
+  }
+  .gaPeople {
+    background: #ffe8b2;
+  }
+  .gaPeople:empty {
+    display: none;
+  }
+  .gaPeople:empty + .gaStory {
+    grid-column: 1/-1;
+  }
+  .gaKin:not(:has(.gaStory)) .gaPeople {
+    max-width: 570px;
+    margin: auto;
+    width: 100%;
+  }
+  .gaHospitality {
+    align-items: stretch;
+  }
+  .gaHospitality > section {
+    display: grid;
+    align-content: center;
+  }
+  .gaHospitality > :only-child {
+    max-width: 570px;
+    margin: auto;
+    width: 100%;
+  }
+  .gaEnd footer {
+    padding-block: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gaPanel.gaSeen .gaFlash {
+    animation: gaShine 1.1s ease-in-out both;
+  }
+  .gaSeen .gaKite {
+    animation: gaRise 3s cubic-bezier(0.24, 0.85, 0.32, 1) both;
+  }
+  .gaSeen .gaTassel {
+    transform-origin: 157px 31px;
+    animation: gaSwing 2.2s 0.64s ease-in-out both;
+  }
+  .gaPortrait.gaSeen:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      108deg,
+      transparent 40%,
+      #ffe7a652 49%,
+      transparent 56%
+    );
+    animation: gaSilk 2.2s ease-in-out both;
+  }
+  .gaStitch.gaSeen {
+    animation: gaSew 1.4s ease-out both;
+  }
+  .gaVoice.gaSeen:before {
+    animation: gaTwist 1s ease-out;
+  }
+  .gaAlbum .rgPrint {
+    animation: gaPrint 0.6s ease-out;
+  }
+  .gaRing.gaSeen [data-drag="false"][aria-pressed="false"] .gaMirror svg {
+    animation: gaTwist 1.2s ease-out;
+  }
+  .gaRing [data-drag="false"] .gaWheel {
+    transition: transform 1.05s cubic-bezier(0.12, 0.72, 0.18, 1.06);
+  }
+  .gaRing [data-drag="false"] .gaMirror span {
+    transition: transform 0.26s ease-in;
+  }
+  .gaRing [data-drag="false"][aria-pressed="true"] .gaMirror span:last-child,
+  .gaRing [data-drag="false"][aria-pressed="false"] .gaMirror span:first-child {
+    transition: transform 0.43s 0.26s ease-out;
+  }
+  .gaProgram summary svg {
+    transition: transform 0.26s;
+  }
+  .gaProgram article:before {
+    transition: transform 0.5s;
+  }
+  .gaProgram article:has([open]):before {
+    transform: rotate(135deg);
+  }
+  .gaProgram details[open] > div {
+    animation: gaSew 0.34s ease-out;
+  }
+}
+@keyframes gaSew {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes gaShine {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.12);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1) rotate(40deg);
+  }
+}
+@keyframes gaRise {
+  from {
+    transform: translate(-76px, 48px);
+  }
+}
+@keyframes gaTwist {
+  from {
+    transform: rotate(-170deg);
+  }
+}
+@keyframes gaPrint {
+  from {
+    transform: perspective(700px) rotateX(-18deg);
+    transform-origin: top;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gaStage *,
+  .gaStage *:before,
+  .gaStage *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes gaSilk {
+  from {
+    transform: translateX(-90%);
+  }
+  to {
+    transform: translateX(90%);
+  }
+}
+@keyframes gaSwing {
+  0% {
+    transform: rotate(-65deg);
+  }
+  26% {
+    transform: rotate(38deg);
+  }
+  52% {
+    transform: rotate(-22deg);
+  }
+  74% {
+    transform: rotate(11deg);
+  }
+  89% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.gaProgram .schedule article:first-of-type {
+  margin-top: 14px;
+}
+.gaProgram .schedule article:last-of-type {
+  padding-bottom: 10px;
+}
+.gaProgram .schedule article a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.gaProgram .schedule article p {
+  margin: 0;
+}
+.gaProgram .pgPlan {
+  max-width: calc(100% - 70px);
+}
+.gaPeople .gaPage {
+  padding-bottom: 48px;
+}
+.gaRing [aria-live] {
+  text-wrap: balance;
+}
+
+@container garba (max-width:440px) {
+  .gaLetter .weddingWeek {
+    width: 88%;
+  }
+  .gaNote {
+    padding-top: 24px;
+  }
+  .gaBook .countdown {
+    margin-top: 16px;
+    padding-block: 12px;
+  }
+  .gaLetter .gaNote > p {
+    font-size: clamp(20px, 6.4cqw, 25px);
+  }
+  .gaProgram .pgPlan {
+    flex-direction: column;
+  }
+}
+
+.gaWheel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gaRing [aria-pressed="true"] .gaFlash {
+    animation: gaShine 0.55s ease-in-out both;
+  }
+}

@@ -89,7 +89,7 @@ try {
   const count = pages.filter((file) =>
     /^templates\/[^/]+\/index.html$/.test(file),
   ).length;
-  assert.ok(count >= 9);
+  assert.ok(count >= 10);
   await expect(page.locator(".productCard")).toHaveCount(count);
   if (process.env.MOBILE_CATALOGUE_SHOT) {
     await page.locator(".productCard img").evaluateAll((images) =>

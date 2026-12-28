@@ -19,28 +19,31 @@ for (const { slug, renderer } of catalogue) {
           "ivory",
           "jasmine",
           "baraat",
+          "garba",
         ].includes(renderer);
       const scope = original ? page.frameLocator("iframe") : page;
       const scroll = scope.locator(
         original
           ? "html"
-          : renderer === "baraat"
-            ? ".baScroll"
-            : renderer === "jasmine"
-              ? ".jsScroll"
-              : renderer === "ivory"
-                ? ".ivScroll"
-                : renderer === "tide"
-                  ? ".tideScroll"
-                  : renderer === "windowSeat"
-                    ? ".wsScroll"
-                    : renderer === "register"
-                      ? ".rgScroll"
-                      : renderer === "river"
-                        ? ".rvScroll"
-                        : renderer === "rooftops"
-                          ? ".rtScroll"
-                          : ".reader",
+          : renderer === "garba"
+            ? ".gaScroll"
+            : renderer === "baraat"
+              ? ".baScroll"
+              : renderer === "jasmine"
+                ? ".jsScroll"
+                : renderer === "ivory"
+                  ? ".ivScroll"
+                  : renderer === "tide"
+                    ? ".tideScroll"
+                    : renderer === "windowSeat"
+                      ? ".wsScroll"
+                      : renderer === "register"
+                        ? ".rgScroll"
+                        : renderer === "river"
+                          ? ".rvScroll"
+                          : renderer === "rooftops"
+                            ? ".rtScroll"
+                            : ".reader",
       );
       if (original) {
         const open = scope.getByRole("button", {
@@ -103,13 +106,14 @@ for (const { slug, renderer } of catalogue) {
         expect(rail!.y).toBeCloseTo(box!.y, 0);
         expect(rail!.height).toBeCloseTo(box!.height, 0);
         if (
+          renderer === "garba" ||
           renderer === "baraat" ||
           renderer === "jasmine" ||
           renderer === "tide" ||
           renderer === "ivory"
         ) {
           const beach = (await page
-            .locator(".tideBook,.ivBook,.jsBook,.baBook")
+            .locator(".tideBook,.ivBook,.jsBook,.baBook,.gaBook")
             .boundingBox())!;
           expect(rail!.x + rail!.width).toBeCloseTo(beach.x + beach.width, 0);
         } else if (renderer === "register") {

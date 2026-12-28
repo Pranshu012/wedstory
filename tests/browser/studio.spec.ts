@@ -101,8 +101,9 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
   await capture(page, "catalogue");
   await page.getByLabel("Sort by").selectOption("name");
-  await expect(page.locator(".cards h3").first()).toHaveText(
-    "Palace Garden Original",
+  const names = catalogue.map((item) => item.name);
+  await expect(page.locator(".cards h3")).toHaveText(
+    names.sort((a, b) => a.localeCompare(b)),
   );
   await page.getByLabel("Search invitations").fill("Lake Como");
   await expect(page.locator(".cards article")).toHaveCount(1);
@@ -137,6 +138,7 @@ for (const d of catalogue.filter(
     design.renderer !== "original" &&
     design.renderer !== "rooftops" &&
     design.renderer !== "windowSeat" &&
+    design.renderer !== "garba" &&
     design.renderer !== "baraat" &&
     design.renderer !== "jasmine" &&
     design.renderer !== "ivory" &&

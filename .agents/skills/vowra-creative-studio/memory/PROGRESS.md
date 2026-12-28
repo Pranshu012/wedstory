@@ -1,3 +1,13 @@
+# D043 · V016 One More Round
+
+Tenth active invitation w16, one-more-round. Single delivery BUILD and rendered review, E027 and L033. See docs/product/garba.target.json and docs/templates.md. Next check guest comprehension on a physical phone with the owner. Actual checkout and RSVP collection remain outside Pages.
+
+For the next commission compare the previous three designs. Preserve shared ceremony-list, use-book-reader and use-pull-reveal behaviour while changing composition, emotional question and material. Check comparison wrap and the live listing crop.
+
+Next IDs D044, E028, L034, V017 and X01.
+
+## Earlier work
+
 # D042 · V015 The Moonlit Baraat
 
 Ninth active invitation, w15, the-moonlit-baraat. Single delivery BUILD and rendered review. E026 and L032 cover the royal North Indian Hindu example and schedule shortcut. See docs/product/baraat.target.json and docs/templates.md. Next check the live visit with the owner on a real phone. RSVP and checkout remain demonstrations on Pages.

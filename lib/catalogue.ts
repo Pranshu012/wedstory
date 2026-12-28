@@ -1,3 +1,4 @@
+import { garbaWedding } from "./garba";
 import { baraatWedding } from "./baraat";
 import { jasmineWedding } from "./jasmine";
 import { ivoryWedding } from "./ivory";
@@ -92,6 +93,7 @@ export const templateSchema = z.object({
     "ivory",
     "jasmine",
     "baraat",
+    "garba",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -820,6 +822,69 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w16",
+    slug: "one-more-round",
+    name: "One More Round",
+    renderer: "garba",
+    status: "published",
+    names: [garbaWedding.partner1.name, garbaWedding.partner2.name],
+    description:
+      "A Gujarati wedding stitched in mirrorwork. Spin the garba circle for your date, follow the thread to the pheras and join the couple above the rooftops of Ahmedabad.",
+    collections: ["Traditional Elegance", "Illustrated Love Stories"],
+    tags: [
+      "Hindu",
+      "Gujarati",
+      "Garba",
+      "Embroidery",
+      "Mirrorwork",
+      "Cinematic",
+      "Bilingual",
+      "Heritage",
+    ],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-garba-dance.webp",
+      caption: "A Gujarati wedding in thread and mirrorwork",
+      alt: "A Gujarati couple dancing garba in scarlet and ivory on mango silk",
+    },
+    thumbnail: "/art/garba-dance.webp",
+    swatch: "/art/garba-swatch.webp",
+    assets: [
+      "/art/garba-dance.webp",
+      "/art/garba-pheras.webp",
+      "/art/garba-kites.webp",
+    ],
+    palettes: [
+      {
+        name: "Mango & chilli",
+        ink: "#003338",
+        paper: "#fff6df",
+        accent: "#940c32",
+      },
+      {
+        name: "Jamun & pink",
+        ink: "#461431",
+        paper: "#fff0ea",
+        accent: "#882250",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "A sweep of mirror light", duration: 4 },
+    customisation: [
+      "Hindu blessing, custom words or no prayer",
+      "Welcome and farewell",
+      "Spinning garba circle date reveal, countdown and calendar",
+      "Family voices, portrait and album",
+      "Ceremonies, directions and itinerary",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -846,31 +911,33 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "baraat"
-      ? baraatWedding
-      : d.renderer === "jasmine"
-        ? jasmineWedding
-        : d.renderer === "ivory"
-          ? ivoryWedding
-          : d.renderer === "tide"
-            ? tideWedding
-            : d.renderer === "windowSeat"
-              ? windowWedding
-              : d.renderer === "register"
-                ? registerWedding
-                : d.renderer === "rooftops"
-                  ? rooftopWedding
-                  : d.renderer === "river"
-                    ? riverWedding
-                    : d.renderer === "original"
-                      ? originalWedding
-                      : d.renderer === "classic"
-                        ? classicWedding
-                        : d.renderer === "palace"
-                          ? palaceWedding
-                          : d.renderer === "hours"
-                            ? houseWedding
-                            : demo,
+    d.renderer === "garba"
+      ? garbaWedding
+      : d.renderer === "baraat"
+        ? baraatWedding
+        : d.renderer === "jasmine"
+          ? jasmineWedding
+          : d.renderer === "ivory"
+            ? ivoryWedding
+            : d.renderer === "tide"
+              ? tideWedding
+              : d.renderer === "windowSeat"
+                ? windowWedding
+                : d.renderer === "register"
+                  ? registerWedding
+                  : d.renderer === "rooftops"
+                    ? rooftopWedding
+                    : d.renderer === "river"
+                      ? riverWedding
+                      : d.renderer === "original"
+                        ? originalWedding
+                        : d.renderer === "classic"
+                          ? classicWedding
+                          : d.renderer === "palace"
+                            ? palaceWedding
+                            : d.renderer === "hours"
+                              ? houseWedding
+                              : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

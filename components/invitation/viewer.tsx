@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
+import { Garba } from "./garba";
 import { Baraat } from "./baraat";
 import { Jasmine } from "./jasmine";
 import { Ivory } from "./ivory";
@@ -66,6 +67,8 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "garba")
+    return <Garba {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "baraat")
     return <Baraat {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "jasmine")

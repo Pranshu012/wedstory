@@ -21,6 +21,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",
     "@fontsource-variable/noto-sans-devanagari": "5.3.2",
+    "@fontsource-variable/noto-sans-gujarati": "^6.0.0",
     "@fontsource/bodoni-moda": "5.3.1",
     "@fontsource/cinzel": "5.3.1",
     "@fontsource/cormorant-garamond": "5.3.1",

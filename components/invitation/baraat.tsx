@@ -1,20 +1,15 @@
 "use client";
-import { useLayoutEffect, useState } from "react";
-import { ArrowUp, ChevronDown, MapPin } from "lucide-react";
-import {
-  displayDate,
-  directions,
-  zoneLabel,
-  type WeddingContent,
-} from "@/lib/content";
-import { guestTime } from "@/lib/palace";
+import { useLayoutEffect } from "react";
+import { ArrowUp, ChevronDown } from "lucide-react";
+import { displayDate, type WeddingContent } from "@/lib/content";
+import { CeremonyList } from "./ceremony-list";
 
 import { Names, Photo, theme, type InviteProps } from "./covers";
 import { useBookReader, type BookOptions } from "./use-book-reader";
 import { GuestTools } from "./guest-tools";
 import { GuestAlbum, GuestReply } from "./guest-sections";
 import { GuestContacts } from "./guest-contacts";
-import { Plan } from "./palace";
+
 import { Countdown } from "./inside";
 import { MarginTrail } from "./margin-trail";
 import { WeddingWeek } from "./wedding-week";
@@ -118,27 +113,13 @@ function Terrace({ src }: { src: string }) {
 }
 
 function Celebrations({ data, design, last }: InviteProps & { last: boolean }) {
-  const hi = data.language === "Hindi",
-    timeline = data.rooftops?.timeline !== false,
-    places = data.rooftops?.venue !== false;
-  const dates = Array.from(new Set(data.events.map((e) => e.date)));
-  const [day, setDay] = useState("");
-  const active = timeline && dates.length > 1 && dates.includes(day) ? day : "";
-  const events = timeline
-    ? data.events.filter((e) => !active || e.date === active)
-    : data.events.filter(
-        (e, i, all) =>
-          all.findIndex(
-            (a) => a.venue === e.venue && a.address === e.address,
-          ) === i,
-      );
   return (
     <section className="baProgram">
       <div className="baHall">
         <Photo
           src={design.assets[1]}
           alt={
-            hi
+            data.language === "Hindi"
               ? "दीपों से सजा विवाह मंडप"
               : "A rose-coloured mandap framed by peacocks and palace lamps"
           }
@@ -166,107 +147,7 @@ function Celebrations({ data, design, last }: InviteProps & { last: boolean }) {
           ))}
         </svg>
       </div>
-      <div className="schedule baPage" tabIndex={-1}>
-        <h2>
-          {timeline
-            ? hi
-              ? "विवाह के उत्सव"
-              : "The festivities"
-            : hi
-              ? "समारोह स्थल"
-              : "Our venues"}
-        </h2>
-        {timeline && (
-          <p className="baLabel">
-            {hi ? "स्थानीय समय" : "Local time"} · {zoneLabel(data.timezone)}
-          </p>
-        )}
-        {timeline && dates.length > 1 && (
-          <div
-            className="baDays"
-            role="group"
-            aria-label={hi ? "तारीख चुनें" : "Filter by day"}
-          >
-            {["", ...dates].map((date) => (
-              <button
-                type="button"
-                key={date}
-                aria-pressed={date === active}
-                onClick={() => setDay(date)}
-              >
-                {date ? displayDate(date, hi) : hi ? "सभी दिन" : "All days"}
-              </button>
-            ))}
-          </div>
-        )}
-        {events.map((e, i) => {
-          const title = (
-            <span>
-              {timeline && (
-                <small>
-                  {displayDate(e.date, hi)} · {guestTime(e.time)}
-                </small>
-              )}
-              {timeline ? e.title : e.venue}
-            </span>
-          );
-          return (
-            <article key={active + ":" + i} tabIndex={-1}>
-              {places ? (
-                <details open={i === (last ? events.length - 1 : 0)}>
-                  <summary
-                    onClick={(event) => {
-                      // Measure after the native disclosure opens. Only move the
-                      // invitation reader, leaving the surrounding editor in place.
-                      const panel = event.currentTarget.closest("details");
-                      if (!panel || panel.open) return;
-                      requestAnimationFrame(() => {
-                        const root = panel.closest<HTMLElement>(".baScroll");
-                        if (!root || !panel.open) return;
-                        const view = root.getBoundingClientRect(),
-                          rect = panel.getBoundingClientRect();
-                        if (!view.height) return;
-                        const scale = root.clientHeight / view.height;
-                        const overflow =
-                          (rect.bottom - view.bottom) * scale + 78;
-                        const shift = Math.min(
-                          overflow,
-                          (rect.top - view.top) * scale,
-                        );
-                        if (shift > 0)
-                          root.scrollBy({
-                            top: shift,
-                            behavior: matchMedia(
-                              "(prefers-reduced-motion: reduce)",
-                            ).matches
-                              ? "instant"
-                              : "smooth",
-                          });
-                      });
-                    }}
-                  >
-                    {title}
-                    <ChevronDown aria-hidden size={20} />
-                  </summary>
-                  <div>
-                    {timeline && <strong>{e.venue}</strong>}
-                    <p>{e.address}</p>
-                    <a href={directions(e)} target="_blank" rel="noreferrer">
-                      <MapPin size={16} aria-hidden />
-                      {hi ? "रास्ता देखें" : "Get directions"}
-                    </a>
-                  </div>
-                </details>
-              ) : (
-                <h3>{title}</h3>
-              )}
-            </article>
-          );
-        })}
-        {timeline && data.rooftops?.itinerary !== false && (
-          <Plan data={data} venue={places} />
-        )}
-      </div>
+      <CeremonyList data={data} last={last} variant="ba" />
     </section>
   );
 }

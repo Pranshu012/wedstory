@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
+import { GarbaRing } from "./garba-ring";
 import { PeacockDoors } from "./peacock-doors";
 import { SilkFan } from "./silk-fan";
 import { Marigold } from "./marigold";
@@ -21,7 +22,8 @@ const gestures = {
   tide: ["Hold the shell", "सीप को दबाकर रखें"],
 };
 type Gesture = keyof typeof gestures;
-export type Setting = Gesture | "rooftops" | "ivory" | "jasmine" | "baraat";
+export type Setting =
+  Gesture | "rooftops" | "ivory" | "jasmine" | "baraat" | "garba";
 
 function Crossing({ date, day }: { date: string; day: string }) {
   return (
@@ -572,6 +574,7 @@ export function DateReveal({
   scene: Setting;
   hi: boolean;
 }) {
+  if (scene === "garba") return <GarbaRing date={date} hi={hi} />;
   if (scene === "baraat") return <PeacockDoors date={date} hi={hi} />;
   if (scene === "jasmine") return <SilkFan date={date} hi={hi} />;
   if (scene === "ivory") return <Marigold date={date} hi={hi} />;

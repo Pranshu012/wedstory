@@ -54,6 +54,7 @@ const steps: [string, Path[]][] = [
       "timezone",
       "jasmine",
       "baraat",
+      "garba",
       "ivory",
       "tide",
       "windowSeat",
@@ -310,6 +311,7 @@ function Form({
   ) => {
     const error = getFieldState(path, formState).error;
     const optional =
+      path.startsWith("garba.") ||
       path.startsWith("baraat.") ||
       path.startsWith("jasmine.") ||
       path.startsWith("ivory.") ||
@@ -365,7 +367,8 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "baraat" ||
+          ? design.renderer === "garba" ||
+            design.renderer === "baraat" ||
             design.renderer === "jasmine" ||
             design.renderer === "ivory" ||
             design.renderer === "tide" ||
@@ -405,7 +408,8 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "baraat" ||
+        ? design.renderer === "garba" ||
+          design.renderer === "baraat" ||
           design.renderer === "jasmine" ||
           design.renderer === "ivory" ||
           design.renderer === "tide" ||
@@ -603,7 +607,8 @@ function Form({
                 {field("message", "Invitation message", "textarea", 600)}
                 {(design.renderer === "ivory" ||
                   design.renderer === "jasmine" ||
-                  design.renderer === "baraat") && (
+                  design.renderer === "baraat" ||
+                  design.renderer === "garba") && (
                   <>
                     {field(
                       `${design.renderer}.welcome` as const,
@@ -705,6 +710,7 @@ function Form({
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "garba" ||
                   design.renderer === "baraat" ||
                   design.renderer === "jasmine" ||
                   design.renderer === "ivory" ||
@@ -837,6 +843,7 @@ function Form({
               <>
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "garba" ||
                   design.renderer === "baraat" ||
                   design.renderer === "jasmine" ||
                   design.renderer === "ivory" ||
@@ -859,6 +866,7 @@ function Form({
                       240,
                     )}
                     {design.renderer === "rooftops" ||
+                    design.renderer === "garba" ||
                     design.renderer === "baraat" ||
                     design.renderer === "jasmine" ||
                     design.renderer === "ivory" ||
@@ -1022,6 +1030,7 @@ function Form({
                   </>
                 )}
                 {(design.renderer === "rooftops" ||
+                  design.renderer === "garba" ||
                   design.renderer === "baraat" ||
                   design.renderer === "jasmine" ||
                   design.renderer === "ivory" ||
@@ -1031,7 +1040,8 @@ function Form({
                   <>
                     <fieldset className="optional">
                       <legend>
-                        {design.renderer === "baraat" ||
+                        {design.renderer === "garba" ||
+                        design.renderer === "baraat" ||
                         design.renderer === "jasmine" ||
                         design.renderer === "ivory" ||
                         design.renderer === "tide" ||

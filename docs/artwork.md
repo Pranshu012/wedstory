@@ -149,3 +149,17 @@ Original generated 1536 × 1024 triptych and 1254 × 1254 detail sheet. The seco
 | listing-baraat.webp, baraat-swatch.webp | 508 × 672 window and procession crop and a 96 × 96 portrait detail. |
 
 The margin and folded paper bird are original vectors. This sample reuses the project’s opt-in Two Banks recording. Portrait replacement leaves the fixed storybook scenes in place.
+
+## One More Round · V016
+
+Two original imagegen textile studies produced for this fictional couple. Generated embroidery imagery, no customer likeness or third-party media. Private masters stay outside the public site. Verify rights before commercial use. Live text occupies separate fields and the upright mirror centre. The interactive calendar has an independent text equivalent.
+
+| Local WebP in public/art | Treatment |
+| --- | --- |
+| garba-dance | 623 × 599. Mango garba under a toran. Keep both partners in frame. Moving mirror highlights use registered positions. |
+| garba-ring | 623 × 599. Ten overhead dancers clipped to a circle. Only the outer embroidery turns. |
+| garba-pheras, garba-kites | 623 × 647. Wedding scene and Ahmedabad closing. Full uncropped panels with light and kite layers. |
+| garba-portrait, garba-sticks, garba-pol | 623 × 623. Replaceable example portrait and two memories. Optional uploaded photographs crop to the centre. |
+| garba-band, garba-swatch, listing-garba-dance | 318 square repeating thread border, 96 square swatch and 620 × 496 catalogue crop. |
+
+Original vector kite, tassel, mirror lights and stitched margin. The sample uses the existing opt-in Two Banks recording. No new music or third-party audio was added. Noto Sans Gujarati Variable comes from Fontsource with its package licence.
