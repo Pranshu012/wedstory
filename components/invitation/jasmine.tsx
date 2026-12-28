@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect } from "react";
 import { ArrowUp, ChevronDown, MapPin } from "lucide-react";
 import {
   displayDate,
@@ -8,9 +8,9 @@ import {
   type WeddingContent,
 } from "@/lib/content";
 import { guestTime } from "@/lib/palace";
-import { hasContact } from "@/lib/contacts";
+
 import { Names, Photo, theme, type InviteProps } from "./covers";
-import { useDeviceFit, useTourAlignment, alignChapter } from "./device-fit";
+import { useBookReader, type BookOptions } from "./use-book-reader";
 import { GuestTools } from "./guest-tools";
 import { GuestAlbum, GuestReply } from "./guest-sections";
 import { GuestContacts } from "./guest-contacts";
@@ -174,46 +174,21 @@ export function Jasmine({
   target,
   step,
   startOpen,
-}: InviteProps & { target?: string; step?: number; startOpen?: boolean }) {
-  const stage = useRef<HTMLDivElement>(null),
-    reader = useRef<HTMLDivElement>(null);
-  const hi = data.language === "Hindi",
-    settings = data.rooftops;
-  const plan = settings?.timeline !== false || settings?.venue !== false,
-    reply = data.enabled.rsvp,
-    help = hasContact(data);
-  const kin =
-    !!data.portrait ||
-    [data.partner1, data.partner2].some(
-      (p) =>
-        p.bio?.trim() || (settings?.families !== false && p.family?.trim()),
-    );
-  const story = data.enabled.story && !!data.story.trim(),
-    album = data.enabled.gallery && !!data.gallery.length;
-  const jump =
-    target ||
-    (startOpen
-      ? step === 0
-        ? ".jsCover"
-        : step === 2 && plan
-          ? ".schedule"
-          : step === 3 && kin
-            ? ".jsKin"
-            : step === 3 && story
-              ? ".story"
-              : step === 3 && album
-                ? ".gallery"
-                : step === 4 && reply
-                  ? ".rsvp"
-                  : ".jsLetter"
-      : "");
-  useDeviceFit(stage);
-  useTourAlignment(reader, target);
-  useLayoutEffect(() => {
-    const root = reader.current!,
-      dest = jump && root.querySelector<HTMLElement>(jump);
-    if (dest) alignChapter(root, dest);
-  }, [jump]);
+}: InviteProps & BookOptions) {
+  const {
+    stage,
+    reader,
+    hi,
+    settings,
+    plan,
+    reply,
+    help,
+    kin,
+    story,
+    album,
+    go,
+    schedule,
+  } = useBookReader(data, "js", { target, step, startOpen });
   useLayoutEffect(() => {
     const root = reader.current!;
     if (!window.IntersectionObserver) return;
@@ -232,22 +207,6 @@ export function Jasmine({
       .forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, [kin, plan, story, album, reply, help, data.portrait]);
-  function go(selector: string) {
-    const root = reader.current!,
-      dest = root.querySelector<HTMLElement>(selector);
-    if (dest) {
-      alignChapter(root, dest);
-      dest.focus({ preventScroll: true });
-    }
-  }
-  const schedule =
-    settings?.timeline === false
-      ? hi
-        ? "स्थान"
-        : "Venues"
-      : hi
-        ? "कार्यक्रम"
-        : "View schedule";
   return (
     <div className="invitation jsFrame">
       <div

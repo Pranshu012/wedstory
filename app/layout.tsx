@@ -25,6 +25,7 @@ import "./tide.css";
 import "./date-reveal.css";
 import "./ivory.css";
 import "./jasmine.css";
+import "./baraat.css";
 import "./delivery.css";
 import "./comparison.css";
 import "./contacts.css";

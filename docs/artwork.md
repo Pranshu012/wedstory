@@ -133,3 +133,19 @@ Two original generated 1536 × 1024 triptychs created for the fictional Tamil Hi
 | listing-jasmine.webp, jasmine-swatch.webp | 496 × 644 catalogue crop from the swing and 96 × 96 detail. |
 
 All six tall panels are 496 × 1024 WebP. The fan, kolam line and jasmine margin bud are original vectors. The music choice in the example reuses the project’s Two Banks recording. The cover, hall and final swing are fixed illustrations. The sample couple does not represent any customer.
+
+## The Moonlit Baraat · w15
+
+Original generated 1536 × 1024 triptych and 1254 × 1254 detail sheet. The second sheet used the first painting as its visual reference. The fictional household, illustrations and fixed procession are independent of actual customer identity. No private photographs, reference dataset media or guest data are included. Keep source sheets separate from public derivatives. Check usage rights, family traditions and wording before commercial commissioning.
+
+| Files under public/art | Composition and replacement |
+| --- | --- |
+| baraat-arrival.webp | 508 × 1024. Keep the right third for the bride, the parasol below the editable date, and the left sky clear. Align the flying bird and petals to the balcony. |
+| baraat-mandap.webp | 508 × 1024. Bridal canopy, flame and lamps at the meeting of the peacocks. Update the nine lamp coordinates if replacing. |
+| baraat-terrace.webp | 508 × 1024. Preserve the indigo sky for closing words. The moon, fireworks and lamp glow are separate from the painting. |
+| baraat-doors.webp | 623 × 623. Split at the central seam to give each painted door its own hinge. The revealed date remains live text. |
+| baraat-portrait.webp | 623 × 623. Replaceable or removable portrait of the fictional couple. |
+| baraat-birds.webp, baraat-dance.webp | 623 × 623. Replaceable sample album details from the paper bird story and sangeet. |
+| listing-baraat.webp, baraat-swatch.webp | 508 × 672 window and procession crop and a 96 × 96 portrait detail. |
+
+The margin and folded paper bird are original vectors. This sample reuses the project’s opt-in Two Banks recording. Portrait replacement leaves the fixed storybook scenes in place.

@@ -1,3 +1,4 @@
+import { baraatWedding } from "./baraat";
 import { jasmineWedding } from "./jasmine";
 import { ivoryWedding } from "./ivory";
 import { tideWedding } from "./tide";
@@ -90,6 +91,7 @@ export const templateSchema = z.object({
     "tide",
     "ivory",
     "jasmine",
+    "baraat",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -752,6 +754,72 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w15",
+    slug: "the-moonlit-baraat",
+    name: "The Moonlit Baraat",
+    renderer: "baraat",
+    status: "published",
+    names: [baraatWedding.partner1.name, baraatWedding.partner2.name],
+    description:
+      "A royal North Indian Hindu wedding under a rose sky. Follow the baraat to the palace, open the painted peacock doors for the date and meet on the moonlit terrace.",
+    collections: [
+      "Royal Heritage",
+      "Traditional Elegance",
+      "Illustrated Love Stories",
+    ],
+    tags: [
+      "Hindu",
+      "North Indian",
+      "Regal",
+      "Rajasthan",
+      "Cinematic",
+      "Bilingual",
+      "Heritage",
+    ],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-baraat.webp",
+      caption: "A royal Hindu wedding in Rajasthan",
+      alt: "A bride at a palace window watches the groom arrive on a white horse",
+    },
+    thumbnail: "/art/baraat-arrival.webp",
+    swatch: "/art/baraat-swatch.webp",
+    assets: [
+      "/art/baraat-arrival.webp",
+      "/art/baraat-mandap.webp",
+      "/art/baraat-terrace.webp",
+    ],
+    palettes: [
+      {
+        name: "Lapis & rose",
+        ink: "#142553",
+        paper: "#fff4e4",
+        accent: "#852541",
+      },
+      {
+        name: "Wine & pearl",
+        ink: "#4b142d",
+        paper: "#fff6f1",
+        accent: "#6c2949",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "A bird from the balcony", duration: 4 },
+    customisation: [
+      "Hindu blessing, custom words or no prayer",
+      "Welcome and farewell",
+      "Peacock door date reveal, countdown and calendar",
+      "Family voices, portrait and album",
+      "Ceremonies, directions and itinerary",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -778,29 +846,31 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "jasmine"
-      ? jasmineWedding
-      : d.renderer === "ivory"
-        ? ivoryWedding
-        : d.renderer === "tide"
-          ? tideWedding
-          : d.renderer === "windowSeat"
-            ? windowWedding
-            : d.renderer === "register"
-              ? registerWedding
-              : d.renderer === "rooftops"
-                ? rooftopWedding
-                : d.renderer === "river"
-                  ? riverWedding
-                  : d.renderer === "original"
-                    ? originalWedding
-                    : d.renderer === "classic"
-                      ? classicWedding
-                      : d.renderer === "palace"
-                        ? palaceWedding
-                        : d.renderer === "hours"
-                          ? houseWedding
-                          : demo,
+    d.renderer === "baraat"
+      ? baraatWedding
+      : d.renderer === "jasmine"
+        ? jasmineWedding
+        : d.renderer === "ivory"
+          ? ivoryWedding
+          : d.renderer === "tide"
+            ? tideWedding
+            : d.renderer === "windowSeat"
+              ? windowWedding
+              : d.renderer === "register"
+                ? registerWedding
+                : d.renderer === "rooftops"
+                  ? rooftopWedding
+                  : d.renderer === "river"
+                    ? riverWedding
+                    : d.renderer === "original"
+                      ? originalWedding
+                      : d.renderer === "classic"
+                        ? classicWedding
+                        : d.renderer === "palace"
+                          ? palaceWedding
+                          : d.renderer === "hours"
+                            ? houseWedding
+                            : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

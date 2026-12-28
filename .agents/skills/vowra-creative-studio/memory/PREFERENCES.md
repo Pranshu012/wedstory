@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D041
+Reviewed through D042
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -38,6 +38,8 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - Use one strong scene to sell each invitation. Keep the main subject visible on the phone and the catalogue image understandable at a glance. Let sample names appear in the actual invitation. Record the crop, provenance and visual checks when revising a listing.
 
 ## Decisions confined to one design
+
+- D042 commissions V015 as a complete royal North Indian Hindu invitation with original art, animation and an individual date reveal. The Jaipur setting and peacock doors are this edition’s studio choices.
 
 - D041 commissions V014 as a complete Hindu invitation with new artwork, choreography and a distinctive date interaction. The Tamil household and swing are this studio interpretation. Leave other families free to choose their traditions.
 

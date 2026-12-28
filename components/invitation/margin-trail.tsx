@@ -160,6 +160,13 @@ function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
           <path d="M12 1V20L8 23H16L12 20M2 10Q12 4 22 10" fill="#fff1bc" />
         </g>
       );
+    case "baraat":
+      return (
+        <g stroke="#fde39f" strokeWidth=".8">
+          <path fill="#952046" d="M1 11L22 3L15 22L10 15Z" />
+          <path fill="#19386d" d="M10 15L22 3L7 13L6 20L11 16" />
+        </g>
+      );
     case "jasmine":
       return (
         <g stroke="#ba7b30" strokeWidth="1">
@@ -225,6 +232,7 @@ const wakes = {
   river: "M8 0C-3 25 19 40 8 62S5 90 8 104M12 59Q3 77 11 92",
   rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
   windowSeat: "M8 0V104",
+  baraat: "M8 0q-8 9 0 18t0 18t0 18t0 18t0 18L8 104",
   jasmine: "M8 0V104M8 25q-8 4 0 10q8 -6 0 -10M8 70q-8 4 0 10q8 -6 0 -10",
   ivory: "M8 0q-10 16 0 32t0 34t0 38",
   tide: "",
@@ -246,7 +254,7 @@ function EdgeDetail({ theme }: { theme: keyof typeof wakes }) {
           strokeWidth=".9"
           strokeLinecap="round"
           strokeDasharray={
-            theme === "windowSeat"
+            theme === "windowSeat" || theme === "baraat"
               ? "2 8"
               : theme === "register"
                 ? "3 4"

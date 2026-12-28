@@ -1,0 +1,762 @@
+/* The Moonlit Baraat. The balcony occupies the right third of the sky. */
+.cover.baraat .inscription,
+.display.baraat .sampleNames {
+  inset: 0 31% 63% 3%;
+  text-align: center;
+  color: #68162c;
+  text-shadow: none;
+  font: 600 10.5cqw/1 var(--serif);
+}
+.cover.baraat .coverNames {
+  font: 600 max(4.7cqw, min(11cqw, var(--cover-size)))/1.05 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.baraat .coverDate {
+  letter-spacing: 0.07em;
+  color: #572441;
+  font: 750 3.5cqw/1.3 var(--sans);
+}
+.baFrame {
+  background-color: #152147;
+  background-image:
+    linear-gradient(96deg, #0b12357c, #403c6066, #0b12357c),
+    radial-gradient(#f5ce8c44 1px, transparent 1.3px),
+    radial-gradient(#f5ce8c44 1px, transparent 1.3px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px;
+  background-position:
+    0 0,
+    0 0,
+    16px 16px;
+}
+.baStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+  container: baraat/size;
+  --measure: min(100%, max(406px, min(51cqh, 560px)));
+  --head: "Cormorant Garamond", "Noto Serif Devanagari", serif;
+  --gilt: #ffd593;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font: 500 16px/1.6 var(--sans);
+  color: var(--ink);
+}
+.baStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #ca893c;
+}
+.baScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding-bottom: 70px;
+}
+.baScroll:focus-visible {
+  outline-offset: -3px;
+}
+.baBook {
+  isolation: isolate;
+  container-type: inline-size;
+  width: var(--measure);
+  margin: auto;
+  background: var(--paper);
+  box-shadow: 0 0 86px #000622a8;
+}
+.baBook section {
+  isolation: isolate;
+  position: relative;
+}
+.baBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.baBook :is(h1, h2, h3, p, blockquote) {
+  margin: 0;
+  color: inherit;
+  white-space: pre-line;
+}
+.baBook :is(h1, h2, h3) {
+  font: 600 10cqw/1.04 var(--head);
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+.baBook h2 {
+  margin: 0 auto 4cqw;
+}
+.baBook :is(button, a, summary) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font: 700 14px/1.4 var(--sans);
+  text-underline-offset: 4px;
+}
+.baBook :is(button, a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.baBook .baLabel,
+.baBook .rgKicker {
+  font: 750 max(11px, 3.1cqw)/1.55 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.baPage {
+  padding: 12cqw 8cqw;
+}
+.baCover,
+.baEnd {
+  overflow: hidden;
+  color: #681631;
+  background: #ffc2b8;
+}
+.baCover header,
+.baEnd header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.baCover header {
+  width: 70%;
+  padding: 6cqw 2cqw 0 4cqw;
+  min-height: 72cqw;
+}
+.baBook .baPrayer {
+  font:
+    500 max(15px, 4.3cqw)/1.6 "Noto Serif Devanagari",
+    var(--serif);
+}
+.baCover h1 {
+  font-size: max(6cqw, var(--cover-size));
+  line-height: 0.92;
+  padding: 2.4cqw 0 3.5cqw;
+}
+.baCover h1 em {
+  display: block;
+  font: italic 500 7.2cqw/0.95 var(--head);
+}
+.baCover .baLabel {
+  font-size: max(12px, 3.5cqw);
+  letter-spacing: 0.09em;
+}
+.baLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 3.5cqw;
+}
+.baLinks button,
+.baEnd button,
+.baBook .rgOutline,
+.baBook .pgPlan button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.baLinks button {
+  font-size: max(12px, 3.5cqw);
+}
+.baPlate {
+  position: relative;
+  pointer-events: none;
+  aspect-ratio: 508/1024;
+  margin-top: -72cqw;
+}
+.baPlate img {
+  object-fit: contain;
+}
+.baLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.baScrollCue {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 11cqw 0 3cqw;
+  background: linear-gradient(transparent, #260d29e3);
+  color: #fff7e1;
+  font: 700 13px var(--sans);
+  text-shadow: 0 1px 3px #371130;
+}
+.baFlight {
+  position: absolute;
+  left: 48%;
+  top: 39%;
+  width: 9%;
+  transform: rotate(-15deg);
+}
+.baBird {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 2px #59280f44);
+}
+.baRose {
+  opacity: 0;
+}
+.baLetter,
+.baReply {
+  border-block: 5px double #b97f46;
+  outline: 1px solid #c69265;
+  outline-offset: -2.2cqw;
+}
+.baLetter h2,
+.baStory h2,
+.baReply h2,
+.baHelp h2 {
+  color: var(--accent);
+}
+.baLetter > p,
+.baStory > p,
+.baVoice blockquote {
+  font: 500 max(21px, 5.7cqw)/1.31 var(--head);
+  text-wrap: pretty;
+}
+.baDoors {
+  container-type: inline-size;
+  width: min(77%, 268px);
+  margin: 7cqw auto 0;
+}
+.baDoors button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  perspective: 330cqw;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 0 0 2px #9b5b2b,
+    0 0 0 5px #f8d587,
+    0 0 0 6px #995026,
+    0 12px 22px #723e2336;
+}
+.baDoors button > * {
+  pointer-events: none;
+}
+.baVault {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(#ffe3ac 1px, transparent 1.5px) 8% 12%/16% 13%,
+    radial-gradient(#ffd990 1px, transparent 1.5px) 0 0/25% 19%,
+    linear-gradient(#0a1842 14%, #263872 67%, #ce7865);
+}
+.baMoon,
+.baOrb {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 41% 35%,
+    #fffbe5 30%,
+    #ffe3a7 71%,
+    #ec9e51
+  );
+  box-shadow:
+    0 0 22px #ffd46a94,
+    inset 0 0 8px #d78542a1;
+}
+.baMoon {
+  display: grid;
+  width: 63%;
+  aspect-ratio: 1;
+  place-content: center;
+  transform: translateY(var(--lift));
+  font: 600 8.5cqw/1.1 var(--head);
+  color: #591628;
+}
+.baInlay {
+  display: grid;
+  opacity: var(--ink-level);
+}
+.baMoon b {
+  font: 600 20cqw/1.05 var(--head);
+  margin-bottom: 3.4cqw;
+}
+.baMoon small {
+  margin-top: 3cqw;
+  letter-spacing: 0.18em;
+  font: 750 5.6cqw/1.1 var(--sans);
+}
+.baLeaf {
+  position: absolute;
+  inset: 0 49.9% 0 0;
+  transform-origin: left center;
+  transform: rotateY(calc(-1 * var(--swing)));
+  background:
+    var(--doors) left center/200% 100% no-repeat,
+    #142553;
+  box-shadow: inset 0 0 0 1px #e29e43;
+}
+.baRight {
+  inset: 0 0 0 49.9%;
+  transform-origin: right center;
+  transform: rotateY(var(--swing));
+  background-position: right center;
+}
+.baVault:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1644;
+  opacity: var(--shade);
+}
+.baDoors > span {
+  display: block;
+  margin: 7cqw -14cqw 1.5cqw;
+  font: 700 14px/1.45 var(--sans);
+}
+.baBook .countdown {
+  max-width: calc(100cqw - 126px);
+  border-top: 1px solid #b9854a;
+  padding-top: 4cqw;
+  margin: 4cqw auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.baBook .countdown span {
+  font: 600 7.5cqw/1.05 var(--head);
+}
+.baBook .countdown small {
+  font: 650 max(11px, 3cqw)/1.75 var(--sans);
+}
+.baKin {
+  background: var(--ink);
+  color: #fff4dc;
+}
+.baPortrait {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.baPortrait img,
+.baAlbum .rgPrint img {
+  object-fit: cover;
+}
+.baKin .baPage {
+  padding-block: 9cqw;
+}
+.baKin .baLabel,
+.baVoice h3 {
+  color: var(--gilt);
+}
+.baVoice {
+  padding: 3cqw 4cqw;
+}
+.baVoice + .baVoice:before {
+  content: "✦";
+  display: block;
+  margin: 0 auto 6cqw;
+  font-size: 4cqw;
+  color: var(--gilt);
+}
+.baVoice p {
+  font-size: 15px;
+  margin: 1cqw 0;
+}
+.baVoice blockquote {
+  margin-top: 3cqw;
+  font-style: italic;
+}
+.baStory {
+  padding-inline: 10cqw;
+}
+.baStory .baBird {
+  width: 17cqw;
+  margin: 0 auto 4cqw;
+}
+.baStory > p {
+  text-align: left;
+}
+.baBook .baAlbum.gallery {
+  display: block;
+  padding-top: 0;
+}
+.baBook .baAlbum.gallery > .rgAlbumInner {
+  aspect-ratio: auto;
+}
+.baAlbum .rgKicker {
+  color: var(--accent);
+}
+.baAlbum .rgPrint {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  transform: none;
+  border: 0;
+  outline: 3px double #a97243;
+  outline-offset: 4px;
+  overflow: hidden;
+  margin: 6cqw auto 4cqw;
+}
+.baAlbum h2,
+.baReply h2 {
+  margin: 3cqw auto;
+}
+.baAlbum .rgOutline {
+  color: var(--accent);
+}
+.baProgram {
+  background: var(--ink);
+  color: #fff6de;
+}
+.baHall {
+  position: relative;
+  aspect-ratio: 508/1024;
+  margin-bottom: -24cqw;
+  mask-image: linear-gradient(black 84%, transparent 96%);
+  pointer-events: none;
+}
+.baHall img {
+  object-fit: contain;
+}
+.baLamp {
+  mix-blend-mode: screen;
+  fill: #ffdf69;
+  filter: blur(6px);
+  opacity: 0.62;
+}
+.baProgram .baPage {
+  position: relative;
+  padding-top: 17cqw;
+}
+.baProgram h2,
+.baProgram .baLabel,
+.baProgram .pgPlan button,
+.baBook .baProgram a {
+  color: var(--gilt);
+}
+.baDays {
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+  flex-wrap: wrap;
+  margin: 5cqw 0 1cqw;
+}
+.baDays button {
+  border-bottom: 2px solid transparent;
+  padding-inline: 1cqw;
+  font-size: max(13px, 3.4cqw);
+}
+.baDays [aria-pressed="true"] {
+  color: var(--gilt);
+  border-color: currentColor;
+}
+.baProgram article {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #dab26c74;
+  text-align: left;
+}
+.baProgram article:first-of-type {
+  margin-top: 5cqw;
+}
+.baProgram article :is(summary, h3) {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  font: 600 7.6cqw/1.1 var(--head);
+  gap: 3cqw;
+  padding-block: 5cqw;
+}
+.baProgram summary span {
+  min-width: 0;
+}
+.baProgram summary::-webkit-details-marker {
+  display: none;
+}
+.baProgram summary svg {
+  flex: none;
+}
+.baProgram [open] summary svg {
+  transform: rotate(180deg);
+}
+.baProgram article small {
+  display: block;
+  margin: 0 0 1.5cqw;
+  font: 700 max(13px, 3.55cqw)/1.5 var(--sans);
+  color: var(--gilt);
+}
+.baProgram details > div {
+  padding: 0 2cqw 4cqw 4cqw;
+  border-left: 1px solid var(--gilt);
+  margin: 0 0 5cqw;
+}
+.baBook .pgPlan {
+  border-top: 1px solid #dab26c74;
+  padding-top: 4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4cqw;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.baReply .rgReplyCard {
+  display: block;
+}
+.baReply button.rgOutline {
+  color: var(--ink);
+}
+.baReply .rgReplyChoice button {
+  border: 1px solid var(--ink);
+}
+.baReply .rgReplyChoice button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.baReply .rgReplyDone svg {
+  margin: auto;
+}
+.baReply fieldset {
+  min-width: 0;
+}
+.baHelp {
+  background: #ffe1ce;
+}
+.baEnd {
+  background: #071646;
+  color: #ffedc9;
+}
+.baEnd header {
+  padding: 6cqw 12cqw 0;
+  min-height: 69cqw;
+}
+.baEnd .baPlate {
+  margin-top: -69cqw;
+}
+.baOrb {
+  width: 12cqw;
+  aspect-ratio: 1;
+  margin-bottom: 4cqw;
+}
+.baEnd h2 {
+  font: italic 500 8.4cqw/1.08 var(--head);
+}
+.baEnd p {
+  font: 600 6cqw/1.2 var(--head);
+  color: var(--gilt);
+}
+.baSpark {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.baBook:lang(hi)
+  :is(h1, h2, h3, p, blockquote, summary, .baLabel, small, button) {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.42;
+}
+.baBook:lang(hi) .baMoon {
+  line-height: 1.4;
+  font-size: 8cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .baFlight {
+    animation: baFly 4s cubic-bezier(0.22, 0.66, 0.32, 1) both;
+  }
+  .baFlight .baBird {
+    animation: baWing 0.7s ease-in-out 5 alternate;
+  }
+  .baRose {
+    animation: baFall 2.2s ease-in-out both;
+  }
+  .baDoors [data-drag="false"] .baInlay {
+    transition: opacity 0.13s;
+  }
+  .baDoors [aria-pressed="true"][data-drag="false"] .baInlay {
+    transition-delay: 0.46s;
+  }
+  .baDoors [data-drag="false"] :is(.baLeaf, .baMoon),
+  .baDoors [data-drag="false"] .baVault:after {
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.74, 0.18, 1),
+      opacity 0.7s;
+  }
+  .baDoors [aria-pressed="true"][data-drag="false"] .baMoon {
+    transition-duration: 1.2s;
+  }
+  .baPortrait.baSeen img {
+    animation: baFocus 2.5s ease-out;
+  }
+  .baVoice.baSeen h3 {
+    animation: baSign 1s ease-out both;
+  }
+  .baStory.baSeen .baBird {
+    animation: baFold 1.2s ease-out both;
+  }
+  .baAlbum .rgPrint {
+    animation: baPrint 0.55s ease-out;
+  }
+  .baProgram summary svg {
+    transition: transform 0.3s;
+  }
+  .baProgram details[open] div {
+    animation: baAddress 0.4s ease-out;
+  }
+  .baSeen .baLamp {
+    animation: baLight 1.3s ease-in-out 2 alternate both;
+  }
+  .baEnd.baSeen .baOrb {
+    animation: baRise 2s ease-out both;
+  }
+  .baSeen .baSpark {
+    animation: baFirework 1.85s ease-out both;
+  }
+  .weddingWeek[data-scene="baraat"] {
+    --unfold: baSign;
+  }
+}
+@keyframes baAddress {
+  from {
+    transform: translateX(2cqw);
+    border-color: transparent;
+  }
+}
+@keyframes baFly {
+  0% {
+    transform: translate(300%, -85%) scale(0.3) rotate(18deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  48% {
+    transform: translate(90%, -125%) rotate(-9deg);
+  }
+  74% {
+    transform: translate(-15%, -45%) rotate(-22deg);
+  }
+}
+@keyframes baWing {
+  from {
+    transform: rotateX(4deg);
+  }
+  to {
+    transform: rotateX(50deg);
+  }
+}
+@keyframes baFall {
+  0% {
+    opacity: 0;
+    transform: translate(10px, -21px);
+  }
+  28%,
+  70% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-60px, 100px) rotate(217deg);
+    opacity: 0;
+  }
+}
+@keyframes baFocus {
+  from {
+    transform: scale(1.115);
+  }
+}
+@keyframes baFold {
+  from {
+    transform: perspective(500px) rotateY(79deg) translateX(24px);
+  }
+}
+@keyframes baSign {
+  from {
+    clip-path: inset(0 49%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes baPrint {
+  from {
+    transform: rotate(-3deg) scale(0.92);
+  }
+}
+@keyframes baLight {
+  0% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes baFirework {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes baRise {
+  from {
+    transform: translateY(6cqw);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .baBook *,
+  .baBook *:before,
+  .baBook *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.baDays:has(button:nth-child(5)) {
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.baCover header,
+.baEnd header {
+  grid-template-columns: minmax(0, 1fr);
+}
+.baBook:lang(hi) .baMoon b {
+  margin-bottom: 4.1cqw;
+}
+.baArrival {
+  mask-image: linear-gradient(transparent, black 3%);
+}
+.baTerrace {
+  mask-image: linear-gradient(transparent, black 6%);
+}
+@container baraat (max-width:360px) {
+  .baLinks {
+    gap: 0 2.5cqw;
+  }
+  .baLinks button {
+    font-size: 12px;
+  }
+  .baDays button {
+    font-size: 13px;
+  }
+}

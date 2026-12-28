@@ -112,17 +112,19 @@ export default async function Detail(props: ProductProps) {
             ],
             [
               "Can I use my own photographs?",
-              d.renderer === "jasmine"
-                ? "Add a couple portrait and up to six album photographs. The painted swing and mandapam stay in place."
-                : d.renderer === "ivory"
-                  ? "Add a portrait and up to six album photographs. The hill, courtyard and evening paintings remain in place."
-                  : d.renderer === "tide"
-                    ? "Add a portrait and up to six album photos. The illustrated beach scenes stay in place."
-                    : d.renderer === "windowSeat"
-                      ? "Add a portrait to your introductions and up to six album photos. Choose a ceremony illustration or a view from the carriage."
-                      : d.medium === "Photo"
-                        ? "Yes. Add a cover portrait and up to six gallery photos."
-                        : "The illustrated cover is fixed. Add up to six photos in your gallery.",
+              d.renderer === "baraat"
+                ? "Add a portrait and up to six album photographs. The illustrated procession, mandap and terrace stay in place."
+                : d.renderer === "jasmine"
+                  ? "Add a couple portrait and up to six album photographs. The painted swing and mandapam stay in place."
+                  : d.renderer === "ivory"
+                    ? "Add a portrait and up to six album photographs. The hill, courtyard and evening paintings remain in place."
+                    : d.renderer === "tide"
+                      ? "Add a portrait and up to six album photos. The illustrated beach scenes stay in place."
+                      : d.renderer === "windowSeat"
+                        ? "Add a portrait to your introductions and up to six album photos. Choose a ceremony illustration or a view from the carriage."
+                        : d.medium === "Photo"
+                          ? "Yes. Add a cover portrait and up to six gallery photos."
+                          : "The illustrated cover is fixed. Add up to six photos in your gallery.",
             ],
             [
               "How do I share my invitation?",

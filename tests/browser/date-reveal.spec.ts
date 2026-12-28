@@ -38,7 +38,7 @@ test("Date keepsakes support taps, reduced motion and independent keyboard acces
   }
 });
 
-test("Sailing, turning, peeling, holding and unfolding respond to touch without taking over scroll", async ({
+test("Sailing, turning, peeling, holding, unfolding and opening shutters respond to touch without taking over scroll", async ({
   page,
 }) => {
   const client = await page.context().newCDPSession(page);
@@ -52,11 +52,20 @@ test("Sailing, turning, peeling, holding and unfolding respond to touch without 
       touchPoints: type === "touchEnd" ? [] : [{ x, y }],
     });
   for (const design of catalogue.filter(
-    (d) => interactive.includes(d) || d.renderer === "jasmine",
+    (d) =>
+      interactive.includes(d) ||
+      d.renderer === "jasmine" ||
+      d.renderer === "baraat",
   )) {
     await page.goto("/preview/" + design.slug);
-    const fan = design.renderer === "jasmine";
-    const scene = page.locator(fan ? ".jsFan" : ".drScene"),
+    const pull = design.renderer === "jasmine" || design.renderer === "baraat";
+    const scene = page.locator(
+        design.renderer === "baraat"
+          ? ".baDoors"
+          : pull
+            ? ".jsFan"
+            : ".drScene",
+      ),
       button = scene.locator("button").first();
     await scene.evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
@@ -96,13 +105,13 @@ test("Sailing, turning, peeling, holding and unfolding respond to touch without 
       await touch("touchMove", from + dir * 25, turn ? mid - 24 : mid);
       await touch("touchMove", turn ? x + 48 : x + dir * b.width * 0.26, mid);
       await expect(button).toHaveAttribute(
-        fan ? "data-drag" : "data-tracking",
+        pull ? "data-drag" : "data-tracking",
         "true",
       );
     }
     await touch("touchEnd");
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(scene.locator(fan ? "[aria-live]" : ".drHint")).toContainText(
+    await expect(scene.locator(pull ? "[aria-live]" : ".drHint")).toContainText(
       displayDate(sample(design).date),
     );
   }

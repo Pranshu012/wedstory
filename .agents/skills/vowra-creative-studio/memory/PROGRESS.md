@@ -1,3 +1,13 @@
+# D042 · V015 The Moonlit Baraat
+
+Ninth active invitation, w15, the-moonlit-baraat. Single delivery BUILD and rendered review. E026 and L032 cover the royal North Indian Hindu example and schedule shortcut. See docs/product/baraat.target.json and docs/templates.md. Next check the live visit with the owner on a real phone. RSVP and checkout remain demonstrations on Pages.
+
+For the next design, start with the compact brief and follow references/complete.md on one-pass commissions. Preserve the shared navigation and pointer handling in use-book-reader and use-pull-reveal while inventing new interactions. Include a comparison wrap test with each catalogue addition.
+
+Next IDs D043, E027, L033, V016 and X01.
+
+## Earlier work
+
 # D041 · V014 The Jasmine Swing
 
 Eighth active invitation, w14, the-jasmine-swing. Completed BUILD and rendered review in one delivery. The Tamil Hindu setting is a studio interpretation for this commission. See E025, L031, docs/templates.md and docs/product/jasmine.target.json. Next review the live journey on a real phone with the owner. Demo responses and checkout remain local on Pages.
@@ -5,8 +15,6 @@ Eighth active invitation, w14, the-jasmine-swing. Completed BUILD and rendered r
 For new work read the compact brief, then references/complete.md for explicit full-delivery requests. Run the studio verifier from the project root. Check the comparison wrap after adding a design. Preserve scope and record owner feedback separately.
 
 Next IDs D042, E026, L032, V015 and X01.
-
-## Earlier work
 
 # D039–D040 · V013 The Ivory Ascent
 

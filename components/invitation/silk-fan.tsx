@@ -1,38 +1,17 @@
 "use client";
-import { useId, useRef, useState, type PointerEvent } from "react";
+import { useId } from "react";
+import { usePullReveal } from "./use-pull-reveal";
 import { displayDate } from "@/lib/content";
 
 export function SilkFan({ date, hi }: { date: string; hi: boolean }) {
-  const [open, setOpen] = useState(false);
-  const [spread, setSpread] = useState<number | null>(null);
-  const grip = useRef<{
-    id: number;
-    x: number;
-    extent: number;
-    moved: boolean;
-  } | null>(null);
-  const skipClick = useRef(false),
-    id = useId();
+  const id = useId();
+  const { open, progress: p, controls } = usePullReveal();
   const civil = new Date(date + "T00:00:00Z");
   const label = (part: "month" | "weekday") =>
     civil.toLocaleDateString(hi ? "hi-IN" : "en-GB", {
       [part]: "long",
       timeZone: "UTC",
     });
-  const p = spread ?? Number(open);
-  function track(e: PointerEvent<HTMLButtonElement>) {
-    const g = grip.current;
-    if (!g || g.id !== e.pointerId) return;
-    const distance = Math.abs(e.clientX - g.x);
-    if (distance > 6) g.moved = true;
-    if (g.moved) {
-      const amount = Math.min(1, distance / g.extent);
-      const next = open ? 1 - amount : amount;
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        setSpread(next);
-      return amount;
-    }
-  }
   return (
     <div className="jsFan">
       <button
@@ -47,39 +26,7 @@ export function SilkFan({ date, hi }: { date: string; hi: boolean }) {
               ? "पंखा खोलकर तारीख देखें"
               : "Open the fan for our date"
         }
-        data-drag={spread !== null}
-        onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0) return;
-          skipClick.current = false;
-          grip.current = {
-            id: e.pointerId,
-            x: e.clientX,
-            extent: e.currentTarget.getBoundingClientRect().width * 0.38,
-            moved: false,
-          };
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={track}
-        onPointerUp={(e) => {
-          const amount = track(e);
-          if (grip.current?.id !== e.pointerId) return;
-          if (amount !== undefined) {
-            skipClick.current = true;
-            if (amount > 0.38) setOpen(!open);
-          }
-          grip.current = null;
-          setSpread(null);
-        }}
-        onLostPointerCapture={(e) => {
-          if (grip.current?.id === e.pointerId) {
-            grip.current = null;
-            setSpread(null);
-          }
-        }}
-        onClick={(e) => {
-          if (!skipClick.current || e.detail === 0) setOpen(!open);
-          skipClick.current = false;
-        }}
+        {...controls}
       >
         <svg viewBox="0 0 360 229" aria-hidden="true">
           <defs>

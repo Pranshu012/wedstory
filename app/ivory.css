@@ -620,7 +620,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ivStage :is(.ivLight, .ivPetal, .ivEngraving, .ivCoin, .ivBud, .ivPetals) {
+  .ivStage .ivLight,
+  .ivStage .ivBloom,
+  .ivStage .ivBloom * {
     transition: none !important;
     animation: none !important;
   }
