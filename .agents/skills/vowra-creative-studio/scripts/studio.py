@@ -170,10 +170,23 @@ def gate(item, rev, digest, feedback):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["resume", "check", "packet", "gate", "lookup"])
+    parser.add_argument("mode", choices=["brief", "resume", "check", "packet", "gate", "lookup"])
     parser.add_argument("value", nargs="?")
     args = parser.parse_args()
     concepts, feedback = check(allow_pending=args.mode in ("resume", "lookup"))
+    if args.mode == "brief":
+        print(read(ROOT / "memory" / "PROGRESS.md").split("## Earlier work", 1)[0].strip()[:920])
+        print("Latest owner direction")
+        for row in list(feedback.values())[-2:]:
+            print(row["id"], row["decision"][:235])
+        lesson = ledger("lessons")[-1]
+        print(lesson["id"], lesson["technique"][:230])
+        print("Recent concepts", ", ".join(r["id"] + " " + r["name"]
+              for r in list(concepts.values())[-7:]))
+        if args.value:
+            row = concepts.get(args.value)
+            require(row, "Unknown concept ID")
+            print(row["id"], row["interaction"][:320], row["status"][:150])
     if args.mode == "resume":
         print(read(ROOT / "memory" / "PREFERENCES.md"))
         print(read(ROOT / "memory" / "PROGRESS.md"))

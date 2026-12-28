@@ -86,7 +86,11 @@ try {
   await page.getByLabel("Open menu").click();
   await page.getByRole("button", { name: "Explore", exact: true }).click();
   await page.getByText("All invitations", { exact: true }).click();
-  await expect(page.locator(".productCard")).toHaveCount(6);
+  const count = pages.filter((file) =>
+    /^templates\/[^/]+\/index.html$/.test(file),
+  ).length;
+  assert.ok(count >= 7);
+  await expect(page.locator(".productCard")).toHaveCount(count);
   if (process.env.MOBILE_CATALOGUE_SHOT) {
     await page.locator(".productCard img").evaluateAll((images) =>
       Promise.all(
@@ -143,7 +147,7 @@ try {
   const draftId = new URL(page.url()).searchParams.get("draft");
   assert(draftId);
   await page.goto(origin + prefix + "compare/?draft=" + draftId);
-  await expect(page.locator(".personalCover")).toHaveCount(6);
+  await expect(page.locator(".personalCover")).toHaveCount(count);
   await page.getByRole("link", { name: "Preview The Window Seat" }).click();
   await expect(page.locator(".wsPoster h1")).toContainText("Samar & Naina");
   await page.getByRole("link", { name: "All designs" }).click();

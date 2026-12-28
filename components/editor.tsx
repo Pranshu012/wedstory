@@ -47,7 +47,7 @@ const steps: [string, Path[]][] = [
   ["Couple details", ["partner1", "partner2", "contact", "contacts"]],
   [
     "Date & invitation",
-    ["date", "message", "blessing", "timezone", "tide", "windowSeat"],
+    ["date", "message", "blessing", "timezone", "ivory", "tide", "windowSeat"],
   ],
   ["Wedding ceremonies", ["events"]],
   ["Photos & love story", ["story", "gallery", "portrait"]],
@@ -300,6 +300,7 @@ function Form({
   ) => {
     const error = getFieldState(path, formState).error;
     const optional =
+      path.startsWith("ivory.") ||
       path.startsWith("tide.") ||
       path.startsWith("windowSeat.") ||
       path.startsWith("rooftops.") ||
@@ -352,7 +353,8 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "tide" ||
+          ? design.renderer === "ivory" ||
+            design.renderer === "tide" ||
             design.renderer === "windowSeat" ||
             design.renderer === "register" ||
             design.renderer === "rooftops" ||
@@ -389,7 +391,8 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "tide" ||
+        ? design.renderer === "ivory" ||
+          design.renderer === "tide" ||
           design.renderer === "windowSeat" ||
           design.renderer === "register" ||
           design.renderer === "rooftops" ||
@@ -582,6 +585,17 @@ function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
+                {design.renderer === "ivory" && (
+                  <>
+                    {field(
+                      "ivory.welcome",
+                      "Heading above your invitation",
+                      "text",
+                      100,
+                    )}
+                    {field("ivory.farewell", "Closing words", "textarea", 120)}
+                  </>
+                )}
                 {design.renderer === "tide" && (
                   <>
                     {field(
@@ -668,6 +682,7 @@ function Form({
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "ivory" ||
                   design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
                   design.renderer === "register" ||
@@ -797,6 +812,7 @@ function Form({
               <>
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "ivory" ||
                   design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
                   design.renderer === "register" ||
@@ -816,6 +832,7 @@ function Form({
                       240,
                     )}
                     {design.renderer === "rooftops" ||
+                    design.renderer === "ivory" ||
                     design.renderer === "tide" ||
                     design.renderer === "windowSeat" ||
                     design.renderer === "register" ? (
@@ -976,13 +993,15 @@ function Form({
                   </>
                 )}
                 {(design.renderer === "rooftops" ||
+                  design.renderer === "ivory" ||
                   design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
                   design.renderer === "register") && (
                   <>
                     <fieldset className="optional">
                       <legend>
-                        {design.renderer === "tide" ||
+                        {design.renderer === "ivory" ||
+                        design.renderer === "tide" ||
                         design.renderer === "windowSeat" ||
                         design.renderer === "register"
                           ? "Invitation chapters"

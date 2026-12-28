@@ -1,10 +1,16 @@
+# D039–D040 · V013 The Ivory Ascent
+
+Seventh active invitation, w13, the-ivory-ascent. Full implementation requested in one delivery. E024 and L030 record the mobile and desktop review. Check the owner’s response on a physical phone. No prior sign-off on the final artwork is implied. RSVP and checkout remain demos on Pages.
+
+Use the compact brief at the start of a task. Read references/complete.md for single-delivery commissions. Run scripts/verify.py from the repository root using the full skill path. Keep the focus option for iteration. Refer to docs/templates.md and docs/product/ivory.target.json for the latest integration.
+
+Next IDs D041, E025, L031, V014 and X01.
+
+## Earlier work
+
 # D038 · Interactive dates across the collection
 
 The new date details for V004, V002, V006, V009 and V012 are documented in E023 and L029. Palace Garden keeps its foil reveal. Use the private Date-discoveries frames for evidence and the motion guide for future work. Check the owner’s response to the gestures and review real phones next. The underlying five week disclosures remain independent.
-
-Next IDs D039, E024, L030, V013 and X01.
-
-## Earlier work
 
 # D036 and D037 · V012 Where the Tide Meets Us · r1
 

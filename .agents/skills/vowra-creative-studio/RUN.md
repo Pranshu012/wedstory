@@ -10,6 +10,12 @@ Keep the entire vowra-creative-studio directory together. Its Markdown guides an
 
 Keep one active memory. When changing tools, move the up-to-date project copy or reference it directly. Preserve local decisions on upgrades. The ZIP is a starting snapshot. Read [memory conventions](references/memory.md) before merging.
 
+## Complete a template in one pass
+
+Ask for `$vowra-creative-studio BUILD — Create one complete invitation around [theme] with all supported features. Deliver the finished result together.` For a staged study, explicitly state the point to stop.
+
+Use [the compact workflow](references/complete.md). Start at the skill root with `python3 scripts/studio.py brief`. Add a concept ID to see its interaction. From the WedStory root, run `python3 .agents/skills/vowra-creative-studio/scripts/verify.py --list` to see the checks, remove `--list` to run all checks or use `--focus ivory` for one renderer. These commands keep verbose output in private temporary files. No publishing happens through the checker.
+
 ## Incorporate a correction
 
 Read [the living preferences](memory/PREFERENCES.md) and use [FEEDBACK](references/learning.md) whenever the owner revises a design. A mixed instruction such as “keep the illustration and remove the page controls” preserves the artwork and changes the interaction. It grants no release authority. Run the offline checks after recording the decision. A stale review marker will flag feedback awaiting reconciliation.
@@ -48,4 +54,4 @@ python3 scripts/studio.py packet /path/to/private/revision
 python3 scripts/studio.py gate /path/to/private/revision
 ```
 
-Start with [progress](memory/PROGRESS.md). No active development approval is included.
+Start with [progress](memory/PROGRESS.md). Confirm the latest request and its scope.

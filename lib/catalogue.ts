@@ -1,3 +1,4 @@
+import { ivoryWedding } from "./ivory";
 import { tideWedding } from "./tide";
 import { windowWedding } from "./window-seat";
 import { registerWedding } from "./register";
@@ -86,6 +87,7 @@ export const templateSchema = z.object({
     "register",
     "windowSeat",
     "tide",
+    "ivory",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -640,6 +642,60 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w13",
+    slug: "the-ivory-ascent",
+    name: "The Ivory Ascent",
+    renderer: "ivory",
+    status: "published",
+    names: [ivoryWedding.partner1.name, ivoryWedding.partner2.name],
+    description:
+      "A Jain wedding invitation painted in ivory and saffron. Follow the hill path to a marble temple, open a pressed marigold to find the date and return by lamplight.",
+    collections: ["Traditional Elegance", "Illustrated Love Stories"],
+    tags: ["Jain", "Cinematic", "Bilingual", "Heritage", "Miniature"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-ivory.webp",
+      caption: "A Jain wedding in miniature",
+      alt: "A couple on marble steps below a sunlit Jain temple",
+    },
+    thumbnail: "/art/ivory-dawn.webp",
+    swatch: "/art/ivory-swatch.webp",
+    assets: [
+      "/art/ivory-dawn.webp",
+      "/art/ivory-court.webp",
+      "/art/ivory-lamps.webp",
+    ],
+    palettes: [
+      {
+        name: "Malachite & saffron",
+        ink: "#093f38",
+        paper: "#fff4dc",
+        accent: "#8c3519",
+      },
+      {
+        name: "Lapis & garnet",
+        ink: "#182f50",
+        paper: "#fff1de",
+        accent: "#822239",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Light on the marble steps", duration: 2.4 },
+    customisation: [
+      "Jain blessing, custom wording or no prayer",
+      "Personal letter and closing line",
+      "Family introductions, portrait and album",
+      "Marigold date reveal, countdown and calendar",
+      "Ceremonies, directions and itinerary",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest assistance and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -666,25 +722,27 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "tide"
-      ? tideWedding
-      : d.renderer === "windowSeat"
-        ? windowWedding
-        : d.renderer === "register"
-          ? registerWedding
-          : d.renderer === "rooftops"
-            ? rooftopWedding
-            : d.renderer === "river"
-              ? riverWedding
-              : d.renderer === "original"
-                ? originalWedding
-                : d.renderer === "classic"
-                  ? classicWedding
-                  : d.renderer === "palace"
-                    ? palaceWedding
-                    : d.renderer === "hours"
-                      ? houseWedding
-                      : demo,
+    d.renderer === "ivory"
+      ? ivoryWedding
+      : d.renderer === "tide"
+        ? tideWedding
+        : d.renderer === "windowSeat"
+          ? windowWedding
+          : d.renderer === "register"
+            ? registerWedding
+            : d.renderer === "rooftops"
+              ? rooftopWedding
+              : d.renderer === "river"
+                ? riverWedding
+                : d.renderer === "original"
+                  ? originalWedding
+                  : d.renderer === "classic"
+                    ? classicWedding
+                    : d.renderer === "palace"
+                      ? palaceWedding
+                      : d.renderer === "hours"
+                        ? houseWedding
+                        : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

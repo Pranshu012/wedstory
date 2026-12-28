@@ -1,0 +1,627 @@
+/* The Ivory Ascent · all scene anchors use the 508 × 1024 plates. */
+.cover.ivory .inscription,
+.display.ivory .sampleNames {
+  inset: 0 4% 65%;
+  color: #183e32;
+  text-align: center;
+  text-shadow: none;
+  font: 600 10cqw/1 var(--serif);
+}
+.cover.ivory .coverNames {
+  font: 600 max(5cqw, min(11cqw, var(--cover-size)))/1.05 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.ivory .coverNames em,
+.display.ivory .sampleNames em {
+  color: #993711;
+  font-size: 0.77em;
+}
+.cover.ivory .coverDate {
+  color: #793016;
+  margin-top: 2cqw;
+  font: 700 3.7cqw/1.5 var(--sans);
+  letter-spacing: 0.07em;
+}
+.ivFrame {
+  background-color: #10332e;
+  background-image:
+    radial-gradient(ellipse at center, #335e44aa, #091f21bd),
+    radial-gradient(#ffdd9950 1px, transparent 1.5px),
+    repeating-linear-gradient(45deg, transparent 0 24px, #d3b36b20 24px 25px),
+    repeating-linear-gradient(-45deg, transparent 0 24px, #d3b36b20 24px 25px);
+  background-size:
+    100% 100%,
+    35.35px 35.35px,
+    auto,
+    auto;
+}
+.ivStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+  container: ivory/size;
+  --measure: min(100%, max(414px, min(50cqh, 570px)));
+  --head: var(--serif), "Noto Serif Devanagari", serif;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: 500 16px/1.62 var(--sans);
+  text-align: center;
+}
+.ivStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #ad652a;
+}
+.ivScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding-bottom: 72px;
+}
+.ivScroll:focus-visible {
+  outline-offset: -3px;
+}
+.ivBook {
+  isolation: isolate;
+  container-type: inline-size;
+  width: var(--measure);
+  margin: auto;
+  box-shadow: 0 0 64px #49331425;
+  background: var(--paper);
+}
+.ivBook section {
+  position: relative;
+  isolation: isolate;
+}
+.ivBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.ivBook :is(h1, h2, h3, p, blockquote) {
+  color: inherit;
+  margin: 0;
+  white-space: pre-line;
+}
+.ivBook :is(h1, h2, h3) {
+  font: 600 9cqw/1.08 var(--head);
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+.ivBook h2 {
+  color: var(--accent);
+  margin: 0 auto 5cqw;
+  font-size: 9.8cqw;
+}
+.ivBook :is(button, a) {
+  min-height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font: 700 14px/1.4 var(--sans);
+  text-underline-offset: 4px;
+}
+.ivBook :is(button, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.ivLabel,
+.ivCover strong,
+.ivZone,
+.ivBook .rgKicker {
+  font: 750 max(11px, 2.95cqw)/1.5 var(--sans);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ivCover,
+.ivEnd {
+  overflow: hidden;
+  background: #ffe4bf;
+}
+.ivCover header,
+.ivEnd header {
+  position: relative;
+  z-index: 1;
+  padding: 7cqw 6cqw 0;
+  min-height: clamp(69cqw, 100cqh - 133cqw, 91cqw);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.ivBook .ivPrayer {
+  font:
+    600 max(15px, 4.25cqw)/1.7 "Noto Serif Devanagari",
+    var(--serif),
+    serif;
+  color: var(--accent);
+}
+.ivCover h1 {
+  font-size: max(7cqw, var(--cover-size));
+  line-height: 0.92;
+  padding: 3cqw 0 4cqw;
+}
+.ivCover h1 em {
+  display: block;
+  color: var(--accent);
+  font: italic 500 7.6cqw/0.96 var(--serif);
+}
+.ivCover h1 em:before,
+.ivCover h1 em:after {
+  content: "";
+  display: inline-block;
+  width: 13cqw;
+  vertical-align: middle;
+  border-bottom: 1px solid #b06a34;
+  margin: 0 3cqw;
+}
+.ivCover strong {
+  font-size: max(13px, 3.7cqw);
+  letter-spacing: 0.1em;
+}
+.ivLinks {
+  display: flex;
+  justify-content: center;
+  gap: 6cqw;
+  flex-wrap: wrap;
+}
+.ivLinks button,
+.ivEnd button,
+.ivBook .rgOutline,
+.ivProgram :is(a, .pgPlan button) {
+  text-decoration: underline;
+}
+.ivPicture {
+  position: relative;
+  aspect-ratio: 508/1024;
+  margin-top: -70cqw;
+  pointer-events: none;
+}
+.ivPicture img {
+  object-fit: contain;
+  mask-image: linear-gradient(transparent, #000 11%);
+}
+.ivPicture svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ivSun {
+  fill: #ffdc60;
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  filter: blur(14px);
+}
+.ivThread {
+  stroke: #fff4a2;
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--climb));
+  filter: drop-shadow(0 0 5px #ed9d0c);
+}
+.ivFollow {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+  color: #fff9de;
+  background: linear-gradient(transparent, #102819e0);
+  font: 700 13px var(--sans);
+  padding: 11cqw 0 4cqw;
+  gap: 5px;
+  text-shadow: 0 1px 5px #351904;
+}
+.ivPage {
+  padding: 13cqw 8cqw;
+}
+.ivLetter {
+  border: 1px solid #be955c;
+  outline: 1px solid #caab72;
+  outline-offset: -8px;
+}
+.ivLetter > p,
+.ivStory p {
+  font: 500 max(21px, 5.7cqw)/1.35 var(--head);
+  text-wrap: pretty;
+}
+.ivBloom {
+  margin: 4cqw auto 0;
+  width: min(100%, 340px);
+  container-type: inline-size;
+}
+.ivBloom button {
+  position: relative;
+  display: block;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.ivBloom svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ivCoin,
+.ivBud {
+  transform: scale(0.34);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.ivBud {
+  transform: scale(0.9);
+}
+.ivPetals {
+  transform: rotate(-11deg);
+}
+.ivPetal {
+  transform: scale(1.28);
+}
+.ivBloom [aria-pressed="true"] .ivPetals {
+  transform: rotate(12deg);
+}
+.ivBloom [aria-pressed="true"] .ivPetal {
+  transform: translateY(-49px) scale(0.98);
+}
+.ivBloom [aria-pressed="true"] .ivCoin {
+  transform: scale(1);
+}
+.ivBloom [aria-pressed="true"] .ivBud {
+  transform: scale(0);
+}
+.ivEngraving {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: #793516;
+  font: 600 5.4cqw/1.08 var(--head);
+  transform: scale(0);
+}
+.ivEngraving b {
+  font-size: 12.7cqw;
+}
+.ivEngraving small {
+  font: 750 3.7cqw var(--sans);
+  letter-spacing: 0.14em;
+  margin-top: 1cqw;
+}
+.ivBloom [aria-pressed="true"] .ivEngraving {
+  transform: scale(1);
+}
+.ivBloom > span {
+  display: block;
+  margin: 2cqw 0 0;
+}
+.ivBook .countdown {
+  padding-top: 5cqw;
+  margin-top: 5cqw;
+  border-top: 1px solid #af7b46;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.ivBook .countdown span {
+  font: 600 8.4cqw/1.1 var(--head);
+}
+.ivBook .countdown small {
+  display: block;
+  font: 650 max(11px, 2.8cqw) var(--sans);
+  letter-spacing: 0.05em;
+}
+.ivKin,
+.ivAlbum {
+  background: var(--ink);
+  color: #fff4db;
+}
+.ivKin .ivLabel,
+.ivBook .ivKin h3,
+.ivAlbum .rgKicker {
+  color: #ffce7a;
+}
+.ivPortrait {
+  margin: 6cqw auto;
+  position: relative;
+  width: 67%;
+  aspect-ratio: 4/5;
+  border-radius: 50% 50% 3px 3px;
+  overflow: hidden;
+  outline: 1px solid #ebbc6f;
+  outline-offset: 5px;
+}
+.ivPortrait img,
+.ivBook .rgPrint img {
+  object-fit: cover;
+}
+.ivInitials {
+  border: 3px double #ffc86c;
+  width: 26cqw;
+  aspect-ratio: 1;
+  margin: 6cqw auto;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  font: italic 600 8cqw var(--head);
+}
+.ivHouse {
+  padding: 5cqw 1cqw;
+}
+.ivHouse + .ivHouse {
+  border-top: 1px solid #dbb56870;
+}
+.ivHouse p {
+  font-size: max(14px, 3.6cqw);
+  margin-top: 1cqw;
+}
+.ivHouse blockquote {
+  margin-top: 4cqw;
+  font: italic 500 max(21px, 5.6cqw)/1.2 var(--head);
+}
+.ivStory {
+  background:
+    linear-gradient(#fff3daed, #fff3daee),
+    var(--sketch) center 60% / cover;
+}
+.ivBook .ivAlbum.gallery {
+  display: block;
+}
+.ivBook .ivAlbum.gallery > .rgAlbumInner {
+  aspect-ratio: auto;
+}
+.ivAlbum h2,
+.ivEnd h2 {
+  color: inherit;
+  margin: 3cqw auto;
+}
+.ivAlbum .rgPrint {
+  aspect-ratio: 4/5;
+  position: relative;
+  transform: none;
+  border: 0;
+  outline: 1px solid #ffd996;
+  outline-offset: 5px;
+  margin: 7cqw auto;
+  width: 86%;
+}
+.ivAlbum .rgOutline {
+  color: #ffdc94;
+  padding: 0 6px;
+}
+.ivCanopy {
+  aspect-ratio: 1/1.15;
+  position: relative;
+  overflow: hidden;
+  background: #edc593;
+}
+.ivCanopy img {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.ivCanopy[data-hour="morning"] img {
+  filter: brightness(1.08) saturate(0.84);
+}
+.ivCanopy[data-hour="amber"] img {
+  filter: sepia(0.21) saturate(1.32) brightness(0.87);
+}
+.ivCanopy:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 22%,
+    #fff6ce60 44%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+}
+.ivProgram .ivPage {
+  padding-top: 9cqw;
+}
+.ivZone {
+  margin-bottom: 5cqw;
+}
+.ivProgram article {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #b48552;
+}
+.ivProgram h3 button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  padding: 5cqw 0;
+  font: 600 7.5cqw/1.1 var(--head);
+  gap: 3cqw;
+}
+.ivProgram h3 span {
+  min-width: 0;
+}
+.ivProgram h3 small {
+  display: block;
+  margin-bottom: 2cqw;
+  letter-spacing: 0.03em;
+  font: 700 max(13px, 3.5cqw)/1.45 var(--sans);
+  color: var(--accent);
+}
+.ivProgram [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.ivStop {
+  text-align: left;
+  padding: 0 0 4cqw;
+  font-size: max(15px, 4cqw);
+}
+.ivProgram :is(a, .pgPlan button) {
+  color: var(--accent);
+}
+.ivBook .pgPlan {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2cqw 4cqw;
+  padding-top: 5cqw;
+  border-top: 1px solid #b48552;
+  margin: 0;
+}
+.ivReply {
+  background: #fae4bd;
+}
+.ivReply .rgReplyCard {
+  display: block;
+}
+.ivReply h2 {
+  margin: 4cqw auto;
+}
+.ivReply fieldset {
+  min-width: 0;
+}
+.ivReply .rgReplyDone svg {
+  margin: auto;
+}
+.ivReply button.rgOutline {
+  color: var(--ink);
+}
+.ivReply select {
+  appearance: none;
+  min-height: 46px;
+  background: #fffbf4
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23203025'/%3E%3C/svg%3E")
+    no-repeat right 15px center;
+}
+.ivReply .rgReplyChoice button {
+  border: 1px solid var(--ink);
+}
+.ivReply .rgReplyChoice button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ivEnd {
+  background: #012f39;
+  color: #fff4d6;
+}
+.ivEnd header {
+  padding: 8cqw 11cqw 0;
+  min-height: 62cqw;
+}
+.ivEnd h2 {
+  font: italic 500 8.6cqw/1.06 var(--head);
+}
+.ivEnd p {
+  font: 600 6cqw var(--head);
+  margin: 2cqw 0;
+  color: #ffd98c;
+}
+.ivEnd .ivPicture {
+  margin-top: -62cqw;
+}
+.ivLight {
+  fill: #ffe498;
+  filter: blur(3px);
+  opacity: 0.27;
+}
+.ivBook:lang(hi)
+  :is(h1, h2, h3, p, blockquote, button, small, .ivLabel, .rgKicker) {
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+}
+@container ivory (min-aspect-ratio: 0.56) {
+  .ivCover header {
+    min-height: 56cqw;
+    padding-top: 4cqw;
+  }
+  .ivCover h1 {
+    font-size: max(6.5cqw, min(11.5cqw, var(--cover-size)));
+    padding-block: 1.5cqw;
+  }
+  .ivCover h1 em {
+    display: inline;
+    font-size: 0.82em;
+  }
+  .ivCover h1 em:before,
+  .ivCover h1 em:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ivSun {
+    animation: ivSunrise 2.4s ease-out both;
+  }
+  .ivFlight {
+    animation: ivBirds 3.6s ease-out both;
+  }
+  .ivPetal,
+  .ivPetals,
+  .ivCoin,
+  .ivBud,
+  .ivEngraving {
+    transition: transform 0.68s cubic-bezier(0.2, 0.8, 0.18, 1);
+  }
+  .ivBloom [aria-pressed="true"] .ivEngraving {
+    transition-delay: 0.12s;
+  }
+  .ivSeen.ivCanopy:after {
+    animation: ivRay 2.2s ease-in-out both;
+  }
+  .ivCanopy img {
+    transition: filter 0.8s ease;
+  }
+  .ivHouse.ivSeen h3,
+  .ivStop,
+  .ivStory.ivSeen h2 {
+    animation: ivInk 0.7s ease-out both;
+  }
+  .ivEnd.ivSeen .ivLight {
+    opacity: 0.95;
+    transition-property: opacity;
+    transition-duration: 0.65s;
+  }
+  .ivAlbum .rgPrint {
+    animation: ivPrint 0.6s ease-out;
+  }
+}
+@keyframes ivSunrise {
+  0% {
+    opacity: 0.03;
+    transform: translateY(23px);
+  }
+  55% {
+    opacity: 0.76;
+  }
+}
+@keyframes ivBirds {
+  from {
+    transform: translate(-100px, 38px);
+  }
+  to {
+    transform: translate(23px, -11px);
+  }
+}
+@keyframes ivRay {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes ivInk {
+  from {
+    transform: translateY(9px);
+    opacity: 0.4;
+  }
+}
+@keyframes ivPrint {
+  from {
+    transform: perspective(720px) rotateY(-18deg);
+    transform-origin: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ivStage :is(.ivLight, .ivPetal, .ivEngraving, .ivCoin, .ivBud, .ivPetals) {
+    transition: none !important;
+    animation: none !important;
+  }
+}

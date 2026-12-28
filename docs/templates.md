@@ -102,3 +102,13 @@ The day stays visible before interaction. Palace Garden Original accepts a singl
 The optional artwork in `components/invitation/date-reveal.tsx` reads the civil date. Guests can slide a paper boat across the river, light three rooftop lanterns independently, turn a brass key to part the silk, peel a rail ticket left or hold a scallop to raise a dated pearl. Tapping or using Enter or Space works on each object. A second activation resets it. Vertical scrolling cancels the gesture. Reduced motion and the invitation pause controls keep the response still. The revealed state is local to the current design and date.
 
 Verify each touch interaction in `tests/browser/date-reveal.spec.ts`. The week and calendar checks live in `tests/browser/tide.spec.ts`. Keep the separate Palace foil test and exercise a personalised date in the Pages export.
+
+## The Ivory Ascent · w13
+
+Use `/preview/the-ivory-ascent/` for the sample, `/start/?design=the-ivory-ascent` for guided setup and `/create/the-ivory-ascent/` for the editor. The [capability manifest](product/ivory.target.json) describes design intent. The catalogue and WeddingContent remain the runtime contract.
+
+The sample is one fictional Jain family’s invitation. The prayer is an editable blessing from the existing welcome library. Respect an empty selection. Treat the hill as an illustration and the individual itinerary rows as the only event locations. The marigold in the couple’s sketchbook is the date discovery. It carries no sacred text. The wedding date is visible before interaction. A travelling flower follows the page, the court changes light with the local hour of the selected event and the evening path lights on approach.
+
+Version 1 adds optional `ivory.welcome` and `ivory.farewell`. No migration is needed. Preserve these fields on editor switches and strip them from guest copies for other designs. An absent portrait uses initials when family lines or introductions remain. A hidden timeline switches to unique venues. Disabling addresses removes navigation to maps. Both off removes the entire programme. Guided setup starts silent. The sample offers the existing Two Banks instrumental on demand. RSVP and checkout retain the platform’s demo limits.
+
+Test using `tests/browser/ivory.spec.ts`, comparison, margin and wedding-week checks. From the project root run `python3 .agents/skills/vowra-creative-studio/scripts/verify.py --focus ivory` for focused iteration, then omit the arguments for the release suite.

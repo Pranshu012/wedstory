@@ -16,6 +16,7 @@ test("The cinematic invitations are selectable, with working miniature tours", a
     "Two Keys on Cloth",
     "The Window Seat",
     "Where the Tide Meets Us",
+    "The Ivory Ascent",
   ]);
   await page
     .getByRole("button", { name: "Quick view of The River in the Hem" })

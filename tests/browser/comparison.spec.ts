@@ -58,6 +58,8 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   await expect(page.locator(".tideCover")).toContainText("Amar & Tanvi");
   await expect(page.locator(".tideCover")).toContainText("21 March 2030");
   await page.getByRole("link", { name: "Next" }).click();
+  await expect(page.locator(".ivCover h1")).toContainText("Amar & Tanvi");
+  await page.getByRole("link", { name: "Next" }).click();
   await expect(
     page
       .frameLocator("iframe")
@@ -118,10 +120,12 @@ test("A saved wedding can add contacts once, change designs and remove contacts"
   ).toBeVisible();
   await page.getByLabel("Phone number").fill("+1 202 555 0142");
   await page.getByText("Add another contact").click();
+  await expect(page.getByLabel("Contact name").nth(1)).toBeFocused();
   await page.getByLabel("Contact name").nth(1).fill("Rohan");
   await page.getByLabel("Phone number").nth(1).fill("+1 202 555 0119");
+  await expect(page.getByLabel("Contact name").nth(1)).toHaveValue("Rohan");
   await page.getByText("All designs", { exact: true }).click();
-  await expect(page.locator(".personalCover")).toHaveCount(6);
+  await expect(page.locator(".personalCover")).toHaveCount(catalogue.length);
   await page.reload();
   for (const design of catalogue) {
     await page.locator("#design-" + design.slug + " .personalCover").click();

@@ -54,6 +54,7 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
       "two-keys-on-cloth",
       "the-window-seat",
       "where-the-tide-meets-us",
+      "the-ivory-ascent",
     ],
   );
   assert.equal(catalogue[0].slug, "palace-garden-original");

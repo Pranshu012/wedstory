@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Phone, Plus } from "lucide-react";
 import { contactSchema, maxContacts, type Contact } from "@/lib/contacts";
 
@@ -19,15 +19,21 @@ export function ContactFields({
     ["relation", "Relationship (optional)", "e.g. Bride’s brother", 40],
     ["phone", "Phone number", "10 digits or + country code", 24],
   ] as const;
+  // Focus on commit so a later frame cannot steal input from the phone field.
+  const pendingContact = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const index = pendingContact.current;
+    if (index === null) return;
+    pendingContact.current = null;
+    root.current
+      ?.querySelector<HTMLInputElement>(
+        'input[name="contacts.' + index + '.name"]',
+      )
+      ?.focus();
+  }, [value.length]);
   function add() {
+    pendingContact.current = value.length;
     onChange([...value, { name: "", relation: "", phone: "" }]);
-    requestAnimationFrame(() =>
-      root.current
-        ?.querySelector<HTMLInputElement>(
-          'input[name="contacts.' + value.length + '.name"]',
-        )
-        ?.focus(),
-    );
   }
   return (
     <div className="contactFields" ref={root} id="guest-contacts">

@@ -1,10 +1,12 @@
 # Owner preferences for Vowra
 
-Reviewed through D038
+Reviewed through D040
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
 ## Collection defaults confirmed by the owner
+
+- **Complete work efficiently (D039–D040).** When commissioned for a complete template, keep intermediate studies together and present the working result. Use the [compact workflow](../references/complete.md) and scoped checks. Honour separate requests for exploration first. The Jain theme belongs to V013 only.
 
 - **A date worth remembering (D037, D038).** Give guests a hands-on reveal unique to the design, using the Palace Garden scratch card as the benchmark for participation. Vary what the hand does and how the material responds. Changing the icon on a shared calendar alone is insufficient. Choose a gesture and material that fit the scene. Make it useful for a guest planning their visit. Keep the date readable without interacting, honour reduced motion and avoid extra animation buttons.
 

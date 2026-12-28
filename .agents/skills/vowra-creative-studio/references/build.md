@@ -1,6 +1,6 @@
 # BUILD · WedStory integration after approval
 
-Check the approval packet again, read the actual project guide, docs/architecture.md, docs/templates.md, docs/artwork.md and installed framework guidance. Inspect lib/catalogue.ts, lib/content.ts, lib/drafts.ts, editor, viewer, tour, project resolver and catalogue before changing them. These notes describe the earlier working baseline. Reconcile them with the checkout. Outside WedStory request the target integration contract before claiming compatibility.
+Confirm the current delivery scope. In staged work check the approval packet again. Read the actual project guide, docs/architecture.md, docs/templates.md, docs/artwork.md and installed framework guidance. Inspect lib/catalogue.ts, lib/content.ts, lib/drafts.ts, editor, viewer, tour, project resolver and catalogue before changing them. These notes describe the earlier working baseline. Reconcile them with the checkout. Outside WedStory request the target integration contract before claiming compatibility.
 
 Check the [product requirements](product.md) against the actual engine and the approved manifest. Eligibility is shared. If the checkout still uses legacy selectors, preserve them only for active roles until semantic targets are available. Hide any unsupported sales claims. An architecture proposal alone does not authorise a build.
 

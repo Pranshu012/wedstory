@@ -103,3 +103,18 @@ The OpenAI image generation tool produced two original triptychs for this demons
 | tide-chai.webp, tide-boat.webp and tide-rings.webp | 507 × 1024 each | Fictional album illustrations of two chai cups, the returning fishing boat and paired rings. Host photographs replace this album. |
 
 The first brief asked for adjoining tactile gouache paintings from overhead sand through eye-level sunset to a candlelit meal. The second used that original sheet as a colour and material reference for empty still lifes. If a plate changes, re-register the light anchors, check the text-safe space, and recapture at full phone and desktop size. These are mobile web derivatives. Review full-density replacements and commercial usage before selling the final collection. No new audio is bundled. The demo uses the existing Two Banks instrumental on guest request.
+
+## The Ivory Ascent · V013
+
+Two original AI-generated 1536 × 1024 triptychs, commissioned for the fictional sample in this session. The second uses the first as its style reference. The public derivatives are 508 × 1024 WebP panels trimmed at the seams. The detailed art review remains private. No reference media or customer photographs are bundled.
+
+| Files in public/art | Role |
+| --- | --- |
+| ivory-dawn.webp | Paper sky above the hill, temple and couple. Registered gold path, light and birds use the same 508 × 1024 coordinates. |
+| ivory-court.webp | Marble arch and ceremonial canopy. Preserve the centre when cropping to the schedule. |
+| ivory-lamps.webp | Indigo return and two lamps. Register each light to the stair edge. |
+| ivory-book.webp, ivory-garlands.webp | Sketchbook with the pressed flower and the pair of garlands in the sample album. |
+| ivory-portrait.webp | Fictional couple in profile. The user can replace or remove the portrait. |
+| listing-ivory.webp, ivory-swatch.webp | Opening detail at 508 × 661 and 96 × 96. |
+
+The date flower is original vector artwork. The opening, date, story and family copy are live text. Review family-specific religious wording and media rights before paid use.

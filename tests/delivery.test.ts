@@ -147,3 +147,13 @@ test("Tide travel details stay out of disabled venues and other designs", () => 
   assert.equal(resolve(catalogue[0].slug).tide, undefined);
   assert.ok(data.tide?.travel);
 });
+
+test("Ivory captions travel only with their own guest copy", () => {
+  const design = catalogue.find((d) => d.renderer === "ivory")!;
+  const data = sample(design);
+  const resolve = (slug: string) =>
+    guestSnapshot({ slug, version: 1, data }).data;
+  assert.ok(resolve(design.slug).ivory?.farewell);
+  assert.equal(resolve(catalogue[0].slug).ivory, undefined);
+  assert.ok(data.ivory?.farewell);
+});

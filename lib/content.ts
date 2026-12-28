@@ -63,6 +63,10 @@ export const weddingSchema = z
     }),
     language: z.enum(["English", "Hindi"]),
     // Additive v1 settings. Existing drafts keep their original shape.
+    ivory: z
+      .object({ welcome: z.string().max(100), farewell: z.string().max(120) })
+      .partial()
+      .optional(),
     tide: z
       .object({
         destination: z.string().max(60),

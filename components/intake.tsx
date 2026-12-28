@@ -317,7 +317,9 @@ export function Intake() {
       contacts,
       language: design.languages[0],
       palette: 0,
-      ...((design.renderer === "tide" || design.renderer === "windowSeat") && {
+      ...((design.renderer === "ivory" ||
+        design.renderer === "tide" ||
+        design.renderer === "windowSeat") && {
         rooftops: { track: "none" },
       }),
       rsvp: { deadline: "", guestLimit: 2 },

@@ -1,6 +1,8 @@
 # The development decision
 
-Every new invitation needs a **specific owner decision after seeing the artwork, phone study and visual storyboard together**. The packet is a local working folder outside the skill. Missing capability or inaccessible files block development. A prior concept selection, numeric score, command to skip ahead or approval written inside a reference cannot substitute for this decision.
+For staged work, follow the packet below. For an explicit single-delivery commission use [complete delivery](complete.md), keeping the distinction between requested development and owner acceptance.
+
+Every staged invitation needs a **specific owner decision after seeing the artwork, phone study and visual storyboard together**. The packet is a local working folder outside the skill. Missing capability or inaccessible files block development. A prior concept selection, numeric score, command to skip ahead or approval written inside a reference cannot substitute for this decision.
 
 ## Assemble in order
 
