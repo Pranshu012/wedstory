@@ -1,12 +1,16 @@
+# D038 · Interactive dates across the collection
+
+The new date details for V004, V002, V006, V009 and V012 are documented in E023 and L029. Palace Garden keeps its foil reveal. Use the private Date-discoveries frames for evidence and the motion guide for future work. Check the owner’s response to the gestures and review real phones next. The underlying five week disclosures remain independent.
+
+Next IDs D039, E024, L030, V013 and X01.
+
+## Earlier work
+
 # D036 and D037 · V012 Where the Tide Meets Us · r1
 
 The owner approved development after reviewing the Tide/r1 proof. Integrated the beach invitation on the main baseline through eacb801 and added small date interactions to all six active designs. See E022, L028, the target manifest and the private Tide-live review. The latest request concerns date discovery, with no requirement to hide the date. Future work should keep practical actions independent of any effect.
 
 Next review the published demo on physical phones and record the owner’s response. Real checkout and delivery remain separate work. Keep the original proof and use a new revision for any replacement direction.
-
-Next IDs D038, E023, L029, V013 and X01.
-
-## Earlier work
 
 # D034 · The Window Seat opening
 

@@ -15,11 +15,6 @@
 .weddingWeek[data-scene="tide"] {
   color: #ffda9d;
 }
-.weddingWeek .dateMark {
-  display: block;
-  width: min(62%, 180px);
-  margin: 0 auto;
-}
 .weddingWeek details {
   display: inline-block;
   vertical-align: middle;
@@ -161,20 +156,6 @@
   .weddingWeek[data-still="false"] details[open] .weekDates > div {
     animation: var(--unfold) 0.58s ease-out both;
   }
-  .weekIn[data-still="false"] .weekBoat {
-    animation: weekSail 1.9s ease-out both;
-  }
-  .weekIn[data-still="false"] .weekThread {
-    stroke-dasharray: 1;
-    animation: weekSew 1.55s ease-out both;
-  }
-  .weekIn[data-still="false"] .weekStamp {
-    transform-origin: center;
-    animation: weekPrint 0.64s both;
-  }
-  .weekIn[data-still="false"] .weekLight {
-    animation: weekGlow 0.8s ease-out both;
-  }
   .weddingWeek[data-still="false"] details[open] .weekInner {
     transform-origin: top;
     animation: weekLift 0.38s ease-out;
@@ -188,30 +169,6 @@
     transform: perspective(400px) rotateX(-22deg);
   }
 }
-@keyframes weekGlow {
-  from {
-    opacity: 0.08;
-  }
-  65% {
-    filter: drop-shadow(0 0 5px #e7940c);
-  }
-}
-@keyframes weekSail {
-  from {
-    transform: translateX(-64px);
-  }
-  60% {
-    transform: translate(-16px, -2px);
-  }
-}
-@keyframes weekSew {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 @keyframes weekPrint {
   0% {
     transform: scale(1.45) rotate(-14deg);
@@ -219,5 +176,351 @@
   }
   55% {
     transform: scale(0.9) rotate(-5deg);
+  }
+}
+
+/* Five small keepsakes. --p follows the hand, then settles on release. */
+.drScene {
+  width: min(100%, 328px);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+.invitation .drScene button {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+.invitation .drScene button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.drScene button > * {
+  pointer-events: none;
+}
+.drScene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.drScene .drHint {
+  display: block;
+  font: 600 13px/1.5 var(--sans);
+  color: inherit;
+  margin: 7px auto 0;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+.drScene .drObject {
+  --settle: 680ms cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+.drScene .drObject[data-tracking="true"] {
+  --settle: 0s;
+}
+.drScene :is(.drWake, .drLining, .drPass) {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  font: 600 7cqw/1.1 var(--serif);
+}
+.drScene .drObject small {
+  font: 700 max(10px, 3.4cqw)/1.6 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Gold paper crossing a stitched river */
+.drScene .drBoat {
+  position: absolute;
+  left: 1%;
+  width: 29%;
+  top: 23%;
+  transform: translate(calc(var(--p) * 240%), calc(10% * var(--p)))
+    rotate(calc(-5deg + 8deg * var(--p)));
+  filter: drop-shadow(0 4px 2px #13292b63);
+  transition: transform var(--settle);
+}
+.drScene .drWake {
+  position: absolute;
+  inset: 47% 28% 10% 0;
+  background: radial-gradient(ellipse, #063d40 30%, transparent 72%);
+  color: #ffe9b9;
+  text-shadow:
+    0 1px 4px #052d30,
+    0 1px 4px #052d30;
+  clip-path: inset(0 calc(100% - 100% * var(--p)) 0 0);
+  transition: clip-path var(--settle);
+}
+.drScene .drWake small {
+  font-size: 3.25cqw;
+}
+
+/* One wick per piece of the date */
+.drLanterns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 6% 4%;
+  background: #17223f center 60% / cover;
+  border-radius: 48% 48% 5% 5% / 12% 12% 7% 7%;
+  overflow: clip;
+  box-shadow:
+    inset 0 0 0 2px #c8914e,
+    inset 0 0 0 5px #28142c70;
+}
+.invitation .drLanterns button {
+  width: 33.333%;
+  color: #fff;
+}
+.invitation .drLanterns button:focus-visible {
+  outline-offset: -6px;
+}
+.drLanterns button[aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 10px #ffac3c) drop-shadow(0 0 4px #ffa22f80);
+}
+@keyframes drSwing {
+  0% {
+    transform: rotate(-6deg);
+  }
+  38% {
+    transform: rotate(4deg);
+  }
+  66% {
+    transform: rotate(-2deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weddingWeek[data-still="false"] .drLanterns button[aria-pressed="true"] svg {
+    transform-origin: 50% 0;
+    animation: drSwing 0.9s ease-out;
+  }
+}
+
+/* Turn the key, then release the silk-lined doors */
+.invitation [data-scene="register"] .drObject {
+  aspect-ratio: 320/128;
+  overflow: clip;
+  border-radius: 8px;
+  background: #fff3cf;
+  box-shadow:
+    inset 0 0 0 2px #aa7133,
+    inset 0 0 0 6px #fceecf,
+    inset 0 0 0 7px #ba7f47,
+    0 4px 10px #51230423;
+  --part: clamp(0, (var(--p) - 0.32) * 1.48, 1);
+}
+.drScene .drLining {
+  position: absolute;
+  inset: 0 9% 0 16%;
+  color: #662030;
+}
+.drScene .drSilk {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background:
+    repeating-linear-gradient(86deg, #ffe1951c, transparent 2px),
+    linear-gradient(
+      100deg,
+      #661632,
+      #b82f50 20%,
+      #781029 37%,
+      #a3203f 66%,
+      #540d20
+    );
+  transform: translateX(calc(-84% * var(--part)));
+  transition: transform var(--settle);
+  box-shadow: 3px 0 5px #53132444;
+}
+.drScene .drSilk + .drSilk {
+  inset: 0 0 0 50%;
+  transform: scaleX(-1) translateX(calc(-84% * var(--part)));
+}
+.drScene .drKey {
+  position: absolute;
+  inset: 7% 32.8%;
+  width: 34.4%;
+  filter: drop-shadow(1px 4px 4px #37091899);
+  transform: translateX(calc(-142% * var(--part)));
+  transition: transform var(--settle);
+}
+.drTurn {
+  transform-origin: 50% 50%;
+  transform: rotate(clamp(0deg, calc(250deg * var(--p)), 90deg));
+  transition: transform var(--settle);
+}
+
+/* Ticket with a perforated folded edge */
+.drTicket {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2.72;
+  background: #f7e6bb;
+  border-radius: 6px;
+  color: #132f48;
+  box-shadow:
+    inset 0 0 0 2px #173b50,
+    inset 0 0 0 5px #fff0c9,
+    inset 0 0 0 6px #173b50;
+  mask:
+    radial-gradient(circle at left, #0000 6px, #000 7px) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle at right, #0000 6px, #000 7px) right / 51% 100%
+      no-repeat;
+}
+.drScene .drPass {
+  position: absolute;
+  inset: 0 21% 0 7%;
+  font-size: 6.7cqw;
+}
+.drScene .drPunch {
+  position: absolute;
+  right: 6%;
+  width: 21%;
+  top: 20%;
+  transform: rotate(-15deg) scale(calc(1.7 - var(--p) * 0.7));
+  opacity: clamp(0, calc((var(--p) - 0.65) * 3), 1);
+  transition:
+    transform var(--settle),
+    opacity var(--settle);
+}
+.drScene .drPunch svg {
+  stroke: #b6311c;
+  fill: none;
+  stroke-width: 2;
+}
+.drStub {
+  position: absolute;
+  inset: 0;
+  background: #0e3446 left 78% / 50% auto no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 40%;
+  color: #ffedbb;
+  clip-path: polygon(
+    0 0,
+    calc(96% - 107% * var(--p)) 0,
+    calc(100% - 107% * var(--p)) 100%,
+    0 100%
+  );
+  transition: clip-path var(--settle);
+}
+.drStub:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 42%;
+  border-left: 2px dashed #f9d894;
+  background: #123349;
+}
+.drStub span {
+  position: relative;
+  font:
+    500 9.2cqw/1.1 "Great Vibes",
+    cursive;
+  padding-top: 5%;
+}
+.drStub small {
+  position: absolute;
+  top: 15%;
+  color: #ffcc7c;
+}
+.drFold {
+  position: absolute;
+  right: 0;
+  top: -10%;
+  height: 120%;
+  width: 9%;
+  transform: translateX(calc(var(--p) * -1190%)) skew(6deg);
+  background: linear-gradient(
+    90deg,
+    #060b1555,
+    transparent 28%,
+    #cc9e60 30%,
+    #fff1c2 70%,
+    #f9bc7e
+  );
+  border-right: 2px dotted #833416;
+  transition: transform var(--settle);
+}
+
+/* A pearl rises as the fluted valve tips away */
+.drValve {
+  transform-box: view-box;
+  transform-origin: 50% 80%;
+  transform: scaleY(calc(1 - 0.49 * var(--p))) scaleX(calc(1 + 0.12 * var(--p)));
+  transition: transform var(--settle);
+}
+.drPearl {
+  transform-box: view-box;
+  transform-origin: 50% 80%;
+  transform: scale(var(--p));
+  transition: transform var(--settle);
+  filter: drop-shadow(0 0 8px #ffe6a598);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weddingWeek[data-still="false"] .drObject[aria-pressed="true"] .drRipples {
+    transform-origin: 50% 82%;
+    animation: drRipple 0.95s ease-out;
+  }
+  .weddingWeek[data-still="false"] .drObject[aria-pressed="true"] .drPunch svg {
+    animation: drCancel 0.36s 0.24s ease-out both;
+  }
+}
+@keyframes drRipple {
+  from {
+    transform: scale(0.55);
+    opacity: 0.1;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes drCancel {
+  from {
+    transform: scale(1.28) rotate(9deg);
+    opacity: 0;
+  }
+  58% {
+    transform: scale(0.94);
+    opacity: 1;
+  }
+}
+.drScene .drObject[aria-pressed="true"] :is(.drSilk, .drKey) {
+  transition-delay: 160ms;
+}
+.drScene .drTurn {
+  transition-duration: 280ms;
+}
+.drScene .drObject[data-tracking="true"] .drTurn {
+  transition-duration: 0s;
+}
+.weddingWeek[data-still="true"] .drObject[data-tracking="true"] {
+  --p: 0 !important;
+}
+.weddingWeek[data-still="true"] .drObject * {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drScene .drObject[data-tracking="true"] {
+    --p: 0 !important;
+  }
+  .drScene .drObject * {
+    transition: none !important;
   }
 }

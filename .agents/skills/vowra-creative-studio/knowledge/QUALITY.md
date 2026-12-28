@@ -38,7 +38,7 @@ Check long pairs, multiple scripts, two times for one function, separate departu
 
 ## Q05 · Interaction depth and guest agency · 16 points
 
-Read the entire invitation by ordinary scrolling with zero required onward actions and zero decorative triggers. Pause and reverse across scene boundaries. Test practical choices, event lookup, maps, itinerary, contact, sharing, replies, interruption and focus recovery by touch and keyboard.
+Read the entire invitation by ordinary scrolling with zero required onward actions and zero decorative triggers. Pause and reverse across scene boundaries. Test practical choices, event lookup, maps, itinerary, contact, sharing, replies, interruption and focus recovery by touch and keyboard. For a date discovery, compare the actual guest action and material response with the live collection. Check a simple tap alternative, a plain date and vertical scrolling across the object.
 
 **Blocker** — Reject mandatory next-page controls, prompts to operate decorative effects, obscured wedding facts, blocked details, covert collection, simulated delivery claims or lost responses.
 

@@ -38,3 +38,9 @@ Choose a form taken from this invitation’s craft, landscape or personal story.
 Show a plain wedding date before the guest does anything. Add one optional discovery whose visual response belongs to the invitation. A day-of-week reveal or a look at nearby ceremonies can help a guest plan travel. Keep calendar export and the full schedule independent. Use the couple’s civil date, the wedding time zone for times, and exclude hidden events. The beach wake and palace foil are examples specific to those invitations. Invent a different material for the next one.
 
 Inspect the first readable date, the middle of the response and the settled result. Test touch, keyboard, forward and reverse scroll, single-day and multi-day celebrations, date changes crossing a month, no timeline and reduced motion. Keep the action usable without dragging. Avoid an animation-only switch or a countdown that must finish.
+
+## Hands-on date direction · D038
+
+Sketch the object before contact, halfway through the action and at rest. Name the gesture and the visible change it causes. Compare both with every live invitation. A boat crossing, lighting separate lamps, turning a key, peeling a ticket and opening a shell belong to the current designs. Keep Palace Garden’s foil specific to the palace. Invent the next response from the new invitation’s world.
+
+Provide a quiet cue beside the object and make the object itself the touch target. Use the real date. Keep tap and keyboard options, vertical pan, zoom and static equivalents. The guest must be able to skip the discovery completely. Check Q05 and record what is visible on first touch, release, reversal and interruption.

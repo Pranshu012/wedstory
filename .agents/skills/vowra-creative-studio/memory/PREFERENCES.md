@@ -1,12 +1,12 @@
 # Owner preferences for Vowra
 
-Reviewed through D037
+Reviewed through D038
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
 ## Collection defaults confirmed by the owner
 
-- **A date worth remembering (D037).** Pair a small discovery with the date. Choose a gesture and material that fit the scene. Make it useful for a guest planning their visit. Keep the date readable without interacting, honour reduced motion and avoid extra animation buttons.
+- **A date worth remembering (D037, D038).** Give guests a hands-on reveal unique to the design, using the Palace Garden scratch card as the benchmark for participation. Vary what the hand does and how the material responds. Changing the icon on a shared calendar alone is insufficient. Choose a gesture and material that fit the scene. Make it useful for a guest planning their visit. Keep the date readable without interacting, honour reduced motion and avoid extra animation buttons.
 
 - **Beach addition (D035).** The next addition extends the five-design collection by one. Match current feature support on main and keep its coastal interaction specific to this new design. Preserve existing designs and drafts.
 

@@ -154,6 +154,8 @@ try {
   await expect(page.locator(".tideCover h1")).toContainText("Samar & Naina");
   await page.locator(".tideCover").getByText("View schedule").click();
   await expect(page.locator(".tidePlan")).toContainText("The Orchard");
+  await page.locator(".drObject").click();
+  await expect(page.locator(".drHint")).toContainText("12 September 2031");
   await page.locator(".weddingWeek summary").click();
   await expect(page.locator(".weekInner")).toContainText("12 September 2031");
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
