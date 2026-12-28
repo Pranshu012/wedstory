@@ -1,0 +1,715 @@
+/* The Jasmine Swing • all painted plates share a 496 × 1024 registration. */
+.cover.jasmine .inscription,
+.display.jasmine .sampleNames {
+  inset: 0 8% 61%;
+  color: #fff4d3;
+  text-align: center;
+  text-shadow: none;
+  font: 600 11cqw/1 var(--serif);
+}
+.cover.jasmine .coverNames {
+  font: 600 max(5cqw, min(12cqw, var(--cover-size)))/1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.jasmine .coverDate {
+  color: #ffd592;
+  font: 700 3.6cqw/1.6 var(--sans);
+  margin-top: 3cqw;
+}
+.cover.jasmine em,
+.display.jasmine em {
+  color: #ffc36a;
+  font-size: 0.7em;
+}
+.jsFrame {
+  background:
+    radial-gradient(ellipse at center, #07372977, #001913d4),
+    repeating-linear-gradient(60deg, #eebb6526 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(-60deg, #eebb6526 0 1px, transparent 1px 40px),
+    #063e33;
+}
+.jsStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+  container: jasmine/size;
+  --measure: min(100%, max(408px, min(51cqh, 560px)));
+  --head: "Cormorant Garamond", "Noto Serif Devanagari", serif;
+  --gold-leaf: #ffd182;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font: 500 16px/1.6 var(--sans);
+  color: var(--ink);
+}
+.jsStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #d19839;
+}
+.jsScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding-bottom: 65px;
+}
+.jsScroll:focus-visible {
+  outline-offset: -3px;
+}
+.jsBook {
+  isolation: isolate;
+  container-type: inline-size;
+  width: var(--measure);
+  margin: auto;
+  background: var(--paper);
+  box-shadow: 0 0 65px #00160ec9;
+}
+.jsBook section {
+  position: relative;
+  isolation: isolate;
+}
+.jsBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.jsBook :is(h1, h2, h3, blockquote, p) {
+  margin: 0;
+  color: inherit;
+  white-space: pre-line;
+}
+.jsBook :is(h1, h2, h3) {
+  font: 600 10cqw/1.06 var(--head);
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+.jsBook h2 {
+  margin: 0 auto 4cqw;
+}
+.jsBook :is(a, button, summary) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 700 14px/1.4 var(--sans);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.jsBook :is(a, button, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.jsBook .jsSmall,
+.jsBook .rgKicker {
+  font: 750 max(11px, 3cqw)/1.6 var(--sans);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.jsCover,
+.jsEnd {
+  background: #01291f;
+  color: #fff6d9;
+  overflow: hidden;
+}
+.jsBook header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: clamp(75cqw, 100cqh - 128cqw, 92cqw);
+  padding: 6cqw 9cqw 0;
+}
+.jsBook .jsPrayer {
+  font:
+    500 max(16px, 4.6cqw)/1.6 "Noto Serif Devanagari",
+    var(--serif);
+  color: var(--gold-leaf);
+}
+.jsCover h1 {
+  font-size: max(7cqw, var(--cover-size));
+  line-height: 0.94;
+  padding: 2.5cqw 0 4cqw;
+}
+.jsCover h1 em {
+  display: block;
+  font: italic 500 7cqw/1 var(--head);
+  color: var(--gold-leaf);
+}
+.jsCover h1 em:before,
+.jsCover h1 em:after {
+  content: "";
+  display: inline-block;
+  width: 11cqw;
+  margin: 0 3cqw;
+  vertical-align: middle;
+  border-top: 1px solid #d9a04b;
+}
+.jsCover .jsSmall {
+  color: var(--gold-leaf);
+  font-size: max(13px, 3.65cqw);
+  letter-spacing: 0.1em;
+}
+.jsLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 5cqw;
+}
+.jsLinks button,
+.jsEnd button,
+.jsBook .pgPlan button,
+.jsBook .rgOutline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.jsPainting {
+  position: relative;
+  aspect-ratio: 496/1024;
+  margin-top: -78cqw;
+  pointer-events: none;
+  transform-origin: 50% 0;
+}
+.jsPainting img {
+  object-fit: contain;
+}
+.jsPainting i,
+.jsHall i {
+  position: absolute;
+  pointer-events: none;
+}
+.jsCrest {
+  top: 33%;
+  left: 25%;
+  width: 50%;
+  height: 19%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side at 50% 53%, #fff19c9c, transparent);
+  mix-blend-mode: screen;
+}
+.jsFollow {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  background: linear-gradient(transparent, #230f02ec);
+  font: 700 13px var(--sans);
+  padding: 12cqw 0 3cqw;
+  text-shadow: 0 1px 3px #461b03;
+}
+.jsPage {
+  padding: 11cqw 8cqw;
+}
+.jsKolam {
+  display: block;
+  width: 32cqw;
+  color: #bd7929;
+  margin: 0 auto 5cqw;
+}
+.jsLetter,
+.jsReply {
+  border-block: 4px double #a66928;
+  outline: 1px solid #b77837;
+  outline-offset: -2.2cqw;
+  background: var(--paper);
+}
+.jsLetter h2,
+.jsStory h2,
+.jsHelp h2,
+.jsReply h2 {
+  color: var(--accent);
+}
+.jsLetter > p,
+.jsStory > p,
+.jsVoice blockquote {
+  font: 500 max(21px, 5.7cqw)/1.34 var(--head);
+  text-wrap: pretty;
+}
+.jsFan {
+  container-type: inline-size;
+  margin: 5cqw auto 0;
+  max-width: 350px;
+}
+.jsFan button {
+  position: relative;
+  display: block;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.jsFan button > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 4px #67310c42);
+}
+.jsFan button > * {
+  pointer-events: none;
+}
+.jsGilt {
+  position: absolute;
+  inset: 23% 0 auto;
+  display: grid;
+  justify-items: center;
+  font: 600 6.1cqw/1.04 var(--head);
+  color: #ffefb6;
+  text-shadow: 0 1px 3px #481002;
+}
+.jsGilt b {
+  font-size: 12cqw;
+}
+.jsFan > span {
+  display: block;
+  font-size: 15px;
+  padding-block: 2.5cqw;
+}
+.jsBook .countdown {
+  max-width: calc(100cqw - 124px);
+  border-top: 1px solid #ba8345;
+  padding-top: 5cqw;
+  margin: 5cqw auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.jsBook .countdown span {
+  font: 600 7.6cqw/1.05 var(--head);
+}
+.jsBook .countdown small {
+  font: 650 max(11px, 3cqw)/1.8 var(--sans);
+}
+.jsProgram {
+  background: #511812;
+  color: #fff2d8;
+}
+.jsHall {
+  position: relative;
+  aspect-ratio: 1/1.05;
+  overflow: hidden;
+}
+.jsHall img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+.jsHall i {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 60% 72%, #ffcc6280, transparent 15%),
+    linear-gradient(115deg, transparent 27%, #ffda7455 34%, transparent 53%);
+  mix-blend-mode: screen;
+}
+.jsProgram .jsPage {
+  padding-top: 7cqw;
+  background: linear-gradient(#2809004a, transparent 22cqw);
+}
+.jsProgram :is(h2, .jsSmall, a),
+.jsBook .jsProgram a,
+.jsProgram .pgPlan button {
+  color: var(--gold-leaf);
+}
+.jsProgram .jsSmall {
+  margin: 0 0 5cqw;
+}
+.jsProgram article {
+  padding: 0 0 0 6cqw;
+  margin: 0;
+  position: relative;
+  text-align: left;
+  border: 0;
+  border-left: 1px solid #ffa44578;
+}
+.jsProgram article:before {
+  content: "";
+  position: absolute;
+  top: 6.3cqw;
+  left: -1.35cqw;
+  width: 2.7cqw;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold-leaf);
+  background: #64190d;
+}
+.jsProgram article:has([open]):before {
+  background: #ffed8c;
+  box-shadow: 0 0 12px 3px #ffc451aa;
+}
+.jsProgram summary,
+.jsProgram article h3 {
+  display: flex;
+  width: 100%;
+  padding: 4.5cqw 0;
+  justify-content: space-between;
+  list-style: none;
+  gap: 4cqw;
+  font: 600 7.2cqw/1.12 var(--head);
+  letter-spacing: -0.015em;
+}
+.jsProgram summary::-webkit-details-marker {
+  display: none;
+}
+.jsProgram summary span {
+  min-width: 0;
+}
+.jsProgram [open] summary svg {
+  transform: rotate(180deg);
+}
+.jsProgram article small {
+  display: block;
+  color: var(--gold-leaf);
+  font: 700 max(13px, 3.45cqw)/1.5 var(--sans);
+  margin-bottom: 1.3cqw;
+}
+.jsProgram details > div {
+  padding-bottom: 3cqw;
+  font-size: max(15px, 4cqw);
+}
+.jsBook .pgPlan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 4cqw;
+  margin: 5cqw 0 0;
+  border-top: 1px solid #efc17ca1;
+  padding-top: 4cqw;
+}
+.jsKin,
+.jsAlbum {
+  background: var(--ink);
+  color: #fff5db;
+  border-block: 5px double #c48a37;
+}
+.jsKin .jsSmall,
+.jsVoice h3,
+.jsAlbum .rgKicker,
+.jsAlbum .rgOutline {
+  color: var(--gold-leaf);
+}
+.jsVoice {
+  text-align: left;
+  padding: 1cqw 2cqw;
+}
+.jsVoice:last-child {
+  padding-right: max(2cqw, 61px - 8cqw);
+  text-align: right;
+}
+.jsVoice p {
+  font-size: 15px;
+  margin-top: 1cqw;
+}
+.jsVoice blockquote {
+  font-style: italic;
+  margin-top: 3cqw;
+}
+.jsKin .jsKolam {
+  margin: 5cqw auto;
+  color: #ffcb73;
+}
+.jsPortrait,
+.jsAlbum .rgPrint {
+  position: relative;
+  margin: 7cqw auto;
+  overflow: hidden;
+  outline: 1px solid #fac676;
+  outline-offset: 4px;
+  aspect-ratio: 1.05;
+}
+.jsPortrait {
+  border-radius: 32cqw 2cqw;
+}
+.jsPortrait img,
+.jsAlbum .rgPrint img {
+  object-fit: cover;
+}
+.jsStory {
+  padding-inline: 11cqw;
+}
+.jsStory p {
+  text-align: left;
+}
+.jsStory p:first-letter {
+  font: 600 15cqw/0.84 var(--head);
+  float: left;
+  padding: 1.3cqw 2cqw 0 0;
+  color: var(--accent);
+}
+.jsStory p:lang(hi):first-letter {
+  font: inherit;
+  float: none;
+  padding: 0;
+}
+.jsBook .jsAlbum.gallery {
+  display: block;
+}
+.jsBook .jsAlbum.gallery > .rgAlbumInner {
+  aspect-ratio: auto;
+}
+.jsAlbum .rgPrint {
+  transform: none;
+  aspect-ratio: 4/5;
+  width: 90%;
+  border: 0;
+  border-radius: 1cqw;
+}
+.jsAlbum h2,
+.jsReply h2 {
+  margin: 3cqw auto;
+}
+.jsReply .rgReplyCard {
+  display: block;
+}
+.jsReply button.rgOutline {
+  color: var(--ink);
+}
+.jsReply .rgReplyChoice button {
+  border: 1px solid var(--ink);
+}
+.jsReply .rgReplyChoice button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.jsReply .rgReplyDone svg {
+  margin: auto;
+}
+.jsReply fieldset {
+  min-width: 0;
+}
+.jsEnd header {
+  padding: 9cqw 12cqw 0;
+}
+.jsEnd h2 {
+  font: italic 500 9cqw/1.12 var(--head);
+}
+.jsEnd p {
+  font: 600 7cqw/1.2 var(--head);
+  color: var(--gold-leaf);
+}
+.jsWick {
+  width: 19%;
+  aspect-ratio: 1;
+  top: 81.4%;
+  left: 17.1%;
+  background: radial-gradient(#fff7a3bf, transparent 59%);
+  mix-blend-mode: screen;
+}
+.jsWick.right {
+  left: 67%;
+  top: 80.4%;
+}
+.jsWater {
+  inset: 89% 26% 1%;
+  background: repeating-linear-gradient(
+    176deg,
+    transparent 0 5%,
+    #ffcf6f60 6%,
+    transparent 7%
+  );
+  mask-image: linear-gradient(90deg, black, transparent 30% 65%, black);
+}
+.jsBook:lang(hi)
+  :is(h1, h2, h3, p, small, summary, blockquote, .jsSmall, .jsGilt) {
+  line-height: 1.42;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@container jasmine (min-aspect-ratio:.56) {
+  .jsCover header {
+    min-height: 57cqw;
+    padding-top: 4cqw;
+  }
+  .jsCover h1 {
+    font-size: max(7cqw, min(12cqw, var(--cover-size)));
+  }
+  .jsCover h1 em {
+    display: inline;
+  }
+  .jsCover h1 em:before,
+  .jsCover h1 em:after {
+    display: none;
+  }
+  .jsCover .jsPainting {
+    margin-top: -74cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jsPainting {
+    animation: jsRock 4s ease-in-out both;
+  }
+  .jsEnd:not(.jsSeen) .jsPainting {
+    animation: none;
+  }
+  .jsCrest {
+    animation: jsGleam 3.8s ease-in-out both;
+  }
+  .jsSeen.jsKolam path {
+    stroke-dasharray: 1;
+    animation: jsTrace 1.65s ease-in-out both;
+  }
+  .jsFan [data-drag="false"] :is(use, .jsTassel) {
+    transition: transform 0.72s cubic-bezier(0.2, 0.75, 0.22, 1);
+  }
+  .jsFan [data-drag="false"] .jsGilt {
+    transition: opacity 0.15s;
+  }
+  .jsFan [data-drag="false"][aria-pressed="true"] .jsGilt {
+    transition-delay: 0.27s;
+  }
+  .jsHall.jsSeen img {
+    animation: jsApproach 3.5s ease-out both;
+  }
+  .jsHall.jsSeen i {
+    animation: jsGleam 1.5s 2;
+  }
+  .jsProgram article:before {
+    transition: box-shadow 0.4s;
+  }
+  .jsProgram summary svg {
+    transition: transform 0.28s;
+  }
+  .jsVoice.jsSeen h3,
+  .jsProgram details[open] div {
+    animation: jsLine 0.7s ease-out both;
+  }
+  .jsVoice.jsSeen:last-child h3 {
+    animation-name: jsReturn;
+  }
+  .jsPortrait.jsSeen img {
+    animation: jsApproach 2.4s ease-out;
+  }
+  .jsAlbum .rgPrint {
+    animation: jsUnroll 0.75s ease-out both;
+  }
+  .jsEnd.jsSeen :is(.jsWater, .jsWick) {
+    animation: jsGlow 1.25s ease-in-out 4 alternate;
+  }
+  .jsEnd.jsSeen .right {
+    animation-delay: 0.4s;
+  }
+}
+@keyframes jsRock {
+  0% {
+    transform: scale(1.035) rotate(-0.68deg);
+  }
+  35% {
+    transform: scale(1.015) rotate(0.4deg);
+  }
+  70% {
+    transform: scale(1.008) rotate(-0.17deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes jsGleam {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes jsTrace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes jsApproach {
+  from {
+    transform: scale(1.12);
+    transform-origin: 50% 68%;
+  }
+}
+@keyframes jsLine {
+  from {
+    transform: translateX(-5cqw);
+  }
+}
+@keyframes jsReturn {
+  from {
+    transform: translateX(5cqw);
+  }
+}
+@keyframes jsUnroll {
+  from {
+    clip-path: inset(0 49%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes jsGlow {
+  from {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.jsBook:lang(hi) .jsGilt {
+  line-height: 1.15;
+  font-size: 5.5cqw;
+}
+.jsBook:lang(hi) .jsGilt b {
+  font-size: 10cqw;
+}
+.jsCover .jsPainting:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      110deg,
+      transparent 44%,
+      #fff5beaa 50%,
+      transparent 56%
+    )
+    110% 0/240% 100%;
+  mask-image: linear-gradient(90deg, black 6%, transparent 8% 92%, black 94%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jsCover .jsPainting:after {
+    animation: jsGold 3.6s ease-in-out;
+  }
+}
+@keyframes jsGold {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 0% 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jsBook *,
+  .jsBook *::before,
+  .jsBook *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.weddingWeek[data-scene="jasmine"] {
+  --unfold: jsPleat;
+}
+@keyframes jsPleat {
+  from {
+    transform-origin: bottom;
+    transform: perspective(240px) rotateY(-65deg);
+  }
+}

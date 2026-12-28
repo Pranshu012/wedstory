@@ -38,7 +38,7 @@ test("Date keepsakes support taps, reduced motion and independent keyboard acces
   }
 });
 
-test("Sailing, turning, peeling and holding respond to touch without taking over scroll", async ({
+test("Sailing, turning, peeling, holding and unfolding respond to touch without taking over scroll", async ({
   page,
 }) => {
   const client = await page.context().newCDPSession(page);
@@ -51,9 +51,12 @@ test("Sailing, turning, peeling and holding respond to touch without taking over
       type,
       touchPoints: type === "touchEnd" ? [] : [{ x, y }],
     });
-  for (const design of interactive) {
+  for (const design of catalogue.filter(
+    (d) => interactive.includes(d) || d.renderer === "jasmine",
+  )) {
     await page.goto("/preview/" + design.slug);
-    const scene = page.locator(".drScene"),
+    const fan = design.renderer === "jasmine";
+    const scene = page.locator(fan ? ".jsFan" : ".drScene"),
       button = scene.locator("button").first();
     await scene.evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
@@ -73,6 +76,9 @@ test("Sailing, turning, peeling and holding respond to touch without taking over
     await scene.evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
     );
+    // A native fling can still be moving the hit target after touchEnd.
+    await expect(button).toBeInViewport({ ratio: 1 });
+    await button.click({ trial: true });
     const b = (await button.boundingBox())!,
       mid = b.y + b.height * 0.5;
     if (design.renderer === "tide") {
@@ -89,11 +95,14 @@ test("Sailing, turning, peeling and holding respond to touch without taking over
       await touch("touchStart", from, turn ? mid - 28 : mid);
       await touch("touchMove", from + dir * 25, turn ? mid - 24 : mid);
       await touch("touchMove", turn ? x + 48 : x + dir * b.width * 0.26, mid);
-      await expect(button).toHaveAttribute("data-tracking", "true");
+      await expect(button).toHaveAttribute(
+        fan ? "data-drag" : "data-tracking",
+        "true",
+      );
     }
     await touch("touchEnd");
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(scene.locator(".drHint")).toContainText(
+    await expect(scene.locator(fan ? "[aria-live]" : ".drHint")).toContainText(
       displayDate(sample(design).date),
     );
   }

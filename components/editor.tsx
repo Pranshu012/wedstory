@@ -47,7 +47,16 @@ const steps: [string, Path[]][] = [
   ["Couple details", ["partner1", "partner2", "contact", "contacts"]],
   [
     "Date & invitation",
-    ["date", "message", "blessing", "timezone", "ivory", "tide", "windowSeat"],
+    [
+      "date",
+      "message",
+      "blessing",
+      "timezone",
+      "jasmine",
+      "ivory",
+      "tide",
+      "windowSeat",
+    ],
   ],
   ["Wedding ceremonies", ["events"]],
   ["Photos & love story", ["story", "gallery", "portrait"]],
@@ -300,6 +309,7 @@ function Form({
   ) => {
     const error = getFieldState(path, formState).error;
     const optional =
+      path.startsWith("jasmine.") ||
       path.startsWith("ivory.") ||
       path.startsWith("tide.") ||
       path.startsWith("windowSeat.") ||
@@ -353,7 +363,8 @@ function Form({
       const result = await picture(file);
       reportUpload(
         portrait
-          ? design.renderer === "ivory" ||
+          ? design.renderer === "jasmine" ||
+            design.renderer === "ivory" ||
             design.renderer === "tide" ||
             design.renderer === "windowSeat" ||
             design.renderer === "register" ||
@@ -391,7 +402,8 @@ function Form({
     <label className="fileButton">
       <Upload size={16} />
       {portrait
-        ? design.renderer === "ivory" ||
+        ? design.renderer === "jasmine" ||
+          design.renderer === "ivory" ||
           design.renderer === "tide" ||
           design.renderer === "windowSeat" ||
           design.renderer === "register" ||
@@ -585,15 +597,21 @@ function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
-                {design.renderer === "ivory" && (
+                {(design.renderer === "ivory" ||
+                  design.renderer === "jasmine") && (
                   <>
                     {field(
-                      "ivory.welcome",
+                      `${design.renderer}.welcome` as const,
                       "Heading above your invitation",
                       "text",
                       100,
                     )}
-                    {field("ivory.farewell", "Closing words", "textarea", 120)}
+                    {field(
+                      `${design.renderer}.farewell` as const,
+                      "Closing words",
+                      "textarea",
+                      120,
+                    )}
                   </>
                 )}
                 {design.renderer === "tide" && (
@@ -682,6 +700,7 @@ function Form({
                 {(design.renderer === "palace" ||
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "jasmine" ||
                   design.renderer === "ivory" ||
                   design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
@@ -812,6 +831,7 @@ function Form({
               <>
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
+                  design.renderer === "jasmine" ||
                   design.renderer === "ivory" ||
                   design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
@@ -832,6 +852,7 @@ function Form({
                       240,
                     )}
                     {design.renderer === "rooftops" ||
+                    design.renderer === "jasmine" ||
                     design.renderer === "ivory" ||
                     design.renderer === "tide" ||
                     design.renderer === "windowSeat" ||
@@ -993,6 +1014,7 @@ function Form({
                   </>
                 )}
                 {(design.renderer === "rooftops" ||
+                  design.renderer === "jasmine" ||
                   design.renderer === "ivory" ||
                   design.renderer === "tide" ||
                   design.renderer === "windowSeat" ||
@@ -1000,7 +1022,8 @@ function Form({
                   <>
                     <fieldset className="optional">
                       <legend>
-                        {design.renderer === "ivory" ||
+                        {design.renderer === "jasmine" ||
+                        design.renderer === "ivory" ||
                         design.renderer === "tide" ||
                         design.renderer === "windowSeat" ||
                         design.renderer === "register"

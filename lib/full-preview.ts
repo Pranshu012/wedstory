@@ -52,19 +52,23 @@ export function fullPreview(
     day.setUTCDate(day.getUTCDate() - 1);
     const date = day.toISOString().slice(0, 10);
     const titles =
-      design.renderer === "ivory"
+      design.renderer === "jasmine"
         ? hi
-          ? ["परिवार का मिलन", "मेहंदी"]
-          : ["Family gathering", "Mehendi"]
-        : hi
-          ? ["हल्दी", "संगीत"]
-          : design.renderer === "tide"
-            ? ["Mehendi & chai", "Dinner by the sea"]
-            : design.renderer === "windowSeat"
-              ? ["Welcome lunch", "Dinner & dancing"]
-              : design.renderer === "register"
-                ? ["Welcome chai", "Sangeet"]
-                : ["Haldi", "Sangeet"];
+          ? ["स्वागत", "संगीत संध्या"]
+          : ["Family welcome", "Evening music"]
+        : design.renderer === "ivory"
+          ? hi
+            ? ["परिवार का मिलन", "मेहंदी"]
+            : ["Family gathering", "Mehendi"]
+          : hi
+            ? ["हल्दी", "संगीत"]
+            : design.renderer === "tide"
+              ? ["Mehendi & chai", "Dinner by the sea"]
+              : design.renderer === "windowSeat"
+                ? ["Welcome lunch", "Dinner & dancing"]
+                : design.renderer === "register"
+                  ? ["Welcome chai", "Sangeet"]
+                  : ["Haldi", "Sangeet"];
     if (date < main.date && date.length === 10)
       events = [
         ...titles.map((title, i) => ({

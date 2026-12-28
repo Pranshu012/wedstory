@@ -157,3 +157,13 @@ test("Ivory captions travel only with their own guest copy", () => {
   assert.equal(resolve(catalogue[0].slug).ivory, undefined);
   assert.ok(data.ivory?.farewell);
 });
+
+test("Jasmine captions travel only with their own guest copy", () => {
+  const design = catalogue.find((d) => d.renderer === "jasmine")!;
+  const data = sample(design);
+  const resolve = (slug: string) =>
+    guestSnapshot({ slug, version: 1, data }).data;
+  assert.ok(resolve(design.slug).jasmine?.farewell);
+  assert.equal(resolve(catalogue[0].slug).jasmine, undefined);
+  assert.ok(data.jasmine?.farewell);
+});

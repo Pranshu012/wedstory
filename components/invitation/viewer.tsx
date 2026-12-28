@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
+import { Jasmine } from "./jasmine";
 import { Ivory } from "./ivory";
 import { Tide } from "./tide";
 import { WindowSeat } from "./window-seat";
@@ -64,6 +65,8 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "jasmine")
+    return <Jasmine {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "ivory")
     return <Ivory {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "tide")

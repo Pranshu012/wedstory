@@ -60,6 +60,12 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   await page.getByRole("link", { name: "Next" }).click();
   await expect(page.locator(".ivCover h1")).toContainText("Amar & Tanvi");
   await page.getByRole("link", { name: "Next" }).click();
+  await expect(page.locator(".jsCover h1")).toContainText("Amar & Tanvi");
+  await expect(page.locator(".jsCover strong")).toContainText("21 March 2030");
+  await expect(page.locator(".jsPrayer")).toHaveCount(0);
+  await page.locator(".jsFan button").click();
+  await expect(page.locator(".jsFan")).toContainText("21 March 2030");
+  await page.getByRole("link", { name: "Next" }).click();
   await expect(
     page
       .frameLocator("iframe")

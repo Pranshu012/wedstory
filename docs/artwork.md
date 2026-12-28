@@ -118,3 +118,18 @@ Two original AI-generated 1536 × 1024 triptychs, commissioned for the fictional
 | listing-ivory.webp, ivory-swatch.webp | Opening detail at 508 × 661 and 96 × 96. |
 
 The date flower is original vector artwork. The opening, date, story and family copy are live text. Review family-specific religious wording and media rights before paid use.
+
+## The Jasmine Swing · w14
+
+Two original generated 1536 × 1024 triptychs created for the fictional Tamil Hindu wedding. The second used the first for continuity. No reference dataset art, private photographs or baked invitation copy. Retain the full plates privately. Verify family wording and commercial rights before paid use.
+
+| Files under public/art | Placement and replacement |
+| --- | --- |
+| jasmine-swing.webp | Gilded oonjal with the couple. Preserve the empty upper 39% and chains at the outer edges. |
+| jasmine-hall.webp | Sunlit mandapam framed by lamps. Centre crop at 42% height. |
+| jasmine-night.webp | Empty seat by the pond. Re-register reflections and lamps with any replacement. |
+| jasmine-portrait.webp | Optional portrait, faces near the centre. Remove to join the family notes with a kolam. |
+| jasmine-coffee.webp, jasmine-petals.webp | Replaceable sample memories. Centre crop for the book, full view in the viewer. |
+| listing-jasmine.webp, jasmine-swatch.webp | 496 × 644 catalogue crop from the swing and 96 × 96 detail. |
+
+All six tall panels are 496 × 1024 WebP. The fan, kolam line and jasmine margin bud are original vectors. The music choice in the example reuses the project’s Two Banks recording. The cover, hall and final swing are fixed illustrations. The sample couple does not represent any customer.

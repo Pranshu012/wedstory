@@ -1,3 +1,4 @@
+import { jasmineWedding } from "./jasmine";
 import { ivoryWedding } from "./ivory";
 import { tideWedding } from "./tide";
 import { windowWedding } from "./window-seat";
@@ -88,6 +89,7 @@ export const templateSchema = z.object({
     "windowSeat",
     "tide",
     "ivory",
+    "jasmine",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -696,6 +698,60 @@ const records = z.array(templateSchema).parse([
       "Guest assistance and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w14",
+    slug: "the-jasmine-swing",
+    name: "The Jasmine Swing",
+    renderer: "jasmine",
+    status: "published",
+    names: [jasmineWedding.partner1.name, jasmineWedding.partner2.name],
+    description:
+      "A Tamil Hindu wedding painted in deep green and gold. Join the couple on a jasmine-draped oonjal, unfold a silk fan to find their date and step into the sunlit mandapam.",
+    collections: ["Traditional Elegance", "Illustrated Love Stories"],
+    tags: ["Hindu", "Tamil", "Cinematic", "Bilingual", "Heritage"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-jasmine.webp",
+      caption: "A Tamil Hindu wedding in gold leaf",
+      alt: "A bride in red silk and groom on a gilded swing with jasmine garlands",
+    },
+    thumbnail: "/art/jasmine-swing.webp",
+    swatch: "/art/jasmine-swatch.webp",
+    assets: [
+      "/art/jasmine-swing.webp",
+      "/art/jasmine-hall.webp",
+      "/art/jasmine-night.webp",
+    ],
+    palettes: [
+      {
+        name: "Peacock & vermilion",
+        ink: "#00382e",
+        paper: "#fff4d8",
+        accent: "#942811",
+      },
+      {
+        name: "Mulberry & sandalwood",
+        ink: "#43132b",
+        paper: "#ffeccf",
+        accent: "#74301a",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "The jasmine swing", duration: 4 },
+    customisation: [
+      "Hindu blessing, custom words or no prayer",
+      "Welcome and farewell",
+      "Silk fan date reveal, countdown and calendar",
+      "Family voices, portrait and album",
+      "Ceremonies, directions and itinerary",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -722,27 +778,29 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "ivory"
-      ? ivoryWedding
-      : d.renderer === "tide"
-        ? tideWedding
-        : d.renderer === "windowSeat"
-          ? windowWedding
-          : d.renderer === "register"
-            ? registerWedding
-            : d.renderer === "rooftops"
-              ? rooftopWedding
-              : d.renderer === "river"
-                ? riverWedding
-                : d.renderer === "original"
-                  ? originalWedding
-                  : d.renderer === "classic"
-                    ? classicWedding
-                    : d.renderer === "palace"
-                      ? palaceWedding
-                      : d.renderer === "hours"
-                        ? houseWedding
-                        : demo,
+    d.renderer === "jasmine"
+      ? jasmineWedding
+      : d.renderer === "ivory"
+        ? ivoryWedding
+        : d.renderer === "tide"
+          ? tideWedding
+          : d.renderer === "windowSeat"
+            ? windowWedding
+            : d.renderer === "register"
+              ? registerWedding
+              : d.renderer === "rooftops"
+                ? rooftopWedding
+                : d.renderer === "river"
+                  ? riverWedding
+                  : d.renderer === "original"
+                    ? originalWedding
+                    : d.renderer === "classic"
+                      ? classicWedding
+                      : d.renderer === "palace"
+                        ? palaceWedding
+                        : d.renderer === "hours"
+                          ? houseWedding
+                          : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

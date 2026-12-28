@@ -53,6 +53,7 @@ export function guestSnapshot(input: Snapshot): Snapshot {
     rsvp: { deadline: "", guestLimit: 1 },
   };
   delete clean.music;
+  if (slug !== "the-jasmine-swing") delete clean.jasmine;
   if (slug !== "the-ivory-ascent") delete clean.ivory;
   if (slug !== "where-the-tide-meets-us") delete clean.tide;
   if (slug !== "the-window-seat") delete clean.windowSeat;

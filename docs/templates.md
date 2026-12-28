@@ -112,3 +112,11 @@ The sample is one fictional Jain family’s invitation. The prayer is an editabl
 Version 1 adds optional `ivory.welcome` and `ivory.farewell`. No migration is needed. Preserve these fields on editor switches and strip them from guest copies for other designs. An absent portrait uses initials when family lines or introductions remain. A hidden timeline switches to unique venues. Disabling addresses removes navigation to maps. Both off removes the entire programme. Guided setup starts silent. The sample offers the existing Two Banks instrumental on demand. RSVP and checkout retain the platform’s demo limits.
 
 Test using `tests/browser/ivory.spec.ts`, comparison, margin and wedding-week checks. From the project root run `python3 .agents/skills/vowra-creative-studio/scripts/verify.py --focus ivory` for focused iteration, then omit the arguments for the release suite.
+
+## The Jasmine Swing
+
+The eighth active invitation is w14 version 1. Use `/templates/the-jasmine-swing/`, `/preview/the-jasmine-swing/` or `/start/?design=the-jasmine-swing`. The [target manifest](product/jasmine.target.json) maps the editor and guest roles. The sample uses fictional Tamil Hindu family details, a removable Ganesha invocation and dummy phone numbers. Replace venues, directions and contacts for actual guests. Never infer a prayer from the selected design.
+
+The cover links go straight to the schedule, assistance or reply. The fan opens by tap, keyboard or horizontal movement. It uses the entered civil date, independent of the calendar download and the seven-day view. Ceremony locations open independently. A hidden timeline leaves distinct venues only if enabled. Portrait, family text, story, album, countdown, itinerary, RSVP and music are optional. The no-photo layout keeps the household voices separated by a kolam. Shared controls provide opt-in music, local uploads, sharing and contacts. Pages is a demo and collects no replies or payments.
+
+The optional `jasmine.welcome` and `jasmine.farewell` fields are additive in v1. No IndexedDB change is needed. Saved copies can switch back without losing text. Other guest snapshots omit these fields. Use the current validation schema on any separate publisher. See [artwork](artwork.md) and run the studio verifier with `--focus jasmine` for iteration.

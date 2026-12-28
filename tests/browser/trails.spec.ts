@@ -17,24 +17,27 @@ for (const { slug, renderer } of catalogue) {
           "windowSeat",
           "tide",
           "ivory",
+          "jasmine",
         ].includes(renderer);
       const scope = original ? page.frameLocator("iframe") : page;
       const scroll = scope.locator(
         original
           ? "html"
-          : renderer === "ivory"
-            ? ".ivScroll"
-            : renderer === "tide"
-              ? ".tideScroll"
-              : renderer === "windowSeat"
-                ? ".wsScroll"
-                : renderer === "register"
-                  ? ".rgScroll"
-                  : renderer === "river"
-                    ? ".rvScroll"
-                    : renderer === "rooftops"
-                      ? ".rtScroll"
-                      : ".reader",
+          : renderer === "jasmine"
+            ? ".jsScroll"
+            : renderer === "ivory"
+              ? ".ivScroll"
+              : renderer === "tide"
+                ? ".tideScroll"
+                : renderer === "windowSeat"
+                  ? ".wsScroll"
+                  : renderer === "register"
+                    ? ".rgScroll"
+                    : renderer === "river"
+                      ? ".rvScroll"
+                      : renderer === "rooftops"
+                        ? ".rtScroll"
+                        : ".reader",
       );
       if (original) {
         const open = scope.getByRole("button", {
@@ -96,9 +99,13 @@ for (const { slug, renderer } of catalogue) {
         expect(rail).toBeTruthy();
         expect(rail!.y).toBeCloseTo(box!.y, 0);
         expect(rail!.height).toBeCloseTo(box!.height, 0);
-        if (renderer === "tide" || renderer === "ivory") {
+        if (
+          renderer === "jasmine" ||
+          renderer === "tide" ||
+          renderer === "ivory"
+        ) {
           const beach = (await page
-            .locator(".tideBook,.ivBook")
+            .locator(".tideBook,.ivBook,.jsBook")
             .boundingBox())!;
           expect(rail!.x + rail!.width).toBeCloseTo(beach.x + beach.width, 0);
         } else if (renderer === "register") {

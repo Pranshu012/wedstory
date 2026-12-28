@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
+import { SilkFan } from "./silk-fan";
 import { Marigold } from "./marigold";
 import { publicPath } from "@/lib/assets";
 import { displayDate } from "@/lib/content";
@@ -19,7 +20,7 @@ const gestures = {
   tide: ["Hold the shell", "सीप को दबाकर रखें"],
 };
 type Gesture = keyof typeof gestures;
-export type Setting = Gesture | "rooftops" | "ivory";
+export type Setting = Gesture | "rooftops" | "ivory" | "jasmine";
 
 function Crossing({ date, day }: { date: string; day: string }) {
   return (
@@ -570,6 +571,7 @@ export function DateReveal({
   scene: Setting;
   hi: boolean;
 }) {
+  if (scene === "jasmine") return <SilkFan date={date} hi={hi} />;
   if (scene === "ivory") return <Marigold date={date} hi={hi} />;
   const civil = new Date(date + "T00:00:00Z");
   const day = civil.toLocaleDateString(hi ? "hi-IN" : "en-GB", {

@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D040
+Reviewed through D041
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -38,6 +38,8 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - Use one strong scene to sell each invitation. Keep the main subject visible on the phone and the catalogue image understandable at a glance. Let sample names appear in the actual invitation. Record the crop, provenance and visual checks when revising a listing.
 
 ## Decisions confined to one design
+
+- D041 commissions V014 as a complete Hindu invitation with new artwork, choreography and a distinctive date interaction. The Tamil household and swing are this studio interpretation. Leave other families free to choose their traditions.
 
 - **The Window Seat (D034).** Give the train poster a clear ending before the carriage appears. The carriage sits inside its own navy and gold frame. Keep the slow-scroll boundary clean and the scene’s motion inside the artwork.
 

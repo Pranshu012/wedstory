@@ -1,3 +1,13 @@
+# D041 · V014 The Jasmine Swing
+
+Eighth active invitation, w14, the-jasmine-swing. Completed BUILD and rendered review in one delivery. The Tamil Hindu setting is a studio interpretation for this commission. See E025, L031, docs/templates.md and docs/product/jasmine.target.json. Next review the live journey on a real phone with the owner. Demo responses and checkout remain local on Pages.
+
+For new work read the compact brief, then references/complete.md for explicit full-delivery requests. Run the studio verifier from the project root. Check the comparison wrap after adding a design. Preserve scope and record owner feedback separately.
+
+Next IDs D042, E026, L032, V015 and X01.
+
+## Earlier work
+
 # D039–D040 · V013 The Ivory Ascent
 
 Seventh active invitation, w13, the-ivory-ascent. Full implementation requested in one delivery. E024 and L030 record the mobile and desktop review. Check the owner’s response on a physical phone. No prior sign-off on the final artwork is implied. RSVP and checkout remain demos on Pages.
@@ -5,8 +15,6 @@ Seventh active invitation, w13, the-ivory-ascent. Full implementation requested 
 Use the compact brief at the start of a task. Read references/complete.md for single-delivery commissions. Run scripts/verify.py from the repository root using the full skill path. Keep the focus option for iteration. Refer to docs/templates.md and docs/product/ivory.target.json for the latest integration.
 
 Next IDs D041, E025, L031, V014 and X01.
-
-## Earlier work
 
 # D038 · Interactive dates across the collection
 
