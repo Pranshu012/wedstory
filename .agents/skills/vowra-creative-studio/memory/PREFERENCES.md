@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D047
+Reviewed through D048
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -26,6 +26,10 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - **Make useful choices clear across ages.** Music starts only with explicit intent. Use familiar labels and generous touch areas for real choices, including event lookup, maps, contact, photos, calendar and RSVP where enabled. Group secondary actions near the relevant information. Keep practical details one understandable route away. D004, D007, D011, D018.
 - **Vary the art and storytelling.** Favour original, immersive Indian illustration and craft, strong colour relationships, an emotional opening and a personal close. Avoid repetitive layouts and decorative filler. Preserve a concept’s own character across devices and optional chapters. Current catalogue focus is Jain and Hindu, with host-confirmed language, ritual choices and a secular option. D002, D010–D012.
 - **Show the work.** Compare rendered mobile artwork, interaction, silent mode and the return visit. Treat a technical pass as evidence of operation. Ask for a scoped creative decision before production. Keep personalisation, consent and publication separate. F002, D001, D003–D007.
+
+## Premium openings · D048
+
+For the new collection give the whole first screen to a tactile entrance. One unmistakable tap should reveal a complete invitation. Retain natural scroll, an immediate route to details and a coherent middle and ending. See vowra-threshold-studio for T01–T04, the timing study and tests. The kingfishers, clasp, rain and four moving leaves belong to V019 only. Premium pricing remains undecided.
 
 ## Launch collection
 

@@ -1,3 +1,11 @@
+# D048 · V019 The First Rain · r1
+
+The premium collection has a dedicated sibling skill, vowra-threshold-studio. See its four-openings study for T01–T04 and visit checks. L038 and E031 record the private concept and motion proof under Threshold/r1. Artwork, mobile compositions and motion board are staged for owner review. The silent study is outside the app. Await direction on r1 before BUILD. No price, catalogue or release approval. Keep D047 active for future connected invitations.
+
+Next IDs D049, E032, L039, V020 and X01.
+
+## Earlier work
+
 # D047 · RSVP after purchase
 
 Direct and partner orders get a private response link. See L037, docs/product/publishing.md and tests/rsvp-flow.ts. The public sample is fictional. Next verify on the intended private deployment with test payments and physical phones before collecting real guest data. No change to creative approvals.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vowra Threshold Studio"
+  short_description: "Design full-screen wedding openings and their handoff"
+  default_prompt: "Use $vowra-threshold-studio to design a new premium invitation with a full-screen opening and a continuous guest journey."

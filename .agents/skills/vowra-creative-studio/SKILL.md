@@ -11,6 +11,8 @@ Start in the project copy. Run `python3 scripts/studio.py brief` for the current
 
 **Staged delivery.** **Creative concept → art direction → original artwork → mobile visual study → motion storyboard → user approval → development → visual review.** Stop at the requested scope or the first unmet prerequisite. An audit of existing work may enter REVIEW directly. Selection of a pitch allows refinement within scope. It grants no development approval.
 
+For the premium full-screen opening collection (D048), also use the sibling vowra-threshold-studio when present. Keep its opening score tied to the whole invitation. Existing templates retain their own entrances.
+
 ## Apply feedback in every mode
 
 When a request includes a creative preference, approval, rejection or correction, run [FEEDBACK](references/learning.md) alongside the requested mode. Apply it now and persist its scope, consequence and next check before handoff. Update the living preference file and affected guidance. Use the latest owner instruction over an older default. Never assume a new session can see earlier chat.
