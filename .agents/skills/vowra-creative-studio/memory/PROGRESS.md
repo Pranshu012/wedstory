@@ -1,12 +1,16 @@
+# D046 · V018 A Postcard from Kashmir · r2
+
+The owner asked for one explicit opening action on this invitation. A mountain envelope opens to the existing shikara postcard. See E030, L036, docs/product/lake.target.json and tests/browser/lake.spec.ts. Check guest response to the opening on a physical phone next. Keep this direction specific to V018. Creative approval remains pending.
+
+Next IDs D047, E031, L037, V019 and X01.
+
+## Earlier work
+
 # D045 · V018 A Postcard from Kashmir
 
 Twelfth active design w18, a-postcard-from-kashmir. Single delivery BUILD and rendered review E029, L035. See docs/product/lake.target.json and docs/templates.md. Owner review of the destination series and the downloaded postcard is pending. Collect real phone feedback next. RSVP and checkout are local demonstrations.
 
 For the next destination compare V016–V018. Check how a new landscape changes the story and the guest action, then verify both the listing and opening. Keep the quick routes, local privacy and shared services.
-
-Next IDs D046, E030, L036, V019 and X01.
-
-## Earlier work
 
 # D044 · V017 After the Bells
 

@@ -184,6 +184,7 @@ Original generated paper-cut illustrations for this destination edition. A singl
 
 | Local WebP in public/art | Treatment |
 | --- | --- |
+| lake-envelope | 1080 × 720. Original generated teal envelope with mountain foil and lotus wax seal. One aligned print supplies the moving flap and pocket. Keep the seal on the pocket along the shared clip path. |
 | lake-shikara | 840 × 1260. Cover and clipped foreground share the same source. Keep the mountain and canopy coordinates, gold sun and water glints aligned. |
 | lake-camera | 552 × 368 with transparency. The shutter fits the lens and the developing print begins in the lower slot. |
 | lake-vista | 1200 × 600 landscape. The second album example also supplies the studio artwork for the guest’s locally generated postcard. Replacing the album does not change the print. |

@@ -8,6 +8,11 @@ test("Lake · a guest can reveal the date, find the mandap and reply", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(preview);
+  const open = page.getByRole("button", { name: "Tap to Open" });
+  await expect(page.locator(".lkAddress strong")).toHaveText("18 May 2030");
+  await open.press("Enter");
+  await expect(page.locator(".lkCover")).toBeFocused();
+  await expect(page.locator(".lkArrival")).toHaveCount(0);
   await expect(page.locator(".lkPrayer")).toHaveCount(0);
   await expect(page.locator(".lkCover strong")).toHaveText("18 May 2030");
   await expect(page.locator(".lkStage audio")).toHaveJSProperty("paused", true);
@@ -119,6 +124,8 @@ test("Lake · Hindi, custom copy, private draft and disabled chapters", async ({
   ).toBeVisible();
   const draft = new URL(page.url()).searchParams.get("draft");
   await page.goto("/invite?preview=" + draft);
+  await expect(page.locator(".lkAddress")).toContainText("प्रियदर्शिनी");
+  await page.getByRole("button", { name: "खोलने के लिए छुएँ" }).click();
   await expect(page.locator(".lkStage")).toHaveAttribute("lang", "hi");
   await expect(page.locator(".lkCover h1")).toContainText("प्रियदर्शिनी");
   await expect(page.locator(".lkLetter h2")).toHaveText("स्नेह निमंत्रण");
@@ -167,7 +174,8 @@ test("Lake · keyboard tour, reduced motion, responsive layout and accessibility
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
-    await expect(page.locator(".lkLinks")).toBeInViewport();
+    await expect(page.locator(".lkOpen")).toBeInViewport();
+    await expect(page.locator(".lkArrival .lkLinks")).toBeInViewport();
     await expect
       .poll(() =>
         page
@@ -176,6 +184,8 @@ test("Lake · keyboard tour, reduced motion, responsive layout and accessibility
       )
       .toBeLessThanOrEqual(1);
   }
+  await page.locator(".lkOpen").press("Space");
+  await expect(page.locator(".lkArrival")).toHaveCount(0);
   await page.locator(".lkCamera button:first-child").press("Space");
   await expect(page.locator(".lkCamera [aria-live]")).toHaveText(
     "Saturday · 18 May 2030",
@@ -209,6 +219,7 @@ test("Lake · take a postcard, reverse and take another by touch", async ({
   });
   try {
     await page.goto(preview);
+    await page.locator(".lkOpen").tap();
     const shutter = page.locator(".lkCamera button:first-child");
     await shutter.tap();
     await expect(page.locator(".lkPostcard strong")).toHaveText("18 May 2030");
@@ -223,4 +234,25 @@ test("Lake · take a postcard, reverse and take another by touch", async ({
   } finally {
     await page.close();
   }
+});
+
+test("Lake · a guest can skip the envelope by shortcut or scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [name, selector] of [
+    ["View schedule", ".lkProgram .schedule"],
+    ["RSVP & help", ".lkReply"],
+  ]) {
+    await page.goto(preview);
+    await page.locator(".lkArrival").getByRole("button", { name }).click();
+    await expect(page.locator(selector)).toBeFocused();
+    await expect(page.locator(selector)).toBeInViewport();
+  }
+  await page.goto(preview);
+  await page.locator(".lkOpen").hover();
+  await page.mouse.wheel(0, 140);
+  await expect(page.locator(".lkArrival")).toHaveCount(0);
+  await page.locator(".lkScroll").evaluate((el) => (el.scrollTop = 0));
+  await expect(page.locator(".lkOpen")).toHaveCount(0);
 });

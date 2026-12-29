@@ -1005,7 +1005,7 @@ const records = z.array(templateSchema).parse([
       },
     ],
     languages: ["English", "Hindi"],
-    opening: { name: "Sunlight on a paper shikara", duration: 4 },
+    opening: { name: "Unseal a Kashmir postcard", duration: 1.5 },
     customisation: [
       "Optional blessing, custom words or no prayer",
       "Welcome and farewell",

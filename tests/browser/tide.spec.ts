@@ -133,6 +133,8 @@ test("A guest can reveal the wedding week with a keyboard and save the correct c
   await page.setViewportSize({ width: 360, height: 740 });
   for (const design of catalogue.filter((d) => d.renderer !== "original")) {
     await page.goto("/preview/" + design.slug);
+    if (design.renderer === "lake")
+      await page.getByRole("button", { name: "Tap to Open" }).press("Enter");
     const view = page.locator(".weddingWeek"),
       data = sample(design);
     await view.locator("summary").press("Enter");

@@ -1,6 +1,6 @@
 "use client";
-import { useLayoutEffect } from "react";
-import { ArrowUp, ChevronDown } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUp, ChevronDown } from "lucide-react";
 
 import { displayDate } from "@/lib/content";
 import { Names, Photo, theme, type InviteProps } from "./covers";
@@ -88,15 +88,39 @@ export function Lake({
     watched.forEach((node) => io.observe(node));
     return () => io.disconnect();
   }, [reader, kin, plan, data.portrait]);
+  // Editor chapters and product shortcuts always enter the book directly.
+  const [phase, setPhase] = useState<"sealed" | "opening" | "open">("sealed");
+  const arrival = !startOpen && !target && phase !== "open";
+  const sealed = arrival && phase === "sealed";
+  const destination = useRef<string | null>(null);
+  function enter(selector: string) {
+    if (!sealed) return go(selector);
+    destination.current = selector;
+    const animate =
+      selector === ".lkCover" &&
+      window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    setPhase(animate ? "opening" : "open");
+  }
+  useLayoutEffect(() => {
+    // Wait until React has removed inert before moving keyboard focus.
+    if (!sealed && destination.current) {
+      go(destination.current);
+      destination.current = null;
+    }
+  }, [sealed, go]);
+
   const tools = (
     <div className="lkLinks">
       {plan && (
-        <button type="button" onClick={() => go(".schedule")}>
+        <button type="button" onClick={() => enter(".schedule")}>
           {schedule}
         </button>
       )}
       {(reply || help) && (
-        <button type="button" onClick={() => go(reply ? ".rsvp" : ".lkHelp")}>
+        <button
+          type="button"
+          onClick={() => enter(reply ? ".rsvp" : ".lkHelp")}
+        >
           {reply && help
             ? hi
               ? "RSVP और सहायता"
@@ -123,11 +147,61 @@ export function Lake({
         <div
           ref={reader}
           className="lkScroll"
+          onScroll={
+            arrival
+              ? (event) => {
+                  if (event.currentTarget.scrollTop > 5) setPhase("open");
+                }
+              : undefined
+          }
           role="region"
           aria-label={hi ? "निमंत्रण" : "Wedding invitation"}
           tabIndex={0}
         >
-          <div className="lkBook">
+          {arrival && (
+            <div
+              className="lkArrival"
+              inert={!sealed}
+              onAnimationEnd={(event) => {
+                if (event.target === event.currentTarget) setPhase("open");
+              }}
+            >
+              <div className="lkStationery">
+                <div className="lkAddress">
+                  <div className="lkLabel">
+                    {hi ? "स्नेह निमंत्रण" : "A wedding invitation"}
+                  </div>
+                  <h1>
+                    <Names data={data} />
+                  </h1>
+                  <strong>{displayDate(data.date, hi)}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="lkOpen"
+                  onClick={() => enter(".lkCover")}
+                >
+                  <span className="lkEnvelope" aria-hidden>
+                    <span className="lkFlap">
+                      <Photo src="/art/lake-envelope.webp" priority alt="" />
+                    </span>
+                    <span className="lkInsert">
+                      <Photo src={design.assets[0]} alt="" />
+                    </span>
+                    <span className="lkSleeve">
+                      <Photo src="/art/lake-envelope.webp" priority alt="" />
+                    </span>
+                  </span>
+                  <span className="lkOpenLabel">
+                    {hi ? "खोलने के लिए छुएँ" : "Tap to Open"}{" "}
+                    <ArrowRight size={19} aria-hidden />
+                  </span>
+                </button>
+                {tools}
+              </div>
+            </div>
+          )}
+          <div className="lkBook" inert={sealed}>
             <section className="lkCover" tabIndex={-1}>
               <div className="lkPrint">
                 <div className="lkTitle">

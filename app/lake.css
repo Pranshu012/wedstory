@@ -844,3 +844,288 @@
     width: fit-content;
   }
 }
+
+/* The flap and pocket share a single print. The wax stays on the pocket. */
+.lkArrival {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(
+    135deg,
+    #fff1 0 1px,
+    transparent 1px 13px
+  );
+}
+.lkStationery {
+  height: 100%;
+  width: var(--measure);
+  margin: auto;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: 28px 0 max(58px, env(safe-area-inset-bottom));
+  background:
+    var(--stamp) top/100% 7px no-repeat,
+    radial-gradient(ellipse, transparent 40%, #c17a232b),
+    var(--paper);
+  box-shadow: 0 0 50px #0004;
+}
+.lkStationery:before {
+  content: "";
+  position: absolute;
+  inset: 21px 14px 14px;
+  border: 4px double #b0793680;
+  pointer-events: none;
+}
+.lkAddress {
+  width: 88%;
+  margin: 0 auto;
+}
+.lkAddress .lkLabel {
+  font: 800 clamp(11px, 3cqw, 14px)/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.lkAddress h1 {
+  color: inherit;
+  font: 500 clamp(18px, min(var(--cover-size), 7.6cqh), 68px)/1.15 var(--head);
+  letter-spacing: -0.055em;
+  margin: 1.5cqh auto;
+  text-wrap: balance;
+}
+.lkAddress em {
+  font: italic 500 0.76em/1 var(--serif);
+  color: var(--accent);
+}
+.lkAddress strong {
+  font: 800 clamp(14px, 3.9cqw, 19px)/1.4 var(--sans);
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+.lkOpen {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: clamp(14px, 4.5cqh, 42px) 0 clamp(6px, 1.6cqh, 16px);
+  gap: clamp(16px, 4.5cqh, 44px);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.lkEnvelope {
+  --seam:
+    0 0, 40% 58%, 41% 54%, 43% 51%, 46% 48%, 50% 47%, 54% 48%, 57% 51%, 59% 54%,
+    60% 58%, 100% 0;
+  display: block;
+  position: relative;
+  width: min(81cqw, 49cqh);
+  aspect-ratio: 3/2;
+  background: #124548;
+  box-shadow:
+    0 3px 5px #271b1352,
+    0 14px 22px -7px #60331577;
+  border-radius: 4px;
+}
+.lkFlap,
+.lkSleeve {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.lkFlap {
+  transform-origin: 50% top;
+  clip-path: polygon(0 0, 100% 0, 50% 75%);
+  background: linear-gradient(150deg, #c88739, #ffdf93, #aa6129);
+  z-index: 2;
+}
+.lkArrival[inert] .lkFlap img {
+  clip-path: polygon(var(--seam));
+}
+.lkSleeve {
+  clip-path: polygon(var(--seam), 100% 100%, 0 100%);
+  z-index: 3;
+}
+.lkInsert {
+  position: absolute;
+  inset: 6% 18% 6%;
+  border: 6px solid #fff9e9;
+  box-shadow: 0 3px 12px #001b1c55;
+  opacity: 0;
+  z-index: 1;
+}
+.lkInsert img {
+  object-fit: cover;
+  object-position: center 62%;
+}
+.lkOpenLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 0 30px;
+  background: var(--accent);
+  color: white;
+  border-radius: 40px;
+  outline: 1px solid #ffda88;
+  outline-offset: -5px;
+  box-shadow: 0 4px 10px #5a2d1629;
+  font: 700 16px/1.45 var(--sans);
+}
+.lkOpen:is(:focus-visible, :hover) .lkOpenLabel {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--accent);
+}
+.lkStationery .lkLinks {
+  margin: 0 auto;
+  width: 84%;
+  gap: 0 4cqw;
+  min-height: 44px;
+}
+.lkStationery .lkLinks button {
+  min-height: 44px;
+  text-underline-offset: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lkBook[inert] .lkScene * {
+  animation-play-state: paused;
+}
+.lkArrival[inert] {
+  pointer-events: none;
+  opacity: 0;
+}
+.lkArrival[inert] .lkLinks {
+  visibility: hidden;
+}
+@container lake (max-height: 600px) {
+  .lkOpen {
+    padding: 12px 0 3px;
+    gap: 18px;
+  }
+  .lkEnvelope {
+    width: min(79cqw, 44cqh);
+  }
+  .lkAddress h1 {
+    margin: 4px auto;
+  }
+}
+@container lake (max-height: 470px) and (min-width:480px) {
+  .lkStationery {
+    width: min(100%, 900px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    align-items: center;
+    padding: 26px 4% 48px;
+  }
+  .lkAddress {
+    align-self: end;
+  }
+  .lkOpen {
+    grid-area: 1/2/3/3;
+  }
+  .lkEnvelope {
+    width: min(40cqw, 57cqh);
+  }
+  .lkStationery .lkLinks {
+    align-self: start;
+    gap: 0 12px;
+    width: 100%;
+  }
+  .lkStationery .lkLinks button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lkArrival[inert] {
+    animation: lkUnseal 1.5s both;
+  }
+  .lkArrival[inert] :is(.lkAddress, .lkOpenLabel) {
+    animation: lkRelease 0.28s both;
+  }
+  .lkArrival[inert] .lkFlap {
+    animation: lkLift 0.72s ease-in-out both;
+  }
+  .lkArrival[inert] .lkFlap img {
+    animation: lkTurn 0.72s steps(1) both;
+  }
+  .lkArrival[inert] .lkInsert {
+    animation: lkPull 1.5s both;
+  }
+  .lkArrival[inert] .lkEnvelope {
+    animation: lkLower 1.5s both;
+  }
+}
+@keyframes lkUnseal {
+  0%,
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes lkRelease {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes lkLift {
+  0% {
+    transform: perspective(900px) rotateX(0);
+    z-index: 2;
+  }
+  50% {
+    z-index: 2;
+  }
+  51%,
+  100% {
+    z-index: 0;
+  }
+  100% {
+    transform: perspective(900px) rotateX(176deg);
+  }
+}
+@keyframes lkTurn {
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes lkPull {
+  0%,
+  27% {
+    opacity: 0;
+  }
+  28%,
+  34% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-117%) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-175%) scale(1.75);
+  }
+}
+@keyframes lkLower {
+  0%,
+  35% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(72%);
+  }
+  100% {
+    transform: translateY(130%);
+  }
+}

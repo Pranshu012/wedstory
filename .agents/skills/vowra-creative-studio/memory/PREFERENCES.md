@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D045
+Reviewed through D046
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -40,6 +40,8 @@ Use these defaults when directing an invitation. A later explicit request can ov
 - Use one strong scene to sell each invitation. Keep the main subject visible on the phone and the catalogue image understandable at a glance. Let sample names appear in the actual invitation. Record the crop, provenance and visual checks when revising a listing.
 
 ## Decisions confined to one design
+
+- **Kashmir opening (D046, V018 only).** Give guests one clear “Tap to Open” invitation before the postcard, as easy to recognise as the Palace Garden opening. Keep scrolling and quick routes available. The mountain envelope is the studio treatment. Keep other openings specific to their own invitations.
 
 - D044 commissions a complete Western Christian invitation for V017. Continue to compare motion, art, date reveal and narrative against the last three designs. The chapel, bell and English setting are choices for this example.
 
