@@ -21,7 +21,8 @@ export type Snapshot = z.infer<typeof snapshotSchema>;
 export const receiptSchema = z.object({
   mode: z.enum(["sandbox", "test", "live"]),
   state: z.enum(["new", "pending", "paid", "published", "expired", "refunded"]),
-  amount: z.literal(offer.amount),
+  amount: z.number().int().positive(),
+  standard: z.number().int().positive().optional(),
   currency: z.literal(offer.currency),
   reference: z.uuid().optional(),
   guest: z.uuid().optional(),
@@ -39,6 +40,7 @@ export const commandSchema = z
     revision: z.number().int().nonnegative(),
     snapshot: snapshotSchema.optional(),
     consent: z.literal(true).optional(),
+    expectedAmount: z.number().int().positive().optional(),
   })
   .strict();
 export type Command = z.infer<typeof commandSchema>;

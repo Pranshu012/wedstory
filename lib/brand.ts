@@ -56,3 +56,11 @@ export const packages = [
   },
 ] as const;
 export const rupees = (price: number) => "₹" + price.toLocaleString("en-IN");
+
+export const standardPrice = 1999;
+export const wholesaleRates = [
+  { from: 1, price: 499 },
+  { from: 10, price: 449 },
+  { from: 25, price: 399 },
+  { from: 50, price: 349 },
+];

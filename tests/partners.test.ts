@@ -1,0 +1,297 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { catalogue, sample } from "../lib/catalogue";
+import {
+  defaults,
+  indiaDate,
+  nextRate,
+  pricingSchema,
+  retail,
+} from "../lib/partners";
+import { publisher } from "../server/publisher";
+import type { Gateway } from "../server/payment";
+
+test("Monthly bands include each threshold and promotions expire at Indian midnight", () => {
+  assert.deepEqual(
+    [1, 9, 10, 24, 25, 49, 50, 51].map((n) => nextRate(defaults, n - 1)),
+    [499, 499, 449, 449, 399, 399, 349, 349],
+  );
+  const promo = {
+    ...defaults,
+    discount: 10,
+    discountEnd: "2030-05-31",
+    introductoryEnd: "2030-05-31",
+  };
+  const before = indiaDate(Date.parse("2030-05-31T18:29:59Z")),
+    after = indiaDate(Date.parse("2030-05-31T18:30:00Z"));
+  assert.deepEqual(
+    [
+      retail(promo, before),
+      retail(promo, after),
+      nextRate(promo, 0, before),
+      nextRate(promo, 0, after),
+    ],
+    [999, 1999, 449, 499],
+  );
+  assert.equal(
+    pricingSchema.safeParse({ ...defaults, tiers: [{ from: 2, price: 1 }] })
+      .success,
+    false,
+  );
+  assert.equal(
+    pricingSchema.safeParse({
+      ...defaults,
+      tiers: [defaults.tiers[0], defaults.tiers[0]],
+    }).success,
+    false,
+  );
+});
+const d = catalogue[0],
+  draft = { slug: d.slug, version: d.version, data: sample(d) };
+const admin = { email: "admin@example.test", password: randomUUID() };
+const sandbox: Gateway = {
+  mode: "sandbox",
+  async create() {
+    return { id: randomUUID() };
+  },
+  async check() {
+    throw Error("no network");
+  },
+};
+type Service = ReturnType<typeof publisher>;
+async function setup(service: Service) {
+  const call = service.partners.request;
+  const root = (await call("", { action: "login", ...admin })).session!;
+  const operator = (input: object) => call(root, input);
+  const register = async (name: string) => {
+    const credentials = {
+      email: name + "@example.test",
+      password: randomUUID(),
+    };
+    const session = (
+      await call("", { action: "register", name, ...credentials })
+    ).session!;
+    const partner = (input: object) => call(session, input);
+    await assert.rejects(
+      partner({ action: "customer", name: "Private", contact: "" }),
+      /Approved/,
+    );
+    const id = (await operator({ action: "view" })).overview.partners.find(
+      (p) => p.name === name,
+    )!.id;
+    await operator({ action: "status", id, status: "approved" });
+    const customer = (
+      await partner({
+        action: "customer",
+        name: "Private",
+        contact: "hidden@example.test",
+      })
+    ).overview.customers[0].id;
+    return { partner, id, customer, credentials, session };
+  };
+  return { operator, register };
+}
+test("Approval, isolation, private draft updates, consent, branding, stable links and immediate session revocation", async (t) => {
+  const service = publisher(":memory:", sandbox, admin);
+  t.after(() => service.close());
+  const { operator, register } = await setup(service),
+    a = await register("agency"),
+    b = await register("studio");
+  const p = (await a.partner({ action: "create", draft, customer: a.customer }))
+    .project!;
+  const base = { id: p.id, version: 1 };
+  const order = {
+    ...base,
+    action: "order",
+    revision: 0,
+    expectedAmount: 49900,
+  };
+  for (const input of [
+    { action: "status", id: b.id, status: "approved" },
+    { action: "pricing", pricing: defaults },
+    { action: "view", id: p.id },
+    { action: "customer", id: a.customer, name: "Changed", contact: "" },
+    { action: "create", draft, customer: a.customer },
+    { action: "save", ...base, draft },
+    { ...order, operation: "checkout" },
+    { ...order, operation: "publish", consent: true },
+  ]) {
+    await assert.rejects(b.partner(input), /unavailable|Administrator/);
+  }
+  await assert.rejects(
+    a.partner({ ...order, operation: "checkout", expectedAmount: 1 }),
+    /price changed/,
+  );
+  await assert.rejects(
+    a.partner({ ...order, operation: "publish", consent: true }),
+    /Confirm payment/,
+  );
+  const terms = {
+    ...base,
+    action: "terms",
+    credit: "Peony",
+    sale: 2000,
+    collected: 400,
+  };
+  assert.equal((await a.partner(terms)).project!.collections[0].delta, 400);
+  await assert.rejects(a.partner(terms), /draft has changed/);
+  order.version++;
+  await a.partner({ ...order, operation: "checkout" });
+  await a.partner({ ...order, operation: "simulate" });
+  await assert.rejects(
+    a.partner({ ...order, operation: "publish" }),
+    /Approve/,
+  );
+  const publish = { ...order, operation: "publish", consent: true };
+  const guest = (await a.partner(publish)).project!.guest!;
+  assert.equal(service.read(guest).credit, "Peony");
+  assert.doesNotMatch(
+    JSON.stringify(service.read(guest)),
+    /hidden@example|collected|reference|sale":2000/,
+  );
+  const changed = structuredClone(draft);
+  changed.data.partner1.name = "Changed";
+  await a.partner({ action: "save", ...base, version: 2, draft: changed });
+  assert.notEqual(service.read(guest).data.partner1.name, "Changed");
+  assert.equal(
+    (await a.partner({ ...publish, version: 3, revision: 1 })).project!.guest,
+    guest,
+  );
+  assert.equal(service.read(guest).data.partner1.name, "Changed");
+  assert.deepEqual(
+    (await b.partner({ action: "view" })).overview.transactions,
+    [],
+  );
+  await operator({ action: "status", id: a.id, status: "suspended" });
+  await assert.rejects(
+    a.partner({ ...order, operation: "withdraw", version: 3, revision: 2 }),
+    /Sign in/,
+  );
+  await assert.rejects(
+    service.partners.request("", { action: "login", ...a.credentials }),
+    /suspended/,
+  );
+  await operator({ action: "status", id: a.id, status: "approved" });
+  assert.equal((await a.partner({ action: "view" })).overview.role, "visitor");
+  const fresh = await service.partners.request("", {
+    action: "login",
+    ...a.credentials,
+  });
+  await service.partners.request(fresh.session!, {
+    ...order,
+    operation: "withdraw",
+    version: 3,
+    revision: 2,
+  });
+  assert.throws(() => service.read(guest), /unavailable/);
+  await service.partners.request(fresh.session!, { action: "logout" });
+  assert.equal(
+    (await service.partners.request(fresh.session!, { action: "view" }))
+      .overview.role,
+    "visitor",
+  );
+});
+test("Fifty confirmed partner purchases, duplicate retries, price locks and separate B2C revenue", async (t) => {
+  const service = publisher(":memory:", sandbox, admin);
+  t.after(() => service.close());
+  const { operator, register } = await setup(service),
+    { partner, customer } = await register("wholesale");
+  let total = 0;
+  for (let i = 1; i <= 50; i++) {
+    const p = (await partner({ action: "create", customer, draft })).project!;
+    const price = 100 * (i >= 50 ? 349 : i >= 25 ? 399 : i >= 10 ? 449 : 499);
+    const request = {
+      action: "order",
+      operation: "checkout",
+      id: p.id,
+      version: 1,
+      revision: 0,
+      expectedAmount: price,
+    };
+    const pending = await partner(request);
+    assert.equal(pending.overview.monthly, i - 1);
+    assert.equal(pending.project!.amount, price);
+    assert.equal(
+      (await partner(request)).project?.reference,
+      pending.project!.reference,
+    );
+    if (i === 50) {
+      await operator({
+        action: "pricing",
+        pricing: { ...defaults, introductory: null, discount: 10 },
+      });
+      await assert.rejects(
+        operator({ action: "pricing", pricing: defaults }),
+        /changed/,
+      );
+    }
+    const result = await partner({ ...request, operation: "simulate" });
+    assert.equal(result.overview.monthly, i);
+    assert.equal(result.project!.amount, price);
+    total += price;
+  }
+  const key = "b".repeat(64);
+  const receipt = await service.run(key, {
+    action: "checkout",
+    slug: d.slug,
+    revision: 0,
+  });
+  assert.equal(receipt.amount, 199900);
+  await service.run(key, { action: "simulate", slug: d.slug, revision: 0 });
+  const stats = (await operator({ action: "view" })).overview;
+  assert.deepEqual({ ...stats.totals }, { b2c: 199900, b2b: total });
+  assert.equal(stats.partners[0].paid, 50);
+  assert.equal(
+    (await partner({ action: "view", page: 2 })).overview.transactions.length,
+    20,
+  );
+});
+test("Provider verification uses locked wholesale amount and refunds revoke the guest snapshot and volume", async (t) => {
+  let status: "paid" | "refunded" = "paid";
+  const service = publisher(
+    ":memory:",
+    {
+      mode: "test",
+      async create(ref, amount, project) {
+        assert.equal(amount, 49900);
+        assert.ok(project);
+        return { id: ref };
+      },
+      async check(id, ref, amount) {
+        assert.equal(id, ref);
+        assert.equal(amount, 49900);
+        return status;
+      },
+    },
+    admin,
+  );
+  t.after(() => service.close());
+  const { operator, register } = await setup(service),
+    { partner, customer } = await register("supplier");
+  const { id } = (await partner({ action: "create", customer, draft }))
+    .project!;
+  const order = {
+    action: "order",
+    operation: "checkout",
+    id,
+    version: 1,
+    revision: 0,
+    expectedAmount: 49900,
+  };
+  await partner(order);
+  await assert.rejects(
+    partner({ ...order, operation: "simulate" }),
+    /verification/,
+  );
+  await service.reconcile();
+  const guest = (
+    await partner({ ...order, operation: "publish", consent: true })
+  ).project!.guest!;
+  assert.equal(service.read(guest).credit, "");
+  status = "refunded";
+  await service.reconcile();
+  assert.throws(() => service.read(guest), /unavailable/);
+  assert.equal((await partner({ action: "view" })).overview.monthly, 0);
+  assert.equal((await operator({ action: "view" })).overview.totals!.b2b, 0);
+});

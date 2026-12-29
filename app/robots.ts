@@ -8,6 +8,7 @@ export default function robots() {
       allow: "/",
       disallow: [
         "/dashboard",
+        "/admin",
         "/create/",
         "/preview/",
         "/finish",

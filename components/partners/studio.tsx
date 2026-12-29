@@ -1,0 +1,753 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import { ArrowLeft, ArrowRight, LogOut, Plus } from "lucide-react";
+import Link from "next/link";
+import { Logo } from "../ornament";
+import Image from "../site-image";
+import { Intake } from "../intake";
+import { Form } from "../editor";
+import { Invitation } from "../invitation/viewer";
+import { GuestLink } from "../invitation/guest-tools";
+import { catalogue, getDesign } from "@/lib/catalogue";
+import { api } from "@/lib/owner";
+import { guestSnapshot, type Snapshot } from "@/lib/delivery";
+import { rupees } from "@/lib/brand";
+import type { Overview, Project, Customer } from "@/lib/partners";
+import { Accounts, History, Settings } from "./admin";
+import { Landing, Rates } from "./landing";
+import { Order } from "./order";
+
+type ResponseData = {
+  overview: Overview;
+  project?: Project;
+  checkout?: string;
+};
+type Page =
+  | "Invitations"
+  | "Customers"
+  | "Templates"
+  | "Transactions"
+  | "Partners"
+  | "Pricing"
+  | "Order"
+  | "Preview"
+  | "Edit"
+  | "Intake"
+  | "Customer";
+async function request(body: object) {
+  const res = await fetch(api + "/partner", {
+    method: "POST",
+    credentials: "include",
+    cache: "no-store",
+    redirect: "error",
+    referrerPolicy: "no-referrer",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(45000),
+  });
+  const result = await res.json();
+  if (!res.ok)
+    throw Object.assign(new Error(result.error || "Please try again."), {
+      status: res.status,
+    });
+  return result as ResponseData;
+}
+export function PartnerStudio({ admin = false }: { admin?: boolean }) {
+  const [data, set] = useState<Overview>();
+  const [page, show] = useState<Page>(admin ? "Partners" : "Invitations");
+  const [form, auth] = useState<"login" | "register" | null>(
+    admin ? "login" : null,
+  );
+  const [project, select] = useState<Project>();
+  const [client, choose] = useState("");
+  const [editing, change] = useState<Customer>();
+  const [slug, design] = useState("");
+  const [search, find] = useState("");
+  const [message, say] = useState("");
+  const [error, warn] = useState("");
+  const [busy, wait] = useState(false);
+  const [offset, turn] = useState(0);
+  const lock = useRef(false);
+  useEffect(() => {
+    if (!api) return;
+    let active = true;
+    const id = new URLSearchParams(location.search).get("project");
+    request({ action: "view" })
+      .then(async (result) => {
+        if (!active) return;
+        set(result.overview);
+        if (result.overview.role === "admin") show("Partners");
+        if (id && result.overview.status === "approved") {
+          const info = await request({ action: "view", id });
+          if (!active || !info.project) return;
+          select(info.project);
+          show("Order");
+          history.replaceState(null, "", location.pathname);
+          if (info.project.state === "pending") {
+            const updated = await request({
+              action: "order",
+              operation: "status",
+              id,
+              version: info.project.version,
+              revision: info.project.order.revision,
+              expectedAmount: info.project.order.amount,
+            });
+            if (active) {
+              select(updated.project);
+              set(updated.overview);
+            }
+          }
+        }
+      })
+      .catch((e) => {
+        if (active) warn(e.message || "Could not reach the partner service.");
+      });
+    const refresh = (e: PageTransitionEvent) => {
+      if (e.persisted) location.reload();
+    };
+    const reset = () => location.reload();
+    addEventListener("pageshow", refresh);
+    const channel =
+      typeof BroadcastChannel === "function"
+        ? new BroadcastChannel("partner-session")
+        : null;
+    channel?.addEventListener("message", reset);
+    return () => {
+      active = false;
+      removeEventListener("pageshow", refresh);
+      channel?.close();
+    };
+  }, []);
+  function go(next: Page) {
+    warn("");
+    say("");
+    find("");
+    show(next);
+    window.scrollTo(0, 0);
+    if (next !== "Order" && next !== "Edit" && next !== "Preview")
+      select(undefined);
+  }
+  function apply(result: ResponseData) {
+    set(result.overview);
+    select(result.project);
+    if (result.checkout) location.assign(result.checkout);
+  }
+  async function act(body: object, success = "", next?: Page) {
+    if (lock.current) return false;
+    lock.current = true;
+    wait(true);
+    warn("");
+    say("");
+    try {
+      const result = await request(body);
+      apply(result);
+      if (
+        "action" in body &&
+        ["login", "logout", "register"].includes(String(body.action))
+      ) {
+        const c =
+          typeof BroadcastChannel === "function"
+            ? new BroadcastChannel("partner-session")
+            : null;
+        c?.postMessage(true);
+        c?.close();
+        auth(admin ? "login" : null);
+        choose("");
+        change(undefined);
+        turn(0);
+        go(result.overview.role === "admin" ? "Partners" : "Invitations");
+        if (result.overview.role !== "visitor" && location.search)
+          location.reload();
+      } else if (result.overview.role === "visitor") {
+        auth("login");
+        go("Invitations");
+      } else if (next) go(next);
+      say(success);
+      if (success) window.scrollTo(0, 0);
+      return true;
+    } catch (e) {
+      if (
+        e instanceof Error &&
+        "status" in e &&
+        (e.status === 401 || e.status === 403)
+      ) {
+        set(undefined);
+        select(undefined);
+        change(undefined);
+        choose("");
+        auth("login");
+        show("Invitations");
+      }
+      warn(e instanceof Error ? e.message : "Please try again.");
+      window.scrollTo(0, 0);
+      return false;
+    } finally {
+      wait(false);
+      lock.current = false;
+    }
+  }
+  const logged = data && data.role !== "visitor",
+    operator = data?.role === "admin";
+  const clientName = (id: string) =>
+    data?.customers.find((c) => c.id === id)?.name || "Client";
+  const open = (id: string) => void act({ action: "view", id }, "", "Order");
+  const tab = (next: Page) => {
+    turn(0);
+    void act({ action: "view" }, "", next);
+  };
+  const create = (id = "") => {
+    choose(id);
+    change(undefined);
+    go(data?.customers.length ? "Templates" : "Customer");
+  };
+  const searchBox = (
+    <input
+      type="search"
+      placeholder="Search by name"
+      aria-label="Search by name"
+      value={search}
+      onChange={(e) => find(e.target.value)}
+    />
+  );
+  const matches = (text: string) =>
+    text.toLowerCase().includes(search.toLowerCase());
+  async function saveDraft(action: "create" | "save", draft: Snapshot) {
+    const result = await request(
+      action === "create"
+        ? { action, customer: client, draft }
+        : { action, id: project!.id, version: project!.version, draft },
+    );
+    apply(result);
+    go("Order");
+    say("Private draft saved.");
+  }
+  if (data?.status === "approved") {
+    if (page === "Intake")
+      return (
+        <Intake
+          business={{
+            slug,
+            save: (d) => saveDraft("create", d),
+            back: () => go("Templates"),
+          }}
+        />
+      );
+    if (page === "Edit" && project)
+      return (
+        <Form
+          key={project.id}
+          existing
+          draft={{ ...project.draft, id: project.id, updated: project.updated }}
+          design={getDesign(project.slug)!}
+          business={{
+            close: () => go("Order"),
+            save: (content) =>
+              saveDraft("save", { ...project.draft, data: content }),
+          }}
+        />
+      );
+    if (page === "Preview" && project)
+      return (
+        <main className="psPreview">
+          <header>
+            <button className="link" onClick={() => go("Order")}>
+              <ArrowLeft size={16} />
+              Back to order
+            </button>
+            Private preview
+          </header>
+          <div className="guestVisit">
+            {project.credit && <div>{project.credit}</div>}
+            <GuestLink.Provider value="">
+              <Invitation
+                design={getDesign(project.slug)!}
+                data={guestSnapshot(project.draft).data}
+              />
+            </GuestLink.Provider>
+          </div>
+        </main>
+      );
+  }
+  const tabs: Page[] = operator
+    ? ["Partners", "Pricing", "Transactions"]
+    : ["Invitations", "Customers", "Templates", "Transactions"];
+  return (
+    <main className="ps">
+      <header className="psTop">
+        <Logo />
+        <span>
+          {logged ? data.name : admin ? "Administration" : "For partners"}
+        </span>
+        {logged ? (
+          <button
+            className="link"
+            disabled={busy}
+            onClick={() => void act({ action: "logout" })}
+          >
+            <LogOut size={16} />
+            Sign out
+          </button>
+        ) : !api || admin ? (
+          <Link className="link" href="/">
+            Storefront
+          </Link>
+        ) : (
+          <button
+            className="link"
+            onClick={() => {
+              warn("");
+              auth(form === "login" ? "register" : "login");
+            }}
+          >
+            {form === "login" ? "Join free" : "Sign in"}{" "}
+            <ArrowRight size={16} />
+          </button>
+        )}
+      </header>
+      <div className="psWrap">
+        {error && (
+          <div className="psAlert" role="alert">
+            {error}
+          </div>
+        )}
+        {message && (
+          <div role="status" className="psAlert success">
+            {message}
+          </div>
+        )}
+        {data && data.mode !== "live" && (
+          <p className="psNotice">
+            {data.mode === "sandbox" ? "Sandbox" : "Test payments"} · Fictional
+            clients only. No real charges.
+          </p>
+        )}
+        <fieldset disabled={busy} aria-busy={busy}>
+          {!logged ? (
+            admin && !api ? (
+              <section className="psLogin psPanel">
+                <h1>Administration</h1>
+                <p>Administration needs the connected service.</p>
+                <Link className="link" href="/partners">
+                  View partner programme
+                </Link>
+              </section>
+            ) : form && api ? (
+              <form
+                className="psForm psPanel psLogin"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void act({
+                    action: form,
+                    ...Object.fromEntries(new FormData(e.currentTarget)),
+                  });
+                }}
+              >
+                <div className="psKicker">
+                  {admin ? "Administration" : "Partner account"}
+                </div>
+                <h2>{form === "register" ? "Join for free" : "Sign in"}</h2>
+                {form === "register" && (
+                  <>
+                    <p>
+                      After approval, create and sell invitations without a
+                      subscription.
+                    </p>
+                    <label>
+                      Business name
+                      <input
+                        name="name"
+                        autoComplete="organization"
+                        minLength={2}
+                        maxLength={80}
+                        required
+                      />
+                    </label>
+                  </>
+                )}
+                <label>
+                  Email
+                  <input
+                    name="email"
+                    autoComplete="username"
+                    type="email"
+                    maxLength={254}
+                    required
+                  />
+                </label>
+                <label>
+                  Password
+                  <input
+                    type="password"
+                    name="password"
+                    autoComplete={
+                      form === "register" ? "new-password" : "current-password"
+                    }
+                    minLength={12}
+                    maxLength={128}
+                    required
+                  />
+                </label>
+                {form === "register" && (
+                  <small>Use at least 12 characters.</small>
+                )}
+                <button className="btn">
+                  {form === "register" ? "Apply for free" : "Sign in"}
+                </button>
+                {!admin && (
+                  <button
+                    className="link"
+                    type="button"
+                    onClick={() => {
+                      warn("");
+                      auth(null);
+                    }}
+                  >
+                    Back to programme
+                  </button>
+                )}
+              </form>
+            ) : (
+              <Landing
+                tiers={data?.tiers}
+                auth={(register) => {
+                  warn("");
+                  auth(register ? "register" : "login");
+                  window.scrollTo(0, 0);
+                }}
+              />
+            )
+          ) : !operator && data.status !== "approved" ? (
+            <section className="psPanel psLogin">
+              <h2>Application received</h2>
+              <p>
+                Your account is awaiting approval. Check back here to open your
+                studio.
+              </p>
+              <button className="link" onClick={() => tab("Invitations")}>
+                Check status
+              </button>
+            </section>
+          ) : (
+            <>
+              <div className="psTitle">
+                <div>
+                  <div className="psKicker">
+                    {operator ? "Administration" : "Partner studio"} ·{" "}
+                    {new Date(data.month + "-01T00:00:00Z").toLocaleDateString(
+                      "en-IN",
+                      {
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "Asia/Kolkata",
+                      },
+                    )}{" "}
+                    IST
+                  </div>
+                  <h1>{operator ? "Sales overview" : data.name}</h1>
+                </div>
+                {!operator && (
+                  <button className="btn small" onClick={() => create()}>
+                    <Plus size={17} /> New invitation
+                  </button>
+                )}
+              </div>
+              <div className="psMetrics">
+                {operator ? (
+                  <>
+                    <div>
+                      Direct sales · B2C
+                      <strong>{rupees((data.totals?.b2c ?? 0) / 100)}</strong>
+                    </div>
+                    <div>
+                      Partner sales · B2B
+                      <strong>{rupees((data.totals?.b2b ?? 0) / 100)}</strong>
+                    </div>
+                    <div>
+                      Awaiting approval
+                      <strong>
+                        {
+                          data.partners.filter((p) => p.status === "pending")
+                            .length
+                        }
+                      </strong>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      Paid this month<strong>{data.monthly}</strong>
+                    </div>
+                    <div>
+                      Next purchase<strong>{rupees(data.rate)}</strong>
+                    </div>
+                    <div>
+                      Client balance due
+                      <strong>
+                        {rupees(
+                          data.projects.reduce(
+                            (n, p) => n + p.sale - p.collected,
+                            0,
+                          ),
+                        )}
+                      </strong>
+                    </div>
+                  </>
+                )}
+              </div>
+              {operator && (
+                <p className="psHint">
+                  All-time confirmed sales in this environment, excluding
+                  refunds.
+                </p>
+              )}
+              <nav className="psTabs" aria-label="Workspace">
+                {tabs.map((t) => (
+                  <button
+                    key={t}
+                    aria-current={page === t ? "page" : undefined}
+                    onClick={() => tab(t)}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </nav>
+              {page === "Partners" && operator && (
+                <Accounts data={data} act={act} />
+              )}
+              {page === "Pricing" && data.pricing && (
+                <Settings
+                  key={data.pricing.revision}
+                  config={data.pricing}
+                  act={act}
+                />
+              )}
+              {page === "Transactions" && (
+                <History
+                  data={data}
+                  page={offset}
+                  turn={(n) =>
+                    void act({ action: "view", page: n }).then((ok) => {
+                      if (ok) turn(n);
+                    })
+                  }
+                />
+              )}
+              {page === "Invitations" && !operator && (
+                <>
+                  <details className="psDetails">
+                    <summary>Monthly volume rates</summary>
+                    <Rates tiers={data.tiers} paid={data.monthly} />
+                    <p>
+                      Confirmed purchases reset monthly in India. Each new
+                      checkout locks its rate.
+                    </p>
+                  </details>
+                  <section className="psPanel">
+                    <h2>Invitations</h2>
+                    {!data.projects.length ? (
+                      <>
+                        <p>
+                          Add a client, choose an invitation and preview your
+                          work before buying.
+                        </p>
+                        <button className="link" onClick={() => create()}>
+                          Start your first invitation →
+                        </button>
+                      </>
+                    ) : (
+                      searchBox
+                    )}
+                    {data.projects
+                      .filter((p) =>
+                        matches(clientName(p.customer) + " " + p.title),
+                      )
+                      .map((p) => (
+                        <div key={p.id} className="psRow">
+                          <div>
+                            <h3>{p.title}</h3>
+                            <p>
+                              {clientName(p.customer)} ·{" "}
+                              {getDesign(p.slug)?.name}
+                            </p>
+                          </div>
+                          <div>
+                            {p.date} · {p.state === "new" ? "draft" : p.state}
+                            <p>
+                              Received {rupees(p.collected)} of {rupees(p.sale)}
+                            </p>
+                          </div>
+                          <button className="link" onClick={() => open(p.id)}>
+                            Manage →
+                          </button>
+                        </div>
+                      ))}
+                  </section>
+                </>
+              )}
+              {page === "Customers" && (
+                <section className="psPanel">
+                  <h2>Customers</h2>
+                  <button
+                    className="btn small"
+                    onClick={() => {
+                      change(undefined);
+                      go("Customer");
+                    }}
+                  >
+                    Add customer
+                  </button>
+                  {data.customers.length > 0 && searchBox}
+                  {data.customers
+                    .filter((c) => matches(c.name))
+                    .map((c) => (
+                      <div className="psRow" key={c.id}>
+                        <div>
+                          <h3>{c.name}</h3>
+                          <p>{c.contact}</p>
+                        </div>
+                        <button
+                          className="link"
+                          onClick={() => {
+                            change(c);
+                            go("Customer");
+                          }}
+                        >
+                          Edit customer
+                        </button>
+                        <button className="link" onClick={() => create(c.id)}>
+                          Create invitation
+                        </button>
+                      </div>
+                    ))}
+                </section>
+              )}
+              {page === "Customer" && (
+                <form
+                  className="psPanel psForm"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    choose("");
+                    void act(
+                      {
+                        action: "customer",
+                        id: editing?.id,
+                        ...Object.fromEntries(new FormData(e.currentTarget)),
+                      },
+                      "Customer saved.",
+                      editing ? "Customers" : "Templates",
+                    );
+                  }}
+                >
+                  <h2>{editing ? "Edit customer" : "Add a customer"}</h2>
+                  <label>
+                    Customer name
+                    <input
+                      name="name"
+                      required
+                      maxLength={80}
+                      defaultValue={editing?.name}
+                    />
+                  </label>
+                  <label>
+                    Email or phone (optional)
+                    <input
+                      name="contact"
+                      maxLength={120}
+                      defaultValue={editing?.contact}
+                    />
+                  </label>
+                  <p>
+                    Private to your studio. Add guest-facing contacts separately
+                    in the invitation.
+                  </p>
+                  <button className="btn">
+                    {editing ? "Save customer" : "Save & choose design"}
+                  </button>
+                </form>
+              )}
+              {page === "Templates" && (
+                <section className="psBlock">
+                  <h2>Choose a design</h2>
+                  <div className="psActions">
+                    {data.customers.length > 0 && (
+                      <label>
+                        Customer
+                        <select
+                          value={client || data.customers[0].id}
+                          onChange={(e) => choose(e.target.value)}
+                        >
+                          {data.customers.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    <button
+                      className="link"
+                      onClick={() => {
+                        change(undefined);
+                        go("Customer");
+                      }}
+                    >
+                      + Add customer
+                    </button>
+                  </div>
+                  <div className="psGallery">
+                    {catalogue.map((d) => (
+                      <article key={d.id}>
+                        <Image
+                          width={350}
+                          height={280}
+                          src={d.listing?.image ?? d.thumbnail}
+                          alt=""
+                        />
+                        <h3>{d.name}</h3>
+                        <div className="psActions">
+                          <Link
+                            className="link"
+                            href={"/preview/" + d.slug}
+                            target="_blank"
+                            rel="noopener"
+                          >
+                            Demo ↗
+                          </Link>
+                          <button
+                            className="btn small"
+                            onClick={() => {
+                              if (!data.customers.length) {
+                                change(undefined);
+                                go("Customer");
+                                return;
+                              }
+                              choose(client || data.customers[0].id);
+                              design(d.slug);
+                              go("Intake");
+                            }}
+                          >
+                            Create · {rupees(data.rate)}
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {page === "Order" && project && (
+                <Order
+                  key={project.id + "-" + project.version}
+                  project={project}
+                  customer={clientName(project.customer)}
+                  act={act}
+                  onEdit={() => go("Edit")}
+                  onPreview={() => go("Preview")}
+                />
+              )}
+            </>
+          )}
+        </fieldset>
+      </div>
+    </main>
+  );
+}

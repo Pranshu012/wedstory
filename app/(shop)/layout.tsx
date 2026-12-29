@@ -27,6 +27,7 @@ export default function Shop({ children }: { children: React.ReactNode }) {
               <Link href="/dashboard">My Projects</Link>
             </div>
             <div>
+              <Link href="/partners">Become a partner</Link>
               <Link href="/contact">Help & contact</Link>
               {brand.email && (
                 <a href={"mailto:" + brand.email}>{brand.email}</a>

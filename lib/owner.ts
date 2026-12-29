@@ -41,6 +41,9 @@ export async function requestOrder(
   }
   const body: Command = {
     action,
+    ...(action === "checkout" && receipt
+      ? { expectedAmount: receipt.amount }
+      : {}),
     slug: draft.slug,
     revision: receipt?.revision ?? 0,
     ...(snapshot ? { snapshot, consent: true as const } : {}),

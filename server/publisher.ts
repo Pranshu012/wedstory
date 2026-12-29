@@ -7,17 +7,15 @@ import {
   type Receipt,
 } from "../lib/delivery";
 import { getDesign } from "../lib/catalogue";
+import { commerce } from "./commerce";
+import { partnerService, type Admin, type Scope } from "./partners";
 import type { Gateway } from "./payment";
 
-export class RequestError extends Error {
-  constructor(
-    public status: number,
-    message: string,
-  ) {
-    super(message);
-  }
-}
+import { RequestError } from "./error";
+export { RequestError } from "./error";
 type Purchase = {
+  amount: number;
+  project: string | null;
   owner: string;
   mode: string;
   slug: string;
@@ -29,25 +27,28 @@ type Purchase = {
   revision: number;
 };
 // Single writer, one entitlement per design project. The random owner credential never appears in a URL.
-export function publisher(filename: string, gateway: Gateway) {
+export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
   const db = new DatabaseSync(filename);
   db.exec(`PRAGMA busy_timeout=5000;
  CREATE TABLE IF NOT EXISTS purchases(
  owner TEXT PRIMARY KEY, mode TEXT NOT NULL, slug TEXT NOT NULL, reference TEXT UNIQUE NOT NULL,
  provider TEXT UNIQUE, url TEXT, state TEXT NOT NULL, guest TEXT UNIQUE, revision INTEGER NOT NULL DEFAULT 0, snapshot TEXT
  );`);
+  const store = commerce(db, gateway.mode);
   const find = db.prepare(
-    "SELECT owner,mode,slug,reference,provider,url,state,guest,revision FROM purchases WHERE owner=?",
+    "SELECT owner,mode,slug,reference,provider,url,state,guest,revision,amount,project FROM purchases WHERE owner=?",
   );
   const lookup = (owner: string) => find.get(owner) as Purchase | undefined;
   const active = new Set<string>();
   const summary = db.prepare(
     "SELECT json_extract(snapshot, '$.data.partner1.name') AS first,json_extract(snapshot, '$.data.partner2.name') AS second,json_extract(snapshot, '$.data.date') AS date FROM purchases WHERE guest=?",
   );
-  function receipt(p?: Purchase): Receipt {
+  function receipt(p?: Purchase, scope?: Scope): Receipt {
     return {
       mode: gateway.mode,
-      ...offer,
+      currency: offer.currency,
+      ...store.quote(scope?.partner),
+      ...(p && p.state !== "expired" ? { amount: p.amount } : {}),
       revision: p?.revision ?? 0,
       state: p?.guest ? "published" : (p?.state ?? "new"),
       reference: p?.reference,
@@ -57,13 +58,19 @@ export function publisher(filename: string, gateway: Gateway) {
         : undefined,
     };
   }
-  async function execute(owner: string, input: unknown) {
+  async function execute(owner: string, input: unknown, scope?: Scope) {
+    scope?.verify();
     const parsed = commandSchema.safeParse(input);
     if (!parsed.success || !getDesign(parsed.data.slug))
       throw new RequestError(400, "Check the invitation details.");
     const { action, slug, snapshot, consent, revision } = parsed.data;
     let row = lookup(owner);
-    if (row && (row.mode !== gateway.mode || row.slug !== slug))
+    if (
+      row &&
+      (row.mode !== gateway.mode ||
+        row.slug !== slug ||
+        row.project !== (scope?.id ?? null))
+    )
       throw new RequestError(
         409,
         "This order belongs to a different design or environment.",
@@ -77,7 +84,7 @@ export function publisher(filename: string, gateway: Gateway) {
       db.prepare(
         "UPDATE purchases SET guest=NULL,snapshot=NULL,revision=revision+1 WHERE owner=?",
       ).run(owner);
-      return receipt(lookup(owner));
+      return receipt(lookup(owner), scope);
     }
     if (action === "simulate") {
       if (
@@ -95,7 +102,12 @@ export function publisher(filename: string, gateway: Gateway) {
       (row.state !== "paid" || action === "publish") &&
       ["pending", "paid"].includes(row.state)
     ) {
-      const status = await gateway.check(row.provider, row.reference);
+      const status = await gateway.check(
+        row.provider,
+        row.reference,
+        row.amount,
+      );
+      scope?.verify();
       if (row.state === "paid" && status !== "paid" && status !== "refunded")
         throw new RequestError(
           503,
@@ -117,22 +129,36 @@ export function publisher(filename: string, gateway: Gateway) {
       (!row || row.state === "expired" || row.state === "pending")
     ) {
       if (!row || row.state === "expired") {
+        const { amount } = store.quote(scope?.partner);
+        if (
+          (scope || parsed.data.expectedAmount !== undefined) &&
+          parsed.data.expectedAmount !== amount
+        )
+          throw new RequestError(
+            409,
+            "The price changed. Refresh to review the new rate.",
+          );
         const ref = randomUUID();
         db.prepare(
-          `INSERT INTO purchases(owner,slug,reference,mode,state) VALUES(?,?,?,?,'pending')
- ON CONFLICT(owner) DO UPDATE SET reference=excluded.reference,provider=NULL,url=NULL,state='pending' WHERE purchases.state='expired'`,
-        ).run(owner, slug, ref, gateway.mode);
+          `INSERT INTO purchases(owner,slug,reference,mode,state,amount,project) VALUES(?,?,?,?,'pending',?,?)
+ ON CONFLICT(owner) DO UPDATE SET amount=excluded.amount,reference=excluded.reference,provider=NULL,url=NULL,state='pending' WHERE purchases.state='expired'`,
+        ).run(owner, slug, ref, gateway.mode, amount, scope?.id ?? null);
         row = lookup(owner)!;
       }
       // Persist the reference before contacting the gateway. Retries always use that reference.
       if (!row.provider) {
-        const payment = await gateway.create(row.reference);
+        const payment = await gateway.create(
+          row.reference,
+          row.amount,
+          scope?.id,
+        );
         db.prepare(
           "UPDATE purchases SET provider=?,url=? WHERE owner=? AND reference=?",
         ).run(payment.id, payment.url ?? null, owner, row.reference);
         row = lookup(owner)!;
       }
-      return { ...receipt(row), checkout: row.url ?? undefined };
+      scope?.verify();
+      return { ...receipt(row, scope), checkout: row.url ?? undefined };
     }
     if (action === "publish") {
       if (row?.state !== "paid")
@@ -142,7 +168,10 @@ export function publisher(filename: string, gateway: Gateway) {
           400,
           "Approve the guest version before publishing.",
         );
-      const content = JSON.stringify(guestSnapshot(snapshot));
+      const content = JSON.stringify({
+        ...guestSnapshot(snapshot),
+        ...(scope ? { credit: scope.credit } : {}),
+      });
       const saved = db
         .prepare(
           "UPDATE purchases SET guest=COALESCE(guest,?), snapshot=?,revision=revision+1 WHERE owner=? AND revision=? AND state='paid'",
@@ -155,25 +184,37 @@ export function publisher(filename: string, gateway: Gateway) {
         );
       row = lookup(owner);
     }
-    return receipt(row);
+    return receipt(row, scope);
   }
+  async function run(key: string, input: unknown, scope?: Scope) {
+    if (!scope && !/^[a-f0-9]{64}$/.test(key))
+      throw new RequestError(401, "Missing project access.");
+    const owner = scope
+      ? "partner:" + scope.id
+      : createHash("sha256").update(key).digest("hex");
+    if (active.has(owner))
+      throw new RequestError(
+        409,
+        "Another request is in progress. Please retry.",
+      );
+    active.add(owner);
+    try {
+      return await execute(owner, input, scope);
+    } finally {
+      active.delete(owner);
+    }
+  }
+  const partners = partnerService(
+    db,
+    store,
+    gateway.mode,
+    admin,
+    (scope, input) => run("", input, scope),
+    (scope) => receipt(lookup("partner:" + scope.id), scope),
+  );
   return {
-    async run(key: string, input: unknown) {
-      if (!/^[a-f0-9]{64}$/.test(key))
-        throw new RequestError(401, "Missing project access.");
-      const owner = createHash("sha256").update(key).digest("hex");
-      if (active.has(owner))
-        throw new RequestError(
-          409,
-          "Another request is in progress. Please retry.",
-        );
-      active.add(owner);
-      try {
-        return await execute(owner, input);
-      } finally {
-        active.delete(owner);
-      }
-    },
+    partners,
+    run: (key: string, input: unknown) => run(key, input),
     async reconcile() {
       if (gateway.mode === "sandbox") return;
       const rows = db
@@ -188,7 +229,11 @@ export function publisher(filename: string, gateway: Gateway) {
         try {
           const order = lookup(owner);
           if (!order?.provider) continue;
-          const status = await gateway.check(order.provider, order.reference);
+          const status = await gateway.check(
+            order.provider,
+            order.reference,
+            order.amount,
+          );
           if (status === "refunded")
             db.prepare(
               "UPDATE purchases SET state='refunded', guest=NULL,snapshot=NULL,revision=revision+1 WHERE owner=?",

@@ -90,16 +90,24 @@ function hasProgress(
     ownBlessing,
   );
 }
-export function Intake() {
+export function Intake({
+  business,
+}: {
+  business?: {
+    slug: string;
+    save: (draft: import("@/lib/delivery").Snapshot) => Promise<void>;
+    back: () => void;
+  };
+} = {}) {
   const params = useSearchParams(),
     router = useRouter();
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [custom, setCustom] = useState(false);
   const [ownBlessing, setOwnBlessing] = useState("");
   const [wrapDanda, setWrapDanda] = useState(true);
-  const requested = getDesign(params.get("design") || "");
+  const requested = getDesign(business?.slug || params.get("design") || "");
   const compare = !requested;
-  const storageKey = "vowra-intake:session";
+  const storageKey = business ? "" : "vowra-intake:session";
   const [design, choose] = useState(requested ?? catalogue[0]);
   const [step, move] = useState(0),
     [entry, update] = useState(initial),
@@ -111,6 +119,7 @@ export function Intake() {
   const hydrated = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
+    if (!storageKey) return;
     try {
       const saved = window.sessionStorage.getItem(storageKey);
       if (saved) {
@@ -341,6 +350,14 @@ export function Intake() {
     }
     lock(true);
     try {
+      if (business) {
+        await business.save({
+          slug: design.slug,
+          version: design.version,
+          data: result.data,
+        });
+        return;
+      }
       const draft = createDraft(design, result.data);
       await drafts.save(compare ? { ...draft, compareFirst: true } : draft);
       router.replace(
@@ -348,8 +365,12 @@ export function Intake() {
           ? "/compare?draft=" + draft.id
           : "/preview/" + design.slug + "?draft=" + draft.id,
       );
-    } catch {
+    } catch (err) {
       lock(false);
+      if (business) {
+        warn(err instanceof Error ? err.message : "Could not save.");
+        return;
+      }
       warn(
         "This browser couldn’t save your invitation. Check available storage and try again.",
       );
@@ -359,9 +380,15 @@ export function Intake() {
     <main className="make">
       <header>
         <Logo />
-        <Link href="/templates" className="link">
-          All designs
-        </Link>
+        {business ? (
+          <button onClick={business.back} className="link">
+            All designs
+          </button>
+        ) : (
+          <Link href="/templates" className="link">
+            All designs
+          </Link>
+        )}
       </header>
       <div className="makeGrid">
         <aside
@@ -634,17 +661,23 @@ export function Intake() {
                   ? "Back to review"
                   : compare && step === 1
                     ? "Continue"
-                    : ["Continue", "Review details", "Preview for free"][step]}
+                    : [
+                        "Continue",
+                        "Review details",
+                        business ? "Create private draft" : "Preview for free",
+                      ][step]}
               <ArrowRight size={18} />
             </button>
           </div>
           <small className="makePrivacy">
             <LockKeyhole size={14} />
-            {compare
-              ? "Saved privately in this browser. You can edit these details later."
-              : step === 2
-                ? "Your draft saves in this browser. Tap “Continue editing” in the preview to add photos."
-                : "Your preview is private. Nothing is sent to guests."}
+            {business
+              ? "Save a private draft to your partner account. Publish only after approval."
+              : compare
+                ? "Saved privately in this browser. You can edit these details later."
+                : step === 2
+                  ? "Your draft saves in this browser. Tap “Continue editing” in the preview to add photos."
+                  : "Your preview is private. Nothing is sent to guests."}
           </small>
         </form>
       </div>

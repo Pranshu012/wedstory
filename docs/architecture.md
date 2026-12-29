@@ -43,6 +43,10 @@ Discovery synchronises the search, sort, page and filter keys with browser histo
 
 The editor validates the current fields before showing DesignPicker. Only designs of the same type are offered and language-incompatible choices are disabled. When confirmed, `saveWithCopy` validates both records and performs a put for the source and an add for the new UUID in one IndexedDB transaction. Navigation happens after completion. The copy retains the original wording, event order, uploads, section toggles and palette index. A portrait remains stored even under an illustrated cover. The existing store, schema version and original project URL stay available.
 
+## Partner accounts and resale
+
+See the [partner architecture and operator guide](product/partners.md). The connected studio shares the customer intake, editor, catalogue, publishing engine and guest renderer. Its account-scoped server drafts and pricing are separate from local customer projects.
+
 ## Checkout and guest delivery
 
 The public static build runs in sample mode. The optional Node service in server/ provides a separate order and publication boundary. See [purchase and guest delivery](product/publishing.md) for the contract, local setup, tests, limitations and hosted rollout. A private draft stays separate from the published guest snapshot. The publishing service authorises one project per purchase.

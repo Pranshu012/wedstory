@@ -1,0 +1,188 @@
+// Run against a dedicated disposable loopback sandbox only. No live payments.
+import { chromium, webkit, expect, type Page } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+
+async function main() {
+  const root = process.env.VOWRA_TEST_SITE!,
+    admin = process.env.VOWRA_ADMIN_EMAIL!,
+    secret = process.env.VOWRA_ADMIN_PASSWORD!;
+  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(root) || !admin || !secret)
+    throw Error("Provide the local test site and administrator credentials.");
+  const browser = await (
+    process.env.ENGINE === "webkit" ? webkit : chromium
+  ).launch();
+  try {
+    const agency = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const operator = await browser.newPage({
+      viewport: { width: 1280, height: 900 },
+    });
+    const email = randomUUID() + "@example.test",
+      password = randomUUID();
+    const errors: string[] = [];
+    for (const p of [agency, operator]) {
+      p.setDefaultTimeout(12000);
+      p.on("pageerror", (e) => errors.push(e.message));
+    }
+    const click = (p: Page, name: string) =>
+      p.getByRole("button", { name, exact: true }).click();
+    const field = (p: Page, name: string, v: string) =>
+      p.getByLabel(name, { exact: true }).fill(v);
+    async function shot(p: Page, name: string) {
+      await p.evaluate(() => document.fonts.ready);
+      await expect
+        .poll(() =>
+          p.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+        )
+        .toBeLessThanOrEqual(1);
+      if (process.env.SHOTS)
+        await p.screenshot({ path: process.env.SHOTS + "/" + name + ".png" });
+    }
+    await agency.goto(root + "/partners");
+    await expect(agency.getByText(/Sandbox ·/)).toBeVisible();
+    await shot(agency, "landing");
+    await click(agency, "Join for free");
+    await field(agency, "Business name", "Peony Studio");
+    await field(agency, "Email", email);
+    await field(agency, "Password", password);
+    await click(agency, "Apply for free");
+    await expect(agency.getByText("Application received")).toBeVisible();
+    await operator.goto(root + "/admin");
+    await field(operator, "Email", admin);
+    await field(operator, "Password", secret);
+    await operator
+      .locator("form button[type=submit],form button.btn")
+      .first()
+      .click();
+    await operator
+      .locator(".psRow")
+      .filter({ hasText: email })
+      .getByText("Approve", { exact: true })
+      .click();
+    await expect(operator.getByText("Partner approved.")).toBeVisible();
+    await shot(operator, "admin");
+    await click(operator, "Pricing");
+    await operator.locator("input[name=discount]").fill("10");
+    await click(operator, "Save pricing");
+    await expect(operator.getByText(/Rates saved/)).toBeVisible();
+    await click(agency, "Check status");
+    await expect(agency.locator(".psMetrics")).toContainText("₹449");
+    await operator.locator("input[name=discount]").fill("0");
+    await click(operator, "Save pricing");
+    await expect(operator.getByText(/Rates saved/)).toBeVisible();
+    await click(agency, "Invitations");
+    await expect(agency.locator(".psMetrics")).toContainText("₹499");
+    await click(agency, "New invitation");
+    await field(agency, "Customer name", "Test Client");
+    await field(agency, "Email or phone (optional)", "private@example.test");
+    await click(agency, "Save & choose design");
+    await expect(agency.locator(".psGallery article")).toHaveCount(12);
+    await shot(agency, "designs");
+    await agency
+      .locator(".psGallery article")
+      .filter({ hasText: "A Postcard from Kashmir" })
+      .getByRole("button")
+      .click();
+    await field(agency, "First partner’s name", "Maya");
+    await field(agency, "Second partner’s name", "Kabir");
+    await agency.locator("form button[type=submit]").click();
+    await agency.locator("input[name=date]").fill("2031-05-12");
+    await agency.locator("input[name=time]").fill("15:30");
+    await field(agency, "Venue", "The Garden");
+    await field(agency, "Address", "Srinagar");
+    await agency.locator("form button[type=submit]").click();
+    await click(agency, "Create private draft");
+    await field(agency, "Selling price (₹)", "2400");
+    await field(agency, "Received (₹)", "1800");
+    await field(
+      agency,
+      "Guest-facing studio credit (optional)",
+      "By Peony Studio",
+    );
+    await click(agency, "Save order details");
+    await expect(agency.getByText(/Balance due · ₹600/)).toBeVisible();
+    await click(agency, "Edit invitation");
+    await field(agency, "First partner’s name", "Mira");
+    await agency.locator(".studioBar button.btn").click();
+    await expect(
+      agency.getByRole("heading", { name: "Mira & Kabir" }),
+    ).toBeVisible();
+    await click(agency, "Guest preview");
+    await expect(agency.locator(".lkOpen")).toBeVisible();
+    await shot(agency, "branded");
+    await click(agency, "Back to order");
+    await click(agency, "Start test checkout");
+    await click(agency, "Simulate payment");
+    await agency.locator(".psConsent input").check();
+    await click(agency, "Publish invitation");
+    const url = await agency
+      .getByLabel("Guest link", { exact: true })
+      .inputValue();
+    await click(agency, "QR code");
+    await expect(agency.getByRole("dialog")).toBeVisible();
+    await agency.keyboard.press("Escape");
+    const guest = await browser.newPage();
+    await guest.goto(url);
+    await expect(guest.locator(".lkAddress")).toContainText("Mira");
+    await expect(
+      guest.getByText("By Peony Studio", { exact: true }),
+    ).toBeVisible();
+    await expect(guest.locator("body")).not.toContainText(
+      /private@example|Vowra|₹/,
+    );
+    await shot(guest, "guest");
+    await agency.reload();
+    await expect(agency.locator(".psMetrics")).toContainText("₹600");
+    await agency.evaluate(() => window.scrollTo(0, 0));
+    await shot(agency, "dashboard");
+    expect(
+      await agency.evaluate(() =>
+        sessionStorage.getItem("vowra-intake:session"),
+      ),
+    ).toBeNull();
+    expect(
+      await agency.evaluate(async () =>
+        (await indexedDB.databases()).map((d) => d.name),
+      ),
+    ).not.toContain("wedstory-projects");
+    await click(agency, "Manage →");
+    await click(agency, "Edit invitation");
+    await field(agency, "Second partner’s name", "Rishi");
+    await agency.locator(".studioBar button.btn").click();
+    await expect(
+      agency.getByRole("heading", { name: "Mira & Rishi" }),
+    ).toBeVisible();
+    await agency.locator(".psConsent input").check();
+    await click(agency, "Publish changes");
+    await expect(agency.getByText("Guest version published.")).toBeVisible();
+    await expect(agency.getByLabel("Guest link", { exact: true })).toHaveValue(
+      url,
+    );
+    await guest.reload();
+    await expect(guest.locator(".lkAddress")).toContainText("Rishi");
+    await click(agency, "Transactions");
+    await expect(agency.locator(".psRow").first()).toContainText("paid");
+    await click(operator, "Partners");
+    const row = operator.locator(".psRow").filter({ hasText: email });
+    await expect(row).toContainText("1 paid");
+    operator.once("dialog", (d) => d.accept());
+    await row.getByText("Suspend").click();
+    await expect(row).toContainText("suspended");
+    await agency.reload();
+    await expect(agency.locator(".psHero")).toBeVisible();
+    await expect(agency.locator("body")).not.toContainText("Mira & Rishi");
+    expect(errors).toEqual([]);
+    console.log(
+      "Sandbox approval, customer, catalogue, editor, preview, purchase, guest publication, QR, update and suspension passed.",
+    );
+  } finally {
+    await browser.close();
+  }
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

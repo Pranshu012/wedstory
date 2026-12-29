@@ -21,7 +21,7 @@ import { Modal } from "./dialog";
 import { drafts, type Draft } from "@/lib/drafts";
 import { getDesign, sample } from "@/lib/catalogue";
 import { displayDate, type WeddingContent } from "@/lib/content";
-import { invitationPrice, rupees } from "@/lib/brand";
+import { invitationPrice, standardPrice, rupees } from "@/lib/brand";
 import { guestSnapshot, type Command, type Receipt } from "@/lib/delivery";
 import {
   api,
@@ -31,7 +31,7 @@ import {
   returnDraft,
 } from "@/lib/owner";
 
-function SharePanel({
+export function SharePanel({
   url,
   data,
   example,
@@ -253,7 +253,9 @@ export function Finish() {
   const paid = order?.state === "paid" || !!order?.guest;
   const pending = order?.state === "pending";
   const review = paid && (!shared || change);
-  const price = rupees(invitationPrice);
+  const current = order ? order.amount / 100 : invitationPrice;
+  const standard = order?.standard ? order.standard / 100 : standardPrice;
+  const price = rupees(current);
   const guest = example
     ? guestUrl("sample=" + design.slug)
     : order?.guest
@@ -492,7 +494,14 @@ export function Finish() {
                   ))}
                 </ul>
                 <div className="offerTotal">
-                  <span>One-time payment</span>
+                  <span>
+                    One-time payment
+                    {current < standard && (
+                      <small style={{ display: "block" }}>
+                        Introductory offer · <s>{rupees(standard)}</s>
+                      </small>
+                    )}
+                  </span>
                   <strong>{price}</strong>
                 </div>
                 {!api ? (

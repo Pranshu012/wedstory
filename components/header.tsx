@@ -110,6 +110,7 @@ export function Header() {
               </Link>
             );
           })}
+          <Link href="/partners">Partners</Link>
           <Link
             className="projects"
             aria-current={path === "/dashboard" ? "page" : undefined}

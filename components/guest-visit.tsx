@@ -14,7 +14,7 @@ export function GuestVisit() {
       /^\/i\/([a-f0-9-]{36})$/.exec(usePathname())?.[1] ?? params.get("id"),
     example = params.get("sample"),
     local = params.get("preview");
-  const [record, set] = useState<Snapshot | null>(),
+  const [record, set] = useState<(Snapshot & { credit?: string }) | null>(),
     [retry, reload] = useState(0);
   useEffect(() => {
     let active = true;
@@ -27,7 +27,11 @@ export function GuestVisit() {
           signal: AbortSignal.timeout(30000),
         });
         if (!response.ok) throw Error();
-        return snapshotSchema.parse(await response.json());
+        const raw = await response.json();
+        return {
+          ...snapshotSchema.parse(raw),
+          credit: typeof raw.credit === "string" ? raw.credit : undefined,
+        };
       }
       if (local && !id && !example) {
         const draft = await drafts.find(local);
@@ -85,7 +89,26 @@ export function GuestVisit() {
     );
   const design = getDesign(record.slug)!;
   return (
-    <main className="guestVisit">
+    <main
+      className="guestVisit"
+      style={
+        record.credit
+          ? { display: "grid", gridTemplateRows: "auto minmax(0,1fr)" }
+          : undefined
+      }
+    >
+      {record.credit && (
+        <div
+          style={{
+            textAlign: "center",
+            fontSize: 13,
+            padding: 4,
+            overflowWrap: "anywhere",
+          }}
+        >
+          {record.credit}
+        </div>
+      )}
       <GuestLink.Provider
         value={
           id ? publishedUrl(id) : local ? "" : guestUrl("sample=" + design.slug)

@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { GuestVisit } from "@/components/guest-visit";
 export const metadata = {
-  title: "You’re invited",
+  title: { absolute: "You’re invited" },
+  description: "Wedding invitation",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };

@@ -1,8 +1,12 @@
 # WedStory
 
-Vowra offers five cinematic wedding invitation designs. The public demonstration keeps customer drafts in the original browser and shares only fictional sample weddings. See [purchase and guest delivery](docs/product/publishing.md) for the optional Node publisher, local checkout rehearsal and commercial launch prerequisites.
+Vowra offers twelve cinematic wedding invitation designs. The public demonstration keeps customer drafts in the original browser and shares only fictional sample weddings. See [purchase and guest delivery](docs/product/publishing.md) for the optional Node publisher, local checkout rehearsal and commercial launch prerequisites.
 
 The [permanent product vision and architecture audit](docs/product/README.md) defines Vowra as a self-service studio for personalised cinematic wedding invitations. The [roadmap](docs/roadmap.md) distinguishes the current local demo from proposed features.
+
+## Partner programme
+
+The [partner and admin guide](docs/product/partners.md) covers the public programme, local sandbox, private partner studio, wholesale pricing, operator setup and deployment. GitHub Pages is a preview. Approved accounts, orders and publishing use the existing Node service.
 
 ## Local development
 

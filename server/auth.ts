@@ -1,0 +1,168 @@
+import { randomBytes, createHash, scrypt, timingSafeEqual } from "node:crypto";
+import type { DatabaseSync } from "node:sqlite";
+import { RequestError } from "./error";
+import { z } from "zod";
+
+export type Admin = { email: string; password: string };
+const digest = (value: string) =>
+  createHash("sha256").update(value).digest("hex");
+const token = () => randomBytes(32).toString("hex");
+const email = z.string().trim().toLowerCase().pipe(z.email().max(254));
+const password = z.string().min(12).max(128);
+const login = z
+  .object({ action: z.literal("login"), email, password })
+  .strict();
+const register = login.extend({
+  action: z.literal("register"),
+  name: z.string().trim().min(2).max(80),
+});
+export const sessionSeconds = 8 * 3600;
+export type Identity = {
+  id: string;
+  status: string;
+  name: string;
+  admin: boolean;
+};
+
+function derive(password: string, salt: string) {
+  return new Promise<Buffer>((resolve, reject) =>
+    scrypt(
+      password,
+      salt,
+      64,
+      { N: 131072, r: 8, p: 1, maxmem: 160 * 1024 * 1024 },
+      (err, key) => (err ? reject(err) : resolve(key)),
+    ),
+  );
+}
+export function auth(db: DatabaseSync, admin?: Admin) {
+  // A restart or credential rotation invalidates all operator sessions.
+  const adminId = "admin:" + token();
+  if (
+    admin &&
+    (!email.safeParse(admin.email).success ||
+      admin.password.length < 16 ||
+      admin.password.length > 128)
+  )
+    throw Error(
+      "Use a valid admin email and a separate 16–128 character secret.",
+    );
+  const attempts = new Map<string, number[]>();
+  let busy = 0;
+  function identify(session: string): Identity | undefined {
+    if (!admin || !/^[a-f0-9]{64}$/.test(session)) return;
+    const row = db
+      .prepare("SELECT account FROM sessions WHERE token=? AND expires>?")
+      .get(digest(session), Date.now());
+    if (!row) return;
+    if (admin && row.account === adminId)
+      return {
+        id: adminId,
+        status: "approved",
+        name: "Administrator",
+        admin: true,
+      };
+    const user = db
+      .prepare("SELECT id,name,status FROM partners WHERE id=?")
+      .get(String(row.account));
+    return user && user.status !== "suspended"
+      ? {
+          id: String(user.id),
+          name: String(user.name),
+          status: String(user.status),
+          admin: false,
+        }
+      : undefined;
+  }
+  async function sign(input: unknown, old: string) {
+    const parsed = z
+      .discriminatedUnion("action", [register, login])
+      .safeParse(input);
+    if (!parsed.success)
+      throw new RequestError(
+        400,
+        "Check the business name, email and password (12–128 characters).",
+      );
+    const data = parsed.data;
+    const now = Date.now();
+    for (const [key, times] of attempts)
+      if (times.at(-1)! < now - 600000) attempts.delete(key);
+    for (const [key, max] of [
+      ["*", 180],
+      [data.email, 12],
+    ] as const) {
+      const recent = (attempts.get(key) ?? []).filter((x) => x > now - 600000);
+      if (recent.length >= max || busy >= 2)
+        throw new RequestError(429, "Please wait and try again later.");
+      attempts.set(key, [...recent, now]);
+    }
+    busy++;
+    try {
+      const account = db
+        .prepare("SELECT id,hash,status FROM partners WHERE email=?")
+        .get(data.email);
+      const [salt, hash] = account
+        ? String(account.hash).split(":")
+        : [token(), ""];
+      const key = await derive(data.password, salt);
+      const operator = admin && data.email === admin.email.trim().toLowerCase();
+      let id: string;
+      if (data.action === "register") {
+        id = token();
+        if (
+          operator ||
+          !db
+            .prepare(
+              "INSERT OR IGNORE INTO partners(id,email,name,hash) VALUES(?,?,?,?)",
+            )
+            .run(id, data.email, data.name, salt + ":" + key.toString("hex"))
+            .changes
+        )
+          throw new RequestError(
+            409,
+            "Registration unavailable. Try signing in.",
+          );
+      } else if (
+        operator &&
+        timingSafeEqual(
+          Buffer.from(digest(admin!.password)),
+          Buffer.from(digest(data.password)),
+        )
+      )
+        id = adminId;
+      else if (
+        !operator &&
+        account &&
+        timingSafeEqual(key, Buffer.from(hash, "hex"))
+      )
+        id = String(account.id);
+      else throw new RequestError(401, "Email or password is incorrect.");
+      if (
+        account &&
+        !operator &&
+        db.prepare("SELECT status FROM partners WHERE id=?").get(id)?.status ===
+          "suspended"
+      )
+        throw new RequestError(403, "Partner access is suspended.");
+      const session = token();
+      db.prepare("DELETE FROM sessions WHERE expires<=? OR token=?").run(
+        now,
+        digest(old),
+      );
+      db.prepare("INSERT INTO sessions VALUES(?,?,?)").run(
+        digest(session),
+        id,
+        now + sessionSeconds * 1000,
+      );
+      return session;
+    } finally {
+      busy--;
+    }
+  }
+  return {
+    sign,
+    identify,
+    logout: (session: string) =>
+      db.prepare("DELETE FROM sessions WHERE token=?").run(digest(session)),
+  };
+}

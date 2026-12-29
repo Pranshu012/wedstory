@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
+import { sessionSeconds } from "./auth";
 import { publisher, RequestError } from "./publisher";
 import { razorpay, type Gateway } from "./payment";
 
@@ -35,7 +36,15 @@ const gateway: Gateway = sandbox
     );
 if (gateway.mode === "live" && (local || env.VOWRA_ENABLE_LIVE !== "yes"))
   throw Error("Live mode requires explicit activation on an HTTPS site.");
-const service = publisher(env.VOWRA_DB || ":memory:", gateway);
+const service = publisher(
+  env.VOWRA_DB || ":memory:",
+  gateway,
+  env.VOWRA_ADMIN_EMAIL && env.VOWRA_ADMIN_PASSWORD
+    ? { email: env.VOWRA_ADMIN_EMAIL, password: env.VOWRA_ADMIN_PASSWORD }
+    : undefined,
+);
+const secure = origin.protocol === "https:";
+const cookie = (secure ? "__Host-" : "") + "vowra_session";
 if (!sandbox) {
   const reconcile = async () => {
     try {
@@ -51,6 +60,8 @@ const server = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Access-Control-Allow-Origin", origin.origin);
+  if (req.url === "/partner")
+    res.setHeader("Access-Control-Allow-Credentials", "true");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   try {
@@ -63,7 +74,10 @@ const server = createServer(async (req, res) => {
       res.end(JSON.stringify(service.read(id)));
       return;
     }
-    if (req.url !== "/owner" || req.method !== "POST")
+    if (
+      (req.url !== "/owner" && req.url !== "/partner") ||
+      req.method !== "POST"
+    )
       throw new RequestError(404, "Unavailable");
     if (
       req.headers.origin !== origin.origin ||
@@ -73,7 +87,8 @@ const server = createServer(async (req, res) => {
     const token = /^Bearer ([a-f0-9]{64})$/.exec(
       req.headers.authorization ?? "",
     )?.[1];
-    if (!token) throw new RequestError(401, "Project access required.");
+    if (!token && req.url === "/owner")
+      throw new RequestError(401, "Project access required.");
     const chunks: Buffer[] = [];
     let length = 0;
     for await (const chunk of req) {
@@ -82,10 +97,38 @@ const server = createServer(async (req, res) => {
         throw new RequestError(413, "Reduce the photo or music file size.");
       chunks.push(chunk);
     }
-    const result = await service.run(
-      token,
-      JSON.parse(Buffer.concat(chunks).toString()),
-    );
+    let body: unknown;
+    try {
+      body = JSON.parse(Buffer.concat(chunks).toString());
+    } catch {
+      throw new RequestError(400, "Invalid JSON.");
+    }
+    if (req.url === "/partner") {
+      const current =
+        req.headers.cookie
+          ?.split(";")
+          .map((x) => x.trim())
+          .find((x) => x.startsWith(cookie + "="))
+          ?.slice(cookie.length + 1) ?? "";
+      const { session, ...result } = await service.partners.request(
+        current,
+        body,
+      );
+      if (session !== undefined)
+        res.setHeader(
+          "Set-Cookie",
+          cookie +
+            "=" +
+            session +
+            "; Path=/; HttpOnly; SameSite=Strict; Max-Age=" +
+            (session ? sessionSeconds : 0) +
+            (secure ? "; Secure" : ""),
+        );
+      res.end(JSON.stringify(result));
+      return;
+    }
+    if (!token) throw new RequestError(401, "Project access required.");
+    const result = await service.run(token, body);
     res.end(JSON.stringify(result));
   } catch (error) {
     const failure =

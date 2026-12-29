@@ -17,9 +17,9 @@ export function saveDate(data: WeddingContent) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Vowra//Wedding//EN",
+    "PRODID:-//Wedding Invitation//Calendar//EN",
     "BEGIN:VEVENT",
-    "UID:" + crypto.randomUUID() + "@vowra",
+    "UID:" + crypto.randomUUID() + "@invitation",
     "DTSTAMP:" + stamp,
     "DTSTART;VALUE=DATE:" + day,
     "SUMMARY:" + summary + " · " + names,

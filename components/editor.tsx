@@ -139,7 +139,8 @@ export function Editor({ design }: { design: Design }) {
     </Project>
   );
 }
-function Form({
+export function Form({
+  business,
   draft,
   design,
   existing,
@@ -147,6 +148,10 @@ function Form({
   draft: Draft;
   design: Design;
   existing: boolean;
+  business?: {
+    save: (data: WeddingContent) => Promise<void>;
+    close: () => void;
+  };
 }) {
   const router = useRouter();
   const comparing =
@@ -192,7 +197,11 @@ function Form({
     [photoTarget, setPhotoTarget] = useState<"portrait" | "gallery">("gallery"),
     [uploading, upload] = useState(false);
   const [status, feedback] = useState(
-      existing ? "Saved on this device" : "Autosave ready",
+      business
+        ? "Partner draft"
+        : existing
+          ? "Saved on this device"
+          : "Autosave ready",
     ),
     [saved, mark] = useState(existing),
     [invalid, alert] = useState("");
@@ -214,6 +223,10 @@ function Form({
       }
       feedback("Saving…");
       try {
+        if (business) {
+          await business.save(parsed.data);
+          return true;
+        }
         await drafts.save({ ...draft, data: parsed.data, updated: Date.now() });
         if (ticket === revision.current) {
           if (!new URLSearchParams(location.search).has("draft"))
@@ -222,22 +235,27 @@ function Form({
           feedback(manual ? "Draft saved" : "Autosaved");
         }
         return true;
-      } catch {
+      } catch (err) {
         if (ticket === revision.current)
-          feedback("Save failed · check site storage");
+          feedback(
+            business && err instanceof Error
+              ? "Save failed · " + err.message
+              : "Save failed · check site storage",
+          );
         return false;
       }
     },
-    [draft, getValues],
+    [draft, getValues, business],
   );
   useEffect(() => {
+    if (business) return;
     return subscribe({
       formState: { values: true },
       callback: () => {
         void persist();
       },
     });
-  }, [subscribe, persist]);
+  }, [subscribe, persist, business]);
   const go = (i: number) => {
     jump(i);
     alert("");
@@ -453,7 +471,7 @@ function Form({
       design={design}
       data={data}
       editor
-      draft={valid ? draft.id : undefined}
+      draft={valid && !business ? draft.id : undefined}
       step={step}
     />
   );
@@ -461,7 +479,20 @@ function Form({
     <main className="studio">
       <div className="studioBar">
         <Logo />
-        {comparing ? (
+        {business ? (
+          <button
+            className="link"
+            onClick={() => {
+              if (
+                !formState.isDirty ||
+                window.confirm("Discard unsaved changes?")
+              )
+                business.close();
+            }}
+          >
+            Back to order
+          </button>
+        ) : comparing ? (
           <button
             className="link"
             disabled={uploading}
@@ -486,10 +517,16 @@ function Form({
           role="status"
           className={status.includes("failed") ? "error" : ""}
         >
-          {status}
+          {business && formState.isDirty && status === "Partner draft"
+            ? "Unsaved changes"
+            : status}
         </span>
-        <button className="btn small" onClick={save}>
-          Save draft
+        <button
+          className="btn small"
+          disabled={!!business && (uploading || status === "Saving…")}
+          onClick={save}
+        >
+          {business ? "Save & return" : "Save draft"}
         </button>
       </div>
       <div className="workspace">
@@ -503,7 +540,9 @@ function Form({
         >
           <div className="stepLine">
             <span>Step {step + 1} of 6</span>
-            {comparing ? (
+            {business ? (
+              <span>{design.name}</span>
+            ) : comparing ? (
               <span>Editing your details</span>
             ) : (
               <button
@@ -594,8 +633,9 @@ function Form({
                   />
                 )}
                 <p className="note">
-                  Drafts stay in this browser. Use sample details on shared
-                  devices.
+                  {business
+                    ? "Save & return updates this private partner draft. Publish separately after review."
+                    : "Drafts stay in this browser. Use sample details on shared devices."}
                 </p>
               </>
             )}
@@ -945,8 +985,10 @@ function Form({
                   Include our story
                 </label>
                 <p className="note">
-                  JPEG, WebP or PNG up to 2 MB each. Photos stay in this
-                  browser.
+                  JPEG, WebP or PNG up to 2 MB each.{" "}
+                  {business
+                    ? "Only upload photos with permission."
+                    : "Photos stay in this browser."}
                 </p>
                 {design.medium === "Photo" && (
                   <>
@@ -1290,7 +1332,7 @@ function Form({
                   Review your invitation as a guest. Your changes stay private
                   until you publish.
                 </p>
-                {valid && design.status !== "archived" && (
+                {!business && valid && design.status !== "archived" && (
                   <Link
                     className="link"
                     href={"/preview/" + design.slug + "?draft=" + draft.id}
@@ -1330,6 +1372,14 @@ function Form({
             {step < 5 ? (
               <button type="submit" disabled={uploading} className="btn small">
                 Next <ArrowRight size={16} />
+              </button>
+            ) : business ? (
+              <button
+                className="btn small"
+                type="submit"
+                disabled={uploading || status === "Saving…"}
+              >
+                Save & return
               </button>
             ) : valid && comparing ? (
               <Link className="btn small" href={comparePath(draft.id)}>

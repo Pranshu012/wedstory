@@ -2,8 +2,8 @@
 
 ## What customers see
 
-1. Add details once, compare all five personalised covers and open full previews without prices. The five listed designs use the same one-time offer. A saved invitation opens **Make it yours** from the preview toolbar or editor review. My Projects offers **Review & share**.
-2. Only the final screen shows ₹999 for one project. It explains what opens for guests. A new comparison draft can change designs until checkout. Changing an ordered design creates a separate project. The buyer can still return to editing or preview.
+1. Add details once, compare the personalised covers and open full previews without prices. Listed designs use the same one-time offer. A saved invitation opens **Make it yours** from the preview toolbar or editor review. My Projects offers **Review & share**.
+2. The final screen shows the standard ₹1,999 and introductory ₹999 by default. On the connected site the operator can change offers in [partner administration](partners.md). It explains what opens for guests. A new comparison draft can change designs until checkout. Changing an ordered design creates a separate project. The buyer can still return to editing or preview.
 3. On a connected site, a hosted Razorpay Payment Link takes the payment. Returning customers can check the same pending order before paying again. Payment alone publishes nothing.
 4. After confirmation, review the guest version. Confirm the right to share details, locations, photos, contact information and audio. Publishing makes the selected version available to anyone with the link. No guest accounts. The guest website opens directly in the invitation art. It has no store, editing controls or demo RSVP collection.
 5. Edit the accompanying message. Copy the guest link, open WhatsApp, use native sharing where supported, or save the QR as a 1024 px PNG. QR generation runs in the browser. Text and link are sent to WhatsApp only when opening the WhatsApp action. Sending still requires the customer's choice of recipients and confirmation.
