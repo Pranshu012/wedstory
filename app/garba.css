@@ -239,6 +239,8 @@
   color: #ffe6a4;
 }
 .gaRing {
+  /* Bound the rotated square behind the circular wheel, including mid-drag. */
+  overflow-x: clip;
   display: grid;
   justify-items: center;
   gap: 16px;

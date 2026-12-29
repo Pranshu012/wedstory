@@ -117,6 +117,18 @@ test("Garba · Hindi, custom copy, private draft and disabled chapters", async (
       ".gaStage audio,.gaPrayer,.gaStory,.gaAlbum,.gaReply,.gaProgram,.gaBook .countdown,.gaBook .weekInner li",
     ),
   ).toHaveCount(0);
+  // Check the widest point of the turn even on machines that finish it quickly.
+  const overflow = await page.locator(".gaWheel").evaluate((element) => {
+    const style = (element as HTMLElement).style,
+      original = style.cssText;
+    style.transition = "none";
+    style.transform = "rotate(45deg)";
+    const reader = element.closest(".gaScroll")!;
+    const delta = reader.scrollWidth - reader.clientWidth;
+    style.cssText = original;
+    return delta;
+  });
+  expect(overflow).toBeLessThanOrEqual(1);
   await page.locator(".gaRing button").click();
   await expect(page.locator(".gaRing")).toContainText("सितंबर");
   expect(
