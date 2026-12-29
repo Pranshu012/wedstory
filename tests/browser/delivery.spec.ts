@@ -73,3 +73,21 @@ test("All active samples open as independent invitations without store or editor
     page.getByRole("heading", { name: "Invitation unavailable" }),
   ).toBeVisible();
 });
+
+test("A private RSVP page requires the buyer link and keeps its sample separate", async ({
+  page,
+}) => {
+  await page.goto("/responses");
+  await expect(page.locator(".hostStatus[role=alert]")).toContainText(
+    "private RSVP link",
+  );
+  await expect(page.locator("article")).toHaveCount(0);
+  await page.goto("/responses?sample=1");
+  await expect(page.locator(".hostTotals strong")).toHaveText(["6", "3", "1"]);
+  await page.getByLabel("Filter attendance").selectOption("Declined");
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.getByLabel("Search guests").fill("Mira");
+  await expect(page.getByText("No matching replies.")).toBeVisible();
+  await page.getByLabel("Filter attendance").selectOption("All");
+  await expect(page.locator("article")).toContainText("Mira Kapoor");
+});

@@ -1,10 +1,12 @@
 # Owner preferences for Vowra
 
-Reviewed through D046
+Reviewed through D047
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
 ## Collection defaults confirmed by the owner
+
+- **Complete the RSVP journey (D047).** Buyers need a link to view responses after purchase. Verify a guest submission appears in the correct private dashboard. Keep guest sharing separate and previews demonstrative.
 
 - **Destination series (D045).** The owner is exploring tourist destinations. Make the place legible and the experience distinct from recent commissions. Compare the destination, gesture, emotional premise, motion and layout at mobile and listing sizes. The Dal Lake setting and instant photograph are studio choices for V018.
 

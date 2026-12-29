@@ -261,7 +261,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
             <GuestLink.Provider value="">
               <Invitation
                 design={getDesign(project.slug)!}
-                data={guestSnapshot(project.draft).data}
+                data={guestSnapshot(project.draft, true).data}
               />
             </GuestLink.Provider>
           </div>

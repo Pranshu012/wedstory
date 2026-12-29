@@ -46,7 +46,10 @@ test("A paid project publishes only an approved guest copy and preserves its lin
   const id = result.guest!;
   const view = db.read(id);
   assert.deepEqual(Object.keys(view).sort(), ["data", "slug", "version"]);
-  assert.equal(view.data.enabled.rsvp, false);
+  assert.equal(view.data.enabled.rsvp, true);
+  assert.ok(paid.responseKey);
+  assert.equal(paid.responseKey, result.responseKey);
+  assert.ok(!JSON.stringify(view).includes(paid.responseKey));
   const first = result.published!.first;
   snapshot.data.partner1.name = "Kavi";
   assert.equal(
@@ -66,8 +69,17 @@ test("A paid project publishes only an approved guest copy and preserves its lin
   const again = await db.run(key, { ...publish, revision: 3 });
   assert.notEqual(again.guest, id);
   assert.equal(creates, 1);
+  assert.notEqual(again.responseKey, paid.responseKey);
+  assert.throws(
+    () => db.replies.list(paid.responseKey!),
+    /no longer available/,
+  );
   status = "refunded";
   await db.reconcile();
+  assert.throws(
+    () => db.replies.list(again.responseKey!),
+    /no longer available/,
+  );
   assert.throws(() => db.read(again.guest!), /unavailable/);
 });
 test("Guest projections remove disabled media, venue, family, story and demo replies", () => {

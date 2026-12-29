@@ -7,6 +7,7 @@ import {
   type Receipt,
 } from "../lib/delivery";
 import { getDesign } from "../lib/catalogue";
+import { responseStore } from "./replies";
 import { commerce } from "./commerce";
 import { partnerService, type Admin, type Scope } from "./partners";
 import type { Gateway } from "./payment";
@@ -35,13 +36,14 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
  provider TEXT UNIQUE, url TEXT, state TEXT NOT NULL, guest TEXT UNIQUE, revision INTEGER NOT NULL DEFAULT 0, snapshot TEXT
  );`);
   const store = commerce(db, gateway.mode);
+  const replies = responseStore(db, gateway.mode);
   const find = db.prepare(
     "SELECT owner,mode,slug,reference,provider,url,state,guest,revision,amount,project FROM purchases WHERE owner=?",
   );
   const lookup = (owner: string) => find.get(owner) as Purchase | undefined;
   const active = new Set<string>();
   const summary = db.prepare(
-    "SELECT json_extract(snapshot, '$.data.partner1.name') AS first,json_extract(snapshot, '$.data.partner2.name') AS second,json_extract(snapshot, '$.data.date') AS date FROM purchases WHERE guest=?",
+    "SELECT json_extract(snapshot, '$.data.partner1.name') AS first,json_extract(snapshot, '$.data.partner2.name') AS second,json_extract(snapshot, '$.data.date') AS date,json_extract(snapshot,'$.data.enabled.rsvp') AS rsvp FROM purchases WHERE guest=?",
   );
   function receipt(p?: Purchase, scope?: Scope): Receipt {
     return {
@@ -53,6 +55,10 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
       state: p?.guest ? "published" : (p?.state ?? "new"),
       reference: p?.reference,
       guest: p?.guest ?? undefined,
+      responseKey:
+        p?.state === "paid" && p.mode === gateway.mode
+          ? replies.token(p.owner)
+          : undefined,
       published: p?.guest
         ? (summary.get(p.guest) as Receipt["published"])
         : undefined,
@@ -75,6 +81,12 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
         409,
         "This order belongs to a different design or environment.",
       );
+    if (action === "rotateResponses") {
+      if (row?.state !== "paid")
+        throw new RequestError(403, "A paid invitation is required.");
+      replies.rotate(owner);
+      return receipt(row, scope);
+    }
     if (action === "withdraw") {
       if (!row?.guest || revision !== row.revision)
         throw new RequestError(
@@ -169,7 +181,7 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
           "Approve the guest version before publishing.",
         );
       const content = JSON.stringify({
-        ...guestSnapshot(snapshot),
+        ...guestSnapshot(snapshot, true),
         ...(scope ? { credit: scope.credit } : {}),
       });
       const saved = db
@@ -214,6 +226,7 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
   );
   return {
     partners,
+    replies,
     run: (key: string, input: unknown) => run(key, input),
     async reconcile() {
       if (gateway.mode === "sandbox") return;

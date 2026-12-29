@@ -116,6 +116,9 @@ async function main() {
     await click(agency, "Back to order");
     await click(agency, "Start test checkout");
     await click(agency, "Simulate payment");
+    const hostLink = agency.getByRole("link", { name: "View RSVPs" });
+    await expect(hostLink).toBeVisible();
+    const privateUrl = await hostLink.getAttribute("href");
     await agency.locator(".psConsent input").check();
     await click(agency, "Publish invitation");
     const url = await agency
@@ -134,6 +137,14 @@ async function main() {
       /private@example|Vowra|₹/,
     );
     await shot(guest, "guest");
+    await guest.locator(".lkOpen").click();
+    const form = guest.locator(".rsvp").last();
+    await form.getByLabel("Your name").fill("Ana");
+    await form.getByRole("button", { name: "Send RSVP" }).click();
+    await expect(form).toContainText("Your RSVP has been saved");
+    const host = await browser.newPage();
+    await host.goto(privateUrl!);
+    await expect(host.locator("article")).toContainText("Ana");
     await agency.reload();
     await expect(agency.locator(".psMetrics")).toContainText("₹600");
     await agency.evaluate(() => window.scrollTo(0, 0));
@@ -171,6 +182,11 @@ async function main() {
     operator.once("dialog", (d) => d.accept());
     await row.getByText("Suspend").click();
     await expect(row).toContainText("suspended");
+    await host.reload();
+    await expect(host.locator(".hostStatus[role=alert]")).toContainText(
+      "no longer available",
+    );
+    await expect(host.locator("article")).toHaveCount(0);
     await agency.reload();
     await expect(agency.locator(".psHero")).toBeVisible();
     await expect(agency.locator("body")).not.toContainText("Mira & Rishi");
@@ -183,6 +199,6 @@ async function main() {
   }
 }
 main().catch((e) => {
-  console.error(e);
+  console.error(String(e).replace(/[a-f0-9]{64}/g, "[redacted]"));
   process.exitCode = 1;
 });

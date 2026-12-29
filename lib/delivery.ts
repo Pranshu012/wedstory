@@ -26,8 +26,17 @@ export const receiptSchema = z.object({
   currency: z.literal(offer.currency),
   reference: z.uuid().optional(),
   guest: z.uuid().optional(),
+  responseKey: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   published: z
-    .object({ first: z.string(), second: z.string(), date: z.iso.date() })
+    .object({
+      first: z.string(),
+      second: z.string(),
+      date: z.iso.date(),
+      rsvp: z.number().nullable().optional(),
+    })
     .optional(),
   revision: z.number().int().nonnegative(),
   checkout: z.url({ protocol: /^https$/ }).optional(),
@@ -35,7 +44,14 @@ export const receiptSchema = z.object({
 export type Receipt = z.infer<typeof receiptSchema>;
 export const commandSchema = z
   .object({
-    action: z.enum(["status", "checkout", "simulate", "publish", "withdraw"]),
+    action: z.enum([
+      "status",
+      "checkout",
+      "simulate",
+      "publish",
+      "withdraw",
+      "rotateResponses",
+    ]),
     slug: z.string().min(1).max(120),
     revision: z.number().int().nonnegative(),
     snapshot: snapshotSchema.optional(),
@@ -46,13 +62,17 @@ export const commandSchema = z
 export type Command = z.infer<typeof commandSchema>;
 
 // Never copy an editor record wholesale into a guest response.
-export function guestSnapshot(input: Snapshot): Snapshot {
+export function guestSnapshot(input: Snapshot, includeRSVP = false): Snapshot {
   const { slug, version, data } = snapshotSchema.parse(input);
   const { rooftops: prefs } = data;
+  const collect =
+    includeRSVP &&
+    data.enabled.rsvp &&
+    getDesign(slug)!.sections.includes("rsvp");
   const clean: WeddingContent = {
     ...data,
-    enabled: { ...data.enabled, rsvp: false },
-    rsvp: { deadline: "", guestLimit: 1 },
+    enabled: { ...data.enabled, rsvp: collect },
+    rsvp: collect ? data.rsvp : { deadline: "", guestLimit: 1 },
   };
   delete clean.music;
   if (slug !== "a-postcard-from-kashmir") delete clean.lake;

@@ -3,6 +3,7 @@ import { getDesign } from "@/lib/catalogue";
 import { rupees } from "@/lib/brand";
 import { publishedUrl } from "@/lib/owner";
 import type { Project } from "@/lib/partners";
+import { ResponseLink } from "../response-link";
 import { SharePanel } from "../finish";
 import Image from "../site-image";
 import type { Act } from "./admin";
@@ -36,11 +37,13 @@ export function Order({
         expectedAmount: order.amount,
         ...(operation === "publish" ? { consent: true } : {}),
       },
-      operation === "publish"
-        ? "Guest version published."
-        : operation === "withdraw"
-          ? "Guest link disabled."
-          : "Order refreshed.",
+      operation === "rotateResponses"
+        ? "Private RSVP link replaced."
+        : operation === "publish"
+          ? "Guest version published."
+          : operation === "withdraw"
+            ? "Guest link disabled."
+            : "Order refreshed.",
     ).then((ok) => {
       if (ok) approve(false);
     });
@@ -73,6 +76,14 @@ export function Order({
           </button>
         </div>
       </div>
+      {paid && (
+        <ResponseLink
+          key={order.responseKey}
+          order={order}
+          disabled={dirty}
+          rotate={() => void execute("rotateResponses")}
+        />
+      )}
       <div className="psSplit">
         <form
           className="psPanel psForm"
@@ -174,7 +185,10 @@ export function Order({
             <>
               <p>
                 Preview the guest copy before publishing. Anyone with its link
-                can view the included details. Demo RSVP is removed.
+                can view the included details.{" "}
+                {p.draft.data.enabled.rsvp
+                  ? "Responses go to the private RSVP dashboard."
+                  : "RSVP is off for this draft."}
               </p>
               <label className="psConsent">
                 <input

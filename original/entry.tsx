@@ -1,3 +1,7 @@
+import {
+  ReplyChannel,
+  type Channel,
+} from "../components/invitation/live-reply";
 import { createRoot } from "react-dom/client";
 import { useEffect } from "react";
 import { originalWedding } from "../lib/original";
@@ -10,6 +14,7 @@ declare global {
     startOpen?: boolean;
     onInvitationOpen?: () => void;
     shareURL?: string;
+    replyChannel?: Channel | null;
     showInvitation?: (
       data: WeddingContent,
       open: boolean,
@@ -61,7 +66,11 @@ window.showInvitation = (data, open, step, target) => {
   window.startOpen ??= open;
   document.title =
     data.partner1.name + " & " + data.partner2.name + " | Wedding Invitation";
-  root.render(<Guest data={data} step={step} target={target} />);
+  root.render(
+    <ReplyChannel.Provider value={window.replyChannel ?? null}>
+      <Guest data={data} step={step} target={target} />
+    </ReplyChannel.Provider>,
+  );
 };
 document.addEventListener("click", (event) => {
   if (

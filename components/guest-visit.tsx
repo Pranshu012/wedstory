@@ -6,6 +6,7 @@ import { drafts } from "@/lib/drafts";
 import { guestSnapshot, snapshotSchema, type Snapshot } from "@/lib/delivery";
 import { api, guestUrl, publishedUrl } from "@/lib/owner";
 import { Invitation } from "./invitation/viewer";
+import { ReplyChannel } from "./invitation/live-reply";
 import { GuestLink } from "./invitation/guest-tools";
 
 export function GuestVisit() {
@@ -14,6 +15,24 @@ export function GuestVisit() {
       /^\/i\/([a-f0-9-]{36})$/.exec(usePathname())?.[1] ?? params.get("id"),
     example = params.get("sample"),
     local = params.get("preview");
+  return (
+    <Visit
+      key={JSON.stringify([id, example, local])}
+      id={id}
+      example={example}
+      local={local}
+    />
+  );
+}
+function Visit({
+  id,
+  example,
+  local,
+}: {
+  id: string | null;
+  example: string | null;
+  local: string | null;
+}) {
   const [record, set] = useState<(Snapshot & { credit?: string }) | null>(),
     [retry, reload] = useState(0);
   useEffect(() => {
@@ -35,7 +54,7 @@ export function GuestVisit() {
       }
       if (local && !id && !example) {
         const draft = await drafts.find(local);
-        if (draft) return guestSnapshot(draft);
+        if (draft) return guestSnapshot(draft, !!api);
       }
       const design = example && !id && !local && getDesign(example);
       if (design)
@@ -114,7 +133,19 @@ export function GuestVisit() {
           id ? publishedUrl(id) : local ? "" : guestUrl("sample=" + design.slug)
         }
       >
-        <Invitation data={record.data} design={design} />
+        <ReplyChannel.Provider
+          value={
+            id && api
+              ? {
+                  guest: id,
+                  zone: record.data.timezone,
+                  endpoint: api + "/reply",
+                }
+              : null
+          }
+        >
+          <Invitation data={record.data} design={design} />
+        </ReplyChannel.Provider>
       </GuestLink.Provider>
     </main>
   );

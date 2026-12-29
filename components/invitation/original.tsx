@@ -1,5 +1,6 @@
 "use client";
 import { useDeviceFit } from "./device-fit";
+import { ReplyChannel } from "./live-reply";
 import { GuestLink } from "./guest-tools";
 import { useContext, useEffect, useRef, useCallback } from "react";
 import { publicPath } from "@/lib/assets";
@@ -18,6 +19,7 @@ export function OriginalInvitation({
   target,
   onPage,
 }: Props) {
+  const channel = useContext(ReplyChannel);
   const guestLink = useContext(GuestLink);
   const frame = useRef<HTMLIFrameElement>(null);
   const sync = useCallback(() => {
@@ -34,13 +36,14 @@ export function OriginalInvitation({
         (step !== undefined || new URLSearchParams(location.search).has("draft")
           ? ""
           : new URL(publicPath("/folio/guest.html"), location.origin).href);
+      guest.replyChannel = channel;
       guest.onInvitationOpen = () => onPage?.(true);
       guest.showInvitation(data, startOpen, step, target);
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "SecurityError"))
         throw error;
     }
-  }, [data, startOpen, step, target, onPage, guestLink]);
+  }, [data, startOpen, step, target, onPage, guestLink, channel]);
   useEffect(sync, [sync]);
   useDeviceFit(frame);
   return (

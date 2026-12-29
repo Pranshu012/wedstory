@@ -75,7 +75,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (
-      (req.url !== "/owner" && req.url !== "/partner") ||
+      !["/owner", "/partner", "/reply", "/responses"].includes(req.url ?? "") ||
       req.method !== "POST"
     )
       throw new RequestError(404, "Unavailable");
@@ -89,11 +89,12 @@ const server = createServer(async (req, res) => {
     )?.[1];
     if (!token && req.url === "/owner")
       throw new RequestError(401, "Project access required.");
+    const small = req.url === "/reply" || req.url === "/responses";
     const chunks: Buffer[] = [];
     let length = 0;
     for await (const chunk of req) {
       length += chunk.length;
-      if (length > 31 * 1024 * 1024)
+      if (length > (small ? 4096 : 31 * 1024 * 1024))
         throw new RequestError(413, "Reduce the photo or music file size.");
       chunks.push(chunk);
     }
@@ -102,6 +103,16 @@ const server = createServer(async (req, res) => {
       body = JSON.parse(Buffer.concat(chunks).toString());
     } catch {
       throw new RequestError(400, "Invalid JSON.");
+    }
+    if (req.url === "/reply") {
+      res.end(JSON.stringify(service.replies.submit(body)));
+      return;
+    }
+    if (req.url === "/responses") {
+      if (!token)
+        throw new RequestError(401, "Private response link required.");
+      res.end(JSON.stringify(service.replies.list(token)));
+      return;
     }
     if (req.url === "/partner") {
       const current =

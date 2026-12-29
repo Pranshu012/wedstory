@@ -1,4 +1,5 @@
 "use client";
+import { api } from "@/lib/owner";
 import { ContactFields } from "./contact-fields";
 import { contactDetails } from "@/lib/contacts";
 import { Score } from "./invitation/score";
@@ -73,7 +74,7 @@ const steps: [string, Path[]][] = [
 const sectionLabels = {
   story: "Love story",
   gallery: "Photo gallery",
-  rsvp: "RSVP demo",
+  rsvp: api ? "Collect guest RSVPs" : "RSVP demo",
   countdown: "Countdown",
 };
 const imageTypes = new Set(["image/jpeg", "image/webp", "image/png"]);

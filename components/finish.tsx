@@ -15,6 +15,7 @@ import {
   QrCode,
 } from "lucide-react";
 import { comparePath } from "@/lib/comparison";
+import { ResponseLink } from "./response-link";
 import { Logo } from "./ornament";
 import Image from "./site-image";
 import { Modal } from "./dialog";
@@ -280,13 +281,15 @@ export function Finish() {
         draft,
         action,
         order,
-        action === "publish" ? guestSnapshot(draft) : undefined,
+        action === "publish" ? guestSnapshot(draft, true) : undefined,
       );
       put(next);
       if (next.checkout) {
         location.assign(next.checkout);
         return;
       }
+      if (action === "rotateResponses")
+        say("Private link replaced. Previous copies no longer work.");
       if (action === "withdraw")
         say("Link disabled. The old link and QR code no longer work.");
       if (action === "publish" && next.state === "published")
@@ -375,6 +378,14 @@ export function Finish() {
               </button>
             </p>
           )}
+          {paid && order && !example && (
+            <ResponseLink
+              key={order.responseKey}
+              order={order}
+              disabled={busy}
+              rotate={() => void act("rotateResponses")}
+            />
+          )}
           {api && !order && !error && <p>Checking your order…</p>}
           {order?.state === "refunded" ? (
             <p>Your payment was refunded. Guest access has been disabled.</p>
@@ -396,7 +407,10 @@ export function Finish() {
               </a>
               <div className="deliveryNote">
                 Anyone with the link can view and forward your wedding details,
-                photos and contact information. RSVP collection is off.
+                photos and contact information.{" "}
+                {draft.data.enabled.rsvp
+                  ? "RSVP replies will go to your private dashboard."
+                  : "RSVP is off. Enable it under Style to collect replies."}
               </div>
               <label className="confirmGuest">
                 <input
@@ -434,6 +448,15 @@ export function Finish() {
                   ? "This link opens a fictional wedding on any device. Your own invitation stays private."
                   : "Anyone with the link can open your published invitation without an account."}
               </p>
+              {example && (
+                <Link
+                  className="link"
+                  href="/responses?sample=1"
+                  target="_blank"
+                >
+                  See a sample RSVP dashboard
+                </Link>
+              )}
               <SharePanel
                 key={guest}
                 url={guest}
@@ -553,8 +576,8 @@ export function Finish() {
                       </>
                     ) : (
                       <p className="ownerNote">
-                        Keep this browser’s site data to manage your order. RSVP
-                        collection is off. You choose when to publish.
+                        Keep this browser’s site data to manage your order. Your
+                        private RSVP link is available after payment.
                       </p>
                     )}
                     <button

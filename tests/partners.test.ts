@@ -138,7 +138,13 @@ test("Approval, isolation, private draft updates, consent, branding, stable link
   await assert.rejects(a.partner(terms), /draft has changed/);
   order.version++;
   await a.partner({ ...order, operation: "checkout" });
-  await a.partner({ ...order, operation: "simulate" });
+  const token = (await a.partner({ ...order, operation: "simulate" })).project!
+    .order.responseKey!;
+  assert.equal(service.replies.list(token).state, "unpublished");
+  await assert.rejects(
+    b.partner({ ...order, operation: "rotateResponses" }),
+    /unavailable/,
+  );
   await assert.rejects(
     a.partner({ ...order, operation: "publish" }),
     /Approve/,
@@ -163,7 +169,9 @@ test("Approval, isolation, private draft updates, consent, branding, stable link
     (await b.partner({ action: "view" })).overview.transactions,
     [],
   );
+  assert.match(service.replies.list(token).couple, /Changed/);
   await operator({ action: "status", id: a.id, status: "suspended" });
+  assert.throws(() => service.replies.list(token), /no longer available/);
   await assert.rejects(
     a.partner({ ...order, operation: "withdraw", version: 3, revision: 2 }),
     /Sign in/,

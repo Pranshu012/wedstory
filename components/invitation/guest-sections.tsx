@@ -1,4 +1,5 @@
 "use client";
+import { useLiveReply } from "./live-reply";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Mail, Maximize2 } from "lucide-react";
 import { displayDate, type WeddingContent } from "@/lib/content";
@@ -139,6 +140,7 @@ export function GuestAlbum({ data }: { data: WeddingContent }) {
 
 export function GuestReply({ data }: { data: WeddingContent }) {
   const hi = data.language === "Hindi";
+  const live = useLiveReply(data.rsvp.deadline, hi);
   const [reply, setReply] = useState("");
   const [attending, setAttending] = useState(true);
   const [name, setName] = useState("");
@@ -148,7 +150,11 @@ export function GuestReply({ data }: { data: WeddingContent }) {
     <div className="rgReplyCard">
       <div className="rgKicker">
         <Mail size={15} />
-        {hi ? "आरएसवीपी पूर्वावलोकन · केवल डेमो" : "RSVP preview · Demo only"}
+        {live.live
+          ? "RSVP"
+          : hi
+            ? "आरएसवीपी पूर्वावलोकन · केवल डेमो"
+            : "RSVP preview · Demo only"}
       </div>
       <h2>{hi ? "क्या आप शामिल होंगे?" : "Will you join us?"}</h2>
       {data.rsvp.deadline && (
@@ -157,7 +163,9 @@ export function GuestReply({ data }: { data: WeddingContent }) {
           {displayDate(data.rsvp.deadline, hi)}
         </p>
       )}
-      {reply ? (
+      {live.ended ? (
+        live.notice
+      ) : reply ? (
         <div className="rgReplyDone" role="status">
           <Check size={22} />
           <h3>
@@ -166,9 +174,11 @@ export function GuestReply({ data }: { data: WeddingContent }) {
           </h3>
           <p>{reply}</p>
           <small>
-            {hi
-              ? "केवल पूर्वावलोकन · कोई जवाब नहीं भेजा गया।"
-              : "Preview only · No reply was sent."}
+            {live.live
+              ? live.message
+              : hi
+                ? "केवल पूर्वावलोकन · कोई जवाब नहीं भेजा गया।"
+                : "Preview only · No reply was sent."}
           </small>
           <button
             type="button"
@@ -180,8 +190,10 @@ export function GuestReply({ data }: { data: WeddingContent }) {
         </div>
       ) : (
         <form
-          onSubmit={(e) => {
+          inert={live.busy}
+          onSubmit={async (e) => {
             e.preventDefault();
+            if (!(await live.submit({ name, attending, party: count }))) return;
             if (hi) {
               setReply(
                 attending
@@ -249,15 +261,29 @@ export function GuestReply({ data }: { data: WeddingContent }) {
               </select>
             </label>
           )}
+          {live.live && (
+            <label>
+              {hi ? "संदेश (वैकल्पिक)" : "Note for the couple (optional)"}
+              <input
+                maxLength={180}
+                value={live.note}
+                onChange={(e) => live.write(e.target.value)}
+              />
+            </label>
+          )}
           <button type="submit" className="rgPrimary">
-            {hi ? "जवाब का पूर्वावलोकन" : "Preview RSVP"}
+            {live.live ? live.label : hi ? "जवाब का पूर्वावलोकन" : "Preview RSVP"}
             <ArrowRight size={16} />
           </button>
-          <small className="rgMuted">
-            {hi
-              ? "केवल डेमो · जवाब इस पृष्ठ तक सीमित हैं।"
-              : "Demo only · Replies stay on this page."}
-          </small>
+          {live.live ? (
+            live.hint
+          ) : (
+            <small className="rgMuted">
+              {hi
+                ? "केवल डेमो · जवाब इस पृष्ठ तक सीमित हैं।"
+                : "Demo only · Replies stay on this page."}
+            </small>
+          )}
         </form>
       )}
     </div>

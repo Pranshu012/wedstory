@@ -1,4 +1,5 @@
 "use client";
+import { api } from "@/lib/owner";
 import { ContactFields } from "./contact-fields";
 import { contactsSchema, type Contact } from "@/lib/contacts";
 import { useEffect, useRef, useState } from "react";
@@ -632,7 +633,9 @@ export function Intake({
                       update({ ...entry, reply: e.target.checked })
                     }
                   />
-                  Include RSVP preview
+                  {api
+                    ? "Collect guest RSVPs after publishing"
+                    : "Include RSVP preview"}
                 </label>
               )}
             </>

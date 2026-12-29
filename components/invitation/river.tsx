@@ -1,4 +1,5 @@
 "use client";
+import { useLiveReply } from "./live-reply";
 import { WeddingWeek } from "./wedding-week";
 import { hasContact } from "@/lib/contacts";
 import { GuestContacts } from "./guest-contacts";
@@ -255,6 +256,7 @@ export function Album({
   );
 }
 export function Reply({ data }: Guest) {
+  const live = useLiveReply(data.rsvp.deadline);
   const [response, show] = useState("");
   const [yes, attend] = useState(true);
   const [name, typeName] = useState("");
@@ -270,20 +272,27 @@ export function Reply({ data }: Guest) {
         {data.rsvp.deadline && (
           <p>Please reply by {displayDate(data.rsvp.deadline)}</p>
         )}
-        {response ? (
+        {live.ended ? (
+          live.notice
+        ) : response ? (
           <div className="rvTurn" role="status">
             <Check size={24} />
             <h3>Thank you, {name.trim()}</h3>
             <p>{response}</p>
-            <small>Preview only · No reply was sent.</small>
+            <small>
+              {live.live ? live.message : "Preview only · No reply was sent."}
+            </small>
             <button type="button" className="rvPill" onClick={() => show("")}>
               Edit reply
             </button>
           </div>
         ) : (
           <form
-            onSubmit={(e) => {
+            inert={live.busy}
+            onSubmit={async (e) => {
               e.preventDefault();
+              if (!(await live.submit({ name, attending: yes, party: count })))
+                return;
               show(
                 yes
                   ? count === 1
@@ -334,10 +343,24 @@ export function Reply({ data }: Guest) {
                 </select>
               </label>
             )}
+            {live.live && (
+              <label>
+                Note for the couple (optional)
+                <input
+                  maxLength={180}
+                  value={live.note}
+                  onChange={(e) => live.write(e.target.value)}
+                />
+              </label>
+            )}
             <button className="rvPill" type="submit">
-              Preview RSVP <ArrowRight size={16} />
+              {live.live ? live.label : "Preview RSVP"} <ArrowRight size={16} />
             </button>
-            <small>Demo only · Replies stay on this page.</small>
+            {live.live ? (
+              live.hint
+            ) : (
+              <small>Demo only · Replies stay on this page.</small>
+            )}
           </form>
         )}
         <div className="rvSeal">{initials(data)}</div>

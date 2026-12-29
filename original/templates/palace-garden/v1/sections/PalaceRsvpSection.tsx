@@ -1,4 +1,5 @@
 "use client";
+import { useLiveReply } from "../../../../../components/invitation/live-reply";
 import { useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, Copy, Mail, Minus, Plus } from "lucide-react";
@@ -79,8 +80,9 @@ export function PalaceRsvpSection({
   coupleNames: string;
 }) {
   const reduce = useReducedMotion();
-  const [name, setName] = useState(""),
-    [note, setNote] = useState("");
+  const live = useLiveReply(rsvp.deadline);
+  const [name, setName] = useState("");
+  const { note, write: setNote } = live;
   const [attending, choose] = useState(true),
     [party, setParty] = useState(1);
   const [preview, show] = useState(false),
@@ -153,7 +155,9 @@ export function PalaceRsvpSection({
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.36 }}
             >
-              {preview ? (
+              {live.ended ? (
+                live.notice
+              ) : preview ? (
                 <div className="replyResult">
                   <div className="replyText">
                     <p>Dear {coupleNames},</p>
@@ -162,11 +166,13 @@ export function PalaceRsvpSection({
                     <p className="replySignature">{name.trim()}</p>
                   </div>
                   <p className="replyNotice" role="status">
-                    {copy === "done"
-                      ? "Copied. Paste your reply into a message to the family."
-                      : copy === "manual"
-                        ? "Select the text below and copy it to share your reply."
-                        : "No reply was sent. Copy it to share with the family."}
+                    {live.live
+                      ? live.message
+                      : copy === "done"
+                        ? "Copied. Paste your reply into a message to the family."
+                        : copy === "manual"
+                          ? "Select the text below and copy it to share your reply."
+                          : "No reply was sent. Copy it to share with the family."}
                   </p>
                   {copy === "manual" && (
                     <textarea
@@ -176,14 +182,20 @@ export function PalaceRsvpSection({
                       onFocus={(e) => e.currentTarget.select()}
                     />
                   )}
-                  <button
-                    type="button"
-                    className="replySubmit"
-                    onClick={copyReply}
-                  >
-                    {copy === "done" ? <Check size={17} /> : <Copy size={16} />}{" "}
-                    {copy === "done" ? "Copied" : "Copy reply"}
-                  </button>
+                  {!live.live && (
+                    <button
+                      type="button"
+                      className="replySubmit"
+                      onClick={copyReply}
+                    >
+                      {copy === "done" ? (
+                        <Check size={17} />
+                      ) : (
+                        <Copy size={16} />
+                      )}{" "}
+                      {copy === "done" ? "Copied" : "Copy reply"}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="replyEdit"
@@ -195,9 +207,11 @@ export function PalaceRsvpSection({
               ) : (
                 <form
                   autoComplete="off"
-                  onSubmit={(event) => {
+                  inert={live.busy}
+                  onSubmit={async (event) => {
                     event.preventDefault();
-                    turn(true);
+                    if (await live.submit({ name, attending, party: count }))
+                      turn(true);
                   }}
                 >
                   <label className="replyField">
@@ -275,11 +289,13 @@ export function PalaceRsvpSection({
                   </label>
                   <button type="submit" className="replySubmit">
                     <Mail size={17} />
-                    Preview RSVP
+                    {live.live ? live.label : "Preview RSVP"}
                   </button>
-                  <p className="replyNotice">
-                    Demo only · Replies stay on this page
-                  </p>
+                  <div className="replyNotice">
+                    {live.live
+                      ? live.hint
+                      : "Demo only · Replies stay on this page"}
+                  </div>
                 </form>
               )}
             </motion.div>

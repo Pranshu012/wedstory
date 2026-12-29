@@ -293,3 +293,42 @@
     font-size: 13px;
   }
 }
+
+.buyerRsvp {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #acc7b9;
+  background: #f3f8f3;
+  border-radius: 14px;
+  color: #174d3f;
+  margin-block: 14px;
+}
+.buyerRsvp strong,
+.buyerRsvp .link {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.buyerRsvp .link {
+  justify-self: center;
+  min-height: 42px;
+}
+.buyerRsvp small {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.buyerRsvp small button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  min-height: 36px;
+}
+.buyerRsvp .btn {
+  background: #205142;
+  border-color: #205142;
+  border-radius: 32px;
+}
+.buyerRsvp input {
+  min-width: 0;
+}

@@ -1,3 +1,11 @@
+# D047 · RSVP after purchase
+
+Direct and partner orders get a private response link. See L037, docs/product/publishing.md and tests/rsvp-flow.ts. The public sample is fictional. Next verify on the intended private deployment with test payments and physical phones before collecting real guest data. No change to creative approvals.
+
+Next IDs D048, E031, L038, V019 and X01.
+
+## Earlier work
+
 # D046 · V018 A Postcard from Kashmir · r2
 
 The owner asked for one explicit opening action on this invitation. A mountain envelope opens to the existing shikara postcard. See E030, L036, docs/product/lake.target.json and tests/browser/lake.spec.ts. Check guest response to the opening on a physical phone next. Keep this direction specific to V018. Creative approval remains pending.

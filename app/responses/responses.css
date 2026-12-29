@@ -1,0 +1,192 @@
+.hostPage {
+  width: min(92%, 820px);
+  margin: auto;
+  min-height: 100dvh;
+  padding: 10px 0 56px;
+  color: #29372e;
+  overflow-wrap: anywhere;
+}
+.hostPage header,
+.hostMeta,
+.hostTools,
+.hostSearch,
+.hostPage header div,
+.hostPage button,
+.hostSearch label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hostPage header {
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  min-height: 64px;
+  font-weight: 700;
+}
+.hostPage button {
+  min-height: 44px;
+  color: var(--wine);
+  font-weight: 750;
+  font-size: 14px;
+}
+.hostPage button:disabled {
+  opacity: 0.55;
+}
+.hostTitle {
+  text-align: center;
+  padding: 38px 4px 26px;
+}
+.hostTitle span {
+  font: 750 12px var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.hostTitle h1 {
+  margin: 8px 0;
+  font-weight: 600;
+  font-size: clamp(42px, 7.8vw, 72px);
+}
+.hostTotals {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+}
+.hostTotals > div {
+  background: #ece6db;
+  border-radius: 16px;
+  padding: 22px 24px;
+  position: relative;
+  font-size: 15px;
+  font-weight: 700;
+}
+.hostTotals > div:first-child {
+  background: #21493f;
+  color: white;
+}
+.hostTotals svg {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+}
+.hostTotals strong {
+  font: 600 48px/1.1 var(--serif);
+  font-variant-numeric: lining-nums;
+  display: block;
+}
+.hostMeta {
+  padding: 16px 4px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.hostPage section {
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  background: #fffdfa;
+  border-radius: 18px;
+}
+.hostTools h2 {
+  font-size: 32px;
+  font-weight: 600;
+}
+.hostSearch {
+  margin: 18px 0;
+  flex-wrap: nowrap;
+}
+.hostSearch label,
+.hostSearch select {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #c2b8a8;
+  height: 48px;
+  font-size: 16px;
+}
+.hostSearch label {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.hostSearch input {
+  width: 100%;
+  min-width: 0;
+}
+.hostPage article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  border-top: 1px solid var(--line);
+  align-items: start;
+  padding: 21px 0;
+}
+.hostPage h3 {
+  font-size: 25px;
+  font-weight: 600;
+}
+.hostPage time {
+  color: var(--sub);
+  font-size: 13px;
+}
+.hostPage article strong {
+  border-radius: 30px;
+  font-size: 13px;
+  padding: 6px 11px;
+}
+.hostYes {
+  background: #e2eee4;
+  color: #244937;
+}
+.hostNo {
+  background: #f6e4df;
+  color: #832c30;
+}
+.hostPage article p {
+  grid-column: 1/-1;
+  white-space: pre-wrap;
+}
+.hostPage footer {
+  background: none;
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.hostStatus {
+  padding: 24px 6px;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .hostTotals {
+    gap: 6px;
+    grid-template-columns: 1.35fr 1fr 1fr;
+  }
+  .hostTotals > div {
+    padding: 14px 10px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+  .hostTotals strong {
+    font-size: 36px;
+  }
+  .hostTotals svg {
+    display: none;
+  }
+  .hostPage article strong {
+    font-size: 12px;
+  }
+  .hostTools h2 {
+    font-size: 26px;
+  }
+  .hostPage h3 {
+    font-size: 22px;
+  }
+  .hostSearch select {
+    max-width: 43%;
+    padding: 8px;
+  }
+  .hostSearch label {
+    gap: 4px;
+  }
+}

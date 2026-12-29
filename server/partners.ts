@@ -57,6 +57,7 @@ const mutations = z.discriminatedUnion("action", [
       "publish",
       "simulate",
       "withdraw",
+      "rotateResponses",
     ]),
     revision: z.number().int().nonnegative(),
     expectedAmount: z.number().int().positive(),
