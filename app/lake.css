@@ -1,0 +1,846 @@
+/* A Postcard from Kashmir. A travel print on the left, an unfolding journal on the right. */
+.cover.lake,
+.display.lake {
+  background: #fff6df;
+}
+.cover.lake > img,
+.display.lake > img {
+  object-position: center bottom;
+  object-fit: contain;
+}
+.cover.lake .inscription,
+.display.lake .sampleNames {
+  inset: 0 4% 76%;
+  justify-content: center;
+  text-align: center;
+  color: #073b40;
+  text-shadow: none;
+}
+.cover.lake .coverNames,
+.display.lake .sampleNames {
+  font:
+    500 min(10cqw, var(--cover-size, 10cqw))/1.17 "Bodoni Moda",
+    "Noto Serif Devanagari",
+    serif;
+  overflow-wrap: anywhere;
+}
+.cover.lake .coverDate {
+  font: 750 3.6cqw/1.5 var(--sans);
+}
+.lkFrame {
+  background: #072c2d;
+}
+.lkStage {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-origin: top left;
+  container: lake/size;
+  --measure: min(100%, 560px);
+  --head: "Bodoni Moda", "Noto Serif Devanagari", serif;
+  --body: "Lora", "Noto Serif Devanagari", serif;
+  --stamp: repeating-linear-gradient(
+    125deg,
+    var(--ink) 0 13px,
+    var(--paper) 13px 24px,
+    var(--accent) 24px 37px,
+    var(--paper) 37px 48px
+  );
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(
+    135deg,
+    #fff1 0 1px,
+    transparent 1px 13px
+  );
+  font: 500 16px/1.6 var(--sans);
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.lkStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #c88239;
+}
+.lkScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding-bottom: 80px;
+}
+.lkScroll:focus-visible {
+  outline-offset: -4px;
+}
+.lkBook {
+  width: var(--measure);
+  margin: auto;
+  isolation: isolate;
+  background: var(--paper);
+  box-shadow: 0 0 50px #0004;
+}
+.lkBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.lkBook :is(h1, h2, h3, p, blockquote) {
+  color: inherit;
+  margin: 0;
+  white-space: pre-line;
+}
+.lkBook :is(h1, h2, h3) {
+  font: 500 clamp(28px, 8.2cqw, 48px)/1.2 var(--head);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lkBook h2 {
+  margin: 0 auto 20px;
+}
+.lkBook :is(button, a, summary) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font: 700 14px/1.35 var(--sans);
+  text-underline-offset: 4px;
+}
+.lkBook :is(button, a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.lkBook :is(.lkLabel, .rgKicker) {
+  font: 800 12px/1.5 var(--sans);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.lkCover,
+.lkJournal {
+  min-width: 0;
+  container-type: inline-size;
+}
+.lkCover {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 15px 0 0;
+}
+.lkPrint {
+  background: var(--paper);
+  color: var(--ink);
+  width: 93%;
+  padding: 0 2.7cqw 2.7cqw;
+  margin: auto;
+  position: relative;
+  box-shadow: 0 12px 20px #0003;
+}
+.lkPrint:before,
+.lkPrint:after {
+  content: "";
+  position: absolute;
+  inset: 0 -2px auto;
+  background: radial-gradient(circle at center, var(--ink) 42%, transparent 44%)
+    left center/14px 14px repeat-x;
+  height: 14px;
+  transform: translateY(-50%);
+}
+.lkPrint:after {
+  top: 100%;
+}
+.lkTitle {
+  padding: 6cqw 0 1cqw;
+}
+.lkTitle h1 {
+  font-size: max(23px, var(--cover-size));
+  letter-spacing: -0.06em;
+  line-height: 1.19;
+  margin: 1.5cqw auto 2.5cqw;
+}
+.lkTitle h1 em {
+  font: italic 500 0.73em/1 var(--serif);
+  color: var(--accent);
+}
+.lkTitle strong {
+  display: block;
+  font: 800 clamp(14px, 4cqw, 20px)/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.lkLinks {
+  display: flex;
+  justify-content: center;
+  gap: 0 6cqw;
+  flex-wrap: wrap;
+}
+.lkLinks button,
+.lkEnd button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  font-size: clamp(13px, 3.6cqw, 17px);
+}
+.lkArt {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 2/3;
+}
+.lkScene,
+.lkWaterline,
+.lkReflection,
+.lkFoil,
+.lkNight svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The contour follows the canopy, treetops and houses in the cover print. */
+.lkWaterline {
+  clip-path: polygon(
+    0 29.5%,
+    8% 28.3%,
+    22% 27.1%,
+    39% 26.5%,
+    50% 26.9%,
+    61% 28%,
+    69% 29.4%,
+    76.5% 32.5%,
+    81% 29%,
+    86% 30%,
+    90% 27%,
+    95% 30%,
+    100% 27%,
+    100% 100%,
+    0 100%
+  );
+}
+.lkFoil {
+  clip-path: ellipse(12% 7.8% at 67% 9%);
+  background: linear-gradient(
+      120deg,
+      transparent 42%,
+      #fff6cc99 49%,
+      transparent 56%
+    )
+    0 0/270% 100%;
+  opacity: 0;
+}
+.lkReflection path {
+  opacity: 0;
+}
+.lkCue {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font: 700 13px/1.3 var(--sans);
+  padding: 20px 0;
+}
+.lkPage {
+  padding: clamp(36px, 10cqw, 60px) 8%;
+}
+.lkLetter {
+  padding-bottom: 9cqw;
+}
+.lkLetter .lkPage {
+  padding-bottom: 0;
+}
+.lkLetter h2,
+.lkStory h2,
+.lkHelp h2 {
+  font-style: italic;
+  color: var(--accent);
+}
+.lkLetter p,
+.lkStory p {
+  font: 400 clamp(17px, 4.8cqw, 23px)/1.57 var(--body);
+  text-wrap: pretty;
+}
+.lkLetter .lkPrayer {
+  font: 600 18px/1.5 var(--serif);
+  margin: 0 auto 6cqw;
+}
+.lkLetter .weddingWeek {
+  width: min(94%, 460px);
+  color: var(--ink);
+  margin-top: 6cqw;
+  font-size: 14px;
+}
+.lkCamera {
+  --width: min(70%, 260px);
+  position: relative;
+}
+.lkCamera button:first-child {
+  display: block;
+  position: relative;
+  width: var(--width);
+  aspect-ratio: 3/2;
+  margin: auto;
+  touch-action: manipulation;
+  border-radius: 13%;
+  filter: drop-shadow(0 6px 6px #48251633);
+}
+.lkCamera button:first-child img {
+  pointer-events: none;
+}
+.lkIris {
+  position: absolute;
+  inset: 36% 40.5%;
+  border-radius: 50%;
+  background: #100d13;
+  transform: scale(0);
+}
+.lkCamera [aria-live] {
+  margin: 14px auto 4px;
+  color: var(--accent);
+  font: 750 16px/1.45 var(--sans);
+}
+.lkAnnounce {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.lkSlot {
+  position: relative;
+  top: 0;
+  width: var(--width);
+  pointer-events: none;
+  margin: auto;
+}
+.lkSlot > div {
+  position: absolute;
+  bottom: 0;
+}
+.lkCamera[data-open="true"] .lkSlot > div {
+  position: relative;
+  transform: translateY(-11%);
+  padding: 0 8% 7%;
+  margin-bottom: -16%;
+  overflow: hidden;
+}
+.lkPostcard {
+  background: #fffcf3;
+  padding: 5% 5% 7%;
+  box-shadow: 0 4px 11px #2811003b;
+  color: #073b40;
+}
+.lkView {
+  position: relative;
+  aspect-ratio: 2;
+}
+.lkPostcard b {
+  display: block;
+  margin: 10px 0 1px;
+  font: 800 12px var(--sans);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #9c211d;
+}
+.lkPostcard strong {
+  font: 500 clamp(18px, 5.3cqw, 24px)/1.45 var(--head);
+}
+.lkCamera .lkSave {
+  color: var(--accent);
+  text-decoration: underline;
+  margin: 0 0 2px;
+}
+.lkBook .countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: min(355px, 75%);
+  gap: 0;
+  margin: 6cqw auto 0;
+  border-block: 1px dashed currentColor;
+  padding: 13px 0;
+}
+.lkBook .countdown span {
+  font: 500 clamp(23px, 6.6cqw, 35px) var(--head);
+}
+.lkBook .countdown small {
+  font: 700 12px/1.5 var(--sans);
+}
+.lkBook .lkStory.story {
+  display: block;
+  text-align: left;
+  color: var(--paper);
+  background: var(--ink);
+  border-top: 8px solid transparent;
+  border-image: var(--stamp) 8;
+}
+.lkStory h2 {
+  color: #ffca72;
+}
+.lkStory p:first-letter {
+  font: 500 3.7em/0.82 var(--head);
+  float: left;
+  padding: 4px 10px 0 0;
+  color: #ffca72;
+}
+.lkKin {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+}
+.lkPortrait {
+  position: relative;
+  aspect-ratio: 1.06;
+  width: 79%;
+  margin: 2% auto 10cqw;
+  border: 9px solid #fff8e8;
+  box-shadow: 0 7px 18px #3209043b;
+  transform: rotate(-3deg);
+}
+.lkPortrait::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 35%;
+  width: 34%;
+  height: 25px;
+  transform: rotate(7deg);
+  background: #f9ce78b8;
+  border-inline: 2px dashed #fff6da;
+}
+.lkPortrait img,
+.lkAlbum .rgPrint img {
+  object-fit: cover;
+}
+.lkVoice h3 {
+  font-size: 10cqw;
+  color: var(--accent);
+  font-style: italic;
+}
+.lkVoice p {
+  font-size: 15px;
+  margin-top: 1.5cqw;
+  font-weight: 650;
+}
+.lkVoice blockquote {
+  font: 500 italic clamp(20px, 6cqw, 30px)/1.32 var(--serif);
+  margin: 3cqw 3% 0;
+}
+.lkVoice + .lkVoice:before {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: var(--accent);
+  margin: 7cqw auto;
+}
+.lkDeck,
+.lkNight {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.lkDeck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    #ffdb9070,
+    transparent 70%
+  );
+  opacity: 0;
+}
+.lkBook .lkAlbum.gallery {
+  display: block;
+  background: var(--ink);
+  color: var(--paper);
+}
+.lkAlbum .rgAlbumInner {
+  max-width: 470px;
+  margin: auto;
+  aspect-ratio: auto;
+}
+.lkAlbum h2 {
+  margin-top: 8px;
+}
+.lkAlbum .rgPrint {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.13;
+  transform: none;
+  border: 0;
+  overflow: hidden;
+  margin: 14px auto;
+  background: #141818;
+}
+.lkAlbum .rgPrint:before,
+.lkAlbum .rgPrint:after {
+  content: "";
+  z-index: 1;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 17px;
+  background: repeating-linear-gradient(
+    90deg,
+    #162625 0 7px,
+    #fff4de 7px 15px,
+    #162625 15px 20px
+  );
+  border-block: 4px solid #162625;
+}
+.lkAlbum .rgPrint:after {
+  top: auto;
+  bottom: 0;
+}
+.lkAlbum :is(.rgKicker, .rgOutline, .rgCount) {
+  color: #ffdb90;
+}
+.lkBook .schedule {
+  background: var(--paper);
+  color: var(--ink);
+}
+.lkDays {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 12px 0 25px;
+}
+.lkDays:has(button:nth-child(5)) {
+  max-height: 145px;
+  overflow: auto;
+}
+.lkDays button {
+  border-block: 2px solid transparent;
+  font-size: clamp(13px, 3.7cqw, 16px);
+}
+.lkDays [aria-pressed="true"] {
+  border-bottom-color: currentColor;
+  color: var(--accent);
+}
+.lkProgram .schedule article {
+  text-align: left;
+  border-top: 1px solid #aa82476b;
+  padding: 0;
+  margin: 0;
+}
+.lkProgram article :is(summary, h3) {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 16px 0;
+  list-style: none;
+  font: 500 clamp(21px, 6cqw, 32px)/1.2 var(--head);
+}
+.lkProgram summary::-webkit-details-marker {
+  display: none;
+}
+.lkProgram summary svg {
+  flex: none;
+}
+.lkProgram [open] summary svg {
+  transform: rotate(180deg);
+}
+.lkProgram small {
+  display: block;
+  font: 700 14px/1.5 var(--sans);
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.lkProgram details > div {
+  padding-bottom: 10px;
+}
+.lkProgram .schedule article p {
+  margin: 0;
+}
+.lkProgram .schedule article a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.lkProgram .pgPlan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+  margin: 16px auto 0;
+  max-width: calc(100% - 56px);
+}
+.lkReply {
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+}
+.lkReply .rgReplyCard {
+  display: block;
+}
+.lkReply button.rgOutline {
+  color: var(--ink);
+}
+.lkReply .rgReplyChoice button {
+  border: 1px solid var(--ink);
+}
+.lkReply .rgReplyChoice [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lkReply .rgReplyDone svg {
+  margin: auto;
+}
+.lkReply fieldset {
+  min-width: 0;
+}
+.lkReply h2 {
+  margin: 14px 0;
+}
+.lkHelp {
+  background: var(--paper);
+}
+.lkProgram .schedule article {
+  border-top: 1px dashed #a07a53;
+}
+.lkProgram details[open] summary {
+  color: var(--accent);
+}
+.lkReply {
+  border-top: 8px solid transparent;
+  border-image: var(--stamp) 8;
+}
+.lkHelp .guestContacts {
+  margin: auto;
+}
+.lkEnd {
+  background: #0d233e;
+  color: #fff2cf;
+}
+.lkEnd .lkPage {
+  padding-bottom: 86px;
+}
+.lkNight svg {
+  fill: #fff1ae;
+  filter: drop-shadow(0 0 10px #ffa100);
+}
+.lkEnd h2 {
+  font-style: italic;
+  color: #ffcf78;
+}
+.lkEnd p {
+  font: 500 clamp(23px, 8cqw, 42px) var(--head);
+  margin: 16px 0;
+}
+.lkStage[lang="hi"] :is(h1, h2, h3, p) {
+  line-height: 1.43;
+  letter-spacing: normal;
+}
+@container lake (min-width:800px) and (min-height:570px) {
+  .lkBook {
+    width: min(100%, 1140px);
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: var(--ink);
+  }
+  .lkStage > .edgeDetail {
+    right: calc((100% - min(100%, 1140px)) / 2);
+  }
+  .lkCover {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 100cqh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 26px 0;
+  }
+  .lkPrint {
+    width: min(88%, 44cqh);
+    container-type: inline-size;
+    transform: rotate(-2deg);
+  }
+  .lkTitle {
+    padding-top: 5cqw;
+  }
+  .lkCue {
+    display: none;
+  }
+  .lkJournal {
+    background: var(--paper);
+    box-shadow: -10px 0 26px #00191630;
+  }
+  .lkLetter {
+    min-height: 100cqh;
+    display: grid;
+    align-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lkScene > img {
+    animation: lkArrive 3.8s ease-out both;
+  }
+  .lkWaterline {
+    transform-origin: 50% 73%;
+    animation: lkGlide 4.4s ease-out both;
+  }
+  .lkFoil {
+    animation: lkFoil 2.6s 0.45s both;
+  }
+  .lkReflection path {
+    animation: lkRipple 2.5s ease-in-out both;
+  }
+  .lkCamera button:first-child:active {
+    transform: scale(0.965);
+  }
+  .lkCamera[data-open="true"] .lkIris {
+    animation: lkShutter 0.36s;
+  }
+  .lkCamera[data-open="true"] .lkPostcard {
+    animation: lkEject 1.12s 0.1s cubic-bezier(0.34, 0.14, 0.14, 1) both;
+  }
+  .lkCamera[data-open="true"] .lkView {
+    animation: lkDevelop 1.1s 0.45s ease-out both;
+  }
+  .lkCamera[data-open="false"] .lkIris {
+    animation: lkLens 1.4s 0.8s;
+  }
+  .lkPortrait.lkSeen {
+    animation: lkDrop 1.05s ease-out;
+  }
+  .lkVoice.lkSeen {
+    animation: lkSettle 0.9s ease-out;
+  }
+  .lkDeck.lkSeen:after {
+    animation: lkSun 3.2s both;
+  }
+  .lkProgram summary svg {
+    transition: transform 0.3s;
+  }
+  .lkAlbum .rgPrint img {
+    animation: lkAdvance 0.6s ease-out;
+  }
+  .lkNight.lkSeen circle {
+    animation: lkLamp 1.2s ease-out both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lkStage *,
+  .lkStage *:before,
+  .lkStage *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes lkGlide {
+  from {
+    transform: scale(1.115) rotate(-1.2deg);
+  }
+  55% {
+    transform: scale(1.035) rotate(0.45deg);
+  }
+}
+@keyframes lkArrive {
+  from {
+    transform: scale(1.065);
+  }
+}
+@keyframes lkFoil {
+  0% {
+    background-position: 0 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+@keyframes lkRipple {
+  from {
+    stroke-dasharray: 1 100;
+    transform: translateX(-24px);
+  }
+  45% {
+    opacity: 0.86;
+    stroke-dasharray: 60 40;
+  }
+  to {
+    transform: translateX(32px);
+    stroke-dasharray: 1 100;
+  }
+}
+@keyframes lkShutter {
+  45% {
+    transform: scale(1.38);
+  }
+}
+@keyframes lkEject {
+  from {
+    transform: translateY(-102%);
+  }
+  80% {
+    transform: translateY(-8%);
+  }
+}
+@keyframes lkDevelop {
+  from {
+    filter: grayscale(1) sepia(0.5) contrast(0.25) brightness(1.42);
+  }
+}
+@keyframes lkLens {
+  55% {
+    transform: scale(0.85);
+    background: #ffd8a447;
+  }
+}
+@keyframes lkDrop {
+  0% {
+    transform: rotate(5deg) translateY(-5%);
+  }
+  65% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes lkSettle {
+  from {
+    transform: translateY(14px);
+    opacity: 0.72;
+  }
+}
+@keyframes lkSun {
+  0% {
+    transform: translateX(-70%);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(70%);
+  }
+}
+@keyframes lkAdvance {
+  from {
+    transform: translateX(34%);
+    opacity: 0.5;
+  }
+}
+@keyframes lkLamp {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  to {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Keep calendar actions inside the two bottom corner icons on phones. */
+@container lake (max-width: 460px) {
+  .lkLetter .weddingWeek details:not([open]),
+  .lkLetter .weddingWeek .weekSave {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+  }
+  .lkLetter .weddingWeek .weekSave {
+    width: fit-content;
+  }
+}

@@ -1,10 +1,12 @@
 # Owner preferences for Vowra
 
-Reviewed through D044
+Reviewed through D045
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
 ## Collection defaults confirmed by the owner
+
+- **Destination series (D045).** The owner is exploring tourist destinations. Make the place legible and the experience distinct from recent commissions. Compare the destination, gesture, emotional premise, motion and layout at mobile and listing sizes. The Dal Lake setting and instant photograph are studio choices for V018.
 
 - **Complete work efficiently (D039–D040).** When commissioned for a complete template, keep intermediate studies together and present the working result. Use the [compact workflow](../references/complete.md) and scoped checks. Honour separate requests for exploration first. The Jain theme belongs to V013 only.
 

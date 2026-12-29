@@ -89,7 +89,7 @@ try {
   const count = pages.filter((file) =>
     /^templates\/[^/]+\/index.html$/.test(file),
   ).length;
-  assert.ok(count >= 11);
+  assert.ok(count >= 12);
   await expect(page.locator(".productCard")).toHaveCount(count);
   if (process.env.MOBILE_CATALOGUE_SHOT) {
     await page.locator(".productCard img").evaluateAll((images) =>
@@ -112,6 +112,7 @@ try {
     "The Window Seat",
     "Where the Tide Meets Us",
     "After the Bells",
+    "A Postcard from Kashmir",
   ]);
   await page.reload();
   await page.getByRole("heading", { name: "The Window Seat" }).click();
@@ -166,6 +167,7 @@ try {
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
   assert.match(sitemap, /\/wedstory\/templates\/the-window-seat/);
   assert.match(sitemap, /\/wedstory\/templates\/where-the-tide-meets-us/);
+  assert.ok(sitemap.includes("/wedstory/templates/a-postcard-from-kashmir"));
   assert.doesNotMatch(sitemap, /\/templates\/in-full-bloom/);
   assert.deepEqual(issues, []);
   console.log(

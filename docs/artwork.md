@@ -177,3 +177,18 @@ Original AI-generated oil paintings and a separate transparent bronze bell, prod
 | listing-bells, bells-swatch | 620 × 496 catalogue crop and 96 square swatch. |
 
 The demo reuses Vowra’s opt-in Two Banks track. No new soundtrack or recorded bell is bundled. Personal music choices include an uploaded MP3 or silence.
+
+## A Postcard from Kashmir
+
+Original generated paper-cut illustrations for this destination edition. A single hero, a four-scene sheet, transparent camera, panorama and a separately composed landscape listing were made with image generation. No downloaded references, customer data or baked lettering. The listing adapts the original scene to show both the ridgeline and the couple. Keep original masters and QA captures outside the storefront.
+
+| Local WebP in public/art | Treatment |
+| --- | --- |
+| lake-shikara | 840 × 1260. Cover and clipped foreground share the same source. Keep the mountain and canopy coordinates, gold sun and water glints aligned. |
+| lake-camera | 552 × 368 with transparency. The shutter fits the lens and the developing print begins in the lower slot. |
+| lake-vista | 1200 × 600 landscape. The second album example also supplies the studio artwork for the guest’s locally generated postcard. Replacing the album does not change the print. |
+| lake-portrait, lake-kahwa | 623 × 623. Replaceable sample couple and album photo. |
+| lake-mandap, lake-pier | 623 × 623. Registered midday and evening scenes, light on the deck and lantern glows. |
+| listing-lake-summit, lake-swatch | 760 × 608 catalogue composition and 96 square selection image. |
+
+The optional sample recording is the existing Two Banks track. The shutter and ripples have silent visual cues. No new recording is bundled.

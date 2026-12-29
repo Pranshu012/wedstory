@@ -1,3 +1,4 @@
+import { lakeWedding } from "./lake";
 import { bellsWedding } from "./bells";
 import { garbaWedding } from "./garba";
 import { baraatWedding } from "./baraat";
@@ -96,6 +97,7 @@ export const templateSchema = z.object({
     "baraat",
     "garba",
     "bells",
+    "lake",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -953,6 +955,68 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w18",
+    slug: "a-postcard-from-kashmir",
+    name: "A Postcard from Kashmir",
+    renderer: "lake",
+    status: "published",
+    names: [lakeWedding.partner1.name, lakeWedding.partner2.name],
+    description:
+      "An illustrated wedding on Dal Lake. Tap the red camera to develop a dated postcard, find the mandap by the water and follow the lanterns back to the mountains.",
+    collections: ["Destination Weddings", "Illustrated Love Stories"],
+    tags: [
+      "Kashmir",
+      "North Indian",
+      "Mountains",
+      "Dal Lake",
+      "Paper art",
+      "Cinematic",
+      "Bilingual",
+    ],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-lake-summit.webp",
+      caption: "A mountain wedding on Dal Lake",
+      alt: "A couple under a red shikara canopy against snowy mountains on Dal Lake",
+    },
+    thumbnail: "/art/lake-shikara.webp",
+    swatch: "/art/lake-swatch.webp",
+    assets: [
+      "/art/lake-shikara.webp",
+      "/art/lake-mandap.webp",
+      "/art/lake-pier.webp",
+    ],
+    palettes: [
+      {
+        name: "Pine & saffron",
+        ink: "#073b40",
+        paper: "#fff6df",
+        accent: "#a52d23",
+      },
+      {
+        name: "Chinar & peach",
+        ink: "#531832",
+        paper: "#ffebda",
+        accent: "#1a5e59",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Sunlight on a paper shikara", duration: 4 },
+    customisation: [
+      "Optional blessing, custom words or no prayer",
+      "Welcome and farewell",
+      "Instant camera, downloadable date postcard, countdown and calendar",
+      "Family voices, portrait and album",
+      "Ceremonies, directions and itinerary",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -979,35 +1043,37 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "bells"
-      ? bellsWedding
-      : d.renderer === "garba"
-        ? garbaWedding
-        : d.renderer === "baraat"
-          ? baraatWedding
-          : d.renderer === "jasmine"
-            ? jasmineWedding
-            : d.renderer === "ivory"
-              ? ivoryWedding
-              : d.renderer === "tide"
-                ? tideWedding
-                : d.renderer === "windowSeat"
-                  ? windowWedding
-                  : d.renderer === "register"
-                    ? registerWedding
-                    : d.renderer === "rooftops"
-                      ? rooftopWedding
-                      : d.renderer === "river"
-                        ? riverWedding
-                        : d.renderer === "original"
-                          ? originalWedding
-                          : d.renderer === "classic"
-                            ? classicWedding
-                            : d.renderer === "palace"
-                              ? palaceWedding
-                              : d.renderer === "hours"
-                                ? houseWedding
-                                : demo,
+    d.renderer === "lake"
+      ? lakeWedding
+      : d.renderer === "bells"
+        ? bellsWedding
+        : d.renderer === "garba"
+          ? garbaWedding
+          : d.renderer === "baraat"
+            ? baraatWedding
+            : d.renderer === "jasmine"
+              ? jasmineWedding
+              : d.renderer === "ivory"
+                ? ivoryWedding
+                : d.renderer === "tide"
+                  ? tideWedding
+                  : d.renderer === "windowSeat"
+                    ? windowWedding
+                    : d.renderer === "register"
+                      ? registerWedding
+                      : d.renderer === "rooftops"
+                        ? rooftopWedding
+                        : d.renderer === "river"
+                          ? riverWedding
+                          : d.renderer === "original"
+                            ? originalWedding
+                            : d.renderer === "classic"
+                              ? classicWedding
+                              : d.renderer === "palace"
+                                ? palaceWedding
+                                : d.renderer === "hours"
+                                  ? houseWedding
+                                  : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

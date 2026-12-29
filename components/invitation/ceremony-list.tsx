@@ -17,7 +17,7 @@ export function CeremonyList({
 }: {
   data: WeddingContent;
   last: boolean;
-  variant: "bl" | "ba" | "ga";
+  variant: "lk" | "bl" | "ba" | "ga";
 }) {
   const hi = data.language === "Hindi",
     timeline = data.rooftops?.timeline !== false,
@@ -39,9 +39,11 @@ export function CeremonyList({
         {timeline
           ? hi
             ? "विवाह के उत्सव"
-            : variant === "bl"
-              ? "Order of the day"
-              : "The festivities"
+            : variant === "lk"
+              ? "The celebrations"
+              : variant === "bl"
+                ? "Order of the day"
+                : "The festivities"
           : hi
             ? "समारोह स्थल"
             : "Our venues"}

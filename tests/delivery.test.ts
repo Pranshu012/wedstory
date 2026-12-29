@@ -197,3 +197,13 @@ test("Bells captions travel only with their own guest copy", () => {
   assert.equal(resolve(catalogue[0].slug).bells, undefined);
   assert.ok(data.bells?.farewell);
 });
+
+test("Lake captions travel only with their own guest copy", () => {
+  const design = catalogue.find((d) => d.renderer === "lake")!;
+  const data = sample(design);
+  const resolve = (slug: string) =>
+    guestSnapshot({ slug, version: 1, data }).data;
+  assert.ok(resolve(design.slug).lake?.farewell);
+  assert.equal(resolve(catalogue[0].slug).lake, undefined);
+  assert.ok(data.lake?.farewell);
+});

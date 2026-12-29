@@ -21,6 +21,7 @@ test("The cinematic invitations are selectable, with working miniature tours", a
     "The Moonlit Baraat",
     "One More Round",
     "After the Bells",
+    "A Postcard from Kashmir",
   ]);
   await page
     .getByRole("button", { name: "Quick view of The River in the Hem" })

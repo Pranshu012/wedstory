@@ -1,0 +1,301 @@
+"use client";
+import { useLayoutEffect } from "react";
+import { ArrowUp, ChevronDown } from "lucide-react";
+
+import { displayDate } from "@/lib/content";
+import { Names, Photo, theme, type InviteProps } from "./covers";
+import { useBookReader, type BookOptions } from "./use-book-reader";
+import { GuestTools } from "./guest-tools";
+import { GuestAlbum, GuestReply } from "./guest-sections";
+import { GuestContacts } from "./guest-contacts";
+import { CeremonyList } from "./ceremony-list";
+import { Countdown } from "./inside";
+import { MarginTrail } from "./margin-trail";
+import { WeddingWeek } from "./wedding-week";
+
+// Coordinates on the 623px night print, from the far bank to the pier.
+const lights = [
+  [221, 358],
+  [452, 357],
+  [148, 388],
+  [417, 382],
+  [186, 425],
+  [468, 407],
+  [38, 454],
+  [233, 449],
+  [431, 449],
+  [211, 481],
+  [462, 483],
+  [164, 525],
+  [506, 525],
+];
+function Reflection() {
+  return (
+    <svg aria-hidden viewBox="0 0 1024 1536" className="lkReflection">
+      {Array.from({ length: 10 }, (_, i) => (
+        <path
+          key={i}
+          fill="none"
+          stroke="#ffdda1"
+          strokeWidth={3 + (i % 3)}
+          strokeLinecap="round"
+          d={`M${502 + (i % 3) * 46} ${1105 + 15 * i}q24 -6 50 0t49 0`}
+          style={{ animationDelay: i * 0.13 + "s" }}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export function Lake({
+  design,
+  data,
+  target,
+  step,
+  startOpen,
+}: InviteProps & BookOptions) {
+  const {
+    stage,
+    reader,
+    hi,
+    settings,
+    plan,
+    reply,
+    help,
+    kin,
+    story,
+    album,
+    go,
+    schedule,
+  } = useBookReader(data, "lk", { target, step, startOpen });
+
+  useLayoutEffect(() => {
+    const root = reader.current!;
+    if (!window.IntersectionObserver) return;
+    const watched = root.querySelectorAll(
+      ".lkPortrait, .lkDeck, .lkNight, .lkVoice",
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.classList.add("lkSeen");
+            io.unobserve(entry.target);
+          }
+      },
+      { root, threshold: 0.12 },
+    );
+    watched.forEach((node) => io.observe(node));
+    return () => io.disconnect();
+  }, [reader, kin, plan, data.portrait]);
+  const tools = (
+    <div className="lkLinks">
+      {plan && (
+        <button type="button" onClick={() => go(".schedule")}>
+          {schedule}
+        </button>
+      )}
+      {(reply || help) && (
+        <button type="button" onClick={() => go(reply ? ".rsvp" : ".lkHelp")}>
+          {reply && help
+            ? hi
+              ? "RSVP और सहायता"
+              : "RSVP & help"
+            : reply
+              ? "RSVP"
+              : hi
+                ? "संपर्क"
+                : "Get in touch"}
+        </button>
+      )}
+    </div>
+  );
+  return (
+    <div className="invitation lkFrame">
+      <div
+        ref={stage}
+        className="lkStage"
+        style={theme({ design, data })}
+        lang={hi ? "hi" : "en"}
+      >
+        <GuestTools data={data} settings={settings} />
+        <MarginTrail theme="lake" reader={reader} />
+        <div
+          ref={reader}
+          className="lkScroll"
+          role="region"
+          aria-label={hi ? "निमंत्रण" : "Wedding invitation"}
+          tabIndex={0}
+        >
+          <div className="lkBook">
+            <section className="lkCover" tabIndex={-1}>
+              <div className="lkPrint">
+                <div className="lkTitle">
+                  <div className="lkLabel">
+                    {hi ? "शुभ विवाह" : "The wedding of"}
+                  </div>
+                  <h1>
+                    <Names data={data} />
+                  </h1>
+                  <strong>{displayDate(data.date, hi)}</strong>
+                  {tools}
+                </div>
+                <div className="lkArt">
+                  <div className="lkScene">
+                    <Photo
+                      src={design.assets[0]}
+                      priority
+                      alt={
+                        hi
+                          ? "पहाड़ों के बीच शिकारे में दूल्हा और दुल्हन"
+                          : "The couple in a red and gold shikara beneath the snowy mountains of Kashmir"
+                      }
+                    />
+                    <div className="lkWaterline" aria-hidden>
+                      <Photo src={design.assets[0]} alt="" />
+                      <Reflection />
+                    </div>
+                    <div className="lkFoil" aria-hidden />
+                  </div>
+                </div>
+              </div>
+              <div className="lkCue" aria-hidden>
+                {hi ? "नीचे देखें" : "Scroll to explore"}
+                <ChevronDown size={16} />
+              </div>
+            </section>
+            <div className="lkJournal">
+              <section className="lkLetter" tabIndex={-1}>
+                <div className="lkPage">
+                  {data.blessing?.trim() && (
+                    <p className="lkPrayer">{data.blessing}</p>
+                  )}
+                  <h2>
+                    {data.lake?.welcome?.trim() ||
+                      (hi ? "स्नेह निमंत्रण" : "Together with our families")}
+                  </h2>
+                  <p>{data.message}</p>
+                </div>
+                <WeddingWeek scene="lake" data={data} />
+                {data.enabled.countdown && (
+                  <Countdown
+                    data={data}
+                    immediate={step !== undefined || !!target}
+                  />
+                )}
+              </section>
+              {story && (
+                <section className="story lkStory lkPage" tabIndex={-1}>
+                  <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
+                  <p>{data.story}</p>
+                </section>
+              )}
+              {kin && (
+                <section className="lkKin lkPage" tabIndex={-1}>
+                  {data.portrait && (
+                    <div className="lkPortrait">
+                      <Photo
+                        src={data.portrait}
+                        alt={data.partner1.name + " & " + data.partner2.name}
+                      />
+                    </div>
+                  )}
+                  <h2 className="lkLabel">{hi ? "सप्रेम" : "With love from"}</h2>
+                  {[data.partner1, data.partner2].map((person, i) => (
+                    <div key={i} className="lkVoice">
+                      <h3>{person.name}</h3>
+                      {settings?.families !== false &&
+                        person.family?.trim() && <p>{person.family}</p>}
+                      {person.bio?.trim() && (
+                        <blockquote>“{person.bio}”</blockquote>
+                      )}
+                    </div>
+                  ))}
+                </section>
+              )}
+              {plan && (
+                <section className="lkProgram">
+                  <div className="lkDeck">
+                    <Photo
+                      src={design.assets[1]}
+                      alt={
+                        hi
+                          ? "झील के किनारे मंडप"
+                          : "Marigolds frame a mandap above the lake"
+                      }
+                    />
+                  </div>
+                  <CeremonyList
+                    data={data}
+                    last={target === ".schedule article:last-of-type"}
+                    variant="lk"
+                  />
+                </section>
+              )}
+              {album && (
+                <section className="gallery lkAlbum lkPage" tabIndex={-1}>
+                  <GuestAlbum data={data} />
+                </section>
+              )}
+              {(reply || help) && (
+                <div className="lkHospitality">
+                  {reply && (
+                    <section className="rsvp lkReply lkPage" tabIndex={-1}>
+                      <GuestReply data={data} />
+                    </section>
+                  )}
+                  {help && (
+                    <section className="lkHelp lkPage" tabIndex={-1}>
+                      <h2>{hi ? "संपर्क करें" : "Get in touch"}</h2>
+                      <GuestContacts data={data} />
+                    </section>
+                  )}
+                </div>
+              )}
+
+              <section className="lkEnd">
+                <div className="lkNight">
+                  <Photo
+                    src={design.assets[2]}
+                    alt={
+                      hi
+                        ? "दीपों से सजी झील पर नवविवाहित जोड़ा"
+                        : "Newlyweds by the water as lanterns glow across Dal Lake"
+                    }
+                  />
+                  <svg viewBox="0 0 623 623" aria-hidden>
+                    {lights.map(([cx, cy], i) => (
+                      <circle
+                        key={cx}
+                        cx={cx}
+                        cy={cy}
+                        r={i > 10 ? 9 : 6}
+                        style={{ animationDelay: 0.2 + i * 0.12 + "s" }}
+                      />
+                    ))}
+                  </svg>
+                </div>
+                <div className="lkPage">
+                  <h2>
+                    {data.lake?.farewell?.trim() ||
+                      (hi ? "आपका इंतज़ार रहेगा" : "See you in the mountains.")}
+                  </h2>
+                  <p>
+                    <Names data={data} />
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => go(plan ? ".schedule" : ".lkCover")}
+                  >
+                    <ArrowUp size={16} aria-hidden />
+                    {plan ? schedule : hi ? "शुरुआत" : "Back to the start"}
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

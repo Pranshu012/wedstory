@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
+import { Lake } from "./lake";
 import { Bells } from "./bells";
 import { Garba } from "./garba";
 import { Baraat } from "./baraat";
@@ -68,6 +69,8 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "lake")
+    return <Lake {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "bells")
     return <Bells {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "garba")

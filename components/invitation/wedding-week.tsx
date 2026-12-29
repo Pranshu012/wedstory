@@ -1,5 +1,6 @@
 "use client";
 import { CalendarDays, ChevronDown } from "lucide-react";
+import { LakeCamera } from "./lake-camera";
 import { DateReveal, type Setting } from "./date-reveal";
 import { displayDate, zoneLabel, type WeddingContent } from "@/lib/content";
 import { guestTime } from "@/lib/palace";
@@ -76,19 +77,23 @@ export function WeddingWeek({
   still = false,
 }: {
   data: WeddingContent;
-  scene: Setting;
+  scene: Setting | "lake";
   still?: boolean;
 }) {
   if (!Number.isFinite(Date.parse(data.date + "T00:00:00Z"))) return null;
   const hi = data.language === "Hindi";
   return (
     <div className="weddingWeek" data-scene={scene} data-still={still}>
-      <DateReveal
-        key={data.date + scene}
-        scene={scene}
-        date={data.date}
-        hi={hi}
-      />
+      {scene === "lake" ? (
+        <LakeCamera key={data.date} data={data} />
+      ) : (
+        <DateReveal
+          key={data.date + scene}
+          scene={scene}
+          date={data.date}
+          hi={hi}
+        />
+      )}
       <details>
         <summary>
           {hi ? "विवाह का सप्ताह" : "Wedding week"}

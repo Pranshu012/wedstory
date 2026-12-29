@@ -1,3 +1,13 @@
+# D045 · V018 A Postcard from Kashmir
+
+Twelfth active design w18, a-postcard-from-kashmir. Single delivery BUILD and rendered review E029, L035. See docs/product/lake.target.json and docs/templates.md. Owner review of the destination series and the downloaded postcard is pending. Collect real phone feedback next. RSVP and checkout are local demonstrations.
+
+For the next destination compare V016–V018. Check how a new landscape changes the story and the guest action, then verify both the listing and opening. Keep the quick routes, local privacy and shared services.
+
+Next IDs D046, E030, L036, V019 and X01.
+
+## Earlier work
+
 # D044 · V017 After the Bells
 
 Eleventh active invitation w17, after-the-bells. One-delivery BUILD and rendered review E028, L034. See docs/product/bells.target.json and docs/templates.md. The owner has not yet reviewed the result. Check physical phone readability and sound fit next. Payment and RSVP remain local demos.

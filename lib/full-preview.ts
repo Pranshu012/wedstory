@@ -52,35 +52,39 @@ export function fullPreview(
     day.setUTCDate(day.getUTCDate() - 1);
     const date = day.toISOString().slice(0, 10);
     const titles =
-      design.renderer === "bells"
+      design.renderer === "lake"
         ? hi
-          ? ["स्वागत चाय", "रात्रिभोज"]
-          : ["Welcome tea", "Rehearsal supper"]
-        : design.renderer === "garba"
+          ? ["स्वागत कहवा", "संगीत"]
+          : ["Welcome kahwa", "Sangeet"]
+        : design.renderer === "bells"
           ? hi
-            ? ["पिठी", "गरबा"]
-            : ["Pithi", "Garba"]
-          : design.renderer === "baraat"
+            ? ["स्वागत चाय", "रात्रिभोज"]
+            : ["Welcome tea", "Rehearsal supper"]
+          : design.renderer === "garba"
             ? hi
-              ? ["मेहंदी", "संगीत"]
-              : ["Mehendi", "Sangeet"]
-            : design.renderer === "jasmine"
+              ? ["पिठी", "गरबा"]
+              : ["Pithi", "Garba"]
+            : design.renderer === "baraat"
               ? hi
-                ? ["स्वागत", "संगीत संध्या"]
-                : ["Family welcome", "Evening music"]
-              : design.renderer === "ivory"
+                ? ["मेहंदी", "संगीत"]
+                : ["Mehendi", "Sangeet"]
+              : design.renderer === "jasmine"
                 ? hi
-                  ? ["परिवार का मिलन", "मेहंदी"]
-                  : ["Family gathering", "Mehendi"]
-                : hi
-                  ? ["हल्दी", "संगीत"]
-                  : design.renderer === "tide"
-                    ? ["Mehendi & chai", "Dinner by the sea"]
-                    : design.renderer === "windowSeat"
-                      ? ["Welcome lunch", "Dinner & dancing"]
-                      : design.renderer === "register"
-                        ? ["Welcome chai", "Sangeet"]
-                        : ["Haldi", "Sangeet"];
+                  ? ["स्वागत", "संगीत संध्या"]
+                  : ["Family welcome", "Evening music"]
+                : design.renderer === "ivory"
+                  ? hi
+                    ? ["परिवार का मिलन", "मेहंदी"]
+                    : ["Family gathering", "Mehendi"]
+                  : hi
+                    ? ["हल्दी", "संगीत"]
+                    : design.renderer === "tide"
+                      ? ["Mehendi & chai", "Dinner by the sea"]
+                      : design.renderer === "windowSeat"
+                        ? ["Welcome lunch", "Dinner & dancing"]
+                        : design.renderer === "register"
+                          ? ["Welcome chai", "Sangeet"]
+                          : ["Haldi", "Sangeet"];
     if (date < main.date && date.length === 10)
       events = [
         ...titles.map((title, i) => ({
