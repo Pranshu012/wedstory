@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
+import { RainGate, RainPrint } from "./rain";
 import { ArrowRight, ArrowUp, ChevronDown } from "lucide-react";
 
 import { displayDate } from "@/lib/content";
@@ -90,6 +91,7 @@ export function Lake({
   }, [reader, kin, plan, data.portrait]);
   // Editor chapters and product shortcuts always enter the book directly.
   const [phase, setPhase] = useState<"sealed" | "opening" | "open">("sealed");
+  const rain = design.renderer === "rain";
   const arrival = !startOpen && !target && phase !== "open";
   const sealed = arrival && phase === "sealed";
   const destination = useRef<string | null>(null);
@@ -103,11 +105,11 @@ export function Lake({
   }
   useLayoutEffect(() => {
     // Wait until React has removed inert before moving keyboard focus.
-    if (!sealed && destination.current) {
+    if (!sealed && (!rain || !arrival) && destination.current) {
       go(destination.current);
       destination.current = null;
     }
-  }, [sealed, go]);
+  }, [sealed, go, rain, arrival]);
 
   const tools = (
     <div className="lkLinks">
@@ -138,17 +140,38 @@ export function Lake({
     <div className="invitation lkFrame">
       <div
         ref={stage}
-        className="lkStage"
+        className={rain ? "lkStage rainStage" : "lkStage"}
         style={theme({ design, data })}
         lang={hi ? "hi" : "en"}
       >
-        <GuestTools data={data} settings={settings} />
-        <MarginTrail theme="lake" reader={reader} />
+        {rain && arrival ? (
+          <RainGate
+            data={data}
+            opening={!sealed}
+            enter={() => enter(".lkCover")}
+            finish={() => setPhase("open")}
+            details={
+              plan
+                ? () => {
+                    destination.current = ".schedule";
+                    setPhase("open");
+                  }
+                : undefined
+            }
+          />
+        ) : (
+          <GuestTools data={data} settings={settings} />
+        )}
+        {(!rain || !arrival) && (
+          <MarginTrail theme={rain ? "rain" : "lake"} reader={reader} />
+        )}
         <div
           ref={reader}
           className="lkScroll"
+          inert={rain && arrival}
+          style={rain && arrival ? { overflow: "clip" } : undefined}
           onScroll={
-            arrival
+            arrival && !rain
               ? (event) => {
                   if (event.currentTarget.scrollTop > 5) setPhase("open");
                 }
@@ -158,7 +181,7 @@ export function Lake({
           aria-label={hi ? "निमंत्रण" : "Wedding invitation"}
           tabIndex={0}
         >
-          {arrival && (
+          {arrival && !rain && (
             <div
               className="lkArrival"
               inert={!sealed}
@@ -203,40 +226,71 @@ export function Lake({
           )}
           <div className="lkBook" inert={sealed}>
             <section className="lkCover" tabIndex={-1}>
-              <div className="lkPrint">
-                <div className="lkTitle">
-                  <div className="lkLabel">
-                    {hi ? "शुभ विवाह" : "The wedding of"}
+              {rain ? (
+                <div className="rainVista">
+                  <div className="rainTitle">
+                    <div className="lkLabel">
+                      {hi ? "शुभ विवाह" : "The wedding of"}
+                    </div>
+                    <h1>
+                      <Names data={data} />
+                    </h1>
+                    <strong>{displayDate(data.date, hi)}</strong>
+                    {tools}
                   </div>
-                  <h1>
-                    <Names data={data} />
-                  </h1>
-                  <strong>{displayDate(data.date, hi)}</strong>
-                  {tools}
-                </div>
-                <div className="lkArt">
-                  <div className="lkScene">
+                  <div className="rainWater">
                     <Photo
-                      src={design.assets[0]}
+                      src={design.assets[1]}
                       priority
                       alt={
                         hi
-                          ? "पहाड़ों के बीच शिकारे में दूल्हा और दुल्हन"
-                          : "The couple in a red and gold shikara beneath the snowy mountains of Kashmir"
+                          ? "झील के किनारे एक छतरी में युगल"
+                          : "A couple under a red parasol by the lake"
                       }
                     />
-                    <div className="lkWaterline" aria-hidden>
-                      <Photo src={design.assets[0]} alt="" />
-                      <Reflection />
-                    </div>
-                    <div className="lkFoil" aria-hidden />
+                    <i />
+                    <i />
+                    <i />
                   </div>
                 </div>
-              </div>
-              <div className="lkCue" aria-hidden>
-                {hi ? "नीचे देखें" : "Scroll to explore"}
-                <ChevronDown size={16} />
-              </div>
+              ) : (
+                <>
+                  <div className="lkPrint">
+                    <div className="lkTitle">
+                      <div className="lkLabel">
+                        {hi ? "शुभ विवाह" : "The wedding of"}
+                      </div>
+                      <h1>
+                        <Names data={data} />
+                      </h1>
+                      <strong>{displayDate(data.date, hi)}</strong>
+                      {tools}
+                    </div>
+                    <div className="lkArt">
+                      <div className="lkScene">
+                        <Photo
+                          src={design.assets[0]}
+                          priority
+                          alt={
+                            hi
+                              ? "पहाड़ों के बीच शिकारे में दूल्हा और दुल्हन"
+                              : "The couple in a red and gold shikara beneath the snowy mountains of Kashmir"
+                          }
+                        />
+                        <div className="lkWaterline" aria-hidden>
+                          <Photo src={design.assets[0]} alt="" />
+                          <Reflection />
+                        </div>
+                        <div className="lkFoil" aria-hidden />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="lkCue" aria-hidden>
+                    {hi ? "नीचे देखें" : "Scroll to explore"}
+                    <ChevronDown size={16} />
+                  </div>
+                </>
+              )}{" "}
             </section>
             <div className="lkJournal">
               <section className="lkLetter" tabIndex={-1}>
@@ -245,12 +299,16 @@ export function Lake({
                     <p className="lkPrayer">{data.blessing}</p>
                   )}
                   <h2>
-                    {data.lake?.welcome?.trim() ||
+                    {(rain ? data.rain : data.lake)?.welcome?.trim() ||
                       (hi ? "स्नेह निमंत्रण" : "Together with our families")}
                   </h2>
                   <p>{data.message}</p>
                 </div>
-                <WeddingWeek scene="lake" data={data} />
+                <WeddingWeek
+                  active={!arrival}
+                  scene={rain ? "rain" : "lake"}
+                  data={data}
+                />
                 {data.enabled.countdown && (
                   <Countdown
                     data={data}
@@ -289,21 +347,26 @@ export function Lake({
               )}
               {plan && (
                 <section className="lkProgram">
-                  <div className="lkDeck">
-                    <Photo
-                      src={design.assets[1]}
-                      alt={
-                        hi
-                          ? "झील के किनारे मंडप"
-                          : "Marigolds frame a mandap above the lake"
-                      }
-                    />
-                  </div>
+                  {!rain && (
+                    <div className="lkDeck">
+                      <Photo
+                        src={design.assets[1]}
+                        alt={
+                          hi
+                            ? "झील के किनारे मंडप"
+                            : "Marigolds frame a mandap above the lake"
+                        }
+                      />
+                    </div>
+                  )}
                   <CeremonyList
                     data={data}
                     last={target === ".schedule article:last-of-type"}
                     variant="lk"
                   />
+                  {rain &&
+                    settings?.timeline !== false &&
+                    settings?.itinerary !== false && <RainPrint data={data} />}
                 </section>
               )}
               {album && (
@@ -327,45 +390,80 @@ export function Lake({
                 </div>
               )}
 
-              <section className="lkEnd">
-                <div className="lkNight">
-                  <Photo
-                    src={design.assets[2]}
-                    alt={
-                      hi
-                        ? "दीपों से सजी झील पर नवविवाहित जोड़ा"
-                        : "Newlyweds by the water as lanterns glow across Dal Lake"
-                    }
-                  />
-                  <svg viewBox="0 0 623 623" aria-hidden>
-                    {lights.map(([cx, cy], i) => (
-                      <circle
-                        key={cx}
-                        cx={cx}
-                        cy={cy}
-                        r={i > 10 ? 9 : 6}
-                        style={{ animationDelay: 0.2 + i * 0.12 + "s" }}
-                      />
-                    ))}
-                  </svg>
-                </div>
-                <div className="lkPage">
+              {rain ? (
+                <section className="rainEnd">
                   <h2>
-                    {data.lake?.farewell?.trim() ||
-                      (hi ? "आपका इंतज़ार रहेगा" : "See you in the mountains.")}
+                    {data.rain?.farewell?.trim() ||
+                      (hi
+                        ? "आपका इंतज़ार रहेगा"
+                        : "We look forward to seeing you.")}
                   </h2>
                   <p>
                     <Names data={data} />
                   </p>
                   <button
                     type="button"
-                    onClick={() => go(plan ? ".schedule" : ".lkCover")}
+                    onClick={() => {
+                      reader.current?.scrollTo(0, 0);
+                      if (startOpen || target) go(".lkCover");
+                      else setPhase("sealed");
+                    }}
                   >
-                    <ArrowUp size={16} aria-hidden />
-                    {plan ? schedule : hi ? "शुरुआत" : "Back to the start"}
+                    <ArrowUp size={16} />
+                    {hi ? "फिर से खोलें" : "Open again"}
                   </button>
-                </div>
-              </section>
+                  <div>
+                    <Photo
+                      src={design.assets[2]}
+                      alt={
+                        hi
+                          ? "झील पर नाव"
+                          : "Two seats under a red canopy at dusk"
+                      }
+                    />
+                  </div>
+                </section>
+              ) : (
+                <section className="lkEnd">
+                  <div className="lkNight">
+                    <Photo
+                      src={design.assets[2]}
+                      alt={
+                        hi
+                          ? "दीपों से सजी झील पर नवविवाहित जोड़ा"
+                          : "Newlyweds by the water as lanterns glow across Dal Lake"
+                      }
+                    />
+                    <svg viewBox="0 0 623 623" aria-hidden>
+                      {lights.map(([cx, cy], i) => (
+                        <circle
+                          key={cx}
+                          cx={cx}
+                          cy={cy}
+                          r={i > 10 ? 9 : 6}
+                          style={{ animationDelay: 0.2 + i * 0.12 + "s" }}
+                        />
+                      ))}
+                    </svg>
+                  </div>
+                  <div className="lkPage">
+                    <h2>
+                      {data.lake?.farewell?.trim() ||
+                        (hi ? "आपका इंतज़ार रहेगा" : "See you in the mountains.")}
+                    </h2>
+                    <p>
+                      <Names data={data} />
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => go(plan ? ".schedule" : ".lkCover")}
+                    >
+                      <ArrowUp size={16} aria-hidden />
+                      {plan ? schedule : hi ? "शुरुआत" : "Back to the start"}
+                    </button>
+                  </div>
+                </section>
+              )}
             </div>
           </div>
         </div>

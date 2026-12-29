@@ -43,7 +43,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   await page.goto("/pricing");
   await page.getByText("Explore Signature").click();
   await expect(page.locator(".productCard")).toHaveCount(
-    discover(new URLSearchParams({ price: "Signature" })).length,
+    Math.min(12, discover(new URLSearchParams({ price: "Signature" })).length),
   );
   const destination = page.getByRole("button", {
     name: "Destination",
@@ -57,15 +57,16 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     "Where the Tide Meets Us",
     "After the Bells",
     "A Postcard from Kashmir",
+    "The First Rain",
   ]);
   await page.reload();
   await expect(destination).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Remove Destination Weddings").click();
   await expect(page.locator(".productCard")).toHaveCount(
-    discover(new URLSearchParams({ price: "Signature" })).length,
+    Math.min(12, discover(new URLSearchParams({ price: "Signature" })).length),
   );
   await page.goBack();
-  await expect(page.locator(".productCard")).toHaveCount(6);
+  await expect(page.locator(".productCard")).toHaveCount(7);
   const quick = page.getByRole("button", {
     name: "Quick view of The Window Seat",
   });

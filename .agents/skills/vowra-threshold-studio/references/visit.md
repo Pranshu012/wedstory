@@ -25,7 +25,7 @@ W01.3 cleared a plaque near 241 ms and W01.8 had a readable centre near 1.75 s w
 | 450–1250 ms | Edges occlude and uncover the next scene, a landmark holds | Random zoom, pinhole, open seam or sudden change of horizon |
 | Roughly 1.5–2 s | Names, date and next useful action in a quiet field | A second open button, staged letter typing or moving text |
 
-Treat the screen as a state machine. Closed can go to opening, directly to reading, or straight to a requested fact. Open once, ignore duplicate activation and let scroll or Escape finish immediately. When opening ends retire hit targets and move keyboard focus to the requested heading. Don't recapture it on resize or history return. Reduced motion uses the same action and immediate end state. If scripts, media or animation fail, the readable document survives. Keep music opt-in, with one shared transport and a silent path.
+Treat the screen as a state machine. Closed can go to opening, directly to reading, or straight to a requested fact. Hold wheel, touch and keyboard scrolling through opening. Ignore duplicate activation. Allow Escape to finish. Check the closed state just before 15 visible seconds and the automatic opening at 15. Check each inner discovery still covered after time offscreen, then revealed after 10 seconds in view. Test early activation, a hidden tab and replay without stale timers. When opening ends retire hit targets and move keyboard focus to the requested heading. Don't recapture it on resize or history return. Reduced motion uses the same action and immediate end state. If scripts, media or animation fail, the readable document survives. Keep music opt-in, with one shared transport and a silent path.
 
 ## After entry
 

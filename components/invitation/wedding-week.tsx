@@ -1,5 +1,6 @@
 "use client";
 import { CalendarDays, ChevronDown } from "lucide-react";
+import { RainDate } from "./rain";
 import { LakeCamera } from "./lake-camera";
 import { DateReveal, type Setting } from "./date-reveal";
 import { displayDate, zoneLabel, type WeddingContent } from "@/lib/content";
@@ -75,16 +76,20 @@ export function WeddingWeek({
   data,
   scene,
   still = false,
+  active = true,
 }: {
   data: WeddingContent;
-  scene: Setting | "lake";
+  scene: Setting | "lake" | "rain";
+  active?: boolean;
   still?: boolean;
 }) {
   if (!Number.isFinite(Date.parse(data.date + "T00:00:00Z"))) return null;
   const hi = data.language === "Hindi";
   return (
     <div className="weddingWeek" data-scene={scene} data-still={still}>
-      {scene === "lake" ? (
+      {scene === "rain" ? (
+        <RainDate active={active} data={data} key={data.date} />
+      ) : scene === "lake" ? (
         <LakeCamera key={data.date} data={data} />
       ) : (
         <DateReveal

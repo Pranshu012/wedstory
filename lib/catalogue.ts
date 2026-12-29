@@ -1,3 +1,4 @@
+import { rainWedding } from "./rain";
 import { lakeWedding } from "./lake";
 import { bellsWedding } from "./bells";
 import { garbaWedding } from "./garba";
@@ -98,6 +99,7 @@ export const templateSchema = z.object({
     "garba",
     "bells",
     "lake",
+    "rain",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -1017,6 +1019,60 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w19",
+    slug: "the-first-rain",
+    name: "The First Rain",
+    renderer: "rain",
+    status: "published",
+    names: ["Ira", "Neel"],
+    description:
+      "Open a jewelled kingfisher clasp to find a couple sheltering beneath one red parasol. Discover their wedding date inside a locket and keep the illustrated programme.",
+    collections: ["Illustrated Love Stories", "Destination Weddings"],
+    tags: ["Cinematic", "Udaipur", "Monsoon", "Bilingual"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/rain-arrival.webp",
+      caption: "A monsoon wedding in Udaipur",
+      alt: "A couple sharing a crimson parasol on the lakeside steps",
+    },
+    thumbnail: "/art/rain-cover.webp",
+    swatch: "/art/rain-cover.webp",
+    assets: [
+      "/art/rain-cover.webp",
+      "/art/rain-arrival.webp",
+      "/art/rain-evening.webp",
+      "/art/rain-clasp.webp",
+      "/art/rain-wide.webp",
+    ],
+    palettes: [
+      {
+        name: "Malachite & vermilion",
+        ink: "#053d33",
+        paper: "#fff1d6",
+        accent: "#922812",
+      },
+      {
+        name: "Garnet & ivory",
+        ink: "#591c2c",
+        paper: "#fff5e6",
+        accent: "#126053",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "The kingfisher clasp", duration: 1.75 },
+    customisation: [
+      "Personal monogram, blessing and invitation",
+      "Locket date reveal and countdown",
+      "Family, portrait, story and gallery",
+      "Ceremonies, directions and illustrated programme",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -1043,37 +1099,39 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "lake"
-      ? lakeWedding
-      : d.renderer === "bells"
-        ? bellsWedding
-        : d.renderer === "garba"
-          ? garbaWedding
-          : d.renderer === "baraat"
-            ? baraatWedding
-            : d.renderer === "jasmine"
-              ? jasmineWedding
-              : d.renderer === "ivory"
-                ? ivoryWedding
-                : d.renderer === "tide"
-                  ? tideWedding
-                  : d.renderer === "windowSeat"
-                    ? windowWedding
-                    : d.renderer === "register"
-                      ? registerWedding
-                      : d.renderer === "rooftops"
-                        ? rooftopWedding
-                        : d.renderer === "river"
-                          ? riverWedding
-                          : d.renderer === "original"
-                            ? originalWedding
-                            : d.renderer === "classic"
-                              ? classicWedding
-                              : d.renderer === "palace"
-                                ? palaceWedding
-                                : d.renderer === "hours"
-                                  ? houseWedding
-                                  : demo,
+    d.renderer === "rain"
+      ? rainWedding
+      : d.renderer === "lake"
+        ? lakeWedding
+        : d.renderer === "bells"
+          ? bellsWedding
+          : d.renderer === "garba"
+            ? garbaWedding
+            : d.renderer === "baraat"
+              ? baraatWedding
+              : d.renderer === "jasmine"
+                ? jasmineWedding
+                : d.renderer === "ivory"
+                  ? ivoryWedding
+                  : d.renderer === "tide"
+                    ? tideWedding
+                    : d.renderer === "windowSeat"
+                      ? windowWedding
+                      : d.renderer === "register"
+                        ? registerWedding
+                        : d.renderer === "rooftops"
+                          ? rooftopWedding
+                          : d.renderer === "river"
+                            ? riverWedding
+                            : d.renderer === "original"
+                              ? originalWedding
+                              : d.renderer === "classic"
+                                ? classicWedding
+                                : d.renderer === "palace"
+                                  ? palaceWedding
+                                  : d.renderer === "hours"
+                                    ? houseWedding
+                                    : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

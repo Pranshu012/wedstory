@@ -79,7 +79,7 @@ async function main() {
     await field(agency, "Customer name", "Test Client");
     await field(agency, "Email or phone (optional)", "private@example.test");
     await click(agency, "Save & choose design");
-    await expect(agency.locator(".psGallery article")).toHaveCount(12);
+    await expect(agency.locator(".psGallery article")).toHaveCount(13);
     await shot(agency, "designs");
     await agency
       .locator(".psGallery article")

@@ -16,6 +16,7 @@ export function theme({ design, data }: InviteProps) {
   const indic = /[\u0900-\u097F]/.test(names.join(""));
   // Fit individual words before shrinking multi-part names. Allow wrapping at spaces.
   const [max, width] = {
+    rain: [15, 100],
     lake: [14, 99],
     bells: [17, 100],
     garba: [15, 106],
@@ -130,6 +131,7 @@ function HouseMini({ data }: InviteProps) {
   );
 }
 const covers = {
+  rain: HouseMini,
   lake: HouseMini,
   bells: HouseMini,
   garba: HouseMini,

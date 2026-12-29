@@ -1,3 +1,11 @@
+# D050 · V019 The First Rain · r2
+
+Built w19 at /preview/the-first-rain/ with the existing Signature price. D050 governs timing in the new collection. See E032, L039, docs/product/rain.target.json and tests/browser/rain.spec.ts. Prior r1 study status is historical. Next collect feedback on mobile pacing. Keep D049 active.
+
+Next IDs D051, E033, L040, V020 and X01.
+
+## Earlier work
+
 # D049 · Delivery preference
 
 Recorded the owner’s request to conserve credits. Follow D049 for routine delivery.

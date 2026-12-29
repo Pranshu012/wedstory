@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D049
+Reviewed through D050
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -29,7 +29,7 @@ Use these defaults when directing an invitation. A later explicit request can ov
 
 ## Premium openings · D048
 
-For the new collection give the whole first screen to a tactile entrance. One unmistakable tap should reveal a complete invitation. Retain natural scroll, an immediate route to details and a coherent middle and ending. See vowra-threshold-studio for T01–T04, the timing study and tests. The kingfishers, clasp, rain and four moving leaves belong to V019 only. Premium pricing remains undecided.
+For the new collection give the whole first screen to a tactile entrance. One unmistakable tap should reveal a complete invitation. D050 locks scrolling through the entrance. Open immediately on activation or automatically after 15 visible seconds. Auto-complete playful inner reveals after 10 seconds in view. Keep guest decisions manual. Retain natural scroll inside, an immediate route to details and a coherent middle and ending. See vowra-threshold-studio for T01–T04, the timing study and tests. The kingfishers, clasp, rain and four moving leaves belong to V019 only. Premium pricing remains undecided.
 
 ## Delivery preference · D049
 

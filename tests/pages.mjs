@@ -113,6 +113,7 @@ try {
     "Where the Tide Meets Us",
     "After the Bells",
     "A Postcard from Kashmir",
+    "The First Rain",
   ]);
   await page.reload();
   await page.getByRole("heading", { name: "The Window Seat" }).click();

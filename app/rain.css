@@ -1,0 +1,394 @@
+:is(.cover, .display).rain {
+  background: #00281f;
+}
+.rain:is(.cover, .display) > img {
+  object-fit: fill;
+}
+.cover.rain .inscription,
+.display.rain .sampleNames {
+  inset: 30% 5% 35%;
+  justify-content: center;
+  text-align: center;
+  color: #ffe5ae;
+  text-shadow: 0 2px 6px #001910;
+}
+.cover.rain .coverNames,
+.display.rain .sampleNames {
+  font: 600 min(13cqw, var(--cover-size, 13cqw))/1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.rain .coverDate {
+  font: 700 3.6cqw var(--sans);
+}
+.rainStage {
+  --head: var(--serif);
+  --stamp: linear-gradient(90deg, #ac7128, #ffe2a3, #a06b26);
+  background: #00261e;
+}
+.rainGate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 12;
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+  color: #ffe5ae;
+  container: gate/size;
+  --turn: 21deg;
+}
+.rainGate button {
+  position: absolute;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.rainOpen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+.rainOpen:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+.rainOpen > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 9px 10px #3a1a0b70);
+  background: transparent;
+}
+.rainLeaf {
+  transform-origin: 50% 45.5%;
+  --x: -69%;
+  --y: -58%;
+}
+.leaf1,
+.leaf2 {
+  --x: 69%;
+}
+.leaf2,
+.leaf3 {
+  --y: 58%;
+}
+.rainLock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 45.5%;
+  --x: -69%;
+  --y: -58%;
+  pointer-events: none;
+}
+.rainGem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  filter: drop-shadow(1px 6px 6px #0007);
+  color: #ffdda2;
+}
+.rainLock .rainGem {
+  position: absolute;
+  top: 45.5%;
+  margin-top: 0;
+  translate: 0 -50%;
+  width: min(31cqw, 15cqh);
+  font: 600 min(7cqw, 3.5cqh)/1 var(--serif);
+}
+.rainGem b {
+  font-weight: 600;
+  position: relative;
+  max-width: 78%;
+}
+.rainGem:after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: linear-gradient(
+      110deg,
+      transparent 42%,
+      #ffefc898,
+      transparent 58%
+    )
+    100%/320% 100%;
+  animation: rainGlint 5s 2 both;
+}
+@keyframes rainGlint {
+  0% {
+    background-position: 100%;
+  }
+  35%,
+  100% {
+    background-position: 0%;
+  }
+}
+.rainAddress,
+.rainHint,
+.rainDirect {
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #001f18;
+}
+.rainAddress {
+  font: 750 clamp(10px, min(2.9cqw, 1.8cqh), 16px)/2 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.rainHint {
+  top: 57%;
+  font: italic 500 min(8cqw, 4.4cqh)/1.4 var(--serif);
+}
+.rainGate .rainDirect {
+  top: 63%;
+  font: 650 clamp(12px, min(3.4cqw, 1.9cqh), 16px) var(--sans);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.rainOpen :is(.rainAddress, .rainHint),
+.rainGate .rainDirect {
+  padding: 0 4%;
+  background: radial-gradient(ellipse, #00261e 41%, transparent 73%);
+}
+.rainGate[data-opening="true"] :is(.rainAddress, .rainHint, .rainDirect) {
+  opacity: 0;
+  transition: opacity 0.17s;
+  pointer-events: none;
+}
+.rainGate[data-opening="true"] .rainGem {
+  animation: rainUnlock 0.31s both;
+}
+.rainGate[data-opening="true"] :is(.rainLeaf, .rainLock) {
+  animation: rainTravel 1.48s 0.265s cubic-bezier(0.55, 0, 0.4, 1) both;
+}
+@keyframes rainUnlock {
+  50% {
+    scale: 0.91;
+    filter: brightness(1.4);
+  }
+  to {
+    rotate: 47deg;
+  }
+}
+@keyframes rainTravel {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+@container gate (min-aspect-ratio:1/1) {
+  .rainOpen {
+    --turn: 8deg;
+  }
+  .rainAddress {
+    top: 26%;
+  }
+  .rainHint {
+    top: 60%;
+  }
+  .rainGate .rainDirect {
+    top: 70%;
+  }
+  .rainLock .rainGem {
+    width: 19cqh;
+  }
+}
+@container gate (max-height:490px) {
+  .rainGate .rainDirect {
+    top: 75%;
+  }
+  .rainHint {
+    top: 61%;
+  }
+}
+.rainStage .lkCover {
+  padding: 0;
+  color: #163e30;
+  background: #ffe2ab;
+}
+.rainVista {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.rainTitle {
+  padding: 5cqw 6%;
+  min-height: 77cqw;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2cqw;
+  background: linear-gradient(#ffdfa600, #ffe3af00);
+}
+.rainTitle h1 {
+  font: 600 min(16cqw, var(--cover-size))/1.05 var(--head);
+  letter-spacing: -0.045em;
+}
+.rainTitle em {
+  color: #982b10;
+  font-size: 0.74em;
+}
+.rainTitle strong {
+  font-size: clamp(13px, 3.6cqw, 18px);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.rainTitle .lkLinks {
+  gap: 0 4cqw;
+  color: #782609;
+}
+.rainWater {
+  position: relative;
+  height: 130cqw;
+  z-index: -1;
+}
+.rainWater img {
+  height: 211cqw !important;
+  top: auto !important;
+  bottom: 0 !important;
+  object-fit: cover;
+}
+.rainWater i {
+  position: absolute;
+  width: 12%;
+  height: 2%;
+  border: 1px solid #ffefbf;
+  border-radius: 50%;
+  left: 12%;
+  top: 53%;
+  opacity: 0;
+}
+.rainWater i:nth-of-type(2) {
+  left: 76%;
+  top: 43%;
+  animation-delay: 1s !important;
+}
+.rainWater i:nth-of-type(3) {
+  left: 24%;
+  top: 25%;
+  animation-delay: 2s !important;
+}
+.lkScroll:not([inert]) .rainWater i {
+  animation: rainDrop 3s ease-out 4;
+}
+@keyframes rainDrop {
+  from {
+    scale: 0.05;
+    opacity: 1;
+  }
+  to {
+    scale: 1.25;
+    opacity: 0;
+  }
+}
+.rainStage .lkBook .lkStory.story {
+  text-align: center;
+  border-width: 2px;
+}
+.rainStage .lkStory p:first-letter {
+  float: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.rainStage .lkStory p {
+  font: italic 500 clamp(23px, 6.8cqw, 36px)/1.2 var(--serif);
+}
+.rainStage .lkBook .rainDate {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto 18px;
+  color: var(--accent);
+}
+.rainDial {
+  width: min(42cqw, 168px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px double #c38c38;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #002c22;
+  color: #ffe5ae;
+  box-shadow: 0 6px 12px #44250029;
+  perspective: 500px;
+}
+.rainDial strong {
+  width: 72%;
+  font: 600 clamp(20px, 6cqw, 30px)/1 var(--head);
+}
+.rainDial .rainGem {
+  position: absolute;
+  inset: -5px;
+  transform-origin: left center;
+  transition:
+    transform 1s cubic-bezier(0.22, 0.75, 0.2, 1),
+    opacity 0.28s 0.52s;
+  font: 600 clamp(20px, 7cqw, 33px) var(--head);
+}
+.rainDate[data-shown="true"] .rainGem {
+  transform: rotateY(-105deg);
+  opacity: 0;
+}
+.rainStage .lkProgram {
+  padding-bottom: 24px;
+  background: var(--paper);
+}
+.rainSave,
+.rainEnd button {
+  text-decoration: underline;
+}
+.rainEnd {
+  background: #002416;
+  color: #ffefcf;
+  padding-top: 16cqw;
+  overflow: hidden;
+}
+.rainEnd h2 {
+  padding: 0 8%;
+  font-style: italic;
+}
+.rainEnd p {
+  font: 600 9cqw var(--head);
+}
+.rainEnd button {
+  margin: 12px auto;
+  color: #f6ce88;
+}
+.rainEnd > div {
+  height: 86cqw;
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 20%);
+}
+.rainEnd img {
+  height: auto !important;
+  top: auto !important;
+  bottom: 0 !important;
+}
+@container lake (min-width:800px) and (min-height:570px) {
+  .rainStage .lkCover {
+    background: #00261e;
+  }
+  .rainVista {
+    width: min(100%, 48cqh);
+    background: #ffe2ab;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rainStage *,
+  .rainStage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

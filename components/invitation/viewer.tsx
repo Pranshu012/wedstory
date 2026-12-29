@@ -69,7 +69,7 @@ export function Invitation({
       to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
     agenda.current = false;
   }, [step, phase, target, design.renderer]);
-  if (design.renderer === "lake")
+  if (design.renderer === "rain" || design.renderer === "lake")
     return <Lake {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "bells")
     return <Bells {...{ design, data, target, step, startOpen }} />;

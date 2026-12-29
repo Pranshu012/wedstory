@@ -9,6 +9,7 @@ test("The cinematic invitations are selectable, with working miniature tours", a
   await page.setViewportSize({ width: 360, height: 720 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/templates?style=Cinematic");
+  await page.getByRole("button", { name: "More invitations" }).click();
   await expect(page.locator(".productCard h3")).toHaveText([
     "Palace Garden Original",
     "The River in the Hem",
@@ -22,6 +23,7 @@ test("The cinematic invitations are selectable, with working miniature tours", a
     "One More Round",
     "After the Bells",
     "A Postcard from Kashmir",
+    "The First Rain",
   ]);
   await page
     .getByRole("button", { name: "Quick view of The River in the Hem" })

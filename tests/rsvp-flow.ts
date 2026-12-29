@@ -66,6 +66,7 @@ async function main() {
         scope = original ? guest.frameLocator("iframe") : guest;
       if (original)
         await scope.getByRole("button", { name: "RSVP", exact: true }).click();
+      if (d.renderer === "rain") await guest.locator(".rainOpen").tap();
       if (d.renderer === "lake") await guest.locator(".lkOpen").tap();
       const reply = scope.locator(".rsvp").last();
       await reply.getByLabel("Your name").fill("Sana");

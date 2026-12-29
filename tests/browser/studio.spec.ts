@@ -92,15 +92,18 @@ test("Homepage setup, sample, keyboard and mobile navigation", async ({
   await page.getByText("Show results (0)").click();
   await expect(page.getByText("No matching designs")).toBeVisible();
   await page.getByText("Reset filters").click();
+  await page.getByRole("button", { name: "More invitations" }).click();
   await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
 });
 test("Filter URL, search, sorting and product preview toggles", async ({
   page,
 }) => {
   await page.goto("/templates");
+  await page.getByRole("button", { name: "More invitations" }).click();
   await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
   await capture(page, "catalogue");
   await page.getByLabel("Sort by").selectOption("name");
+  await page.getByRole("button", { name: "More invitations" }).click();
   const names = catalogue.map((item) => item.name);
   await expect(page.locator(".cards h3")).toHaveText(
     names.sort((a, b) => a.localeCompare(b)),
@@ -138,6 +141,7 @@ for (const d of catalogue.filter(
     design.renderer !== "original" &&
     design.renderer !== "rooftops" &&
     design.renderer !== "windowSeat" &&
+    design.renderer !== "rain" &&
     design.renderer !== "lake" &&
     design.renderer !== "bells" &&
     design.renderer !== "garba" &&

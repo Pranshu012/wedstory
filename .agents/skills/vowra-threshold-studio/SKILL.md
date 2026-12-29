@@ -14,6 +14,10 @@ Give the guest something addressed to them. Let them do one obvious thing to ope
 - **Review** an opening in motion using the [visit checks](references/visit.md). Identify the first frame where the illusion or the reading task breaks. Fix that frame and the underlying rule.
 - **Build** only when implementation is in scope. In WedStory use the adjacent vowra-creative-studio skill for the current preferences, target manifest, approval process, shared engine, delivery and evidence. Follow its one-pass route for an explicit complete commission. Keep isolated studies out of the catalogue.
 
+## Timing for premium invitations · D050
+
+Lock the first viewport, including the reader behind it. A tap or keyboard activation starts the opening immediately. Otherwise play the same opening once after 15 visible seconds. Restore natural scrolling when the entrance finishes. Offer a direct path to details. Give each playful inner reveal (scratch, locket or equivalent) a 10-second visible-time fallback. Pause offscreen and in hidden tabs. Cancel pending work on manual completion, replay or unmount. Reduced motion goes straight to the settled state on activation or timeout. Never automate music, replies, sharing, navigation, downloads or purchases. Follow D049 for routine delivery, skipping walkthroughs and deployment polling.
+
 ## Design the whole pattern
 
 1. Write the line the couple would say when the guest arrives. Give it a concrete memory, a material and an image that changes meaning at the end. Identify one thing the family can personalise that changes the art. Use fictional details in studies.

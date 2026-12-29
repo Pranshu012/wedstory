@@ -193,3 +193,9 @@ Original generated paper-cut illustrations for this destination edition. A singl
 | listing-lake-summit, lake-swatch | 760 × 608 catalogue composition and 96 square selection image. |
 
 The optional sample recording is the existing Two Banks track. The shutter and ripples have silent visual cues. No new recording is bundled.
+
+## The First Rain · w19
+
+Five original V019 studio illustrations in public/art, exported as WebP from the private artwork study. rain-cover and rain-wide are the registered portrait and wide kingfisher covers. rain-clasp is the separate enamel monogram setting used on the entrance, date locket and programme. rain-arrival is the lakeside parasol scene and listing image. rain-evening returns at farewell and in the downloadable programme. The SVG seams and motion are drawn in the renderer. No training footage or reference frames are distributed.
+
+The sample reuses classic-tea and classic-walk for replaceable memories and the opt-in Two Banks library recording. No new audio is bundled.
