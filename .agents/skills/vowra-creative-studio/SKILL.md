@@ -11,7 +11,7 @@ Start in the project copy. Run `python3 scripts/studio.py brief` for the current
 
 **Staged delivery.** **Creative concept → art direction → original artwork → mobile visual study → motion storyboard → user approval → development → visual review.** Stop at the requested scope or the first unmet prerequisite. An audit of existing work may enter REVIEW directly. Selection of a pitch allows refinement within scope. It grants no development approval.
 
-For the premium full-screen opening collection (D048, D050, locked entrance with a 15-second fallback and inner reveals after 10 visible seconds), also use the sibling vowra-threshold-studio when present. Keep its opening score tied to the whole invitation. Existing templates retain their own entrances.
+For the premium full-screen opening collection (D048, D050, locked entrance with a 15-second fallback and inner reveals after 10 visible seconds), also use the sibling vowra-threshold-studio when present. D051 requires layered motion from release through arrival, story, ceremonies and farewell. Follow the premium motion guidance in Threshold Studio. Existing templates retain their own entrances.
 
 For routine delivery follow D049. Skip walkthroughs, extra presentation assets and routine GitHub deployment polling. Run relevant local checks and push authorized changes to main.
 

@@ -151,6 +151,15 @@ export function RainGate({
                   strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
+                <path
+                  className="rainInlay"
+                  d={path}
+                  pathLength="1"
+                  fill="none"
+                  stroke="#fff6be"
+                  strokeWidth="3"
+                  vectorEffect="non-scaling-stroke"
+                />
               </g>
             );
           })}

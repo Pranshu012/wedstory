@@ -54,3 +54,30 @@ test("Rain manual entry, date, programme, guest reply, replay and direct route",
   await page.locator(".rainDirect").click();
   await expect(page.locator(".schedule")).toBeFocused();
 });
+
+test("Rain carries the opening into the reader and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await page.locator(".rainOpen").tap();
+  await expect(page.locator(".rainInlay").first()).toHaveCSS(
+    "animation-name",
+    "rainTrace",
+  );
+  await expect(page.locator(".rainGate")).toHaveCount(0);
+  await expect(page.locator(".rainWater img")).toHaveCSS(
+    "animation-name",
+    "rainApproach",
+  );
+  for (const [selector, effect] of [
+    [".rainSilk g", "rainSpread"],
+    [".rainLamp", "rainKindle"],
+  ]) {
+    const item = page.locator(selector);
+    await item.scrollIntoViewIfNeeded();
+    await expect(item).toHaveCSS("animation-name", new RegExp(effect));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(item).toHaveCSS("animation-name", "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  }
+});

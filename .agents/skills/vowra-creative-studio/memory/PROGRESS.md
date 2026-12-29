@@ -1,3 +1,11 @@
+# D051 · V019 The First Rain · r3
+
+Premium motion extends inside the reader. See E033 and L040. Await owner feedback. D049 and D050 remain active.
+
+Next IDs D052, E034, L041, V020 and X01.
+
+## Earlier work
+
 # D050 · V019 The First Rain · r2
 
 Built w19 at /preview/the-first-rain/ with the existing Signature price. D050 governs timing in the new collection. See E032, L039, docs/product/rain.target.json and tests/browser/rain.spec.ts. Prior r1 study status is historical. Next collect feedback on mobile pacing. Keep D049 active.

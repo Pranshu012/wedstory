@@ -18,6 +18,10 @@ Give the guest something addressed to them. Let them do one obvious thing to ope
 
 Lock the first viewport, including the reader behind it. A tap or keyboard activation starts the opening immediately. Otherwise play the same opening once after 15 visible seconds. Restore natural scrolling when the entrance finishes. Offer a direct path to details. Give each playful inner reveal (scratch, locket or equivalent) a 10-second visible-time fallback. Pause offscreen and in hidden tabs. Cancel pending work on manual completion, replay or unmount. Reduced motion goes straight to the settled state on activation or timeout. Never automate music, replies, sharing, navigation, downloads or purchases. Follow D049 for routine delivery, skipping walkthroughs and deployment polling.
 
+## Premium motion throughout · D051
+
+Choreograph contact, material release and the first interior view as one continuous shot. Carry a motif into the story, give ceremony changes a physical response, and transform the motif or light at farewell. Design these beats for each world. Reserve the parasol and boat lamp for V019. Start chapter motion on view after unlock, reset on replay, settle quickly around text and leave controls available. Add no taps or delays. Check real animation triggers, silent entry and reduced motion.
+
 ## Design the whole pattern
 
 1. Write the line the couple would say when the guest arrives. Give it a concrete memory, a material and an image that changes meaning at the end. Identify one thing the family can personalise that changes the art. Use fictional details in studies.

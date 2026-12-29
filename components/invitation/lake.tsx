@@ -70,12 +70,22 @@ export function Lake({
     schedule,
   } = useBookReader(data, "lk", { target, step, startOpen });
 
+  // Editor chapters and product shortcuts always enter the book directly.
+  const [phase, setPhase] = useState<"sealed" | "opening" | "open">("sealed");
+  const rain = design.renderer === "rain";
+  const arrival = !startOpen && !target && phase !== "open";
   useLayoutEffect(() => {
     const root = reader.current!;
     if (!window.IntersectionObserver) return;
     const watched = root.querySelectorAll(
-      ".lkPortrait, .lkDeck, .lkNight, .lkVoice",
+      rain
+        ? ".lkPortrait, .lkVoice, .lkStory, .rainEnd > div, .lkProgram"
+        : ".lkPortrait, .lkDeck, .lkNight, .lkVoice",
     );
+    if (rain && arrival) {
+      watched.forEach((node) => node.classList.remove("lkSeen"));
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries)
@@ -88,11 +98,7 @@ export function Lake({
     );
     watched.forEach((node) => io.observe(node));
     return () => io.disconnect();
-  }, [reader, kin, plan, data.portrait]);
-  // Editor chapters and product shortcuts always enter the book directly.
-  const [phase, setPhase] = useState<"sealed" | "opening" | "open">("sealed");
-  const rain = design.renderer === "rain";
-  const arrival = !startOpen && !target && phase !== "open";
+  }, [reader, kin, plan, data.portrait, rain, arrival, story]);
   const sealed = arrival && phase === "sealed";
   const destination = useRef<string | null>(null);
   function enter(selector: string) {
@@ -141,6 +147,7 @@ export function Lake({
       <div
         ref={stage}
         className={rain ? "lkStage rainStage" : "lkStage"}
+        data-rain-phase={rain && !startOpen && !target ? phase : undefined}
         style={theme({ design, data })}
         lang={hi ? "hi" : "en"}
       >
@@ -318,6 +325,27 @@ export function Lake({
               </section>
               {story && (
                 <section className="story lkStory lkPage" tabIndex={-1}>
+                  {rain && (
+                    <svg
+                      className="rainSilk"
+                      aria-hidden="true"
+                      viewBox="0 0 160 72"
+                    >
+                      <path
+                        d="M80 6v58q0 10 7 1"
+                        stroke="#a57228"
+                        fill="none"
+                        strokeWidth="2"
+                      />
+                      <g fill="#a3311a" stroke="#d69c45" strokeWidth="1.5">
+                        <path d="M15 46Q30 17 80 10Q130 17 145 46Q130 38 116 46Q98 38 80 46Q62 38 44 46Q30 38 15 46Z" />
+                        <path
+                          fill="none"
+                          d="M44 46Q50 22 80 10Q110 22 116 46M80 10V46M20 39Q80 24 140 39M15 46v6M145 46v6M44 46v5M116 46v5"
+                        />
+                      </g>
+                    </svg>
+                  )}
                   <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
                   <p>{data.story}</p>
                 </section>
@@ -421,6 +449,7 @@ export function Lake({
                           : "Two seats under a red canopy at dusk"
                       }
                     />
+                    <span className="rainLamp" aria-hidden="true" />
                   </div>
                 </section>
               ) : (
