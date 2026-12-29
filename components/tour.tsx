@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { featured, sample, type Design } from "@/lib/catalogue";
+import { Cover } from "./invitation/covers";
 
 const Device = dynamic(
   () => import("./invitation/viewer").then((mod) => mod.Device),
@@ -144,7 +145,18 @@ export function Tour({ product }: { product?: Design }) {
           {ready ? (
             media
           ) : (
-            <div className="device loading" aria-hidden="true" />
+            <div className="device loading" role="status">
+              <div className="tourPlaceholderBar">Loading live preview…</div>
+              <div className="tourPlaceholderPhone phone">
+                <div className="reelScreen">
+                  <Cover
+                    design={design}
+                    data={data}
+                    sizes="(max-width: 740px) 60vw, 280px"
+                  />
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>

@@ -53,11 +53,13 @@ export function Photo({
   src,
   alt,
   priority = false,
+  loading,
   sizes = "(max-width: 600px) 95vw, 540px",
 }: {
   src: string;
   alt: string;
   priority?: boolean;
+  loading?: "eager" | "lazy";
   sizes?: string;
 }) {
   return (
@@ -65,6 +67,7 @@ export function Photo({
       fill
       sizes={sizes}
       preload={priority}
+      loading={priority ? undefined : loading}
       unoptimized={src.startsWith("data:")}
       src={src}
       alt={alt}
@@ -155,7 +158,13 @@ export function Cover({
   design,
   data,
   priority = false,
-}: { priority?: boolean } & InviteProps) {
+  loading,
+  sizes,
+}: {
+  priority?: boolean;
+  loading?: "eager" | "lazy";
+  sizes?: string;
+} & InviteProps) {
   const Content = covers[design.renderer];
   return (
     <div
@@ -179,6 +188,8 @@ export function Cover({
         }
         alt=""
         priority={priority}
+        loading={loading}
+        sizes={sizes}
       />
       <Content design={design} data={data} />
     </div>

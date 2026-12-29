@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "./site-image";
-import { MoveRight, Play } from "lucide-react";
+import { ArrowDown, MoveRight, Play } from "lucide-react";
 import { catalogue, featured, sample } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
 import { Demo } from "./demo";
@@ -33,15 +33,20 @@ export function Hero() {
             <i>your invitation.</i>
           </h1>
           <p>
-            Enter your wedding details once. See all {catalogue.length} designs
-            with your names and date, then choose your favourite.
+            Enter your wedding details once. Preview all {catalogue.length}{" "}
+            designs inside a mobile frame, then choose your favourite.
           </p>
           <div className="actions">
             <Link className="btn" href="/start">
               Add wedding details <MoveRight size={20} />
             </Link>
           </div>
-          <small>Free to preview · No sign-up</small>
+          <div className="heroExploreRow">
+            <small>Free to preview · No sign-up</small>
+            <a className="heroBrowse" href="#cinematic">
+              Explore designs <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <div className="showcase">
           <div className="sampleOpener">

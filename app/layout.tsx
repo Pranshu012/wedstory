@@ -33,6 +33,7 @@ import "./lake.css";
 import "./rain.css";
 import "./delivery.css";
 import "./comparison.css";
+import "./home.css";
 import "./contacts.css";
 import { brand } from "@/lib/brand";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };

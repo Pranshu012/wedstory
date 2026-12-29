@@ -1,0 +1,719 @@
+/* Restructured mobile-frame home page */
+.firstLook .lake {
+  object-fit: cover;
+  object-position: right 62%;
+}
+
+.firstLook::before {
+  background: linear-gradient(
+    90deg,
+    #fcf8efff 0%,
+    #fcf8eff2 28%,
+    #fcf8efc4 48%,
+    #fcf8ef2e 68%,
+    transparent 86%
+  );
+}
+
+.firstLook .heroGrid {
+  min-block-size: clamp(500px, 42vw, 660px);
+  padding-block: clamp(32px, 3.2vw, 52px);
+}
+
+.firstLook .pitch h1 {
+  font-size: clamp(2.85rem, 1.5rem + 3.6vw, 5.25rem);
+  margin: 18px 0 18px;
+}
+
+.firstLook .pitch p {
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.18rem);
+  max-width: 28em;
+}
+
+.heroExploreRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 13px;
+}
+
+.firstLook .pitch .heroExploreRow small {
+  margin-top: 0;
+}
+
+.heroBrowse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 32px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #70263759;
+}
+
+.heroBrowse:hover {
+  color: #541523;
+  text-decoration-color: currentColor;
+}
+
+.firstLook .heroPhone {
+  width: clamp(218px, 17vw, 268px);
+}
+
+/* Mobile-frame horizontal showcase reel */
+.homeReel {
+  position: relative;
+  padding-block: clamp(36px, 3.8vw, 56px) clamp(32px, 3.4vw, 48px);
+  background: linear-gradient(180deg, #faf7f1 0%, #f5eee4 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.reelHead {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(14px, 1.8vw, 20px);
+}
+
+.reelHead h2 {
+  font-size: clamp(2.1rem, 1.25rem + 2vw, 3.25rem);
+  margin-top: 8px;
+  line-height: 1.04;
+}
+
+.reelHead p {
+  margin-top: 8px;
+  max-width: 38em;
+  font-size: clamp(0.93rem, 0.88rem + 0.16vw, 1.02rem);
+}
+
+.reelFilters {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 8px;
+}
+
+.reelFilters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid #d5c7b5;
+  background: #fffcf7;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    scale 0.15s ease-out;
+}
+
+.reelFilters button span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.reelFilters button:hover {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.reelFilters button:active {
+  scale: 0.97;
+}
+
+.reelFilters button[aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.reelFilters button[aria-pressed="true"] span {
+  color: #f4dfcf;
+}
+
+.reelCarousel {
+  position: relative;
+}
+
+.reelTrack {
+  display: flex;
+  gap: clamp(16px, 2vw, 26px);
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-block: 12px 18px;
+  padding-inline: max(5%, calc((100% - 1340px) / 2));
+  scroll-padding-inline: max(5%, calc((100% - 1340px) / 2));
+  touch-action: pan-x pan-y;
+}
+
+.reelTrack::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reelTrack {
+    scroll-behavior: smooth;
+  }
+}
+
+.reelCard {
+  flex: 0 0 clamp(216px, 17vw, 242px);
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  min-inline-size: 0;
+}
+
+.reelPhoneWrap {
+  position: relative;
+  border-radius: 15% / 7.35%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reelPhoneWrap:hover {
+  transform: translateY(-6px);
+}
+
+.reelPhoneLink {
+  position: absolute;
+  inset: 0;
+  border-radius: 15% / 7.35%;
+  z-index: 3;
+}
+
+.reelPhoneLink:focus-visible {
+  outline: 3px solid #925321;
+  outline-offset: 6px;
+}
+
+.reelPhone {
+  --edge: 7px;
+  inline-size: 100%;
+  aspect-ratio: 0.49;
+  box-shadow:
+    inset 0 0 1px 1px #503a27,
+    0 14px 28px #4a2d1924,
+    0 3px 8px #442a1920;
+}
+
+.reelPhone::before {
+  inset: 3px;
+}
+
+.reelPhone::after {
+  width: 24%;
+  height: 2.4%;
+  left: 38%;
+  top: 2.6%;
+  z-index: 2;
+}
+
+.reelScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12.5% / 6%;
+  overflow: hidden;
+  background: var(--cream);
+  isolation: isolate;
+}
+
+/* Override hero .lake background rule (z-index: -2) on the Kashmir cover */
+.reelScreen .cover.lake {
+  z-index: 0;
+  animation: none;
+}
+
+.reelMeta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px 2px 0;
+  gap: 8px;
+}
+
+.reelTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reelTitleText {
+  min-inline-size: 0;
+}
+
+.reelTitleText p {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--sub);
+  margin-bottom: 3px;
+}
+
+.reelTitleText h3 {
+  font-size: clamp(1.3rem, 1.15rem + 0.35vw, 1.52rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.reelTitleText h3 a:hover {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reelQuick {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 50%;
+  border: 1px solid #d7c9b7;
+  background: #fffcf7;
+  color: var(--wine);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    scale 0.15s ease-out;
+}
+
+.reelQuick:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.reelQuick:active {
+  scale: 0.94;
+}
+
+.reelActions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #dfd4c5;
+}
+
+.reelPreview,
+.reelChoose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-block-size: 38px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    scale 0.15s ease-out;
+}
+
+.reelPreview {
+  border: 1px solid #d4c4b1;
+  background: #fffcf7;
+  color: var(--wine);
+}
+
+.reelPreview:hover {
+  border-color: var(--wine);
+  background: #f5ebe4;
+}
+
+.reelChoose {
+  background: var(--wine);
+  color: #fff;
+}
+
+.reelChoose:hover {
+  background: #541523;
+}
+
+.reelPreview:active,
+.reelChoose:active {
+  scale: 0.97;
+}
+
+/* Control bar beneath the phone reel */
+.reelBar {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  padding-top: 4px;
+}
+
+.reelStatus {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.reelCounter {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wine);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reelActiveName {
+  font: 600 19px/1.15 var(--serif);
+  color: var(--brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 24ch;
+}
+
+.reelProgress {
+  position: relative;
+  block-size: 2px;
+  background: #dcd0c0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.reelProgress span {
+  display: block;
+  block-size: 100%;
+  background: var(--wine);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reelControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reelArrow {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  border: 1px solid #cdbca8;
+  background: #fffcf7;
+  color: var(--wine);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    opacity 0.2s,
+    scale 0.15s ease-out;
+}
+
+.reelArrow:hover:not(:disabled) {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.reelArrow:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.reelArrow:disabled {
+  opacity: 0.36;
+}
+
+.reelAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 42px;
+  padding-inline: 14px;
+  margin-left: 6px;
+  border-radius: 999px;
+  border: 1px solid #cdbca8;
+  background: transparent;
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.reelAll:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+/* Interactive tour polish — eliminates blank beige placeholder */
+.tour {
+  background: #ede4d8;
+  border-bottom: 1px solid var(--line);
+}
+
+.tour > .wrap {
+  padding-block: clamp(44px, 4.5vw, 72px);
+}
+
+.tourMedia .device {
+  background: transparent;
+  padding: 6px 0 8px;
+  gap: 14px;
+}
+
+.tourMedia .screen.phone::after {
+  display: none;
+}
+
+.tourMedia .device.loading {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 8px;
+}
+
+.tourPlaceholderBar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fffbf4ed;
+  border: 1px solid #d7cab9;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tourPlaceholderPhone {
+  width: clamp(220px, 19vw, 276px);
+}
+
+/* Tablet & wide layout */
+@media (min-width: 960px) {
+  .reelHead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 990px) {
+  .reelBar {
+    grid-template-columns: auto 1fr;
+  }
+  .reelProgress {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .reelControls {
+    justify-self: end;
+  }
+}
+
+/* Touch target sizing on coarse pointers */
+@media (pointer: coarse) {
+  .reelFilters button,
+  .reelPreview,
+  .reelChoose,
+  .reelArrow,
+  .reelAll,
+  .reelQuick,
+  .heroBrowse {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Mobile-first polish */
+@media (max-width: 740px) {
+  .firstLook::before {
+    background: linear-gradient(
+      180deg,
+      #fcf8f0 0%,
+      #fcf8f0f2 34%,
+      #fcf8f0ba 50%,
+      #fcf8f028 74%,
+      #fcf8f0ed 100%
+    );
+  }
+
+  .firstLook .heroGrid {
+    min-block-size: 0;
+    padding-block: 18px 20px;
+  }
+
+  .firstLook .heroGrid .pitch {
+    padding-top: 0;
+  }
+
+  .firstLook .pitch h1 {
+    font-size: clamp(2.35rem, 10vw, 3.25rem);
+    margin: 10px 0 8px;
+  }
+
+  .firstLook .pitch p {
+    font-size: 14px;
+    line-height: 1.48;
+    max-width: 24em;
+  }
+
+  .firstLook .pitch .actions {
+    margin-top: 14px;
+  }
+
+  .heroExploreRow {
+    justify-content: center;
+    margin-top: 8px;
+    gap: 6px 14px;
+  }
+
+  .firstLook .heroGrid .showcase {
+    padding: 12px 0 2px;
+  }
+
+  .firstLook .showcase .heroPhone {
+    width: clamp(146px, min(42vw, 22svh), 196px);
+  }
+
+  .firstLook .sampleCaption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    padding: 8px 15px;
+  }
+
+  .homeReel {
+    padding-block: 28px 26px;
+  }
+
+  .reelHead {
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .reelHead h2 {
+    font-size: clamp(1.9rem, 8.2vw, 2.45rem);
+    margin-top: 6px;
+  }
+
+  .reelHead p {
+    font-size: 13.5px;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  .reelFilters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-inline: 2px;
+    padding-block: 2px;
+    scroll-padding-inline: 2px;
+  }
+
+  .reelFilters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reelTrack {
+    gap: 14px;
+    padding-block: 10px 14px;
+    padding-inline: max(20px, calc((100% - min(64vw, 232px)) / 2));
+    scroll-padding-inline: max(20px, calc((100% - min(64vw, 232px)) / 2));
+  }
+
+  .reelCard {
+    flex: 0 0 min(64vw, 232px);
+    scroll-snap-align: center;
+  }
+
+  .reelPhone {
+    --edge: 6px;
+  }
+
+  .reelMeta {
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .reelTitleText h3 {
+    font-size: 1.38rem;
+  }
+
+  .reelBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-top: 2px;
+  }
+
+  .reelActiveName {
+    display: none;
+  }
+
+  .reelAll {
+    display: none;
+  }
+
+  .reelArrow {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  .tour > .wrap {
+    padding-block: 36px;
+  }
+
+  .tourPlaceholderPhone {
+    width: clamp(190px, 52vw, 240px);
+  }
+
+  .steps .section {
+    padding-block: 40px;
+  }
+
+  .steps .stepImage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .steps .stepImage img {
+    object-position: center 44%;
+  }
+}
+
+@media (max-width: 390px) {
+  .reelActions {
+    gap: 6px;
+  }
+
+  .reelPreview,
+  .reelChoose {
+    font-size: 11.5px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}

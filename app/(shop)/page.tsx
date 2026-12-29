@@ -1,5 +1,5 @@
 import { Hero } from "@/components/hero";
-import { Cards } from "@/components/cards";
+import { ShowcaseReel } from "@/components/showcase-reel";
 import { Steps, Finale } from "@/components/sections";
 import { brand } from "@/lib/brand";
 import { Tour } from "@/components/tour";
@@ -26,19 +26,7 @@ export default function Home() {
         }}
       />
       <Hero />
-      <section
-        className="wrap section cinemaEdit"
-        id="cinematic"
-        aria-labelledby="cinemaTitle"
-      >
-        <div className="cinemaHead">
-          <h2 id="cinemaTitle">
-            Explore the <i>designs</i>
-          </h2>
-        </div>
-        <p>Open a sample to see how it feels for your guests.</p>
-        <Cards items={cinematic} />
-      </section>
+      <ShowcaseReel items={cinematic} />
       <Tour />
       <Steps />
       <Finale />
