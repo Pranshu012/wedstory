@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D048
+Reviewed through D049
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -30,6 +30,10 @@ Use these defaults when directing an invitation. A later explicit request can ov
 ## Premium openings · D048
 
 For the new collection give the whole first screen to a tactile entrance. One unmistakable tap should reveal a complete invitation. Retain natural scroll, an immediate route to details and a coherent middle and ending. See vowra-threshold-studio for T01–T04, the timing study and tests. The kingfishers, clasp, rain and four moving leaves belong to V019 only. Premium pricing remains undecided.
+
+## Delivery preference · D049
+
+Skip walkthroughs, extra presentation assets and routine GitHub deployment polling. Run relevant local checks, push changes to main and report briefly. Check deployment when explicitly requested or investigating a failure.
 
 ## Launch collection
 
