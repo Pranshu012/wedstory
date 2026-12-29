@@ -68,7 +68,7 @@ export function Tour({ product }: { product?: Design }) {
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) setReady(true);
       },
-      { rootMargin: "600px" },
+      { rootMargin: "180px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -153,6 +153,8 @@ export function Tour({ product }: { product?: Design }) {
                     design={design}
                     data={data}
                     sizes="(max-width: 740px) 60vw, 280px"
+                    decoding="async"
+                    thumb
                   />
                 </div>
               </div>

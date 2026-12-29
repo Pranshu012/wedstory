@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "@/components/site-image";
 import { ArrowUpRight, MoveRight } from "lucide-react";
 import { type Design, activeCollections } from "@/lib/catalogue";
+import { thumbPath } from "@/lib/thumbs";
 import { ProductCard } from "./product-card";
 export function Heading({
   title,
@@ -35,9 +36,10 @@ export function Collections({ home = false }: { home?: boolean }) {
           >
             <div className="tile">
               <Image
-                src={"/art/" + asset + ".webp"}
+                src={thumbPath("/art/" + asset + ".webp")}
                 alt=""
                 fill
+                decoding="async"
                 sizes="(max-width: 740px) 90vw, 40vw"
               />
             </div>
