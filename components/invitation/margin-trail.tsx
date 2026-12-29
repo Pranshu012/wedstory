@@ -160,6 +160,14 @@ function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
           <path d="M12 1V20L8 23H16L12 20M2 10Q12 4 22 10" fill="#fff1bc" />
         </g>
       );
+    case "bells":
+      return (
+        <path
+          stroke="#fff7dc"
+          fill="#224769"
+          d="M1 2Q10 5 12 12Q16 4 23 3Q16 10 15 15L19 23L12 18L6 23L9 15Q9 11 1 2Z"
+        />
+      );
     case "garba":
       return (
         <g stroke="#ffcd54">
@@ -240,6 +248,7 @@ const wakes = {
   river: "M8 0C-3 25 19 40 8 62S5 90 8 104M12 59Q3 77 11 92",
   rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
   windowSeat: "M8 0V104",
+  bells: "M8 0C-9 20 26 31 8 52S23 82 8 104",
   garba: "M8 0l6 13-12 13 12 13-12 13 12 13-12 13 12 13-6 13",
   baraat: "M8 0q-8 9 0 18t0 18t0 18t0 18t0 18L8 104",
   jasmine: "M8 0V104M8 25q-8 4 0 10q8 -6 0 -10M8 70q-8 4 0 10q8 -6 0 -10",

@@ -20,30 +20,33 @@ for (const { slug, renderer } of catalogue) {
           "jasmine",
           "baraat",
           "garba",
+          "bells",
         ].includes(renderer);
       const scope = original ? page.frameLocator("iframe") : page;
       const scroll = scope.locator(
         original
           ? "html"
-          : renderer === "garba"
-            ? ".gaScroll"
-            : renderer === "baraat"
-              ? ".baScroll"
-              : renderer === "jasmine"
-                ? ".jsScroll"
-                : renderer === "ivory"
-                  ? ".ivScroll"
-                  : renderer === "tide"
-                    ? ".tideScroll"
-                    : renderer === "windowSeat"
-                      ? ".wsScroll"
-                      : renderer === "register"
-                        ? ".rgScroll"
-                        : renderer === "river"
-                          ? ".rvScroll"
-                          : renderer === "rooftops"
-                            ? ".rtScroll"
-                            : ".reader",
+          : renderer === "bells"
+            ? ".blScroll"
+            : renderer === "garba"
+              ? ".gaScroll"
+              : renderer === "baraat"
+                ? ".baScroll"
+                : renderer === "jasmine"
+                  ? ".jsScroll"
+                  : renderer === "ivory"
+                    ? ".ivScroll"
+                    : renderer === "tide"
+                      ? ".tideScroll"
+                      : renderer === "windowSeat"
+                        ? ".wsScroll"
+                        : renderer === "register"
+                          ? ".rgScroll"
+                          : renderer === "river"
+                            ? ".rvScroll"
+                            : renderer === "rooftops"
+                              ? ".rtScroll"
+                              : ".reader",
       );
       if (original) {
         const open = scope.getByRole("button", {
@@ -106,6 +109,7 @@ for (const { slug, renderer } of catalogue) {
         expect(rail!.y).toBeCloseTo(box!.y, 0);
         expect(rail!.height).toBeCloseTo(box!.height, 0);
         if (
+          renderer === "bells" ||
           renderer === "garba" ||
           renderer === "baraat" ||
           renderer === "jasmine" ||
@@ -113,7 +117,7 @@ for (const { slug, renderer } of catalogue) {
           renderer === "ivory"
         ) {
           const beach = (await page
-            .locator(".tideBook,.ivBook,.jsBook,.baBook,.gaBook")
+            .locator(".tideBook,.ivBook,.jsBook,.baBook,.gaBook,.blBook")
             .boundingBox())!;
           expect(rail!.x + rail!.width).toBeCloseTo(beach.x + beach.width, 0);
         } else if (renderer === "register") {

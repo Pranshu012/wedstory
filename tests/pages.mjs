@@ -89,7 +89,7 @@ try {
   const count = pages.filter((file) =>
     /^templates\/[^/]+\/index.html$/.test(file),
   ).length;
-  assert.ok(count >= 10);
+  assert.ok(count >= 11);
   await expect(page.locator(".productCard")).toHaveCount(count);
   if (process.env.MOBILE_CATALOGUE_SHOT) {
     await page.locator(".productCard img").evaluateAll((images) =>
@@ -111,6 +111,7 @@ try {
     "The Two O’Clock Roofs",
     "The Window Seat",
     "Where the Tide Meets Us",
+    "After the Bells",
   ]);
   await page.reload();
   await page.getByRole("heading", { name: "The Window Seat" }).click();

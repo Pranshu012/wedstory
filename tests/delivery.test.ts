@@ -187,3 +187,13 @@ test("Garba captions travel only with their own guest copy", () => {
   assert.equal(resolve(catalogue[0].slug).garba, undefined);
   assert.ok(data.garba?.farewell);
 });
+
+test("Bells captions travel only with their own guest copy", () => {
+  const design = catalogue.find((d) => d.renderer === "bells")!;
+  const data = sample(design);
+  const resolve = (slug: string) =>
+    guestSnapshot({ slug, version: 1, data }).data;
+  assert.ok(resolve(design.slug).bells?.farewell);
+  assert.equal(resolve(catalogue[0].slug).bells, undefined);
+  assert.ok(data.bells?.farewell);
+});

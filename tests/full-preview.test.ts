@@ -35,6 +35,12 @@ test("All personalised previews tell a full story without adding fictional detai
     const shown = fullPreview(wedding, design);
     weddingSchema.parse(shown);
     assert.equal(shown.partner2.name, "Kavya");
+    if (design.renderer === "bells") {
+      assert.match(shown.story, /Rishi’s blue bicycle/);
+      assert.match(shown.story, /Kavya had coaxed/);
+      assert.doesNotMatch(shown.story, /Elise|Jude/);
+      assert.match(shown.events[0].title, /Welcome tea/);
+    }
     assert.ok(shown.partner1.bio && shown.partner2.family);
     assert.ok(
       shown.enabled.gallery &&

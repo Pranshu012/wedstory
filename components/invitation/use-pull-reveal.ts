@@ -7,7 +7,7 @@ import {
 } from "react";
 
 // Share input and cancellation only. Each keepsake owns its geometry and timing.
-export function usePullReveal(motion: "pull" | "turn" = "pull") {
+export function usePullReveal(motion: "pull" | "turn" | "swing" = "pull") {
   const [open, setOpen] = useState(false);
   const [spread, setSpread] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
@@ -39,6 +39,7 @@ export function usePullReveal(motion: "pull" | "turn" = "pull") {
       distance = Math.abs(turns) * g.extent;
       if (distance > 6 && !open) setDirection(Math.sign(turns));
     }
+    if (motion === "swing" && distance > 6) setDirection(-Math.sign(dx));
     if (distance > 6) g.moved = true;
     if (g.moved) {
       const amount = Math.min(1, distance / g.extent);

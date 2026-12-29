@@ -28,6 +28,7 @@ import "./jasmine.css";
 import "@fontsource-variable/noto-sans-gujarati";
 import "./baraat.css";
 import "./garba.css";
+import "./bells.css";
 import "./delivery.css";
 import "./comparison.css";
 import "./contacts.css";

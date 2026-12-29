@@ -55,22 +55,26 @@ test("Sailing, turning, peeling, holding, unfolding and opening shutters respond
     (d) =>
       interactive.includes(d) ||
       d.renderer === "jasmine" ||
+      d.renderer === "bells" ||
       d.renderer === "garba" ||
       d.renderer === "baraat",
   )) {
     await page.goto("/preview/" + design.slug);
     const pull =
+      design.renderer === "bells" ||
       design.renderer === "garba" ||
       design.renderer === "jasmine" ||
       design.renderer === "baraat";
     const scene = page.locator(
-        design.renderer === "garba"
-          ? ".gaRing"
-          : design.renderer === "baraat"
-            ? ".baDoors"
-            : pull
-              ? ".jsFan"
-              : ".drScene",
+        design.renderer === "bells"
+          ? ".blBell"
+          : design.renderer === "garba"
+            ? ".gaRing"
+            : design.renderer === "baraat"
+              ? ".baDoors"
+              : pull
+                ? ".jsFan"
+                : ".drScene",
       ),
       button = scene.locator("button").first();
     await scene.evaluate((el) =>

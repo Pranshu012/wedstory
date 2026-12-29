@@ -1,0 +1,738 @@
+/* After the Bells · a narrow painted scroll with changing daylight beyond its edges. */
+.cover.bells,
+.display.bells {
+  background: #d9e8f6;
+}
+.cover.bells > img,
+.display.bells > img {
+  object-position: center 46%;
+}
+.cover.bells .inscription,
+.display.bells .sampleNames {
+  inset: 0 3% 67%;
+  color: #172f52;
+  text-shadow: none;
+  text-align: center;
+  justify-content: center;
+}
+.cover.bells .coverNames,
+.display.bells .sampleNames {
+  font: 400 min(13cqw, var(--cover-size, 13cqw))/1.25 var(--script);
+  overflow-wrap: anywhere;
+}
+.cover.bells .coverDate {
+  font: 750 3.6cqw/1.6 var(--sans);
+}
+.blFrame {
+  background: #182639;
+}
+.blStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+  container: bells/size;
+  --measure: min(100%, clamp(420px, 55cqh, 640px));
+  --head: "Cormorant Garamond", "Noto Serif Devanagari", serif;
+  --hand: "Great Vibes", "Noto Serif Devanagari", cursive;
+  overflow: hidden;
+  background: #15263c;
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 500 16px/1.6 var(--sans);
+}
+.blStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #d1a463;
+}
+.blStage::before,
+.blStage::after {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  pointer-events: none;
+  filter: blur(20px) brightness(0.78);
+  background: var(--morning) center 46% / cover;
+}
+.blStage::after {
+  background-image: var(--evening);
+  opacity: 0;
+}
+.blStage.blDusk::after {
+  opacity: 1;
+}
+.blScroll {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding-bottom: 76px;
+}
+.blScroll:focus-visible {
+  outline-offset: -4px;
+}
+.blBook {
+  container-type: inline-size;
+  width: var(--measure);
+  margin: auto;
+  background: var(--paper);
+  box-shadow: 0 0 50px #0a173b55;
+  isolation: isolate;
+}
+.blBook [tabindex="-1"]:focus {
+  outline: none;
+}
+.blBook :is(h1, h2, h3, p, blockquote) {
+  color: inherit;
+  margin: 0;
+  white-space: pre-line;
+}
+.blBook :is(h1, h2, h3) {
+  font: 500 clamp(30px, 10cqw, 54px)/1.12 var(--head);
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+.blBook h2 {
+  margin: 0 auto 18px;
+}
+.blBook :is(button, a, summary) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font: 700 14px/1.35 var(--sans);
+  text-underline-offset: 4px;
+}
+.blBook :is(button, a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.blBook :is(.blLabel, .rgKicker) {
+  font: 750 12px/1.5 var(--sans);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.blBook .blPage {
+  padding: clamp(38px, 11cqw, 64px) 7.5%;
+}
+.blCover {
+  position: relative;
+  background: #cedff5;
+  overflow: hidden;
+  isolation: isolate;
+}
+.blTitle {
+  position: relative;
+  padding: 9cqw 4cqw 0;
+}
+.blTitle h1,
+.blSign p {
+  font: 400 max(23px, var(--cover-size))/1.25 var(--hand);
+  letter-spacing: 0;
+  padding: 4cqw 0 1cqw;
+}
+.blTitle h1 em,
+.blSign p em {
+  font: italic 500 0.7em/1 var(--head);
+}
+.blTitle strong {
+  display: block;
+  font: 700 clamp(14px, 4cqw, 22px)/1.45 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.blLinks {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 6cqw;
+}
+.blLinks button,
+.blSign button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  font-size: clamp(13px, 3.6cqw, 17px);
+}
+.blMeadow {
+  position: relative;
+  z-index: -1;
+  aspect-ratio: 623/1250;
+  margin-top: -48cqw;
+  mask-image: linear-gradient(transparent, #000 10%);
+}
+.blMeadow::after {
+  content: "";
+  position: absolute;
+  inset: 77% 0 0;
+  background: linear-gradient(transparent, #0f283acc);
+}
+.blBirds {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  width: 100%;
+  fill: #193656;
+}
+.blCue {
+  position: absolute;
+  bottom: 6cqw;
+  left: 20%;
+  width: 60%;
+  color: #fff;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font: 700 14px var(--sans);
+  text-shadow: 0 1px 6px #081936;
+}
+.blLetter {
+  background: linear-gradient(#fff5, transparent), var(--paper);
+  padding-bottom: 10cqw;
+}
+.blLetter .blPage {
+  padding-bottom: 3cqw;
+}
+.blLetter .blPrayer {
+  font: italic 500 clamp(20px, 5.8cqw, 27px)/1.3 var(--head);
+  color: var(--accent);
+  text-wrap: balance;
+}
+.blPrayer:after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: #ae864e;
+  margin: 6cqw auto 8cqw;
+}
+.blLetter h2,
+.blStory h2 {
+  font: 400 clamp(36px, 11cqw, 63px)/1.22 var(--hand);
+  letter-spacing: 0;
+}
+.blLetter p,
+.blStory p,
+.blVoice blockquote {
+  font: 500 clamp(21px, 6cqw, 30px)/1.36 var(--head);
+  text-wrap: pretty;
+}
+.blLetter .weddingWeek {
+  width: 94%;
+  margin: 0 auto;
+  color: var(--ink);
+}
+.blBell {
+  display: grid;
+  justify-items: center;
+  color: var(--accent);
+  font: 650 15px/1.5 var(--sans);
+  text-wrap: balance;
+}
+.blBell button {
+  width: min(100%, 248px);
+  aspect-ratio: 260/170;
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  color: #956e32;
+}
+.blBell button:active {
+  cursor: grabbing;
+}
+.blBell button * {
+  pointer-events: none;
+}
+.blPendulum {
+  position: absolute;
+  width: 39%;
+  height: 61%;
+  top: 17%;
+  transform-origin: 50% 9%;
+  transform: rotate(var(--tilt));
+}
+.blPendulum img {
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px #87531938);
+}
+.blPendulum i {
+  position: absolute;
+  top: 78%;
+  left: 48%;
+  width: 4%;
+  height: 28%;
+  transform-origin: 50% 0;
+  background: #765228;
+}
+.blPendulum i:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffdc85, #623111 66%);
+}
+.blBell svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0.65;
+}
+.blBell path {
+  transform-origin: center;
+}
+.blBell path:nth-child(2) {
+  opacity: 0.5;
+}
+.blBell path:last-child {
+  opacity: 0.25;
+}
+.blBell [aria-live] {
+  min-height: 43px;
+  display: grid;
+  align-items: center;
+}
+.blBell strong {
+  font: 600 clamp(23px, 6.4cqw, 31px)/1.3 var(--head);
+}
+.blBook .countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-width: min(335px, 75%);
+  margin: 24px auto 0;
+  padding: 16px 0;
+  border-block: 1px solid #b489555e;
+  color: var(--accent);
+}
+.blBook .countdown span {
+  font: 600 30px/1.1 var(--head);
+}
+.blBook .countdown small {
+  font: 650 12px/1.65 var(--sans);
+}
+.blKin {
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  overflow: hidden;
+}
+.blPortrait {
+  position: relative;
+  width: 68%;
+  margin: 0 auto 9cqw;
+  aspect-ratio: 4/5;
+  border-radius: 50%;
+  overflow: hidden;
+  outline: 1px solid #b78b4a;
+  outline-offset: 6px;
+}
+.blPortrait img,
+.blAlbum .rgPrint img {
+  object-fit: cover;
+}
+.blVoice h3 {
+  color: var(--accent);
+  font: 400 11cqw/1.3 var(--hand);
+  letter-spacing: 0;
+}
+.blVoice p {
+  font-size: 15px;
+}
+.blVoice blockquote {
+  margin: 3cqw 3% 0;
+  font-style: italic;
+}
+.blVoice + .blVoice:before {
+  content: "&";
+  display: block;
+  margin: 4cqw 0;
+  font: italic 500 34px var(--head);
+  color: #856336;
+}
+.blBook .blStory.story {
+  display: block;
+  text-align: left;
+  background: var(--paper);
+  color: var(--ink);
+}
+.blStory p:first-letter {
+  float: left;
+  font: 500 3.5em/0.8 var(--head);
+  margin: 5px 8px 0 0;
+  color: var(--accent);
+}
+.blBook .blAlbum.gallery {
+  display: block;
+  background: var(--ink);
+  color: var(--paper);
+  padding-bottom: 12cqw;
+}
+.blAlbum .rgAlbumInner {
+  max-width: 470px;
+  margin: auto;
+  aspect-ratio: auto;
+}
+.blAlbum h2 {
+  margin-top: 10px;
+}
+.blAlbum .rgPrint {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  transform: rotate(-2deg);
+  border: 8px solid #fffaf0;
+  box-shadow: 0 9px 22px #0004;
+  overflow: hidden;
+  margin: 28px auto 18px;
+}
+.blAlbum :is(.rgKicker, .rgOutline, .rgCount) {
+  color: #ffe5b3;
+}
+.blNave {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.blNave:after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  transform: rotate(29deg);
+  background: linear-gradient(
+    90deg,
+    transparent 32%,
+    #fff2ad66 42%,
+    transparent 45%,
+    #fff3ad33 48%,
+    transparent 64%
+  );
+  mix-blend-mode: screen;
+}
+.blBook .schedule {
+  background: var(--paper);
+  color: var(--ink);
+}
+.blDays {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 12px 0 25px;
+}
+.blDays:has(button:nth-child(5)) {
+  max-height: 145px;
+  overflow: auto;
+}
+.blDays button {
+  border-block: 2px solid transparent;
+  font-size: clamp(13px, 3.7cqw, 16px);
+}
+.blDays [aria-pressed="true"] {
+  border-bottom-color: currentColor;
+  color: var(--accent);
+}
+.blProgram .schedule article {
+  text-align: left;
+  border-top: 1px solid #aa82476b;
+  padding: 0;
+  margin: 0;
+}
+.blProgram article :is(summary, h3) {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 16px 0;
+  list-style: none;
+  font: 600 clamp(24px, 7.5cqw, 36px)/1.2 var(--head);
+}
+.blProgram summary::-webkit-details-marker {
+  display: none;
+}
+.blProgram summary svg {
+  flex: none;
+}
+.blProgram [open] summary svg {
+  transform: rotate(180deg);
+}
+.blProgram small {
+  display: block;
+  font: 700 14px/1.5 var(--sans);
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.blProgram details > div {
+  padding-bottom: 10px;
+}
+.blProgram .schedule article p {
+  margin: 0;
+}
+.blProgram .schedule article a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.blProgram .pgPlan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+  margin: 16px auto 0;
+  max-width: calc(100% - 56px);
+}
+.blReply {
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+}
+.blReply .rgReplyCard {
+  display: block;
+}
+.blReply button.rgOutline {
+  color: var(--ink);
+}
+.blReply .rgReplyChoice button {
+  border: 1px solid var(--ink);
+}
+.blReply .rgReplyChoice [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.blReply .rgReplyDone svg {
+  margin: auto;
+}
+.blReply fieldset {
+  min-width: 0;
+}
+.blReply h2 {
+  margin: 14px 0;
+}
+.blHelp {
+  background: var(--paper);
+}
+.blEnd {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff7df;
+  background: #101936;
+}
+.blWaltz {
+  position: relative;
+  aspect-ratio: 623/1250;
+  z-index: -1;
+}
+.blWaltz svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: #fff8d2;
+  filter: drop-shadow(0 0 9px #ffdb69);
+}
+.blWaltz:after {
+  content: "";
+  position: absolute;
+  inset: 74% 0 0;
+  background: linear-gradient(transparent, #101936);
+}
+.blEnd .blSign {
+  margin-top: -20cqw;
+  padding-top: 8cqw;
+  padding-bottom: max(76px, 15cqw);
+}
+.blSign h2 {
+  font: italic 500 8cqw/1.2 var(--head);
+}
+.blSign p {
+  font-size: min(14cqw, var(--cover-size));
+}
+.blSign button {
+  margin-top: 4cqw;
+}
+.blStage[lang="hi"] :is(h1, h2, h3, p) {
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blStage::after {
+    transition: opacity 1.6s;
+  }
+  .blFlight {
+    animation: blGlide 4s ease-out both;
+  }
+  .blFlight + .blFlight {
+    animation-delay: 0.32s;
+  }
+  .blWing {
+    animation: blBeat 0.39s ease-in-out 7;
+  }
+  .blBell.blSeen [aria-pressed="false"][data-drag="false"] .blPendulum {
+    animation: blBreeze 1.6s ease-in-out 0.24s;
+  }
+  .blBell button[data-drag="true"] .blPendulum {
+    animation: none;
+  }
+  .blBell [aria-pressed="true"][data-drag="false"] .blPendulum {
+    animation: blSwing 1.55s ease-in-out;
+  }
+  .blBell [aria-pressed="true"][data-drag="false"] i {
+    animation: blClapper 1.44s ease-in-out;
+  }
+  .blBell [aria-pressed="true"] path {
+    animation: blEcho 0.65s both 2;
+  }
+  .blBell [aria-pressed="true"] path:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .blBell [aria-pressed="true"] path:last-child {
+    animation-delay: 0.2s;
+  }
+  .blBell strong {
+    animation: blInk 0.65s ease-out both;
+  }
+  .blPortrait.blSeen img {
+    animation: blFocus 2s ease-out both;
+  }
+  .blVoice.blSeen {
+    animation: blGreeting 0.85s ease-out both;
+  }
+  .blNave.blSeen:after {
+    animation: blLight 3.2s ease-out both;
+  }
+  .blEnd.blSeen circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blLights 1.3s both;
+  }
+  .blProgram summary svg {
+    transition: transform 0.35s;
+  }
+}
+@keyframes blGlide {
+  from {
+    transform: translate(-210px, 42px) rotate(-10deg);
+  }
+  55% {
+    transform: translate(-70px, -7px) rotate(6deg);
+  }
+}
+@keyframes blBeat {
+  50% {
+    transform: scaleY(0.28) skewX(20deg);
+  }
+}
+@keyframes blBreeze {
+  35% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes blSwing {
+  0% {
+    transform: rotate(var(--release, 0deg));
+  }
+  15% {
+    transform: rotate(var(--swing));
+  }
+  37% {
+    transform: rotate(calc(-0.76 * var(--swing)));
+  }
+  56% {
+    transform: rotate(calc(0.48 * var(--swing)));
+  }
+  74% {
+    transform: rotate(calc(-0.25 * var(--swing)));
+  }
+  90% {
+    transform: rotate(calc(0.1 * var(--swing)));
+  }
+}
+@keyframes blClapper {
+  13%,
+  52% {
+    transform: rotate(calc(-1 * var(--swing)));
+  }
+  34%,
+  71% {
+    transform: rotate(var(--swing));
+  }
+  90% {
+    transform: rotate(calc(-0.3 * var(--swing)));
+  }
+}
+@keyframes blEcho {
+  0% {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+@keyframes blInk {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(5px);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes blFocus {
+  from {
+    transform: scale(1.09);
+  }
+}
+@keyframes blLight {
+  from {
+    transform: translateX(-42%) rotate(27deg);
+  }
+  to {
+    transform: translateX(30%) rotate(36deg);
+    opacity: 0.23;
+  }
+}
+@keyframes blLights {
+  from {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.32;
+    transform: scale(0.67);
+  }
+}
+
+@keyframes blGreeting {
+  from {
+    transform: translateY(12px);
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blStage *,
+  .blStage *::before,
+  .blStage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 420px) {
+  .blStage:before,
+  .blStage:after {
+    display: none;
+  }
+}

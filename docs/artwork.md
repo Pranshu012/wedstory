@@ -163,3 +163,17 @@ Two original imagegen textile studies produced for this fictional couple. Genera
 | garba-band, garba-swatch, listing-garba-dance | 318 square repeating thread border, 96 square swatch and 620 × 496 catalogue crop. |
 
 Original vector kite, tassel, mirror lights and stitched margin. The sample uses the existing opt-in Two Banks recording. No new music or third-party audio was added. Noto Sans Gujarati Variable comes from Fontsource with its package licence.
+
+## After the Bells
+
+Original AI-generated oil paintings and a separate transparent bronze bell, produced for this edition. The private studies and source sheets stay outside the public application. No customer images or lettering are embedded. Palette choices change the typography and paper. The architecture, painted couple and church remain fixed.
+
+| Local WebP in public/art | Treatment |
+| --- | --- |
+| bells-meadow, bells-waltz | 623 × 1250 each. Keep full proportions for the passing swallows and registered willow lights. Blurred desktop margins change with the final scene. |
+| bells-chapel | 623 square. Daylight crosses the aisle before the schedule. |
+| bells-bell | 412 × 430 with transparency. A crown pivot, separate clapper and radiating marks carry the visual date reveal. |
+| bells-portrait, bells-bicycle, bells-supper | 623 square each. Replaceable portrait and sample album. |
+| listing-bells, bells-swatch | 620 × 496 catalogue crop and 96 square swatch. |
+
+The demo reuses Vowra’s opt-in Two Banks track. No new soundtrack or recorded bell is bundled. Personal music choices include an uploaded MP3 or silence.

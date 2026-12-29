@@ -55,6 +55,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     "The Two O’Clock Roofs",
     "The Window Seat",
     "Where the Tide Meets Us",
+    "After the Bells",
   ]);
   await page.reload();
   await expect(destination).toHaveAttribute("aria-pressed", "true");
@@ -63,7 +64,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     discover(new URLSearchParams({ price: "Signature" })).length,
   );
   await page.goBack();
-  await expect(page.locator(".productCard")).toHaveCount(4);
+  await expect(page.locator(".productCard")).toHaveCount(5);
   const quick = page.getByRole("button", {
     name: "Quick view of The Window Seat",
   });

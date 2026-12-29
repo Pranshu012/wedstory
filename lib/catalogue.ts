@@ -1,3 +1,4 @@
+import { bellsWedding } from "./bells";
 import { garbaWedding } from "./garba";
 import { baraatWedding } from "./baraat";
 import { jasmineWedding } from "./jasmine";
@@ -94,6 +95,7 @@ export const templateSchema = z.object({
     "jasmine",
     "baraat",
     "garba",
+    "bells",
   ]),
   featured: z.boolean(),
   names: z.tuple([z.string(), z.string()]),
@@ -885,6 +887,72 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP preview",
     ],
   },
+  {
+    ...shared,
+    id: "w17",
+    slug: "after-the-bells",
+    name: "After the Bells",
+    renderer: "bells",
+    status: "published",
+    names: [bellsWedding.partner1.name, bellsWedding.partner2.name],
+    description:
+      "An English country wedding in oils. Ring the chapel bell for your date, step into the light of the stained glass and stay for a first dance beneath the willow.",
+    collections: [
+      "Traditional Elegance",
+      "Illustrated Love Stories",
+      "Destination Weddings",
+    ],
+    tags: [
+      "Christian",
+      "Western",
+      "Countryside",
+      "Oil painting",
+      "Chapel",
+      "Cinematic",
+      "Bilingual",
+    ],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/listing-bells.webp",
+      caption: "A country chapel in summer",
+      alt: "A bride and groom crossing a wildflower meadow to a stone chapel",
+    },
+    thumbnail: "/art/bells-meadow.webp",
+    swatch: "/art/bells-swatch.webp",
+    assets: [
+      "/art/bells-meadow.webp",
+      "/art/bells-chapel.webp",
+      "/art/bells-waltz.webp",
+    ],
+    palettes: [
+      {
+        name: "Cornflower & cream",
+        ink: "#172f52",
+        paper: "#fffaf0",
+        accent: "#365d86",
+      },
+      {
+        name: "Mulberry & pearl",
+        ink: "#421c36",
+        paper: "#fff6f3",
+        accent: "#863457",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Swallows above the meadow", duration: 4 },
+    customisation: [
+      "Christian blessing, custom words or no prayer",
+      "Welcome and farewell",
+      "Swinging chapel bell date reveal, countdown and calendar",
+      "Family voices, portrait and album",
+      "Ceremonies, directions and itinerary",
+      "English and Hindi labels",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP preview",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -911,33 +979,35 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "garba"
-      ? garbaWedding
-      : d.renderer === "baraat"
-        ? baraatWedding
-        : d.renderer === "jasmine"
-          ? jasmineWedding
-          : d.renderer === "ivory"
-            ? ivoryWedding
-            : d.renderer === "tide"
-              ? tideWedding
-              : d.renderer === "windowSeat"
-                ? windowWedding
-                : d.renderer === "register"
-                  ? registerWedding
-                  : d.renderer === "rooftops"
-                    ? rooftopWedding
-                    : d.renderer === "river"
-                      ? riverWedding
-                      : d.renderer === "original"
-                        ? originalWedding
-                        : d.renderer === "classic"
-                          ? classicWedding
-                          : d.renderer === "palace"
-                            ? palaceWedding
-                            : d.renderer === "hours"
-                              ? houseWedding
-                              : demo,
+    d.renderer === "bells"
+      ? bellsWedding
+      : d.renderer === "garba"
+        ? garbaWedding
+        : d.renderer === "baraat"
+          ? baraatWedding
+          : d.renderer === "jasmine"
+            ? jasmineWedding
+            : d.renderer === "ivory"
+              ? ivoryWedding
+              : d.renderer === "tide"
+                ? tideWedding
+                : d.renderer === "windowSeat"
+                  ? windowWedding
+                  : d.renderer === "register"
+                    ? registerWedding
+                    : d.renderer === "rooftops"
+                      ? rooftopWedding
+                      : d.renderer === "river"
+                        ? riverWedding
+                        : d.renderer === "original"
+                          ? originalWedding
+                          : d.renderer === "classic"
+                            ? classicWedding
+                            : d.renderer === "palace"
+                              ? palaceWedding
+                              : d.renderer === "hours"
+                                ? houseWedding
+                                : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];
