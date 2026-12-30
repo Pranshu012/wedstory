@@ -98,18 +98,12 @@ export function Header() {
               </div>
             )}
           </div>
-          {["Collections", "How it works"].map((n) => {
-            const href = "/" + n.toLowerCase().replaceAll(" ", "-");
-            return (
-              <Link
-                aria-current={href === path ? "page" : undefined}
-                href={href}
-                key={n}
-              >
-                {n}
-              </Link>
-            );
-          })}
+          <Link
+            aria-current={path === "/how-it-works" ? "page" : undefined}
+            href="/how-it-works"
+          >
+            How it works
+          </Link>
           <Link href="/partners">Partners</Link>
           <Link
             className="projects"
