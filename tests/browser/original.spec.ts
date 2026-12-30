@@ -18,7 +18,9 @@ test("Original guest invitation keeps the curtain, scratch date, PDF, gallery, c
     name: /Open Aarav & Mahi wedding invitation/i,
   });
   await expect(open).toBeVisible();
-  await expect(guest.locator("audio")).toHaveJSProperty("paused", true);
+  const audio = guest.locator("audio");
+  await expect(audio).toHaveJSProperty("paused", true);
+  await expect(audio).toHaveAttribute("preload", "none");
   await open.click();
   await expect(open).toHaveCount(0);
   await expect(guest.locator("h1")).toHaveText("Aarav & Mahi");

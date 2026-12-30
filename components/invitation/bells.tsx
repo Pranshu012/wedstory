@@ -1,4 +1,5 @@
 "use client";
+import "@/app/bells.css";
 import { useLayoutEffect, type CSSProperties } from "react";
 import { ArrowUp, ChevronDown } from "lucide-react";
 import { publicPath } from "@/lib/assets";

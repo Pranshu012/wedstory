@@ -1,4 +1,8 @@
 "use client";
+// These editions share the journal layout and illustrated itinerary.
+import "@/app/lake.css";
+import "@/app/rain.css";
+import "@/app/sun.css";
 import { useEffect, useRef, useLayoutEffect, useState } from "react";
 import { ArrowDown, RotateCcw } from "lucide-react";
 import { displayDate, type WeddingContent } from "@/lib/content";

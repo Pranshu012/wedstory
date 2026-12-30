@@ -134,7 +134,11 @@ export function Tour({ product }: { product?: Design }) {
             moment to see it in the invitation.
           </p>
           {controls}
-          <Link href={"/preview/" + design.slug} className="link">
+          <Link
+            prefetch={false}
+            href={"/preview/" + design.slug}
+            className="link"
+          >
             Open full preview <MoveRight size={20} />
           </Link>
         </div>

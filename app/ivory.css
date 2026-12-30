@@ -1,27 +1,3 @@
-/* The Ivory Ascent · all scene anchors use the 508 × 1024 plates. */
-.cover.ivory .inscription,
-.display.ivory .sampleNames {
-  inset: 0 4% 65%;
-  color: #183e32;
-  text-align: center;
-  text-shadow: none;
-  font: 600 10cqw/1 var(--serif);
-}
-.cover.ivory .coverNames {
-  font: 600 max(5cqw, min(11cqw, var(--cover-size)))/1.05 var(--serif);
-  overflow-wrap: anywhere;
-}
-.cover.ivory .coverNames em,
-.display.ivory .sampleNames em {
-  color: #993711;
-  font-size: 0.77em;
-}
-.cover.ivory .coverDate {
-  color: #793016;
-  margin-top: 2cqw;
-  font: 700 3.7cqw/1.5 var(--sans);
-  letter-spacing: 0.07em;
-}
 .ivFrame {
   background-color: #10332e;
   background-image:

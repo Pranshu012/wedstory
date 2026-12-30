@@ -65,10 +65,16 @@ export function ProductCard({
           <SaveDesign design={d} />
         </div>
         <h3>
-          <Link href={"/templates/" + d.slug}>{d.name}</Link>
+          <Link prefetch={false} href={"/templates/" + d.slug}>
+            {d.name}
+          </Link>
         </h3>
         <p>{d.listing?.caption ?? d.opening.name}</p>
-        <Link className="makeMine" href={"/start?design=" + d.slug}>
+        <Link
+          prefetch={false}
+          className="makeMine"
+          href={"/start?design=" + d.slug}
+        >
           Personalise <ArrowUpRight size={15} />
         </Link>
         {open && <Demo design={d} close={() => setOpen(false)} />}
@@ -111,17 +117,27 @@ export function ProductCard({
           <div className="reelTitleText">
             <p>{d.listing?.caption ?? d.collections[0]}</p>
             <h3>
-              <Link href={"/templates/" + d.slug}>{d.name}</Link>
+              <Link prefetch={false} href={"/templates/" + d.slug}>
+                {d.name}
+              </Link>
             </h3>
           </div>
           <SaveDesign design={d} />
         </div>
         <div className="reelActions">
-          <Link href={"/preview/" + d.slug} className="reelPreview">
+          <Link
+            prefetch={false}
+            href={"/preview/" + d.slug}
+            className="reelPreview"
+          >
             <Play size={12} fill="currentColor" aria-hidden="true" />
             Live preview
           </Link>
-          <Link href={"/start?design=" + d.slug} className="reelChoose">
+          <Link
+            prefetch={false}
+            href={"/start?design=" + d.slug}
+            className="reelChoose"
+          >
             Personalise
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>

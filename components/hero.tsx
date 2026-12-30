@@ -45,7 +45,7 @@ export function Hero() {
             <a className="btn" href="#collections">
               Explore designs <ArrowDown size={18} />
             </a>
-            <Link className="link" href="/start">
+            <Link prefetch={false} className="link" href="/start">
               Add wedding details <MoveRight size={18} />
             </Link>
           </div>

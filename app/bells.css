@@ -1,28 +1,3 @@
-/* After the Bells · a narrow painted scroll with changing daylight beyond its edges. */
-.cover.bells,
-.display.bells {
-  background: #d9e8f6;
-}
-.cover.bells > img,
-.display.bells > img {
-  object-position: center 46%;
-}
-.cover.bells .inscription,
-.display.bells .sampleNames {
-  inset: 0 3% 67%;
-  color: #172f52;
-  text-shadow: none;
-  text-align: center;
-  justify-content: center;
-}
-.cover.bells .coverNames,
-.display.bells .sampleNames {
-  font: 400 min(13cqw, var(--cover-size, 13cqw))/1.25 var(--script);
-  overflow-wrap: anywhere;
-}
-.cover.bells .coverDate {
-  font: 750 3.6cqw/1.6 var(--sans);
-}
 .blFrame {
   background: #182639;
 }

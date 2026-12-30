@@ -66,10 +66,10 @@ export function Comparison() {
       <main className="empty">
         <h1>Start with your wedding details</h1>
         <p>Open saved projects in the browser where you created them.</p>
-        <Link className="btn" href="/start">
+        <Link prefetch={false} className="btn" href="/start">
           Add wedding details
         </Link>
-        <Link href="/dashboard" className="link">
+        <Link prefetch={false} href="/dashboard" className="link">
           My Projects
         </Link>
       </main>
@@ -228,6 +228,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
       <main className="fullPreview comparePreview">
         <nav aria-label="Compare your invitations" className="previewNav">
           <Link
+            prefetch={false}
             className="link"
             href={main}
             replace
@@ -239,6 +240,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           <span>{view.name}</span>
           {next && next !== view && (
             <Link
+              prefetch={false}
               className="link nextView"
               href={linkTo(next.slug)}
               replace
@@ -273,7 +275,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
     <main className="personalGallery">
       <header>
         <Logo />
-        <Link className="link" href="/dashboard">
+        <Link prefetch={false} className="link" href="/dashboard">
           <FolderHeart size={18} /> My Projects
         </Link>
       </header>
@@ -288,11 +290,15 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
             data.events[0].venue}
         </p>
         <div className="editWeddingLinks">
-          <Link className="link" href={editPath}>
+          <Link prefetch={false} className="link" href={editPath}>
             <Pencil size={15} /> Edit wedding details
           </Link>
           {!contactDetails(data).contacts.length && (
-            <Link className="link" href={editPath + "&focus=contacts"}>
+            <Link
+              prefetch={false}
+              className="link"
+              href={editPath + "&focus=contacts"}
+            >
               <Phone size={14} />
               Add contacts
             </Link>
@@ -324,7 +330,12 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
       {!choices.length ? (
         <div className="empty">
           <p>Tap the heart on a design to save it here.</p>
-          <Link className="link" href={comparePath(draft.id)} replace>
+          <Link
+            prefetch={false}
+            className="link"
+            href={comparePath(draft.id)}
+            replace
+          >
             All designs
           </Link>
         </div>
@@ -356,6 +367,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
                 return (
                   <article key={design.id} id={"design-" + design.slug}>
                     <Link
+                      prefetch={false}
                       className="personalCover"
                       href={linkTo(design.slug)}
                       onClick={() => select(design.slug)}
@@ -417,7 +429,10 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
       )}
       <p className="galleryFoot">
         Your draft is private to this browser. Find it again in{" "}
-        <Link href="/dashboard">My Projects</Link>.
+        <Link prefetch={false} href="/dashboard">
+          My Projects
+        </Link>
+        .
       </p>
     </main>
   );

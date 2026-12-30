@@ -1,4 +1,5 @@
 "use client";
+import "@/app/jasmine.css";
 import { useLayoutEffect } from "react";
 import { ArrowUp, ChevronDown, MapPin } from "lucide-react";
 import {
@@ -206,7 +207,7 @@ export function Jasmine({
       .querySelectorAll(".jsHall,.jsVoice,.jsPortrait,.jsKolam,.jsEnd")
       .forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, [kin, plan, story, album, reply, help, data.portrait]);
+  }, [reader, kin, plan, story, album, reply, help, data.portrait]);
   return (
     <div className="invitation jsFrame">
       <div

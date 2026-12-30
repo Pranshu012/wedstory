@@ -30,9 +30,9 @@ await mkdir(outDir, { recursive: true });
 
 // If an image is both a cover and a listing card, keep the larger crisp width.
 const targets = new Map();
-for (const src of coverTargets) targets.set(src, 520);
+for (const src of coverTargets) targets.set(src, 460);
 for (const src of listingTargets) {
-  targets.set(src, Math.max(targets.get(src) ?? 0, 720));
+  targets.set(src, Math.max(targets.get(src) ?? 0, 480));
 }
 
 let beforeBytes = 0;
@@ -47,7 +47,7 @@ for (const [src, maxWidth] of [...targets.entries()].sort()) {
   const inputBuf = await readFile(inputPath);
   const outBuf = await sharp(inputBuf)
     .resize({ width: maxWidth, withoutEnlargement: true })
-    .webp({ quality: 78, effort: 5 })
+    .webp({ quality: 76, effort: 6 })
     .toBuffer();
 
   // Only keep the thumbnail when it saves meaningful bytes.

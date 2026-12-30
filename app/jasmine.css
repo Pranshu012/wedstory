@@ -1,26 +1,3 @@
-/* The Jasmine Swing • all painted plates share a 496 × 1024 registration. */
-.cover.jasmine .inscription,
-.display.jasmine .sampleNames {
-  inset: 0 8% 61%;
-  color: #fff4d3;
-  text-align: center;
-  text-shadow: none;
-  font: 600 11cqw/1 var(--serif);
-}
-.cover.jasmine .coverNames {
-  font: 600 max(5cqw, min(12cqw, var(--cover-size)))/1 var(--serif);
-  overflow-wrap: anywhere;
-}
-.cover.jasmine .coverDate {
-  color: #ffd592;
-  font: 700 3.6cqw/1.6 var(--sans);
-  margin-top: 3cqw;
-}
-.cover.jasmine em,
-.display.jasmine em {
-  color: #ffc36a;
-  font-size: 0.7em;
-}
 .jsFrame {
   background:
     radial-gradient(ellipse at center, #07372977, #001913d4),

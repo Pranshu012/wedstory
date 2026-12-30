@@ -1,4 +1,6 @@
 "use client";
+import "@/app/lake.css";
+import "@/app/rain.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { RainScene } from "./rain-scene";
 import { IllustratedProgramme } from "./illustrated-programme";

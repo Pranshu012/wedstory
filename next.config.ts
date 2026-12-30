@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+// A custom Pages domain can have an empty base path.
+const staticSite = Boolean(basePath) || process.env.VOWRA_STATIC_EXPORT === "1";
 const config: NextConfig = {
   basePath,
-  ...(basePath
+  ...(staticSite
     ? { output: "export", trailingSlash: true }
     : {
         async rewrites() {
@@ -11,6 +13,6 @@ const config: NextConfig = {
       }),
   devIndicators: false,
   poweredByHeader: false,
-  images: { qualities: [75, 90], unoptimized: Boolean(basePath) },
+  images: { qualities: [75, 90], unoptimized: staticSite },
 };
 export default config;

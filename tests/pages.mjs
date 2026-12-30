@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 
 // Map the exported files to one project subdirectory, with no Next.js server
 // or fallback to the root. Playwright determines the MIME type from the path.
-const prefix = "/wedstory/";
+const prefix = process.env.VOWRA_TEST_ROOT === "1" ? "/" : "/wedstory/";
 const origin = "http://127.0.0.1:3222";
 const root = resolve("out");
 const files = await readdir(root, { recursive: true });
@@ -174,9 +174,21 @@ try {
   await page.locator(".weddingWeek summary").click();
   await expect(page.locator(".weekInner")).toContainText("12 September 2031");
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
-  assert.match(sitemap, /\/wedstory\/templates\/the-window-seat/);
-  assert.match(sitemap, /\/wedstory\/templates\/where-the-tide-meets-us/);
-  assert.ok(sitemap.includes("/wedstory/templates/a-postcard-from-kashmir"));
+  for (const slug of [
+    "the-window-seat",
+    "where-the-tide-meets-us",
+    "a-postcard-from-kashmir",
+  ]) {
+    const urls = Array.from(
+      sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
+      (m) => new URL(m[1]).pathname,
+    );
+    assert.ok(
+      urls.includes(prefix + "templates/" + slug),
+      "Incorrect sitemap path for " + slug,
+    );
+  }
+
   assert.doesNotMatch(sitemap, /\/templates\/in-full-bloom/);
   assert.deepEqual(issues, []);
   console.log(

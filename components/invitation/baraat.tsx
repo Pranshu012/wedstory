@@ -1,4 +1,5 @@
 "use client";
+import "@/app/baraat.css";
 import { useLayoutEffect } from "react";
 import { ArrowUp, ChevronDown } from "lucide-react";
 import { displayDate, type WeddingContent } from "@/lib/content";

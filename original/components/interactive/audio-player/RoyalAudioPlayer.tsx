@@ -199,7 +199,7 @@ export function RoyalAudioPlayer({
         src={normalizedAudioUrl}
         loop
         playsInline
-        preload="metadata"
+        preload="none"
       />
 
       <button

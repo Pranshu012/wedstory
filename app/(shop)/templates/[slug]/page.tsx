@@ -10,7 +10,7 @@ import { brand } from "@/lib/brand";
 
 import { relatedTo } from "@/lib/showroom";
 import { SaveDesign } from "@/components/favourites";
-import { ProductTour } from "@/components/product-tour";
+import { Tour } from "@/components/tour";
 import { FAQ } from "@/components/sections";
 import { Heading, Cards } from "@/components/cards";
 import { ArrowLeft, MoveRight, Play, Check } from "lucide-react";
@@ -50,7 +50,7 @@ export default async function Detail(props: ProductProps) {
         <ArrowLeft size={16} /> All invitations
       </Link>
       <section className="product">
-        <ProductTour product={d} />
+        <Tour product={d} />
         <div className="productCopy">
           <div className="detailLabel">
             <div className="eyebrow">{d.collections[0]}</div>

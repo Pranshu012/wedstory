@@ -1,32 +1,3 @@
-/* A Postcard from Kashmir. A travel print on the left, an unfolding journal on the right. */
-.cover.lake,
-.display.lake {
-  background: #fff6df;
-}
-.cover.lake > img,
-.display.lake > img {
-  object-position: center bottom;
-  object-fit: contain;
-}
-.cover.lake .inscription,
-.display.lake .sampleNames {
-  inset: 0 4% 76%;
-  justify-content: center;
-  text-align: center;
-  color: #073b40;
-  text-shadow: none;
-}
-.cover.lake .coverNames,
-.display.lake .sampleNames {
-  font:
-    500 min(10cqw, var(--cover-size, 10cqw))/1.17 "Bodoni Moda",
-    "Noto Serif Devanagari",
-    serif;
-  overflow-wrap: anywhere;
-}
-.cover.lake .coverDate {
-  font: 750 3.6cqw/1.5 var(--sans);
-}
 .lkFrame {
   background: #072c2d;
 }

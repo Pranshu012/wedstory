@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { highlights as items } from "@/lib/showroom";
 import { sample, type Design } from "@/lib/catalogue";
 import { ProductCard } from "./product-card";
 import { Demo } from "./demo";
@@ -93,7 +94,7 @@ function nearestFromMetrics(scrollLeft: number, metrics: TrackMetrics) {
   return best;
 }
 
-export function ShowcaseReel({ items }: { items: Design[] }) {
+export function ShowcaseReel() {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [active, setActive] = useState(0);
   const [preview, setPreview] = useState<Design | null>(null);
@@ -116,7 +117,7 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
 
   const sampleMap = useMemo(
     () => new Map(items.map((design) => [design.id, sample(design)])),
-    [items],
+    [],
   );
 
   const chips = useMemo(
@@ -130,13 +131,13 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
           (chip) =>
             chip.key === "all" || (chip.count > 0 && chip.count < items.length),
         ),
-    [items],
+    [],
   );
 
   const filtered = useMemo(() => {
     const activeDef = filterDefs.find((def) => def.key === filter);
     return activeDef ? items.filter(activeDef.match) : items;
-  }, [filter, items]);
+  }, [filter]);
 
   const safeActive = Math.min(active, Math.max(0, filtered.length - 1));
   const current = filtered[safeActive];
@@ -362,7 +363,7 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
             >
               <ChevronRight size={19} aria-hidden="true" />
             </button>
-            <Link href="/templates" className="reelAll">
+            <Link prefetch={false} href="/templates" className="reelAll">
               View all {items.length}
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>

@@ -1,38 +1,3 @@
-/* Where the Tide Meets Us. Match the waterline on the 510 × 1024 plates. */
-.cover.tide .inscription,
-.display.tide .sampleNames {
-  inset: 0 4% 58%;
-  color: #71241e;
-  text-shadow: none;
-  text-align: center;
-  font: italic 500 12cqw/1.05 var(--editorial);
-}
-.cover.tide .coverNames {
-  font: italic 500 max(6cqw, min(13cqw, var(--cover-size)))/1.12
-    var(--editorial);
-  letter-spacing: -0.055em;
-  overflow-wrap: anywhere;
-}
-.cover.tide .coverNames em,
-.display.tide .sampleNames em {
-  display: block;
-  font: italic 500 0.72em/1 var(--serif);
-  color: #934521;
-}
-.cover.tide.indicNames .coverNames {
-  font:
-    500 min(8cqw, var(--cover-size))/1.48 "Noto Serif Devanagari",
-    serif;
-  letter-spacing: 0;
-}
-.cover.tide .coverDate {
-  font: 750 4cqw/1.4 var(--sans);
-  margin-top: 3cqw;
-  color: #073d40;
-}
-.display.tide img {
-  object-position: 50% 52%;
-}
 .tideFrame {
   background: #e7dacc;
 }

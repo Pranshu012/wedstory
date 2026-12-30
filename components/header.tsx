@@ -52,7 +52,7 @@ export function Header() {
       <div className="wrap headrow">
         <Logo />
         <SavedLink />
-        <Link className="mobileProjects" href="/dashboard">
+        <Link prefetch={false} className="mobileProjects" href="/dashboard">
           <FolderHeart size={18} />
           My Projects
         </Link>
@@ -81,11 +81,15 @@ export function Header() {
             </button>
             {explore && (
               <div className="exploreMenu">
-                <Link href="/templates">
+                <Link prefetch={false} href="/templates">
                   All invitations <ArrowUpRight size={16} />
                 </Link>
                 {edits.map((e) => (
-                  <Link href={"/templates?edit=" + e.key} key={e.key}>
+                  <Link
+                    prefetch={false}
+                    href={"/templates?edit=" + e.key}
+                    key={e.key}
+                  >
                     <Image
                       src={thumbPath(e.art)}
                       width={44}
@@ -102,14 +106,18 @@ export function Header() {
             )}
           </div>
           <Link
+            prefetch={false}
             aria-current={path === "/how-it-works" ? "page" : undefined}
             href="/how-it-works"
           >
             How it works
           </Link>
-          <Link href="/partners">Partners</Link>
+          <Link prefetch={false} href="/partners">
+            Partners
+          </Link>
           <SavedLink />
           <Link
+            prefetch={false}
             className="projects"
             aria-current={path === "/dashboard" ? "page" : undefined}
             href="/dashboard"
@@ -117,7 +125,7 @@ export function Header() {
             <FolderHeart size={19} strokeWidth={1.55} />
             My Projects
           </Link>
-          <Link className="btn small" href="/start">
+          <Link prefetch={false} className="btn small" href="/start">
             Create invitation <ArrowUpRight size={17} />
           </Link>
         </nav>

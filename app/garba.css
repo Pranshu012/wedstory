@@ -1,33 +1,3 @@
-/* One More Round. Each pair of facing panels stacks into one long textile on phones. */
-.cover.garba,
-.display.garba {
-  background: #ffe8ae;
-}
-.cover.garba > img,
-.display.garba > img {
-  object-fit: contain;
-  object-position: bottom;
-}
-.cover.garba .inscription,
-.display.garba .sampleNames {
-  inset: 0 4% 58%;
-  color: #82052b;
-  justify-content: center;
-  text-align: center;
-  text-shadow: none;
-}
-.cover.garba .coverNames,
-.display.garba .sampleNames {
-  font:
-    500 min(12cqw, var(--cover-size, 12cqw))/1.14 "Bodoni Moda",
-    "Noto Sans Gujarati Variable",
-    serif;
-  overflow-wrap: anywhere;
-}
-.cover.garba .coverDate {
-  font: 750 3.8cqw/1.6 var(--sans);
-  color: #57300e;
-}
 .gaFrame {
   background: #380619;
 }

@@ -1,4 +1,5 @@
 "use client";
+import "@/app/ivory.css";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronDown, MapPin, ArrowUp } from "lucide-react";
 import {

@@ -124,6 +124,7 @@ export function Discovery() {
         </div>
         {(!favourites || saved.length > 0) && (
           <Link
+            prefetch={false}
             className="link"
             href={"/start" + (current ? "?edit=" + current : "")}
           >
@@ -229,6 +230,7 @@ export function Discovery() {
           </h2>
           <p>Enter your details once to compare designs for free.</p>
           <Link
+            prefetch={false}
             className="btn"
             href={"/start" + (current ? "?edit=" + current : "")}
           >

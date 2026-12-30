@@ -15,7 +15,7 @@ export function Collections() {
         <h2 id="editsHeading">
           Find your <i>style</i>
         </h2>
-        <Link className="link" href="/templates">
+        <Link prefetch={false} className="link" href="/templates">
           View all {catalogue.length}
           <MoveRight size={19} />
         </Link>
@@ -23,6 +23,7 @@ export function Collections() {
       <div className="editGrid">
         {edits.map((group) => (
           <Link
+            prefetch={false}
             key={group.key}
             href={"/templates?edit=" + group.key}
             className={"lookTile art-" + group.key}

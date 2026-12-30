@@ -2,7 +2,8 @@ import { featured, shortcuts, filters } from "../lib/catalogue";
 import { packages } from "../lib/brand";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
+import { thumbPath } from "../lib/thumbs";
 import {
   catalogue,
   activeCollections,
@@ -129,4 +130,17 @@ test("The gallery and reel each place every active invitation once", () => {
   );
   for (const design of catalogue)
     assert.ok(relatedTo(design).every((d) => d.id !== design.id));
+});
+
+test("Reel and listing cards use small, locally available artwork", () => {
+  for (const d of catalogue) {
+    for (const image of [d.assets[0], d.listing?.image ?? d.thumbnail]) {
+      const file = "public" + thumbPath(image);
+      assert.ok(
+        statSync(file).size <= 110 * 1024,
+        file +
+          " exceeds the 110 KiB card budget. Run node scripts/build-thumbs.mjs and review the crop.",
+      );
+    }
+  }
 });

@@ -13,7 +13,7 @@ import {
 import { type Design, sample } from "@/lib/catalogue";
 import { createDraft, drafts, type Draft } from "@/lib/drafts";
 import { comparePath } from "@/lib/comparison";
-import { DirectInvitation as Invitation } from "./invitation/direct";
+import { Invitation } from "./invitation/viewer";
 export function Project({
   design,
   children,
@@ -54,10 +54,10 @@ export function Project({
           saved them.
         </p>
         <div className="actions">
-          <Link className="btn" href="/templates">
+          <Link prefetch={false} className="btn" href="/templates">
             Explore current invitations
           </Link>
-          <Link className="link" href="/dashboard">
+          <Link prefetch={false} className="link" href="/dashboard">
             My Projects
           </Link>
         </div>
@@ -71,7 +71,7 @@ export function Project({
           Check your browser storage or reopen the project on the device where
           you saved it.
         </p>
-        <Link className="btn" href="/dashboard">
+        <Link prefetch={false} className="btn" href="/dashboard">
           My Projects
         </Link>
       </div>
@@ -100,10 +100,10 @@ export function Preview({ design }: { design: Design }) {
             you saved them.
           </p>
           <div className="actions">
-            <Link className="btn" href="/templates">
+            <Link prefetch={false} className="btn" href="/templates">
               Explore current invitations
             </Link>
-            <Link className="link" href="/dashboard">
+            <Link prefetch={false} className="link" href="/dashboard">
               My Projects
             </Link>
           </div>
@@ -115,6 +115,7 @@ export function Preview({ design }: { design: Design }) {
         <div className="previewNav">
           <div>
             <Link
+              prefetch={false}
               className="link"
               aria-label="Exit preview"
               href={"/templates/" + design.slug}
@@ -150,7 +151,11 @@ export function Preview({ design }: { design: Design }) {
               <Monitor size={18} />
             </button>
           </div>
-          <Link className="btn small" href={"/start?design=" + design.slug}>
+          <Link
+            prefetch={false}
+            className="btn small"
+            href={"/start?design=" + design.slug}
+          >
             Personalise <MoveRight size={17} />
           </Link>
         </div>
@@ -172,6 +177,7 @@ export function Preview({ design }: { design: Design }) {
           >
             <div>
               <Link
+                prefetch={false}
                 className="link"
                 aria-label={
                   existing && design.status !== "archived"
@@ -224,6 +230,7 @@ export function Preview({ design }: { design: Design }) {
               </button>
             </div>
             <Link
+              prefetch={false}
               className={
                 existing && design.status !== "archived"
                   ? "link keepEditing"
@@ -239,7 +246,11 @@ export function Preview({ design }: { design: Design }) {
               <MoveRight size={17} />
             </Link>
             {existing && design.status !== "archived" && (
-              <Link href={"/finish?draft=" + draft.id} className="btn small">
+              <Link
+                prefetch={false}
+                href={"/finish?draft=" + draft.id}
+                className="btn small"
+              >
                 Make it yours <MoveRight size={17} />
               </Link>
             )}

@@ -52,7 +52,7 @@ export const rendererLoaders = {
 } as const;
 
 const cachedModules = new Map<string, Promise<unknown>>();
-const resolvedModules = new Map<string, unknown>();
+
 const warmedImages = new Set<string>();
 let viewerWarmed = false;
 
@@ -67,21 +67,13 @@ function saveDataEnabled(): boolean {
 export function loadRenderer<K extends RendererKey>(key: K) {
   let promise = cachedModules.get(key);
   if (!promise) {
-    promise = rendererLoaders[key]().then((mod) => {
-      if (typeof window !== "undefined") {
-        resolvedModules.set(key, mod.default);
-      }
-      return mod;
+    promise = rendererLoaders[key]().catch((error) => {
+      cachedModules.delete(key);
+      throw error;
     });
     cachedModules.set(key, promise);
   }
   return promise as ReturnType<(typeof rendererLoaders)[K]>;
-}
-
-export function getLoadedRenderer<K extends RendererKey>(key: K) {
-  if (typeof window === "undefined") return undefined;
-  return resolvedModules.get(key) as
-    Awaited<ReturnType<(typeof rendererLoaders)[K]>>["default"] | undefined;
 }
 
 export function rendererKeyFor(design: Design): RendererKey {
@@ -111,9 +103,9 @@ export function warmImage(src?: string) {
 export function preloadRenderer(design: Design) {
   if (saveDataEnabled()) return;
   const key = rendererKeyFor(design);
-  void loadRenderer(key);
+  void loadRenderer(key).catch(() => {});
   if (key === "palace" || key === "house" || key === "legacyOpening") {
-    void loadRenderer("inside");
+    void loadRenderer("inside").catch(() => {});
   }
 }
 
@@ -121,7 +113,9 @@ export function preloadInvitation(design: Design) {
   if (typeof window === "undefined" || saveDataEnabled()) return;
   if (!viewerWarmed) {
     viewerWarmed = true;
-    void import("./viewer");
+    void import("./viewer").catch(() => {
+      viewerWarmed = false;
+    });
   }
   preloadRenderer(design);
   const opener =

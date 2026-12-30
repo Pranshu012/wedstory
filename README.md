@@ -1,6 +1,6 @@
 # WedStory
 
-Vowra offers twelve cinematic wedding invitation designs. The public demonstration keeps customer drafts in the original browser and shares only fictional sample weddings. See [purchase and guest delivery](docs/product/publishing.md) for the optional Node publisher, local checkout rehearsal and commercial launch prerequisites.
+Vowra groups its digital wedding invitations into illustrated collections. The public demonstration keeps customer drafts in the original browser and shares only fictional sample weddings. See [purchase and guest delivery](docs/product/publishing.md) for the optional Node publisher, local checkout rehearsal and commercial launch prerequisites.
 
 The [permanent product vision and architecture audit](docs/product/README.md) defines Vowra as a self-service studio for personalised cinematic wedding invitations. The [roadmap](docs/roadmap.md) distinguishes the current local demo from proposed features.
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local storefront](http://localhost:3000). Choose **Experience a live demo**, open the invitation, then choose **Personalise this design**. Valid edits autosave in IndexedDB. Reopen a saved project in **My Projects** using the same browser profile and origin, including the port.
+Open [the local storefront](http://localhost:3000). Choose **Open sample invitation**, open the invitation, then choose **Personalise this design**. Valid edits autosave in IndexedDB. Reopen a saved project in **My Projects** using the same browser profile and origin, including the port.
 
 No secrets or cloud services are needed. Optional settings are listed in `.env.example`. To override them locally, copy the example to `.env.local` and restart Next.js. Public variables are included in the browser bundle. Set `NEXT_PUBLIC_BRAND_NAME` to rename the boutique, and `NEXT_PUBLIC_SITE_URL` to the absolute public origin, without a trailing slash. The production Vercel project URL and localhost are fallbacks. Edit `lib/brand.ts` for contact links, package names and prices. Do not add unverified contact details.
 
@@ -44,6 +44,32 @@ node tests/pages.mjs
 ```
 
 The check maps only exported files beneath `/wedstory/` in a fresh browser context. It exercises product selection, the viewer, autosave and reopening. It does not deploy anything. Run a plain `npm run build` again before using `npm start` or `npm run test:e2e`.
+
+## Root-domain launch rehearsal
+
+To test a static custom domain locally without changing DNS, substitute the intended HTTPS origin below. Run the tests against a fresh export. The static demo has no persistent guest publishing service. Changing origins also separates local customer drafts and favourites.
+
+```sh
+VOWRA_STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL=https://example.org npm run build
+VOWRA_TEST_ROOT=1 node tests/pages.mjs
+```
+
+Before announcing the domain, test the exact public origin and HTTPS redirect. Confirm the support address, privacy and terms copy, media permissions, draft migration plan and fulfilment process. Keep private files outside `public`. For a connected service use the normal server build with no static flag or base path and follow the [publishing requirements](docs/product/publishing.md).
+
+## Keeping browsing lightweight
+
+Keep full-quality art for the invitation itself. Run `node scripts/build-thumbs.mjs` when adding new covers or listing images. Check the thumbnail and generated lookup in together. Unit tests cap each published card at 110 KiB. Put miniature styling in `app/invitation.css` and import the full scene stylesheet from the renderer, including any shared layout it needs. Check the direct preview, the editor and the quick view on a fresh page.
+
+The mobile baseline for the collection release and the cleanup are shown below. Figures are decimal MB of response bodies requested from a local, uncompressed static export in separate 390 × 844 Chromium contexts, through 2.3 seconds after page load, before input. These figures include speculative requests and are sensitive to timing. They do not predict customer network speeds.
+
+| Page                   | Previous MB | Updated MB | Requests before → after |
+| ---------------------- | ----------: | ---------: | ----------------------: |
+| Home                   |        3.20 |       2.28 |                 65 → 41 |
+| Designs                |        3.90 |       2.19 |                 75 → 41 |
+| Wild at Heart          |        2.64 |       2.00 |                 45 → 31 |
+| Palace Garden Original |        7.34 |       3.94 |                 78 → 53 |
+
+The export contains per-route HTML, navigation data, fonts and style and script chunks. Avoid pruning those by file count. Measure fresh loads and actual actions, including the first audio gesture and the on-demand itinerary download.
 
 ## Alternative deployment on Vercel
 

@@ -1,4 +1,5 @@
 "use client";
+import "@/app/window-seat.css";
 import { WeddingWeek } from "./wedding-week";
 import { hasContact } from "@/lib/contacts";
 import { GuestContacts } from "./guest-contacts";

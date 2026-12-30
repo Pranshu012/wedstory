@@ -1,4 +1,5 @@
 "use client";
+import "@/app/tide.css";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
 import { publicPath } from "@/lib/assets";

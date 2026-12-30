@@ -75,6 +75,7 @@ export function SavedLink() {
   const n = useFavourites().length;
   return (
     <Link
+      prefetch={false}
       className="savedLink"
       href="/templates?edit=saved"
       aria-label={"Saved invitations (" + n + ")"}

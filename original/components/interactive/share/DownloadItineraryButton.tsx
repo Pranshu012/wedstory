@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Download, Loader2, Check, ExternalLink } from "lucide-react";
 import type { PublicWeddingSnapshot } from "../../../modules/publishing/domain/public-snapshot.schema";
 import { cn } from "../../../lib/utils";
@@ -25,16 +25,6 @@ export function DownloadItineraryButton({
     url: string;
     filename: string;
   } | null>(null);
-
-  // Silently warm jsPDF + monogram/parchment images after mount so mobile clicks execute instantly within gesture
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      import("../../../lib/pdf/generate-itinerary-pdf")
-        .then((m) => m.warmPdfResources())
-        .catch(() => {});
-    }, 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const handleWarmUp = useCallback(() => {
     import("../../../lib/pdf/generate-itinerary-pdf")
@@ -82,6 +72,7 @@ export function DownloadItineraryButton({
         type="button"
         onClick={handleDownload}
         onPointerEnter={handleWarmUp}
+        onFocus={handleWarmUp}
         onTouchStart={handleWarmUp}
         disabled={status === "generating"}
         aria-busy={status === "generating"}

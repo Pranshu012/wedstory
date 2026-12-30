@@ -13,21 +13,7 @@ import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
 import { scrollReader } from "./scroll-reader";
-import {
-  getLoadedRenderer,
-  loadRenderer,
-  preloadInvitation,
-  type RendererKey,
-} from "./preload";
-
-function CoverFallback({ design, data }: InviteProps) {
-  return (
-    <div className="previewBoot" role="status" aria-live="polite">
-      <Cover design={design} data={data} thumb priority sizes="340px" />
-      <span className="previewBootPill">Opening preview…</span>
-    </div>
-  );
-}
+import { loadRenderer } from "./preload";
 
 const Ocean = lazy(() => loadRenderer("ocean"));
 const Wild = lazy(() => loadRenderer("wild"));
@@ -114,51 +100,47 @@ export function Invitation({
     observer.observe(el, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [step, phase, target, design.renderer]);
-  const fallback = <CoverFallback design={design} data={data} />;
+  const fallback = (
+    <div role="status" className="loading">
+      Opening invitation…
+    </div>
+  );
   const shared = { design, data, target, step, startOpen };
-  function pick<K extends RendererKey>(
-    key: K,
-    Lazy: React.ComponentType<never>,
-    props: object,
-  ) {
-    const Loaded = getLoadedRenderer(key) as
-      React.ComponentType<object> | undefined;
-    if (Loaded) return <Loaded {...props} />;
-    const LazyComp = Lazy as React.ComponentType<object>;
-    return (
-      <Suspense fallback={fallback}>
-        <LazyComp {...props} />
-      </Suspense>
-    );
+  function renderInvitation() {
+    if (design.renderer === "ocean") return <Ocean {...shared} />;
+    if (design.renderer === "wild") return <Wild {...shared} />;
+    if (design.renderer === "cinema") return <Cinema {...shared} />;
+    if (design.renderer === "sun") return <Sun {...shared} />;
+    if (design.renderer === "rain" || design.renderer === "lake")
+      return <Lake {...shared} />;
+    if (design.renderer === "bells") return <Bells {...shared} />;
+    if (design.renderer === "garba") return <Garba {...shared} />;
+    if (design.renderer === "baraat") return <Baraat {...shared} />;
+    if (design.renderer === "jasmine") return <Jasmine {...shared} />;
+    if (design.renderer === "ivory") return <Ivory {...shared} />;
+    if (design.renderer === "tide") return <Tide {...shared} />;
+    if (design.renderer === "windowSeat") return <WindowSeat {...shared} />;
+    if (design.renderer === "register")
+      return <RegisterInvitation {...shared} />;
+    if (design.renderer === "rooftops")
+      return <Rooftops {...shared} onPage={onPage} />;
+    if (design.renderer === "river")
+      return <RiverInvitation {...shared} onPage={onPage} />;
+    if (design.renderer === "original")
+      return (
+        <OriginalInvitation
+          data={data}
+          startOpen={startOpen}
+          step={step}
+          target={target}
+          onPage={onPage}
+        />
+      );
+
+    return null;
   }
-  if (design.renderer === "ocean") return pick("ocean", Ocean, shared);
-  if (design.renderer === "wild") return pick("wild", Wild, shared);
-  if (design.renderer === "cinema") return pick("cinema", Cinema, shared);
-  if (design.renderer === "sun") return pick("sun", Sun, shared);
-  if (design.renderer === "rain" || design.renderer === "lake")
-    return pick("lake", Lake, shared);
-  if (design.renderer === "bells") return pick("bells", Bells, shared);
-  if (design.renderer === "garba") return pick("garba", Garba, shared);
-  if (design.renderer === "baraat") return pick("baraat", Baraat, shared);
-  if (design.renderer === "jasmine") return pick("jasmine", Jasmine, shared);
-  if (design.renderer === "ivory") return pick("ivory", Ivory, shared);
-  if (design.renderer === "tide") return pick("tide", Tide, shared);
-  if (design.renderer === "windowSeat")
-    return pick("windowSeat", WindowSeat, shared);
-  if (design.renderer === "register")
-    return pick("register", RegisterInvitation, shared);
-  if (design.renderer === "rooftops")
-    return pick("rooftops", Rooftops, { ...shared, onPage });
-  if (design.renderer === "river")
-    return pick("river", RiverInvitation, { ...shared, onPage });
-  if (design.renderer === "original")
-    return pick("original", OriginalInvitation, {
-      data,
-      startOpen,
-      step,
-      target,
-      onPage,
-    });
+  const scene = renderInvitation();
+  if (scene) return <Suspense fallback={fallback}>{scene}</Suspense>;
   const hi = data.language === "Hindi";
   const open = () => {
     change("open");
@@ -301,9 +283,7 @@ export function Device({
   const [desktop, wide] = useState(false),
     [key, restart] = useState(0),
     [detail, setDetail] = useState(!!target || (editor && step !== 5));
-  useEffect(() => {
-    preloadInvitation(design);
-  }, [design]);
+
   return (
     <div className="device">
       <div className="deviceTools">
@@ -350,6 +330,7 @@ export function Device({
         </button>
         {(!editor || draft) && (
           <Link
+            prefetch={false}
             aria-label="Full screen preview"
             className="icon"
             href={"/preview/" + design.slug + (draft ? "?draft=" + draft : "")}
