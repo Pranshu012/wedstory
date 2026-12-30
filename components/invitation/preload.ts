@@ -1,4 +1,5 @@
 import { publicPath } from "@/lib/assets";
+import { thumbPath } from "@/lib/thumbs";
 import { type Design } from "@/lib/catalogue";
 
 export type RendererKey =
@@ -109,6 +110,7 @@ export function preloadInvitation(design: Design) {
   preloadRenderer(design);
   const opener =
     design.renderer === "hours" ? design.assets[1] : design.assets[0];
+  warmImage(thumbPath(opener));
   warmImage(opener);
   if (design.renderer === "lake" || design.renderer === "rain") {
     warmImage("/art/lake-envelope.webp");

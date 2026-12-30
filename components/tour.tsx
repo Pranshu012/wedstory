@@ -1,6 +1,5 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import dynamic from "next/dynamic";
 import {
   MoveRight,
   MailOpen,
@@ -12,18 +11,8 @@ import {
 import Link from "next/link";
 import { featured, sample, type Design } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
+import { Device } from "./invitation/viewer";
 import { preloadInvitation } from "./invitation/preload";
-
-const Device = dynamic(
-  () => import("./invitation/viewer").then((mod) => mod.Device),
-  {
-    loading: () => (
-      <div className="device loading" role="status">
-        Opening preview…
-      </div>
-    ),
-  },
-);
 
 const views = [
   { label: "Cover", title: "Open the invitation", target: "", icon: MailOpen },
