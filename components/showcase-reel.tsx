@@ -50,37 +50,53 @@ function prefersReducedMotion() {
   );
 }
 
-function measureNearestIndex(track: HTMLElement) {
+type TrackMetrics = {
+  centered: boolean;
+  padStart: number;
+  maxScroll: number;
+  clientWidth: number;
+  points: number[];
+  starts: number[];
+};
+
+function readMetrics(track: HTMLElement): TrackMetrics {
   const slides = Array.from(track.children) as HTMLElement[];
-  if (!slides.length) return 0;
   const centered = window.innerWidth <= 740;
-  const anchor = centered
-    ? track.scrollLeft + track.clientWidth / 2
-    : track.scrollLeft +
-      (parseFloat(getComputedStyle(track).paddingInlineStart) || 0);
+  const padStart = parseFloat(getComputedStyle(track).paddingInlineStart) || 0;
+  const clientWidth = track.clientWidth;
+  const maxScroll = Math.max(0, track.scrollWidth - clientWidth);
+  const points = slides.map((slide) =>
+    centered ? slide.offsetLeft + slide.offsetWidth / 2 : slide.offsetLeft,
+  );
+  const starts = slides.map((slide) =>
+    Math.max(
+      0,
+      Math.min(
+        maxScroll,
+        centered
+          ? slide.offsetLeft - (clientWidth - slide.offsetWidth) / 2
+          : slide.offsetLeft - padStart,
+      ),
+    ),
+  );
+  return { centered, padStart, maxScroll, clientWidth, points, starts };
+}
+
+function nearestFromMetrics(scrollLeft: number, metrics: TrackMetrics) {
+  if (!metrics.points.length) return 0;
+  const anchor = metrics.centered
+    ? scrollLeft + metrics.clientWidth / 2
+    : scrollLeft + metrics.padStart;
   let best = 0;
   let bestDist = Infinity;
-  slides.forEach((slide, index) => {
-    const point = centered
-      ? slide.offsetLeft + slide.offsetWidth / 2
-      : slide.offsetLeft;
-    const dist = Math.abs(point - anchor);
+  for (let index = 0; index < metrics.points.length; index++) {
+    const dist = Math.abs(metrics.points[index] - anchor);
     if (dist < bestDist) {
       bestDist = dist;
       best = index;
     }
-  });
-  return best;
-}
-
-function targetScrollLeft(track: HTMLElement, slide: HTMLElement) {
-  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-  if (window.innerWidth <= 740) {
-    const left = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-    return Math.max(0, Math.min(maxScroll, left));
   }
-  const padStart = parseFloat(getComputedStyle(track).paddingInlineStart) || 0;
-  return Math.max(0, Math.min(maxScroll, slide.offsetLeft - padStart));
+  return best;
 }
 
 export function ShowcaseReel({ items }: { items: Design[] }) {
@@ -95,6 +111,14 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
   const lastSettledRef = useRef(0);
   const lastRequestLeftRef = useRef<number | null>(null);
   const userInitiatedRef = useRef(false);
+  const metricsRef = useRef<TrackMetrics>({
+    centered: false,
+    padStart: 0,
+    maxScroll: 0,
+    clientWidth: 0,
+    points: [],
+    starts: [],
+  });
 
   const sampleMap = useMemo(
     () => new Map(items.map((design) => [design.id, sample(design)])),
@@ -129,6 +153,14 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
     let rafId = 0;
     let timerId: number | undefined;
 
+    const refreshMetrics = () => {
+      metricsRef.current = readMetrics(track);
+    };
+    refreshMetrics();
+
+    const resizeObserver = new ResizeObserver(refreshMetrics);
+    resizeObserver.observe(track);
+
     const handleSettle = () => {
       if (
         lastRequestLeftRef.current !== null &&
@@ -137,7 +169,7 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
       ) {
         return;
       }
-      const next = measureNearestIndex(track);
+      const next = nearestFromMetrics(track.scrollLeft, metricsRef.current);
       pendingRef.current = null;
       lastRequestLeftRef.current = null;
       setActive((prev) => (prev === next ? prev : next));
@@ -160,7 +192,7 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
       if (pendingRef.current === null && !rafId) {
         rafId = requestAnimationFrame(() => {
           rafId = 0;
-          const next = measureNearestIndex(track);
+          const next = nearestFromMetrics(track.scrollLeft, metricsRef.current);
           setActive((prev) => (prev === next ? prev : next));
         });
       }
@@ -176,6 +208,7 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
     }
 
     return () => {
+      resizeObserver.disconnect();
       track.removeEventListener("scroll", onScroll);
       if (supportsScrollEnd) {
         track.removeEventListener("scrollend", handleSettle);
@@ -189,9 +222,8 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
     const track = trackRef.current;
     if (!track) return;
     const clamped = Math.max(0, Math.min(filtered.length - 1, nextIndex));
-    const slide = track.children[clamped] as HTMLElement | undefined;
-    if (!slide) return;
-    const left = targetScrollLeft(track, slide);
+    const left = metricsRef.current.starts[clamped];
+    if (left === undefined) return;
     const focused = document.activeElement;
     userInitiatedRef.current = true;
     pendingRef.current = clamped;
@@ -312,7 +344,10 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
                       design={design}
                       data={sampleMap.get(design.id)!}
                       sizes="(max-width: 740px) 64vw, 242px"
-                      loading="eager"
+                      loading={index < 2 ? "eager" : "lazy"}
+                      fetchPriority={index < 2 ? undefined : "low"}
+                      decoding={index < 2 ? "sync" : "async"}
+                      thumb
                     />
                   </div>
                 </div>

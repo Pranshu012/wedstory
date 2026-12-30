@@ -2,7 +2,7 @@
 import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
 import { useState, useRef, useEffect } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import dynamic from "next/dynamic";
 import {
   Monitor,
   Smartphone,
@@ -13,21 +13,80 @@ import {
 import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
-import { Lake } from "./lake";
-import { Bells } from "./bells";
-import { Garba } from "./garba";
-import { Baraat } from "./baraat";
-import { Jasmine } from "./jasmine";
-import { Ivory } from "./ivory";
-import { Tide } from "./tide";
-import { WindowSeat } from "./window-seat";
-import { RegisterInvitation } from "./register";
-import { Rooftops } from "./rooftops";
-import { RiverInvitation } from "./river";
-import { OriginalInvitation } from "./original";
-import { PalaceCover } from "./palace";
-import { HouseCover, scrollReader } from "./house";
-import { Inside } from "./inside";
+import { scrollReader } from "./scroll-reader";
+
+const Loading = () => (
+  <div className="loading" role="status">
+    Opening preview…
+  </div>
+);
+
+const Lake = dynamic(() => import("./lake").then((m) => m.Lake), {
+  loading: Loading,
+});
+const Bells = dynamic(() => import("./bells").then((m) => m.Bells), {
+  loading: Loading,
+});
+const Garba = dynamic(() => import("./garba").then((m) => m.Garba), {
+  loading: Loading,
+});
+const Baraat = dynamic(() => import("./baraat").then((m) => m.Baraat), {
+  loading: Loading,
+});
+const Jasmine = dynamic(() => import("./jasmine").then((m) => m.Jasmine), {
+  loading: Loading,
+});
+const Ivory = dynamic(() => import("./ivory").then((m) => m.Ivory), {
+  loading: Loading,
+});
+const Tide = dynamic(() => import("./tide").then((m) => m.Tide), {
+  loading: Loading,
+});
+const WindowSeat = dynamic(
+  () => import("./window-seat").then((m) => m.WindowSeat),
+  { loading: Loading },
+);
+const RegisterInvitation = dynamic(
+  () => import("./register").then((m) => m.RegisterInvitation),
+  { loading: Loading },
+);
+const Rooftops = dynamic(() => import("./rooftops").then((m) => m.Rooftops), {
+  loading: Loading,
+});
+const RiverInvitation = dynamic(
+  () => import("./river").then((m) => m.RiverInvitation),
+  { loading: Loading },
+);
+const OriginalInvitation = dynamic(
+  () => import("./original").then((m) => m.OriginalInvitation),
+  { loading: Loading },
+);
+const PalaceCover = dynamic(
+  () => import("./palace").then((m) => m.PalaceCover),
+  { loading: Loading },
+);
+const HouseCover = dynamic(() => import("./house").then((m) => m.HouseCover), {
+  loading: Loading,
+});
+const Inside = dynamic(() => import("./inside").then((m) => m.Inside), {
+  loading: Loading,
+});
+const LegacyOpening = dynamic(
+  () => import("./legacy-opening").then((m) => m.LegacyOpening),
+  { loading: Loading },
+);
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  return reduced;
+}
 export function Invitation({
   design,
   data,
@@ -54,8 +113,13 @@ export function Invitation({
       ? ".schedule"
       : target ||
         (step === 2 ? ".schedule" : step === 3 ? ".story, .gallery" : null);
-    const to = section ? el.querySelector(section) : null;
-    if (to) {
+    if (!section) {
+      agenda.current = false;
+      return;
+    }
+    const performScroll = () => {
+      const to = el.querySelector(section);
+      if (!to) return false;
       scrollReader(el, to);
       if (design.renderer === "palace" || design.renderer === "classic")
         el.scrollTop -=
@@ -64,10 +128,17 @@ export function Invitation({
         el.scrollTop -=
           el.querySelector<HTMLElement>(".hoursDial")?.offsetHeight || 0;
       }
-    }
-    if (agenda.current)
-      to?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-    agenda.current = false;
+      if (agenda.current)
+        to.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+      agenda.current = false;
+      return true;
+    };
+    if (performScroll()) return;
+    const observer = new MutationObserver(() => {
+      if (performScroll()) observer.disconnect();
+    });
+    observer.observe(el, { childList: true, subtree: true });
+    return () => observer.disconnect();
   }, [step, phase, target, design.renderer]);
   if (design.renderer === "rain" || design.renderer === "lake")
     return <Lake {...{ design, data, target, step, startOpen }} />;
@@ -219,46 +290,7 @@ export function Invitation({
               </span>
             </button>
           ) : (
-            <>
-              {(design.renderer === "royal" ? [-1, 1] : [1]).map((side, i) => (
-                <motion.div
-                  key={side}
-                  className="leaf"
-                  style={{
-                    clipPath:
-                      design.renderer === "royal"
-                        ? "inset(0 " +
-                          (side === -1 ? "49.9% 0 0" : "0 0 49.9%") +
-                          ")"
-                        : undefined,
-                  }}
-                  animate={
-                    design.renderer === "royal"
-                      ? { x: side * 54 + "%" }
-                      : design.renderer === "bloom"
-                        ? { scale: 1.38, rotate: 6, opacity: 0 }
-                        : { y: "-100%" }
-                  }
-                  transition={{
-                    duration: design.opening.duration,
-                    ease: [0.65, 0, 0.22, 1],
-                  }}
-                  onAnimationComplete={i === 0 ? open : undefined}
-                >
-                  <Cover design={design} data={data} />
-                </motion.div>
-              ))}
-              <button
-                ref={(button) => {
-                  button?.focus({ preventScroll: true });
-                }}
-                className="openLabel"
-                type="button"
-                onClick={open}
-              >
-                {hi ? "आगे बढ़ें" : "Skip opening"}
-              </button>
-            </>
+            <LegacyOpening design={design} data={data} onOpen={open} />
           )}
         </div>
       )}

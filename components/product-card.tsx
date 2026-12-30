@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Play, Eye } from "lucide-react";
 import Image from "./site-image";
 import { type Design } from "@/lib/catalogue";
+import { thumbPath } from "@/lib/thumbs";
 import { Demo } from "./demo";
 
 export function ProductCard({ design: d }: { design: Design }) {
@@ -16,8 +17,9 @@ export function ProductCard({ design: d }: { design: Design }) {
           aria-label={"View " + d.name + " details"}
         >
           <Image
-            src={d.listing?.image ?? d.thumbnail}
+            src={thumbPath(d.listing?.image ?? d.thumbnail)}
             fill
+            decoding="async"
             alt={d.listing?.alt ?? ""}
             sizes="(max-width:740px) 92vw, (max-width:1100px) 46vw, 400px"
           />

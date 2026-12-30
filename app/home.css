@@ -74,6 +74,7 @@
 
 .reelHead {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-bottom: clamp(14px, 1.8vw, 20px);
 }
@@ -95,6 +96,7 @@
   flex-wrap: wrap;
   flex-wrap: balance;
   gap: 8px;
+  min-inline-size: 0;
 }
 
 .reelFilters button {
@@ -465,6 +467,18 @@
   color: #fff;
 }
 
+/* Skip off-screen rendering cost for below-the-fold home sections */
+.homeReel ~ .tour,
+.homeReel ~ .steps,
+.homeReel ~ .finale {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+.homeReel ~ .finale {
+  contain-intrinsic-size: auto 320px;
+}
+
 /* Interactive tour polish — eliminates blank beige placeholder */
 .tour {
   background: #ede4d8;
@@ -627,17 +641,14 @@
   }
 
   .reelFilters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding-inline: 2px;
-    padding-block: 2px;
-    scroll-padding-inline: 2px;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 7px;
   }
 
-  .reelFilters::-webkit-scrollbar {
-    display: none;
+  .reelFilters button {
+    padding-inline: 13px;
+    font-size: 12.5px;
   }
 
   .reelTrack {

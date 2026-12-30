@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "@/components/site-image";
 import { type Design } from "@/lib/catalogue";
+import { thumbPath } from "@/lib/thumbs";
 import { displayDate, type WeddingContent } from "@/lib/content";
 import { Flourish, Lotus } from "../ornament";
 export type InviteProps = { design: Design; data: WeddingContent };
@@ -54,12 +55,16 @@ export function Photo({
   alt,
   priority = false,
   loading,
+  fetchPriority,
+  decoding,
   sizes = "(max-width: 600px) 95vw, 540px",
 }: {
   src: string;
   alt: string;
   priority?: boolean;
   loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
+  decoding?: "async" | "sync" | "auto";
   sizes?: string;
 }) {
   return (
@@ -68,6 +73,8 @@ export function Photo({
       sizes={sizes}
       preload={priority}
       loading={priority ? undefined : loading}
+      fetchPriority={priority ? "high" : fetchPriority}
+      decoding={decoding}
       unoptimized={src.startsWith("data:")}
       src={src}
       alt={alt}
@@ -159,13 +166,23 @@ export function Cover({
   data,
   priority = false,
   loading,
+  fetchPriority,
+  decoding,
   sizes,
+  thumb = false,
 }: {
   priority?: boolean;
   loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
+  decoding?: "async" | "sync" | "auto";
   sizes?: string;
+  thumb?: boolean;
 } & InviteProps) {
   const Content = covers[design.renderer];
+  const rawSrc =
+    design.medium === "Photo" && data.portrait
+      ? data.portrait
+      : design.assets[0];
   return (
     <div
       lang={data.language === "Hindi" ? "hi" : "en"}
@@ -181,14 +198,12 @@ export function Cover({
       }
     >
       <Photo
-        src={
-          design.medium === "Photo" && data.portrait
-            ? data.portrait
-            : design.assets[0]
-        }
+        src={thumb && !rawSrc.startsWith("data:") ? thumbPath(rawSrc) : rawSrc}
         alt=""
         priority={priority}
         loading={loading}
+        fetchPriority={fetchPriority}
+        decoding={decoding}
         sizes={sizes}
       />
       <Content design={design} data={data} />

@@ -19,6 +19,7 @@ export function Hero() {
         className="lake"
         fill
         preload
+        fetchPriority="high"
         quality={90}
       />
       <div className="wrap heroGrid">
@@ -52,7 +53,7 @@ export function Hero() {
           <div className="sampleOpener">
             <div className="heroPhone phone">
               <div className="artScreen">
-                <Cover data={sample(design)} design={design} priority />
+                <Cover data={sample(design)} design={design} priority thumb />
               </div>
             </div>
             <button className="sampleCaption" onClick={() => show(true)}>

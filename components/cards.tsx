@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Image from "@/components/site-image";
-import { ArrowUpRight, MoveRight } from "lucide-react";
-import { type Design, activeCollections } from "@/lib/catalogue";
+import { MoveRight } from "lucide-react";
+import { type Design } from "@/lib/catalogue";
 import { ProductCard } from "./product-card";
 export function Heading({
   title,
@@ -20,34 +19,6 @@ export function Heading({
           {action} <MoveRight size={20} />
         </Link>
       )}
-    </div>
-  );
-}
-export function Collections({ home = false }: { home?: boolean }) {
-  return (
-    <div className={"collections " + (home ? "curated" : "")}>
-      {activeCollections
-        .slice(0, home ? 3 : undefined)
-        .map(([name, asset, description]) => (
-          <Link
-            href={"/templates?collection=" + encodeURIComponent(name)}
-            key={asset}
-          >
-            <div className="tile">
-              <Image
-                src={"/art/" + asset + ".webp"}
-                alt=""
-                fill
-                sizes="(max-width: 740px) 90vw, 40vw"
-              />
-            </div>
-            <div className="collectionName">
-              <h3>{name}</h3>
-              <ArrowUpRight size={20} />
-            </div>
-            {!home && <p>{description}</p>}
-          </Link>
-        ))}
     </div>
   );
 }
