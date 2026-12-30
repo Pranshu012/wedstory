@@ -2083,7 +2083,7 @@ dialog::backdrop {
     margin-top: 6px;
   }
   .productMedia .device .screen.phone {
-    height: min(42svh, 435px, 112vw);
+    height: min(54svh, 448px, 118vw);
   }
   .productMedia .tourOptions {
     margin-bottom: 0;

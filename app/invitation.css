@@ -178,13 +178,6 @@
   aspect-ratio: 16/10;
   max-width: 704px;
 }
-@media (max-width: 740px) {
-  .productMedia
-    .device
-    .screen.phone:has(.originalFrame, .riverFrame, .roofFrame, .registerFrame) {
-    height: min(54svh, 448px, 118vw);
-  }
-}
 .screen.wide .reader {
   width: 180%;
   height: 180%;
