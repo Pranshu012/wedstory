@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { RainScene } from "./rain-scene";
 import { IllustratedProgramme } from "./illustrated-programme";
 import { RainGate } from "./rain";
@@ -101,6 +101,15 @@ export function Lake({
     watched.forEach((node) => io.observe(node));
     return () => io.disconnect();
   }, [reader, kin, plan, data.portrait, rain, arrival, story]);
+  // Keep the release clock independent of resize and editor rerenders.
+  useEffect(() => {
+    if (!rain || !arrival || phase !== "opening") return;
+    const id = setTimeout(
+      () => setPhase("open"),
+      design.opening.duration * 1000,
+    );
+    return () => clearTimeout(id);
+  }, [rain, arrival, phase, design.opening.duration]);
   const sealed = arrival && phase === "sealed";
   const destination = useRef<string | null>(null);
   function enter(selector: string) {

@@ -68,7 +68,11 @@ test("The sky opens on its own and the hidden date waits for the reader", async 
   );
   await page.clock.fastForward(3000);
   await expect(page.locator(".sunStage")).toHaveAttribute("data-light", "turn");
+  // The release is still travelling at the previous cut.
   await page.clock.fastForward(2000);
+  await expect(gate).toHaveCount(1);
+  await expect(page.locator(".lkScroll")).toHaveJSProperty("inert", true);
+  await page.clock.fastForward(1600);
   await expect(gate).toHaveCount(0);
   await page.clock.fastForward(11200);
   await expect(board).toHaveAttribute("aria-expanded", "false");

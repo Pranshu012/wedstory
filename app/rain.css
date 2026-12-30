@@ -162,21 +162,31 @@
 }
 .rainGate[data-opening="true"] :is(.rainAddress, .rainHint, .rainDirect) {
   opacity: 0;
-  transition: opacity 0.17s;
+  transition: opacity 0.38s;
   pointer-events: none;
 }
 .rainGate[data-opening="true"] .rainGem {
-  animation: rainUnlock 0.31s both;
+  animation: rainUnlock 0.72s ease-in-out both;
 }
 .rainGate[data-opening="true"] :is(.rainLeaf, .rainLock) {
-  animation: rainTravel 1.48s 0.265s cubic-bezier(0.55, 0, 0.4, 1) both;
+  /* Keep the clasp attached to the first leaf for the whole sweep. */
+  --release: 0.64s;
+  animation: rainTravel calc(var(--opening-duration) - var(--release))
+    var(--release) cubic-bezier(0.47, 0, 0.46, 1) both;
 }
 @keyframes rainUnlock {
-  50% {
-    scale: 0.91;
-    filter: brightness(1.4);
+  25% {
+    scale: 0.925;
+    rotate: -5deg;
+    filter: brightness(1.22);
+  }
+  78% {
+    scale: 1.045;
+    rotate: 50deg;
+    filter: brightness(1.12);
   }
   to {
+    scale: 1;
     rotate: 47deg;
   }
 }
@@ -441,12 +451,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .rainGate[data-opening="true"] .rainInlay {
-    animation: rainTrace 0.78s ease-out;
+    animation: rainTrace 1.38s ease-in-out;
   }
-  .rainOpen .leaf1,
-  .rainOpen .leaf3 {
-    animation-duration: 1.35s !important;
-    animation-delay: 0.39s !important;
+  .rainGate[data-opening="true"] .rainOpen :is(.leaf1, .leaf3) {
+    --release: 0.91s;
   }
   .rainOpen .leaf1 .rainInlay,
   .rainOpen .leaf3 .rainInlay {
@@ -456,7 +464,7 @@
     .rainWater
     :is(img, canvas) {
     transform-origin: 50% 76%;
-    animation: rainApproach 3.1s cubic-bezier(0.28, 0.05, 0.16, 1) both;
+    animation: rainApproach 5.4s 0.45s cubic-bezier(0.35, 0, 0.23, 1) both;
   }
   .rainStage[data-rain-phase="opening"] .rainVista:after {
     content: "";
@@ -464,10 +472,12 @@
     inset: 0;
     pointer-events: none;
     background: radial-gradient(ellipse at 50% 46%, #fff3bb, transparent 72%);
-    animation: rainDawn 1.65s both;
+    animation: rainDawn var(--opening-duration) both;
   }
-  .rainStage[data-rain-phase="open"] .rainTitle h1 {
-    animation: rainSettle 1.25s ease-out;
+  .rainStage:is([data-rain-phase="opening"], [data-rain-phase="open"])
+    .rainTitle
+    h1 {
+    animation: rainSettle 2.1s 1.15s ease-out both;
   }
   .rainStage[data-rain-phase="open"] .rainTitle strong:after {
     content: "";
@@ -544,7 +554,7 @@
     opacity: 0;
   }
   47% {
-    opacity: 0.68;
+    opacity: 0.46;
   }
 }
 @keyframes rainSettle {

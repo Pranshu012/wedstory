@@ -1067,7 +1067,7 @@ const records = z.array(templateSchema).parse([
       },
     ],
     languages: ["English", "Hindi"],
-    opening: { name: "The kingfisher clasp", duration: 1.75 },
+    opening: { name: "The kingfisher clasp", duration: 3.2 },
     customisation: [
       "Personal monogram, blessing and invitation",
       "Locket date reveal and countdown",
@@ -1121,7 +1121,7 @@ const records = z.array(templateSchema).parse([
       },
     ],
     languages: ["English", "Hindi"],
-    opening: { name: "Turn the celestial dial", duration: 1.85 },
+    opening: { name: "Turn the celestial dial", duration: 3.4 },
     customisation: [
       "Personal invitation, blessing and farewell",
       "Sunrise balloon flight and split-flap date reveal",
@@ -1175,7 +1175,7 @@ const records = z.array(templateSchema).parse([
       },
     ],
     languages: ["English", "Hindi"],
-    opening: { name: "Snap the clapperboard", duration: 1.5 },
+    opening: { name: "Snap the clapperboard", duration: 3.1 },
     customisation: [
       "Personal invitation, blessing and farewell",
       "Sunset drive and cinema marquee date reveal",

@@ -538,37 +538,42 @@
     animation: sunBeat 3s 4 ease-out;
   }
   .sunStage[data-light="turn"] .sunDial {
-    animation: sunCompass 1.65s cubic-bezier(0.57, 0.04, 0.15, 1) both;
+    animation: sunCompass 2.95s ease-in-out both;
   }
   .sunStage[data-light="turn"] .sunDial > span {
-    animation: sunCounter 1.65s ease both;
+    animation: sunCounter 2.95s ease-in-out both;
   }
   .sunStage[data-light="turn"] .sunDial:after {
-    animation: sunLight 0.95s 0.14s both;
+    animation: sunLight 1.65s 0.22s both;
   }
   .sunStage[data-light="turn"] :is(.sunLabel, .sunPrompt, .sunDirect) {
     opacity: 0;
-    transition: opacity 0.24s;
+    transition: opacity 0.45s;
+  }
+  /* The expanding iris only paints the reader column. Dissolve the
+     remaining rim into the night backdrop on wider screens. */
+  .sunStage[data-light="turn"] .sunGate {
+    animation: sunRelease var(--opening-duration) ease-in-out both;
   }
   .sunStage[data-light="turn"] > .lkScroll {
     z-index: 6;
-    animation: sunAperture 1.16s 0.68s both cubic-bezier(0.67, 0, 0.22, 1);
+    animation: sunAperture var(--opening-duration) both linear;
     pointer-events: none;
   }
   .sunStage:is([data-light="turn"], [data-light="day"]) .sunSky > img {
-    animation: sunMorning 4.2s ease both;
+    animation: sunMorning 6.5s ease-in-out both;
   }
   .sunStage:is([data-light="turn"], [data-light="day"]) .sunDisc {
-    animation: sunRise 4.8s 0.72s ease-out both;
+    animation: sunRise 6.4s 1.45s ease-out both;
   }
   .sunStage:is([data-light="turn"], [data-light="day"]) .sunBalloon {
-    animation: sunLift 7s 1s cubic-bezier(0.3, 0.03, 0.25, 1) both;
+    animation: sunLift 8.6s 1.7s cubic-bezier(0.38, 0.12, 0.32, 1) both;
   }
   .sunStage:is([data-light="turn"], [data-light="day"]) .sunBalloon i {
-    animation: sunBurn 2.5s 1.6s 2 both;
+    animation: sunBurn 3s 2.3s 2 both;
   }
   .sunStage:is([data-light="turn"], [data-light="day"]) .sunSwifts {
-    animation: sunCross 5.5s 1.7s both;
+    animation: sunCross 6.5s 2.9s both;
   }
   .sunSwifts path {
     transform-box: fill-box;
@@ -644,24 +649,37 @@
   0% {
     transform: rotate(0);
   }
-  20% {
-    transform: rotate(-13deg) scale(0.94);
+  15% {
+    transform: rotate(-8deg) scale(0.96);
   }
   100% {
-    transform: rotate(123deg) scale(2.8);
+    transform: rotate(109deg) scale(2.35);
   }
 }
 @keyframes sunCounter {
   to {
-    rotate: -303deg;
+    rotate: -223deg;
+  }
+}
+@keyframes sunRelease {
+  0%,
+  56% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
   }
 }
 @keyframes sunAperture {
-  from {
-    clip-path: circle(0% at 50% 32%);
+  /* Linger on the dial, then let daylight expand through its centre. */
+  0%,
+  29% {
+    clip-path: circle(0% at 50% 31%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.42, 1);
   }
-  to {
-    clip-path: circle(116% at 50% 32%);
+  100% {
+    clip-path: circle(105% at 50% 31%);
   }
 }
 @keyframes sunMorning {

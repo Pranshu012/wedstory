@@ -17,7 +17,11 @@ test("Rain locks the reader, opens after 15 seconds and reveals the locket only 
   await expect(gate).toHaveAttribute("data-opening", "false");
   await page.clock.fastForward(2300);
   await expect(gate).toHaveAttribute("data-opening", "true");
-  await page.clock.fastForward(1900);
+  // The release is still travelling at the previous cut.
+  await page.clock.fastForward(2000);
+  await expect(gate).toHaveCount(1);
+  await expect(page.locator(".lkScroll")).toHaveJSProperty("inert", true);
+  await page.clock.fastForward(1600);
   await expect(gate).toHaveCount(0);
   await page.clock.fastForward(12000);
   await expect(date).toHaveAttribute("aria-expanded", "false");

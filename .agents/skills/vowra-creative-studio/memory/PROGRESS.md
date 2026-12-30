@@ -1,3 +1,11 @@
+# D056 · Premium openings · r2
+
+Revised the entrance and handoff in The First Rain, Up Before the Sun and The Sunday Show. See E037–E039 and L044. Retain immediate schedule access and the D050 visible timers. Await owner feedback on pacing.
+
+Next IDs D057, E040, L045, V022 and X01.
+
+## Earlier work
+
 # D055 · V021 The Sunday Show · r1
 
 Added w21 at /preview/the-sunday-show/. See E036, L043, docs/product/cinema.target.json and tests/browser/cinema.spec.ts. Keep D049 delivery and D050 timing. Preserve V019 through V021 as distinct premium mechanics. Await feedback on the cinema direction. Pricing unchanged.

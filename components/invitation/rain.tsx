@@ -52,12 +52,6 @@ export function RainGate({
   const sw = 400 * Math.min(1.22, Math.max(1, aspect / (ratio || aspect)));
   const sh = 844 * Math.min(1.22, Math.max(1, ratio / aspect));
   useVisibleDelay(ref, 15000, !opening, enter);
-  useEffect(() => {
-    if (opening) {
-      const id = setTimeout(finish, 1750);
-      return () => clearTimeout(id);
-    }
-  }, [opening, finish]);
   return (
     <div
       ref={ref}

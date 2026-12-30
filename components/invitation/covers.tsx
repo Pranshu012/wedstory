@@ -45,6 +45,7 @@ export function theme({ design, data }: InviteProps) {
     195 / Math.max(...names.map((n) => n.length), 1),
   );
   return {
+    "--opening-duration": design.opening.duration + "s",
     "--cover-size": Math.max(4.5, coverSize) + "cqw",
     "--letter-size": Math.min(12, 102 / longest) + "cqw",
     "--ink": palette.ink,

@@ -127,9 +127,12 @@ export function Sun({
   useVisibleDelay(gate, 15000, locked && phase === "night", () => enter());
   useEffect(() => {
     if (phase !== "turn") return;
-    const id = setTimeout(() => setPhase("day"), 1850);
+    const id = setTimeout(
+      () => setPhase("day"),
+      design.opening.duration * 1000,
+    );
     return () => clearTimeout(id);
-  }, [phase]);
+  }, [phase, design.opening.duration]);
   useLayoutEffect(() => {
     if (!locked && destination.current) {
       go(destination.current);
