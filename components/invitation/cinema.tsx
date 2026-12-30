@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef, useLayoutEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, RotateCcw } from "lucide-react";
 import { displayDate, type WeddingContent } from "@/lib/content";
 import { Names, Photo, theme, type InviteProps } from "./covers";
 import { useBookReader, type BookOptions } from "./use-book-reader";
+import { usePremiumEntry } from "./use-premium-entry";
 import { useVisibleDelay } from "./use-visible-delay";
 import { GuestTools } from "./guest-tools";
 import { GuestAlbum, GuestReply } from "./guest-sections";
@@ -115,6 +116,7 @@ export function Cinema({
   step,
   startOpen,
 }: InviteProps & BookOptions) {
+  const book = useBookReader(data, "lk", { target, step, startOpen });
   const {
     stage,
     reader,
@@ -128,37 +130,15 @@ export function Cinema({
     album,
     go,
     schedule,
-  } = useBookReader(data, "lk", { target, step, startOpen });
-  const [phase, setPhase] = useState<"ready" | "rolling" | "playing">("ready");
+  } = book;
   const [evening, changeLight] = useState(false);
-  const gate = useRef<HTMLDivElement>(null),
-    destination = useRef("");
-  const bypass = !!(target || startOpen);
-  const locked = !bypass && phase !== "playing";
-  const assets = design.assets;
-  function enter(direct = false) {
-    destination.current = direct && plan ? ".schedule" : ".lkCover";
-    setPhase(
-      direct || matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "playing"
-        : "rolling",
-    );
-  }
-  useVisibleDelay(gate, 15000, locked && phase === "ready", () => enter());
-  useEffect(() => {
-    if (phase !== "rolling") return;
-    const id = setTimeout(
-      () => setPhase("playing"),
-      design.opening.duration * 1000,
-    );
-    return () => clearTimeout(id);
-  }, [phase, design.opening.duration]);
-  useLayoutEffect(() => {
-    if (!locked && destination.current) {
-      go(destination.current);
-      destination.current = "";
-    }
-  }, [locked, go]);
+  const assets = design.assets,
+    bypass = !!(target || startOpen);
+  const { phase, locked, gate, enter, replay } = usePremiumEntry(
+    book,
+    design.opening.duration,
+    bypass,
+  );
   useEffect(() => {
     if (locked || !window.IntersectionObserver) return;
     const root = reader.current!;
@@ -422,21 +402,7 @@ export function Cinema({
                   <p>
                     <Names data={data} />
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      reader.current?.scrollTo(0, 0);
-                      if (bypass) go(".lkCover");
-                      else {
-                        setPhase("ready");
-                        requestAnimationFrame(() =>
-                          gate.current
-                            ?.querySelector("button")
-                            ?.focus({ preventScroll: true }),
-                        );
-                      }
-                    }}
-                  >
+                  <button type="button" onClick={replay}>
                     <RotateCcw size={14} />
                     {hi ? "फिर से देखें" : "Play again"}
                   </button>

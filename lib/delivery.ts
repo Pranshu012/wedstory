@@ -76,6 +76,7 @@ export function guestSnapshot(input: Snapshot, includeRSVP = false): Snapshot {
   };
   delete clean.music;
   if (slug !== "the-sunday-show") delete clean.cinema;
+  if (slug !== "a-sea-of-stars") delete clean.ocean;
   if (slug !== "up-before-the-sun") delete clean.sun;
   if (slug !== "the-first-rain") delete clean.rain;
   if (slug !== "a-postcard-from-kashmir") delete clean.lake;

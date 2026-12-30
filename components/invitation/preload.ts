@@ -3,6 +3,7 @@ import { thumbPath } from "@/lib/thumbs";
 import { type Design } from "@/lib/catalogue";
 
 export type RendererKey =
+  | "ocean"
   | "cinema"
   | "sun"
   | "lake"
@@ -23,6 +24,7 @@ export type RendererKey =
   | "legacyOpening";
 
 export const rendererLoaders = {
+  ocean: () => import("./ocean").then((m) => ({ default: m.Ocean })),
   cinema: () => import("./cinema").then((m) => ({ default: m.Cinema })),
   sun: () => import("./sun").then((m) => ({ default: m.Sun })),
   lake: () => import("./lake").then((m) => ({ default: m.Lake })),

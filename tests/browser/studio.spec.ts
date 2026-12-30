@@ -141,6 +141,7 @@ for (const d of catalogue.filter(
     design.renderer !== "original" &&
     design.renderer !== "rooftops" &&
     design.renderer !== "windowSeat" &&
+    design.renderer !== "ocean" &&
     design.renderer !== "cinema" &&
     design.renderer !== "sun" &&
     design.renderer !== "rain" &&

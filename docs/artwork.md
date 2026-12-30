@@ -231,3 +231,17 @@ Five original illustrations generated for V021. WebP assets live under public/ar
 | cinema-seats.webp | Projector and two seats. The beam returns at the farewell. Darkened art also backs the illustrated itinerary. |
 
 The sample album uses existing house-walk and hands images. Two Banks is the existing optional music selection. Guest playback stays manual. Uploaded music and silence are supported. The shared wedding data accepts optional cinema.welcome and cinema.farewell text without a migration. The car illustration is fixed. Hosts can customise the names, story portrait, photographs and copy. Details and calendar remain available without operating the cord.
+
+## A Sea of Stars · w22
+
+Five original generated cut-paper illustrations for V022, exported as WebP in public/art. The smaller shell and portrait copies live in public/art/thumbs. The entry pearl, school of fish, light shafts, constellation and edge ornament are live browser layers. No third-party reference media or customer photographs are included.
+
+| File | Registration and use |
+| --- | --- |
+| ocean-shell.webp | Front-facing gilded scallop. Keep the empty bowl under the live pearl at 50% across and 54% down. Names and instructions stay outside the ribs. |
+| ocean-reef.webp | Empty water above a coral canyon. Keep surface light above the names and coral beneath the meeting point. Also backs the picture itinerary. |
+| ocean-whale.webp | Transparent whale, facing right. Mirror the second instance and offset its approach. Preserve transparent padding for contact at the nose. |
+| ocean-portrait.webp | Paper portrait and whale. Catalogue hero and story fallback. An uploaded portrait replaces the story image. |
+| ocean-moon.webp | Moonlit boat. The horizon changes colour with the selected ceremony. At farewell the entire composition returns, with live text in the sky. |
+
+The sample uses the existing tide-boat and tide-walk album images and opt-in Two Banks score. The artwork in the boat and whale sequence stays fixed. The customer can choose a portrait, album, palette, copy, audio or silence. Missing ocean.welcome and ocean.farewell use localised defaults. The optional v1 fields need no migration and are stripped from other designs at delivery. The date is readable above the whales and via the calendar without operating the fish.

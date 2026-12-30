@@ -1,3 +1,11 @@
+# D057 · V022 A Sea of Stars · r1
+
+Added w22 at /preview/a-sea-of-stars/. See E040, L045, docs/product/ocean.target.json and tests/browser/ocean.spec.ts. Reserve the pearl dive, whale meeting and shoal for this design. Keep the D050 timers and D056 pacing in future work. Await owner feedback.
+
+Next IDs D058, E041, L046, V023 and X01.
+
+## Earlier work
+
 # D056 · Premium openings · r2
 
 Revised the entrance and handoff in The First Rain, Up Before the Sun and The Sunday Show. See E037–E039 and L044. Retain immediate schedule access and the D050 visible timers. Await owner feedback on pacing.

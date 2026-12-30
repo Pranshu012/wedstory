@@ -286,6 +286,7 @@ export function Inside({
     design.renderer === "river" ||
     design.renderer === "rooftops" ||
     design.renderer === "cinema" ||
+    design.renderer === "ocean" ||
     design.renderer === "sun" ||
     design.renderer === "rain" ||
     design.renderer === "lake" ||

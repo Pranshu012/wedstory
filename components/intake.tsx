@@ -328,6 +328,7 @@ export function Intake({
       language: design.languages[0],
       palette: 0,
       ...((design.renderer === "cinema" ||
+        design.renderer === "ocean" ||
         design.renderer === "sun" ||
         design.renderer === "rain" ||
         design.renderer === "lake" ||

@@ -59,6 +59,7 @@ const steps: [string, Path[]][] = [
       "bells",
       "lake",
       "cinema",
+      "ocean",
       "sun",
       "rain",
       "ivory",
@@ -336,6 +337,7 @@ export function Form({
     const error = getFieldState(path, formState).error;
     const optional =
       path.startsWith("cinema.") ||
+      path.startsWith("ocean.") ||
       path.startsWith("sun.") ||
       path.startsWith("rain.") ||
       path.startsWith("lake.") ||
@@ -397,6 +399,7 @@ export function Form({
       reportUpload(
         portrait
           ? design.renderer === "cinema" ||
+            design.renderer === "ocean" ||
             design.renderer === "sun" ||
             design.renderer === "rain" ||
             design.renderer === "lake" ||
@@ -443,6 +446,7 @@ export function Form({
       <Upload size={16} />
       {portrait
         ? design.renderer === "cinema" ||
+          design.renderer === "ocean" ||
           design.renderer === "sun" ||
           design.renderer === "rain" ||
           design.renderer === "lake" ||
@@ -672,6 +676,7 @@ export function Form({
                   design.renderer === "garba" ||
                   design.renderer === "bells" ||
                   design.renderer === "cinema" ||
+                  design.renderer === "ocean" ||
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake") && (
@@ -777,6 +782,7 @@ export function Form({
                   design.renderer === "classic" ||
                   design.renderer === "original" ||
                   design.renderer === "cinema" ||
+                  design.renderer === "ocean" ||
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake" ||
@@ -915,6 +921,7 @@ export function Form({
                 {(design.renderer === "classic" ||
                   design.renderer === "original" ||
                   design.renderer === "cinema" ||
+                  design.renderer === "ocean" ||
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake" ||
@@ -943,6 +950,7 @@ export function Form({
                     )}
                     {design.renderer === "rooftops" ||
                     design.renderer === "cinema" ||
+                    design.renderer === "ocean" ||
                     design.renderer === "sun" ||
                     design.renderer === "rain" ||
                     design.renderer === "lake" ||
@@ -1114,6 +1122,7 @@ export function Form({
                 )}
                 {(design.renderer === "rooftops" ||
                   design.renderer === "cinema" ||
+                  design.renderer === "ocean" ||
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake" ||
@@ -1129,6 +1138,7 @@ export function Form({
                     <fieldset className="optional">
                       <legend>
                         {design.renderer === "cinema" ||
+                        design.renderer === "ocean" ||
                         design.renderer === "sun" ||
                         design.renderer === "rain" ||
                         design.renderer === "lake" ||

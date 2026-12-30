@@ -26,6 +26,7 @@ test("The cinematic invitations are selectable, with working miniature tours", a
     "The First Rain",
     "Up Before the Sun",
     "The Sunday Show",
+    "A Sea of Stars",
   ]);
   await page
     .getByRole("button", { name: "Quick view of The River in the Hem" })

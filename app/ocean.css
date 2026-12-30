@@ -1,0 +1,933 @@
+.cover.ocean,
+.display.ocean {
+  background: #02182c;
+}
+.cover.ocean .inscription,
+.display.ocean .sampleNames {
+  inset: 21% 6% 34%;
+  text-align: center;
+  justify-content: center;
+  color: #fff6d9;
+  text-shadow:
+    0 2px 6px #041b2c,
+    0 0 16px #001c31;
+}
+.cover.ocean .coverNames,
+.display.ocean .sampleNames {
+  font: 600 min(13cqw, var(--cover-size))/1.1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.ocean .coverDate {
+  font: 650 3.6cqw var(--sans);
+}
+.ocStage {
+  --head: var(--serif);
+  --measure: min(100%, clamp(390px, 55cqh, 610px));
+  --sea: #031d35;
+  --pearl: #fff5dc;
+  --gold: #ffdd94;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sea);
+}
+.ocStage .lkBook {
+  display: block;
+  width: var(--measure);
+  container-type: inline-size;
+  box-shadow: 0 0 92px #0007;
+  background: var(--paper);
+}
+.ocStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #e9c67f;
+}
+.ocStage .lkJournal {
+  box-shadow: none;
+}
+.ocStage .lkBook h2 {
+  font-size: clamp(32px, 10cqw, 55px);
+  line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+.ocBackdrop,
+.ocGate,
+.ocOpen,
+.ocSea {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ocBackdrop img {
+  object-fit: cover;
+  opacity: 0.35;
+  object-position: center 46%;
+}
+.ocGate {
+  container: oceanGate/size;
+  z-index: 7;
+  touch-action: pinch-zoom;
+  overscroll-behavior: contain;
+  background: radial-gradient(
+    ellipse at 50% 54%,
+    #001c31 12%,
+    #00142190 76%,
+    #00142980
+  );
+  color: var(--pearl);
+}
+.ocGate button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.ocGate button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -4px;
+}
+.ocOpen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+.ocShell {
+  position: relative;
+  width: min(100%, 63cqh);
+  height: 100%;
+  display: block;
+  container-type: inline-size;
+}
+.ocShell > img {
+  object-fit: fill;
+  mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+}
+.ocDedication {
+  position: absolute;
+  inset: 1% 5% 78%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.7cqh;
+  color: var(--pearl);
+  font: italic 600 10.6cqw/1.05 var(--head);
+  text-shadow: 0 2px 8px #001e30;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ocDedication[data-long="true"] {
+  font-size: 5.2cqw;
+}
+.ocLabel {
+  display: block;
+  font: 700 clamp(10px, 3cqw, 16px)/1.55 var(--sans);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ocPearl {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 25%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 28% 20%,
+      white 1%,
+      #fffde0 6%,
+      #fff7e4aa 12%,
+      transparent 30%
+    ),
+    radial-gradient(circle at 77% 34%, #e6fffb, transparent 39%),
+    radial-gradient(
+      circle at 50% 25%,
+      #fffbf4,
+      #f8d8b8 49%,
+      #ca968d 70%,
+      #a4e2e1 85%,
+      #f9eccd
+    );
+  box-shadow:
+    0 2cqw 2cqw #2c0a154d,
+    0 0 6cqw 2cqw #ffdc876e,
+    inset 2px 0 5px #fffdea,
+    inset -3px -6px 7px #f8cda4,
+    inset -1px -9px 15px #91557b87;
+}
+.ocPearl span {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 1px solid #ffebb09c;
+}
+.ocPrompt,
+.ocGate .ocDirect {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 6px #001827,
+    0 1px 9px #001827;
+}
+.ocPrompt {
+  top: 75%;
+  font: italic 600 clamp(20px, 6.4cqw, 36px)/1.3 var(--head);
+}
+.ocGate .ocDirect {
+  top: 83%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ocStage .ocCover {
+  position: relative;
+  min-height: clamp(146cqw, 100cqh, 205cqw);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--sea);
+  color: var(--pearl);
+}
+.ocSea {
+  z-index: -1;
+}
+.ocSea > img {
+  object-fit: fill;
+}
+.ocRays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 55% 0;
+  background: conic-gradient(
+    from 149deg at 58% -6%,
+    transparent,
+    #8efaff1a 9deg,
+    transparent 14deg,
+    #b8fff42b 23deg,
+    transparent 28deg 40deg,
+    #89f3ec30 45deg,
+    transparent 56deg
+  );
+  mask-image: linear-gradient(black, transparent 80%);
+}
+.ocCover header {
+  width: 100%;
+  padding: clamp(19cqw, 14cqh, 28cqw) 6% 0;
+  text-shadow: 0 2px 8px #002035;
+}
+.ocStage .ocCover h1 {
+  font: 500 min(15cqw, var(--cover-size))/1.07 var(--head);
+  margin: 3cqw 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ocStage .ocCover header[data-long="true"] h1 {
+  font-size: min(7cqw, var(--cover-size));
+  line-height: 1.3;
+}
+.ocCover em {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.76em;
+}
+.ocCover strong {
+  display: block;
+  font: 650 clamp(14px, 4cqw, 22px)/1.45 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.ocLinks,
+.ocDown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 6cqw;
+}
+.ocStage :is(.ocLinks, .ocClosing) button {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  text-shadow: 0 2px 7px #041829;
+}
+.ocDown {
+  gap: 6px;
+  color: #fff;
+  margin-top: 73cqw;
+  width: 100%;
+  padding: 9cqw 0 7cqw;
+  font: 650 13px var(--sans);
+  background: linear-gradient(transparent, #02192d 92%);
+}
+.ocPair {
+  position: absolute;
+  inset: auto 0 24%;
+  height: 40cqw;
+}
+.ocWhale {
+  position: absolute;
+  top: 26%;
+  width: 50%;
+  aspect-ratio: 2;
+  filter: drop-shadow(0 5px 9px #0008);
+}
+.ocWest {
+  left: 0;
+}
+.ocEast {
+  right: 0;
+  scale: -1 1;
+}
+.ocWhale > div {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: 95% 26%;
+  transform: rotate(-13deg);
+}
+.ocWhale img {
+  object-fit: contain;
+}
+.ocStars {
+  position: absolute;
+  left: 50%;
+  width: 32%;
+  translate: -50%;
+  color: #ffe2a7;
+  top: -14%;
+  filter: drop-shadow(0 0 3px #fbb844);
+}
+.ocStage .ocVoices,
+.ocPrayer {
+  display: block;
+  text-align: center;
+  padding: 10cqw 8%;
+  background: var(--sea);
+  color: var(--pearl);
+  overflow: hidden;
+}
+.ocPrayer {
+  padding-bottom: 1cqw;
+  font: 600 clamp(20px, 5.1cqw, 28px)/1.5 var(--head);
+  color: var(--gold);
+}
+.ocMemory {
+  margin: 2cqw auto 11cqw;
+  width: 85%;
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 50% 50% 5px 5px /36% 36% 5px 5px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px var(--sea),
+    0 0 0 5px #ebc890,
+    0 0 0 9px var(--sea),
+    0 0 0 10px #a96e3d;
+}
+.ocMemory img {
+  object-fit: cover;
+}
+.ocStage .lkBook .ocStory.story {
+  display: block;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  color: var(--pearl);
+  text-align: left;
+}
+.ocStory p,
+.ocFamily p,
+.ocVoices blockquote {
+  font: 500 clamp(17px, 4.65cqw, 23px)/1.65 var(--body);
+  text-wrap: pretty;
+}
+.ocStory p:first-letter {
+  font: 600 3.4em/0.86 var(--head);
+  float: left;
+  color: var(--gold);
+  margin: 4px 7px 0 0;
+}
+.ocVoices blockquote {
+  margin: 8cqw 0 0;
+  color: var(--gold);
+  padding-right: 12%;
+  text-align: left;
+  font-style: italic;
+}
+.ocVoices blockquote + blockquote {
+  text-align: right;
+  padding: 0 0 0 12%;
+}
+.ocVoices cite,
+.ocFamily b {
+  display: block;
+  margin: 6px 0;
+  font: 700 16px/1.6 var(--sans);
+}
+.ocFamily {
+  margin-top: 11cqw;
+  padding-top: 9cqw;
+  border-top: 1px solid #fcdc9b57;
+}
+.ocFamily p + p {
+  margin-top: 5cqw;
+}
+.ocFamily b {
+  color: var(--gold);
+}
+.ocStage .lkLetter {
+  min-height: 0;
+  display: block;
+  padding-bottom: 11cqw;
+}
+.ocStage .lkLetter:before,
+.ocStage .lkLetter:after {
+  display: block;
+  content: "";
+  height: 4cqw;
+  background: radial-gradient(
+      ellipse at 50% -40%,
+      var(--sea) 65%,
+      transparent 68%
+    )
+    center top / 12.5% 100%;
+}
+.ocStage .lkLetter:after {
+  display: none;
+}
+.ocStage .lkLetter .weddingWeek {
+  width: 100%;
+  max-width: none;
+}
+.ocStage .lkBook .ocBoard {
+  display: grid;
+  grid-column: 1/-1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  place-items: center;
+  gap: 0;
+  border: none;
+  width: 100%;
+  padding: 7cqw 2% 6cqw;
+  color: var(--pearl);
+  background: radial-gradient(ellipse at 50% 10%, #07506b, #021d38 86%);
+  margin: 2cqw auto 5cqw;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.ocBoard .ocLabel {
+  color: #ffde9f;
+}
+.ocInstruction {
+  font-size: clamp(13px, 3.7cqw, 17px);
+}
+.ocPool {
+  position: absolute;
+  inset: 18% 0;
+  transform: translateX(var(--drift, 0));
+  pointer-events: none;
+}
+.ocPool svg {
+  position: absolute;
+  color: #ffcf78;
+  overflow: visible;
+}
+.ocPool svg:nth-child(3n) {
+  color: #fd8956;
+}
+.ocPool svg:nth-child(5n) {
+  color: #9eedec;
+}
+.ocTiles {
+  height: 32cqw;
+  display: grid;
+  place-items: center;
+  color: #fff2cc;
+  font: 600 8.75cqw/1.2 var(--head);
+  text-shadow: 0 0 22px #61fcfe88;
+}
+.ocHorizon {
+  position: relative;
+  height: 39cqw;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ocHorizon img {
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.ocHorizon i {
+  position: absolute;
+  inset: 0;
+  background: #ffbe8433;
+  mix-blend-mode: screen;
+}
+.ocHorizon span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #00184699, transparent);
+  opacity: 0;
+}
+.ocRoute[data-evening="true"] .ocHorizon i {
+  opacity: 0;
+}
+.ocRoute[data-evening="true"] .ocHorizon span {
+  opacity: 1;
+}
+.ocStage .ocRoute {
+  padding-bottom: 9cqw;
+  background: var(--paper);
+}
+.ocStage .ocRoute .schedule {
+  padding-bottom: 5cqw;
+}
+.ocRoute summary small {
+  letter-spacing: 0.03em;
+}
+.ocStage .lkDays button[aria-pressed="true"] {
+  border-bottom: 2px solid currentColor;
+}
+.ocStage .rainSave {
+  color: var(--accent);
+}
+.ocStage .ocAlbum {
+  color: var(--pearl);
+  background: var(--sea);
+  overflow: hidden;
+}
+.ocStage .ocAlbum .rgPrint {
+  border-radius: 44% 44% 4px 4px / 22% 22% 4px 4px;
+  overflow: hidden;
+  border: 2px solid #f6d490;
+}
+.ocStage .ocAlbum .rgPrint:before,
+.ocStage .ocAlbum .rgPrint:after {
+  display: none;
+}
+.ocStage .lkReply {
+  border: none;
+}
+.ocReturn {
+  position: relative;
+  min-height: 178cqw;
+  isolation: isolate;
+  padding: 12cqw 10% 106cqw;
+  color: var(--pearl);
+  background: var(--sea);
+  overflow: hidden;
+}
+.ocReturn > img {
+  z-index: -1;
+  object-fit: cover;
+  object-position: bottom;
+}
+.ocClosing p {
+  font: italic 600 7cqw/1.14 var(--head);
+}
+.ocClosing h2 {
+  text-shadow: 0 2px 8px #001325;
+}
+.ocStage .ocClosing button {
+  margin-top: 3cqw;
+}
+@container lake (max-width:480px) {
+  .ocStage .lkBook {
+    width: 100%;
+  }
+  .ocStage > .edgeDetail {
+    right: 0;
+  }
+}
+@container oceanGate (max-height:480px) {
+  .ocPrompt {
+    font-size: 16px;
+    top: 73%;
+  }
+  .ocGate .ocDirect {
+    top: auto;
+    bottom: 0;
+  }
+  .ocDedication .ocLabel {
+    font-size: 9px;
+  }
+  .ocShell {
+    width: min(100%, 75cqh);
+  }
+}
+@container lake (max-height:540px) and (min-width:480px) {
+  .ocStage .lkBook {
+    width: min(100%, 680px);
+  }
+  .ocStage > .edgeDetail {
+    right: calc((100% - min(100%, 680px)) / 2);
+  }
+  .ocStage .ocCover {
+    min-height: 100cqh;
+    display: grid;
+    grid-template-columns: 1fr 48%;
+    align-content: center;
+  }
+  .ocSea {
+    width: 48%;
+    left: auto;
+    container-type: inline-size;
+    mask-image: linear-gradient(90deg, transparent, black 12%);
+  }
+  .ocStage .ocCover header {
+    grid-column: 1;
+    container-type: inline-size;
+    padding: 14px 4% 0;
+  }
+  .ocDown {
+    grid-column: 1;
+    margin: 0;
+    padding: 0 0 14px;
+  }
+  .ocLinks {
+    gap: 0 4cqw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ocStage[data-dive="ready"] .ocPearl span {
+    animation: ocPulse 3s 5 ease-out;
+  }
+  /* The pearl must clear the names before the underwater title appears. */
+  .ocStage[data-dive="rolling"] .ocCover header {
+    animation: ocSurfaceTitle 1.05s 1.8s ease-out both;
+  }
+  .ocStage[data-dive="rolling"] .ocGate {
+    animation: ocSubmerge var(--opening-duration) linear both;
+  }
+  .ocStage[data-dive="rolling"] .ocShell > img {
+    animation: ocPush var(--opening-duration) ease-in-out both;
+  }
+  .ocStage[data-dive="rolling"] .ocPearl {
+    animation: ocFloat 1.85s cubic-bezier(0.45, 0, 0.34, 1) both;
+  }
+  .ocStage[data-dive="rolling"] .ocPearl span {
+    animation: ocPulse 1.3s ease-out both;
+  }
+  .ocStage[data-dive="rolling"] :is(.ocPrompt, .ocDirect, .ocDedication) {
+    opacity: 0;
+    transition: opacity 0.52s;
+  }
+  .ocStage[data-dive="rolling"] .ocCrest {
+    position: absolute;
+    z-index: 8;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22%;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      #fffab5a8,
+      #52f9e690 36%,
+      transparent 70%
+    );
+    mix-blend-mode: screen;
+    animation: ocWash var(--opening-duration) linear both;
+  }
+  .ocStage:is([data-dive="rolling"], [data-dive="playing"]) .ocSea > img {
+    animation: ocDive 6.7s 0.67s ease-out both;
+  }
+  .ocStage:is([data-dive="rolling"], [data-dive="playing"]) .ocRays {
+    animation: ocSun 5s alternate 3 ease-in-out;
+  }
+  .ocStage:is([data-dive="rolling"], [data-dive="playing"]) .ocWhale > div {
+    animation: ocSwim 6.9s 1.9s cubic-bezier(0.32, 0.05, 0.27, 1) both;
+  }
+  .ocStage:is([data-dive="rolling"], [data-dive="playing"]) .ocEast > div {
+    animation-delay: 2.35s;
+  }
+  .ocStage:is([data-dive="rolling"], [data-dive="playing"]) .ocStars {
+    animation: ocLight 2.5s 7.6s ease-out both;
+  }
+  .ocStage:is([data-dive="rolling"], [data-dive="playing"])
+    .ocStars
+    path:first-child {
+    animation: ocChart 2.4s 7.55s ease-out both;
+  }
+  .ocStage .ocMemory.ocSeen img {
+    animation: ocDive 3s ease-out both;
+  }
+  .ocFamily.ocSeen p {
+    animation: ocGather 1.5s ease-out;
+  }
+  .ocFamily.ocSeen p + p {
+    animation-direction: normal;
+    --from: 12%;
+  }
+  .ocBoard[aria-expanded="false"] .ocPool svg path:first-child {
+    transform-origin: 13px 10px;
+    animation: ocFin 1.4s ease-in-out infinite alternate;
+  }
+  .ocBoard[aria-expanded="false"] .ocPool svg:nth-child(3n) path:first-child {
+    animation-delay: -0.8s;
+  }
+  .ocBoard[aria-expanded="true"] .ocPool svg {
+    transition: transform 1.45s cubic-bezier(0.28, 0.02, 0.31, 1);
+  }
+  .ocBoard[aria-expanded="true"] .ocTiles {
+    animation: ocLight 1.4s 0.48s both;
+  }
+  .ocHorizon i,
+  .ocHorizon span {
+    transition: opacity 1.3s;
+  }
+  .ocHorizon img {
+    transition:
+      transform 2.1s ease-in-out,
+      filter 1.2s;
+  }
+  .ocRoute[data-evening="true"] .ocHorizon img {
+    transform: scale(1.12);
+    filter: saturate(1.35);
+  }
+  .ocRoute details[open] > div {
+    animation: ocGather 0.65s ease-out;
+    --from: -5%;
+  }
+  .ocAlbum.ocSeen .rgPrint {
+    animation: ocGather 1s ease-out;
+  }
+  .ocReturn.ocSeen > img {
+    animation: ocShore 5s ease-out both;
+  }
+}
+@keyframes ocPulse {
+  0% {
+    opacity: 0;
+    scale: 0.8;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+@keyframes ocPush {
+  0% {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.28) translateY(5%);
+  }
+}
+@keyframes ocFloat {
+  0% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(7%) scale(0.95);
+  }
+  65% {
+    transform: translateY(-123%) scale(1.19);
+    box-shadow: 0 0 8cqw 4cqw #fff6bf8c;
+  }
+  to {
+    transform: translateY(-183%) scale(1.3);
+    box-shadow: 0 0 24cqw 17cqw #fff5c7cc;
+  }
+}
+@keyframes ocSurfaceTitle {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes ocSubmerge {
+  0%,
+  24% {
+    clip-path: polygon(
+      0 -12%,
+      17% -10%,
+      35% -11%,
+      53% -14%,
+      70% -13%,
+      85% -9%,
+      100% -7%,
+      100% 100%,
+      0 100%
+    );
+  }
+  40% {
+    clip-path: polygon(
+      0 25%,
+      17% 24%,
+      35% 19%,
+      53% 14%,
+      70% 14%,
+      85% 18%,
+      100% 21%,
+      100% 100%,
+      0 100%
+    );
+  }
+  62% {
+    clip-path: polygon(
+      0 53%,
+      17% 56%,
+      35% 63%,
+      53% 65%,
+      70% 60%,
+      85% 55%,
+      100% 54%,
+      100% 100%,
+      0 100%
+    );
+  }
+  82% {
+    opacity: 1;
+    clip-path: polygon(
+      0 93%,
+      17% 91%,
+      35% 86%,
+      53% 85%,
+      70% 88%,
+      85% 93%,
+      100% 97%,
+      100% 100%,
+      0 100%
+    );
+  }
+  100% {
+    clip-path: polygon(
+      0 110%,
+      17% 111%,
+      35% 110%,
+      53% 111%,
+      70% 112%,
+      85% 112%,
+      100% 110%,
+      100% 100%,
+      0 100%
+    );
+    opacity: 0;
+  }
+}
+@keyframes ocWash {
+  0%,
+  24% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  40% {
+    transform: translateY(18%);
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(245%);
+    opacity: 0.74;
+  }
+  82% {
+    transform: translateY(340%);
+    opacity: 0.63;
+  }
+  100% {
+    transform: translateY(480%);
+    opacity: 0;
+  }
+}
+@keyframes ocSwim {
+  0% {
+    transform: translate(-114%, 52%) rotate(21deg) scale(0.57);
+  }
+  40% {
+    transform: translate(-42%, -26%) rotate(-7deg) scale(0.82);
+  }
+  78% {
+    transform: translate(-7%, 7%) rotate(-18deg) scale(0.97);
+  }
+  to {
+    transform: rotate(-13deg);
+  }
+}
+@keyframes ocSun {
+  from {
+    transform: skewX(-13deg);
+    opacity: 0.32;
+  }
+  to {
+    transform: skewX(12deg);
+    opacity: 0.9;
+  }
+}
+@keyframes ocLight {
+  from {
+    opacity: 0;
+    transform: translateY(15%) scale(0.88);
+  }
+  70% {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px #ffca5f);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ocChart {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(-5%);
+  }
+}
+@keyframes ocDive {
+  from {
+    transform: scale(1.2) translateY(6%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ocGather {
+  from {
+    transform: translateX(var(--from, -12%));
+    opacity: 0.3;
+  }
+}
+@keyframes ocFin {
+  to {
+    transform: skewY(9deg);
+  }
+}
+@keyframes ocShore {
+  from {
+    filter: brightness(0.38);
+    transform: scale(1.1);
+  }
+  to {
+    filter: brightness(1);
+    transform: none;
+  }
+}

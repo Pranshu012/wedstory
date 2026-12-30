@@ -13,6 +13,7 @@ import { MarginTrail } from "./margin-trail";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
 import { scrollReader } from "./scroll-reader";
+import { Ocean } from "./ocean";
 import { Cinema } from "./cinema";
 import { Sun } from "./sun";
 import { Lake } from "./lake";
@@ -100,6 +101,7 @@ export function DirectInvitation({
   }, [step, phase, target, design.renderer]);
 
   const shared = { design, data, target, step, startOpen };
+  if (design.renderer === "ocean") return <Ocean {...shared} />;
   if (design.renderer === "cinema") return <Cinema {...shared} />;
   if (design.renderer === "sun") return <Sun {...shared} />;
   if (design.renderer === "rain" || design.renderer === "lake")

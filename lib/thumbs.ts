@@ -36,6 +36,8 @@ const thumbs = new Set<string>([
   "/art/silk-cover.webp",
   "/art/cinema-poster.webp",
   "/art/cinema-theatre.webp",
+  "/art/ocean-portrait.webp",
+  "/art/ocean-shell.webp",
   "/art/sun-night.webp",
   "/art/sun-portrait.webp",
   "/art/tide-walk.webp",
