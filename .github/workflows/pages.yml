@@ -5,28 +5,34 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: Hosted runner for this deployment
+        description: Alternative hosted runner for this deployment
         type: choice
         options:
           - ubuntu-latest
-          - macos-15
+          - ubuntu-slim
           - ubuntu-24.04-arm
+          - macos-15
         default: ubuntu-latest
 permissions:
   contents: read
   pages: write
   id-token: write
+# Keep the primary run in line when trying a different pool manually.
 concurrency:
-  group: github-pages
+  group: ${{ github.event_name == 'push' && 'github-pages' || format('pages-recovery-{0}', inputs.runner) }}
   cancel-in-progress: true
 jobs:
-  build:
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.runner || 'ubuntu-slim' }}
     timeout-minutes: 15
-    outputs:
-      artifact: ${{ steps.package.outputs.name }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -39,21 +45,24 @@ jobs:
           VOWRA_STATIC_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
-      - id: package
-        run: echo "name=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
-          name: ${{ steps.package.outputs.name }}
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: out
-  deploy:
-    needs: build
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
-    timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
+      # A recovery run can wait longer than the next push.
+      - name: Confirm main still points to this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          const { GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_SHA, GH_TOKEN } = process.env;
+          const response = await fetch(GITHUB_API_URL + '/repos/' + GITHUB_REPOSITORY + '/git/ref/heads/main', {
+            headers: { Authorization: 'Bearer ' + GH_TOKEN }
+          });
+          if (!response.ok) throw Error('Cannot verify main: ' + response.status);
+          if ((await response.json()).object.sha !== GITHUB_SHA) throw Error('Superseded by a newer push');
+          JS
       - uses: actions/deploy-pages@v5.0.1
         id: deployment
         with:
-          artifact_name: ${{ needs.build.outputs.artifact }}
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
