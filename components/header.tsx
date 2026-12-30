@@ -5,8 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./ornament";
 import Image from "./site-image";
-import { cinematic } from "@/lib/catalogue";
-import { preloadInvitation } from "./invitation/preload";
+import { edits } from "@/lib/showroom";
+import { SavedLink } from "./favourites";
+import { thumbPath } from "@/lib/thumbs";
 export function Header() {
   const [menu, setMenu] = useState(false),
     [explore, setExplore] = useState(false);
@@ -50,6 +51,7 @@ export function Header() {
     >
       <div className="wrap headrow">
         <Logo />
+        <SavedLink />
         <Link className="mobileProjects" href="/dashboard">
           <FolderHeart size={18} />
           My Projects
@@ -82,23 +84,17 @@ export function Header() {
                 <Link href="/templates">
                   All invitations <ArrowUpRight size={16} />
                 </Link>
-                {cinematic.map((d) => (
-                  <Link
-                    href={"/templates/" + d.slug}
-                    key={d.id}
-                    onPointerEnter={() => preloadInvitation(d)}
-                    onFocus={() => preloadInvitation(d)}
-                    onTouchStart={() => preloadInvitation(d)}
-                  >
+                {edits.map((e) => (
+                  <Link href={"/templates?edit=" + e.key} key={e.key}>
                     <Image
-                      src={d.listing?.image ?? d.swatch ?? d.thumbnail}
+                      src={thumbPath(e.art)}
                       width={44}
                       height={44}
                       alt=""
                     />
                     <span>
-                      {d.name}
-                      <small>{d.collections[0]}</small>
+                      {e.name}
+                      <small>{e.items.length} designs</small>
                     </span>
                   </Link>
                 ))}
@@ -112,6 +108,7 @@ export function Header() {
             How it works
           </Link>
           <Link href="/partners">Partners</Link>
+          <SavedLink />
           <Link
             className="projects"
             aria-current={path === "/dashboard" ? "page" : undefined}

@@ -90,19 +90,8 @@ try {
     /^templates\/[^/]+\/index.html$/.test(file),
   ).length;
   assert.ok(count >= 12);
-  // Discovery renders twelve designs at a time. Exercise its real control
-  // and still verify that every exported invitation is reachable.
   const cards = page.locator(".productCard");
-  await expect(cards).toHaveCount(Math.min(12, count));
-  const more = page.getByRole("button", {
-    name: "More invitations",
-    exact: true,
-  });
-  for (let visible = 12; visible < count; visible += 12) {
-    await more.click();
-    await expect(cards).toHaveCount(Math.min(visible + 12, count));
-  }
-  await expect(more).toHaveCount(0);
+  await expect(page.locator(".editShelf")).toHaveCount(4);
   await expect(cards).toHaveCount(count);
   if (process.env.MOBILE_CATALOGUE_SHOT) {
     await page.locator(".productCard img").evaluateAll((images) =>
@@ -118,7 +107,9 @@ try {
       fullPage: true,
     });
   }
+  await page.locator(".filterBtn").click();
   await page.getByRole("button", { name: "Destination", exact: true }).click();
+  await page.getByText("Show results (11)").click();
   await expect(page.locator(".productCard h3")).toHaveText([
     "The River in the Hem",
     "The Two O’Clock Roofs",

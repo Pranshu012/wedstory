@@ -4,7 +4,8 @@ import { Steps, Finale } from "@/components/sections";
 import { brand } from "@/lib/brand";
 import { Tour } from "@/components/tour";
 
-import { cinematic } from "@/lib/catalogue";
+import { highlights } from "@/lib/showroom";
+import { Collections } from "@/components/collections";
 import { seo, jsonLd } from "@/lib/seo";
 export const metadata = seo(
   "Digital Wedding Invitations & Wedding Websites",
@@ -26,7 +27,8 @@ export default function Home() {
         }}
       />
       <Hero />
-      <ShowcaseReel items={cinematic} />
+      <Collections />
+      <ShowcaseReel items={highlights} />
       <Tour />
       <Steps />
       <Finale />

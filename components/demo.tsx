@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { sample, type Design } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
 import { preloadRenderer } from "./invitation/preload";
+import { SaveDesign } from "./favourites";
 import { Modal } from "./dialog";
 
 const Device = lazy(() =>
@@ -52,9 +53,12 @@ export function Demo({ design, close }: { design: Design; close: () => void }) {
       >
         <Device design={design} data={data} />
       </Suspense>
-      <Link className="link" href={"/start?design=" + design.slug}>
-        Personalise this design <ArrowUpRight size={16} />
-      </Link>
+      <div className="demoChoices">
+        <SaveDesign design={design} text />
+        <Link className="link" href={"/start?design=" + design.slug}>
+          Personalise this design <ArrowUpRight size={16} />
+        </Link>
+      </div>
     </Modal>
   );
 }

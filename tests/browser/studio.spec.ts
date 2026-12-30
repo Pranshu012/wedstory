@@ -88,22 +88,22 @@ test("Homepage setup, sample, keyboard and mobile navigation", async ({
     .getByRole("dialog")
     .getByLabel("Collection")
     .selectOption("Destination Weddings");
-  await page.getByRole("dialog").getByLabel("Style").selectOption("Jain");
+  await page
+    .getByRole("dialog")
+    .getByLabel("Style", { exact: true })
+    .selectOption("Jain");
   await page.getByText("Show results (0)").click();
   await expect(page.getByText("No matching designs")).toBeVisible();
   await page.getByText("Reset filters").click();
-  await page.getByRole("button", { name: "More invitations" }).click();
   await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
 });
 test("Filter URL, search, sorting and product preview toggles", async ({
   page,
 }) => {
   await page.goto("/templates");
-  await page.getByRole("button", { name: "More invitations" }).click();
   await expect(page.locator(".cards article")).toHaveCount(catalogue.length);
   await capture(page, "catalogue");
   await page.getByLabel("Sort by").selectOption("name");
-  await page.getByRole("button", { name: "More invitations" }).click();
   const names = catalogue.map((item) => item.name);
   await expect(page.locator(".cards h3")).toHaveText(
     names.sort((a, b) => a.localeCompare(b)),

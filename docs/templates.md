@@ -13,10 +13,11 @@ Read the [product brief](product/README.md) and [capability contract](product/co
 
 ## Add a collection or product
 
-1. Add a tuple to `collections` in `lib/catalogue.ts` with its public name, art filename without the extension, and a short description. Put the matching WebP in `public/art`. Use a unique name and artwork key. Assign the exact name to a design’s `collections` array. The first entry labels the product card.
-2. `activeCollections` includes only groups with a visible design. Its first three entries form the homepage gallery. The Explore menu, homepage switcher and featured row use up to three featured records in registry order. For an efficient switcher, supply an optional 96 px square `swatch`. The full thumbnail remains the fallback. Check the crop in `.display` and the hero backdrop, which uses the second asset when present.
-3. Tags, language, opening, tradition, medium and collection choices come from visible records. Add an optional `shortcuts` tuple with the visible label, filter key and exact filter value. It appears only when that value is available. Exercise the new design via a shared filter URL, keyboard and mobile drawer.
-4. Additional product types in the schema reserve names only. Keep a new type in draft until its renderer, pricing, supported content, editor and routes are implemented. Add its navigation only when a working product is published. Never repurpose an existing ID or assume a different type can read an existing wedding draft.
+1. Add a tuple to `collections` in `lib/catalogue.ts` with its public name, art filename without the extension, and a short description. Put the matching WebP in `public/art`. Use a unique name and artwork key. Assign the exact name to a design’s `collections` array.
+2. Choose one primary group for the invitation ID in `lib/showroom.ts`. Pick the reason a shopper would choose it, such as the opening interaction, setting, tradition or story. Other attributes remain searchable across groups. Unassigned designs appear in More to explore. Give them a permanent place before launch.
+3. The home tiles, Explore menu, gallery and personalised comparison use the same groups. Keep group keys stable for shared links. Choose a group cover with a clear subject at phone size. The reel takes one design from each group in turn. The home sample uses the first featured design with a grand opening and a scenic escape alongside it.
+4. Tags, language, opening, tradition, medium and collection choices come from visible records. Add an optional `shortcuts` tuple with the visible label, filter key and exact filter value. It appears only when that value is available. Exercise the new design via a shared filter URL, keyboard and mobile drawer.
+5. Additional product types in the schema reserve names only. Keep a new type in draft until its renderer, pricing, supported content, editor and routes are implemented. Add its navigation only when a working product is published. Never repurpose an existing ID or assume a different type can read an existing wedding draft.
 
 ## Design an independent layout
 
@@ -36,7 +37,7 @@ Visit `/templates/garden-party`, `/preview/garden-party` and `/create/garden-par
 
 ## Release to the local catalogue
 
-Set the record status to `"published"`. Restart without the development override. Check its collection links, related designs, language, palette and price. The first three featured designs appear on the homepage. Run every check in the README and inspect screenshots. Replace or extend fixture assertions when changing the sample catalogue. Archiving removes the public listing. Plan draft migration before changing an ID, slug, version or renderer.
+Set the record status to `"published"`. Restart without the development override. Check its collection links, related designs, language, palette and price. Test the listing, heart, saved shortlist and personalised preview on a phone. Check the design appears once in the full gallery and reel. Run every check in the README and inspect screenshots. Replace or extend fixture assertions when changing the sample catalogue. Archiving removes the public listing. Plan draft migration before changing an ID, slug, version or renderer.
 
 Catalogue publication only controls which sample designs appear in the application. It does not create a public wedding invitation, deploy the application or push to GitHub.
 

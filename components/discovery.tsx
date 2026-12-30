@@ -1,7 +1,11 @@
 "use client";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { edits, editFor } from "@/lib/showroom";
+import { useFavourites } from "./favourites";
+import { CollectionNav } from "./collection-nav";
 import { useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X, MoveRight, Heart } from "lucide-react";
 import { filters, discover, shortcuts } from "@/lib/catalogue";
 import { Cards } from "./cards";
 import { Modal } from "./dialog";
@@ -9,8 +13,22 @@ export function Discovery() {
   const search = useSearchParams();
   const [show, toggle] = useState(false);
   const params = new URLSearchParams(search);
-  const items = discover(params),
-    limit = 12 * Math.max(1, Math.floor(Number(params.get("page")) || 1));
+  const saved = useFavourites();
+  const group = editFor(params.get("edit"));
+  const favourites = params.get("edit") === "saved";
+  const current = group?.key ?? (favourites ? "saved" : "");
+  const matches = discover(params);
+  const pool = favourites ? saved : group?.items;
+  const items = pool
+    ? params.get("sort")
+      ? matches.filter((d) => pool.includes(d))
+      : pool.filter((d) => matches.includes(d))
+    : matches;
+  const grouped =
+    !current &&
+    !params.get("sort") &&
+    !params.get("q") &&
+    !Object.keys(filters).some((k) => params.has(k));
   const update = (key?: string, value?: string) => {
     const next = key
       ? new URLSearchParams(window.location.search)
@@ -18,13 +36,17 @@ export function Discovery() {
     if (key) {
       if (value) next.set(key, value);
       else next.delete(key);
-      if (key !== "page") next.delete("page");
+      next.delete("page");
     }
     const url =
       window.location.pathname + (next.size ? "?" + next.toString() : "");
     if (key === "q") window.history.replaceState(null, "", url);
     else window.history.pushState(null, "", url);
   };
+  function resetFilters() {
+    const url = window.location.pathname + (current ? "?edit=" + current : "");
+    window.history.pushState(null, "", url);
+  }
   const active = Object.keys(filters).filter(
     (k) => k !== "price" && params.has(k),
   );
@@ -40,6 +62,25 @@ export function Discovery() {
   );
   const controls = (
     <div className="controls">
+      <div className="shortcuts" role="group" aria-label="Popular styles">
+        {shortcuts.map(([name, key, value]) => {
+          if (
+            filters[key][1].length < 2 ||
+            !filters[key][1].some((option) => option === value)
+          )
+            return null;
+          const selected = params.get(key) === value;
+          return (
+            <button
+              key={name}
+              aria-pressed={selected}
+              onClick={() => update(key, selected ? "" : value)}
+            >
+              {name}
+            </button>
+          );
+        })}
+      </div>
       {Object.entries(filters)
         .filter(([key, [, options]]) => key !== "price" && options.length > 1)
         .map(([key, [label, options]]) => (
@@ -60,13 +101,42 @@ export function Discovery() {
           </label>
         ))}
       <label className="mobileSort">Sort by{sort}</label>
-      <button className="link" onClick={() => update()}>
+      <button className="link" onClick={resetFilters}>
         Reset filters
       </button>
     </div>
   );
   return (
     <div className="wrap discovery">
+      <div className="galleryHeading">
+        <div>
+          <h1>
+            {favourites
+              ? "Saved invitations"
+              : (group?.name ?? "Wedding invitations")}
+          </h1>
+          <p>
+            {favourites
+              ? "Your favourites on this browser. Try them with your names and date."
+              : (group?.line ??
+                "Preview a design or tap the heart to save it for later.")}
+          </p>
+        </div>
+        {(!favourites || saved.length > 0) && (
+          <Link
+            className="link"
+            href={"/start" + (current ? "?edit=" + current : "")}
+          >
+            {favourites ? "Personalise saved designs" : "Try with your details"}{" "}
+            <MoveRight size={17} />
+          </Link>
+        )}
+      </div>
+      <CollectionNav
+        current={current}
+        count={saved.length}
+        choose={(key) => update("edit", key)}
+      />
       <div className="tools">
         <label className="search">
           <Search size={18} />
@@ -74,7 +144,7 @@ export function Discovery() {
             type="search"
             aria-label="Search invitations"
             value={params.get("q") || ""}
-            placeholder="Search"
+            placeholder="Search by place, style or faith"
             onChange={(e) => update("q", e.target.value)}
           />
         </label>
@@ -100,25 +170,6 @@ export function Discovery() {
           </button>
         </Modal>
       )}
-      <div className="shortcuts" role="group" aria-label="Popular styles">
-        {shortcuts.map(([name, key, value]) => {
-          if (
-            filters[key][1].length < 2 ||
-            !filters[key][1].some((option) => option === value)
-          )
-            return null;
-          const selected = params.get(key) === value;
-          return (
-            <button
-              key={name}
-              aria-pressed={selected}
-              onClick={() => update(key, selected ? "" : value)}
-            >
-              {name}
-            </button>
-          );
-        })}
-      </div>
       <div className="results">
         <span role="status">
           {items.length} {items.length === 1 ? "design" : "designs"}
@@ -132,14 +183,36 @@ export function Discovery() {
             {params.get(k)} <X size={13} />
           </button>
         ))}
-        {params.size > 0 && (
-          <button className="link" onClick={() => update()}>
+        {(active.length > 0 ||
+          params.get("q") ||
+          params.get("price") ||
+          params.get("sort")) && (
+          <button className="link" onClick={resetFilters}>
             Reset filters
           </button>
         )}
       </div>
-      {items.length ? (
-        <Cards items={items.slice(0, Math.max(12, limit))} />
+      {grouped ? (
+        edits.map((e) => (
+          <section className="editShelf" key={e.key}>
+            <div className="shelfHead">
+              <h2>{e.name}</h2>
+              <p>{e.line}</p>
+            </div>
+            <Cards listing items={e.items} />
+          </section>
+        ))
+      ) : items.length ? (
+        <Cards listing items={items} />
+      ) : favourites && !saved.length ? (
+        <div className="empty">
+          <Heart size={28} />
+          <h2>Save the ones you love</h2>
+          <p>Tap the heart on any invitation to find it here.</p>
+          <button className="btn" onClick={() => update()}>
+            Explore designs
+          </button>
+        </div>
       ) : (
         <div className="empty">
           <h2>No matching designs</h2>
@@ -149,13 +222,20 @@ export function Discovery() {
           </button>
         </div>
       )}
-      {items.length > limit && (
-        <button
-          className="btn mt-10"
-          onClick={() => update("page", String(1 + limit / 12))}
-        >
-          More invitations
-        </button>
+      {items.length > 0 && (
+        <div className="tryBand">
+          <h2>
+            See your names <i>on the invitation</i>
+          </h2>
+          <p>Enter your details once to compare designs for free.</p>
+          <Link
+            className="btn"
+            href={"/start" + (current ? "?edit=" + current : "")}
+          >
+            {favourites ? "Compare saved designs" : "Add wedding details"}{" "}
+            <MoveRight size={18} />
+          </Link>
+        </div>
       )}
     </div>
   );

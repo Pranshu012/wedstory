@@ -729,41 +729,25 @@
   }
 }
 
-/* Explore and related card grids reuse the home mobile-frame cards */
-.discovery .cards,
+/* Related invitations reuse the home mobile-frame cards */
 .related .cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 260px));
   justify-content: center;
   gap: 44px 32px;
-}
-
-.related .cards {
   grid-template-columns: repeat(3, minmax(0, 260px));
 }
 
-.discovery .reelCard,
 .related .reelCard {
   flex: none;
   width: 100%;
   scroll-snap-align: none;
 }
 
-@media (max-width: 1119px) {
-  .discovery .cards {
-    grid-template-columns: repeat(3, minmax(0, 260px));
-    gap: 40px 24px;
-  }
-}
-
 @media (max-width: 860px) {
-  .discovery .reelActions,
   .related .reelActions {
     gap: 6px;
   }
 
-  .discovery .reelPreview,
-  .discovery .reelChoose,
   .related .reelPreview,
   .related .reelChoose {
     font-size: 11.5px;
@@ -773,7 +757,6 @@
 }
 
 @media (max-width: 740px) {
-  .discovery .cards,
   .related .cards,
   .related .cards:has(> article:nth-child(3)) {
     grid-template-columns: repeat(2, minmax(0, 260px));
@@ -782,15 +765,12 @@
 }
 
 @media (max-width: 519px) {
-  .discovery .cards,
   .related .cards,
   .related .cards:has(> article:nth-child(3)) {
     grid-template-columns: minmax(0, 272px);
     gap: 36px;
   }
 
-  .discovery .reelPreview,
-  .discovery .reelChoose,
   .related .reelPreview,
   .related .reelChoose {
     font-size: 12.5px;

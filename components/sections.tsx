@@ -1,3 +1,4 @@
+import { catalogue } from "@/lib/catalogue";
 import { packages } from "@/lib/brand";
 import { MoveRight, ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
@@ -27,7 +28,7 @@ export function Steps() {
             ],
             [
               "Compare your invitations",
-              "See your wedding in every design. Open any invitation to explore it as a guest.",
+              "Try all the designs or just your saved favourites. Open one to see what your guests will experience.",
             ],
             [
               "Make it yours",
@@ -95,7 +96,7 @@ export function Signature() {
 
         <ul>
           {[
-            "Five illustrated invitation designs",
+            `${catalogue.length} illustrated invitation designs`,
             "Wedding details, photos and music",
             "Ceremony schedules and venue directions",
             "Local drafts and mobile preview",

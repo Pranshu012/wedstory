@@ -43,13 +43,16 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   await page.goto("/pricing");
   await page.getByText("Explore Signature").click();
   await expect(page.locator(".productCard")).toHaveCount(
-    Math.min(12, discover(new URLSearchParams({ price: "Signature" })).length),
+    discover(new URLSearchParams({ price: "Signature" })).length,
   );
   const destination = page.getByRole("button", {
     name: "Destination",
     exact: true,
   });
+  const filters = page.locator(".filterBtn");
+  await filters.click();
   await destination.click();
+  await page.getByText("Show results (11)").click();
   const destinationNames = [
     "The River in the Hem",
     "The Two O’Clock Roofs",
@@ -65,10 +68,12 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   ];
   await expect(page.locator(".productCard h3")).toHaveText(destinationNames);
   await page.reload();
+  await filters.click();
   await expect(destination).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
   await page.getByLabel("Remove Destination Weddings").click();
   await expect(page.locator(".productCard")).toHaveCount(
-    Math.min(12, discover(new URLSearchParams({ price: "Signature" })).length),
+    discover(new URLSearchParams({ price: "Signature" })).length,
   );
   await page.goBack();
   await expect(page.locator(".productCard h3")).toHaveText(destinationNames);

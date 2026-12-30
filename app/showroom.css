@@ -1,0 +1,754 @@
+/* Storefront discovery and shortlisting */
+.headrow > .savedLink {
+  display: none;
+}
+.headrow nav > .savedLink {
+  margin-left: auto;
+}
+.headrow nav > .projects {
+  margin-left: 0;
+}
+.savedLink,
+.saveDesign {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--wine);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.savedLink b {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-radius: 99px;
+  background: var(--wine);
+  color: white;
+  min-width: 18px;
+  font: 700 11px/18px var(--sans);
+  text-align: center;
+}
+.savedLink:hover,
+.saveDesign:hover,
+.saveDesign[aria-pressed="true"] {
+  background: #f2e4d9;
+}
+.saveDesign {
+  border: 1px solid #dbcbbb;
+  background: var(--ivory);
+}
+.saveDesign.saveText {
+  width: auto;
+  display: inline-flex;
+  gap: 6px;
+  border-radius: 30px;
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.demoChoices,
+.detailLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sampleDemo .demoChoices {
+  justify-content: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.sampleDemo .demoChoices .link {
+  margin: 0;
+}
+.headrow .exploreMenu img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.headrow .exploreMenu a:not(:first-child) span {
+  font-size: 19px;
+}
+.salonLayout {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  padding-block: clamp(40px, 4.2vw, 68px);
+}
+.salonCopy {
+  z-index: 1;
+}
+.salonCopy h1 {
+  margin: 20px 0 18px;
+  font-size: clamp(43px, 5.33vw, 82px);
+  line-height: 0.99;
+  letter-spacing: -0.05em;
+}
+.salonCopy h1 i {
+  font-weight: 500;
+}
+.salonCopy p {
+  max-width: 26em;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.65;
+  color: #51443c;
+}
+.salonActions {
+  display: flex;
+  gap: clamp(15px, 2vw, 30px);
+  align-items: center;
+  margin-top: 28px;
+}
+.salonActions .btn,
+.tryBand .btn {
+  border-radius: 100px;
+  padding-inline: 26px;
+  font-size: 15px;
+}
+.salonActions .link {
+  min-height: 44px;
+}
+.sampleFan {
+  --front: clamp(150px, 15vw, 227px);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.salon .heroPhone {
+  width: var(--front);
+  --edge: clamp(5px, 0.6vw, 9px);
+}
+.sampleFan .sampleOpener {
+  z-index: 1;
+}
+.salon .sampleCaption {
+  margin: -3px 0 -18px;
+  white-space: nowrap;
+}
+.salon .sampleCaption:after {
+  z-index: 2;
+}
+.sideSample {
+  position: absolute;
+  width: calc(var(--front) * 0.86);
+  --edge: clamp(5px, 0.5vw, 8px);
+  top: 9%;
+  transition: translate 0.4s ease;
+  box-shadow: 0 16px 28px #492a133b;
+}
+.sideSample .artScreen {
+  display: block;
+}
+.sideSample:after {
+  width: 24%;
+  left: 38%;
+  height: 2.6%;
+}
+.leftWing {
+  right: calc(50% + var(--front) * 0.27);
+  transform: rotate(-12deg);
+}
+.rightWing {
+  left: calc(50% + var(--front) * 0.27);
+  transform: rotate(12deg);
+}
+.leftWing img {
+  object-position: 50% 45%;
+}
+.rightWing img {
+  object-position: 54% 50%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sideSample:hover {
+    translate: 0 -9px;
+  }
+}
+.edits {
+  padding-block: clamp(32px, 3vw, 54px);
+  scroll-margin-top: 0;
+}
+.editHead,
+.galleryHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+}
+.editHead {
+  margin-bottom: 20px;
+  align-items: center;
+}
+.editHead .link,
+.galleryHeading .link {
+  min-height: 44px;
+}
+.editHead h2,
+.homeReel .reelHead h2 {
+  font-size: clamp(38px, 3.6vw, 55px);
+  margin: 0;
+}
+.editGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 25px);
+}
+.lookTile {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: #342018;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+  aspect-ratio: 1.38;
+  padding: 7%;
+  color: #fffcf1;
+  border-radius: 12px;
+}
+.lookTile img {
+  z-index: -2;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  object-fit: cover;
+}
+.lookTile:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    #1b1009e6,
+    #1d1009a1 22%,
+    #1f130c11 61%,
+    transparent
+  );
+}
+.lookTile strong {
+  font: 600 clamp(23px, 2.12vw, 34px)/1.04 var(--serif);
+  letter-spacing: -0.035em;
+}
+.lookTile span {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.lookTile svg {
+  margin-bottom: 3px;
+}
+.art-grand img {
+  object-position: center 39%;
+}
+.art-stories img {
+  object-position: 50% 55%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lookTile:hover img,
+  .galleryArt > button:first-child:hover img {
+    transform: scale(1.06);
+  }
+}
+.homeReel {
+  padding-top: clamp(18px, 2vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.homeReel .reelHead p {
+  font-size: 15px;
+}
+.homeReel .reelHead {
+  grid-template-columns: auto auto;
+  align-items: end;
+  justify-content: space-between;
+}
+.reelTrack {
+  position: relative;
+}
+.reelPhoneLink {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.reelTitleText h3 {
+  font-weight: 600;
+}
+.reelTitleText p {
+  font-size: 13px;
+}
+.editNav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+.editNav button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 40px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 650;
+  font-size: 14px;
+  border: 1px solid #d8c9b9;
+  background: #fffaf3;
+  color: #44362c;
+}
+.editNav button:hover {
+  border-color: var(--wine);
+}
+.editNav button[aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+.galleryHeading {
+  align-items: center;
+  padding: clamp(24px, 3.2vw, 52px) 0 22px;
+}
+.galleryHeading h1 {
+  font-size: clamp(40px, 4.1vw, 64px);
+  line-height: 1.03;
+}
+.galleryHeading p {
+  margin-top: 8px;
+}
+.galleryHeading .link {
+  flex: none;
+}
+.discovery .tools .search {
+  background: #fffdf9;
+  flex: 1;
+  max-width: 560px;
+}
+.discovery .tools .search input {
+  font-size: 16px;
+}
+.discovery .controls .shortcuts {
+  margin: 0;
+}
+.discovery .results {
+  margin: 0;
+  min-height: 50px;
+  line-height: 1.3;
+}
+.discovery .editShelf {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.discovery .editShelf + .editShelf {
+  margin-top: 34px;
+}
+.shelfHead {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.shelfHead h2 {
+  font-size: clamp(32px, 2.9vw, 45px);
+  color: var(--wine);
+  font-style: italic;
+}
+.shelfHead p {
+  font-size: 14px;
+}
+.wrap.discovery .cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px clamp(14px, 1.55vw, 26px);
+  justify-content: start;
+}
+.galleryCard {
+  min-width: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.galleryArt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  isolation: isolate;
+}
+.galleryArt > button:first-child {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e3d6c3;
+  border-radius: 11px;
+}
+.galleryArt img {
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.galleryArt > button:first-child span {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  border: 1px solid #fff8;
+  background: #251614bf;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 36px;
+  backdrop-filter: blur(6px);
+}
+.galleryArt .saveDesign {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  border: 0;
+  background: #fffcf4f5;
+  box-shadow: 0 2px 6px #3714201f;
+}
+.galleryCard h3 {
+  margin: 14px 0 4px;
+  font-weight: 600;
+  font-size: clamp(21px, 1.75vw, 29px);
+  line-height: 1.04;
+  text-wrap: pretty;
+}
+.galleryCard p {
+  font-size: 13px;
+  line-height: 1.48;
+  margin-bottom: 5px;
+}
+.galleryCard h3 a:hover,
+.makeMine:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.galleryCard .makeMine {
+  margin-top: auto;
+  min-height: 44px;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--wine);
+  font-weight: 700;
+}
+.tryBand {
+  border-block: 1px solid var(--line);
+  text-align: center;
+  margin-top: 38px;
+  padding: clamp(32px, 4vw, 58px) 6%;
+  background:
+    linear-gradient(90deg, #f7eddaf0, #fffbf0ea, #f8ebd8e6),
+    var(--art-lake) center 62% / cover;
+}
+.tryBand p {
+  margin: 10px 0 20px;
+}
+.personalTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.personalGallery .personalTitle h3 {
+  margin: 0;
+  text-align: left;
+}
+.personalGallery .personalGrid {
+  position: relative;
+}
+.compareSlider[data-overflow="false"] .personalGrid {
+  justify-content: safe center;
+}
+.compareSlider[data-overflow="false"] .sliderArrow,
+.compareSlider[data-overflow="false"] + .sliderDots {
+  display: none;
+}
+.personalGallery .sliderDots {
+  flex-wrap: wrap;
+}
+.personalGallery .personalGrid article .btn {
+  margin-top: auto;
+}
+@media (max-width: 1119px) {
+  .wrap.discovery .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .headrow nav {
+    gap: 1.65vw;
+  }
+  .salonActions .btn {
+    padding-inline: 18px;
+    gap: 10px;
+  }
+}
+@media (max-width: 990px) {
+  .headrow > .savedLink {
+    display: grid;
+    margin-left: auto;
+  }
+  .headrow nav > .savedLink {
+    display: none;
+  }
+  .headrow > .mobileProjects {
+    margin-left: 0;
+  }
+  .headrow {
+    gap: 10px;
+  }
+  .homeReel .reelHead {
+    grid-template-columns: 1fr;
+  }
+  .salonActions {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .salonActions .link,
+  .salonActions .btn {
+    font-size: 14px;
+  }
+  .salonActions .link svg {
+    display: none;
+  }
+  .sampleFan {
+    --front: 17.25vw;
+  }
+  .lookTile {
+    aspect-ratio: 1;
+  }
+  .lookTile svg {
+    display: none;
+  }
+  .editNav button {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+}
+@media (max-width: 860px) {
+  .wrap.discovery .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .salonLayout {
+    grid-template-columns: 100%;
+    padding: 24px 0 34px;
+    gap: 21px;
+    text-align: center;
+  }
+  .salonCopy h1 {
+    font-size: clamp(38px, 10.3vw, 52px);
+    line-height: 1;
+    margin: 12px 0;
+  }
+  .salonCopy .eyebrow {
+    justify-content: center;
+    gap: 10px;
+    font-size: 10px;
+  }
+  .salonCopy .eyebrow:after {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .salonCopy p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: auto;
+    max-width: 25em;
+  }
+  .salonActions {
+    margin-top: 12px;
+    justify-content: center;
+    gap: 16px;
+  }
+  .salonActions .btn {
+    min-height: 46px;
+    gap: 7px;
+    padding: 0 17px;
+  }
+  .salonActions .link,
+  .salonActions .btn {
+    font-size: 13px;
+  }
+  .sampleFan {
+    --front: clamp(122px, min(35.5vw, 18svh), 170px);
+  }
+  .salon .heroPhone,
+  .salon .sideSample {
+    --edge: 4px;
+  }
+  .salon .phone:before {
+    inset: 2px;
+  }
+  .salon .sampleCaption {
+    font-size: 12px;
+    min-height: 42px;
+    padding: 7px 15px;
+    margin-top: -10px;
+  }
+  .editHead h2,
+  .homeReel .reelHead h2 {
+    font-size: clamp(32px, 8.6vw, 40px);
+  }
+  .editHead .link {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .editHead {
+    margin-bottom: 12px;
+  }
+  .edits {
+    padding: 22px 0 30px;
+  }
+  .editGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lookTile {
+    aspect-ratio: 1.26;
+    padding: 8%;
+  }
+  .lookTile strong {
+    font-size: clamp(21px, 5.7vw, 29px);
+  }
+  .lookTile span {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .homeReel .reelHead p,
+  .galleryHeading p,
+  .shelfHead p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .reelFilters {
+    gap: 6px;
+  }
+  .reelFilters button {
+    padding-inline: 11px;
+  }
+  .homeReel {
+    padding: 26px 0;
+  }
+  .galleryHeading {
+    display: block;
+    padding: 22px 0 10px;
+  }
+  .galleryHeading .link {
+    font-size: 14px;
+  }
+  .galleryHeading h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+  .editNav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .editNav button {
+    min-height: 44px;
+    line-height: 1.16;
+    padding: 0 4px;
+    font-size: clamp(12px, 3.2vw, 14px);
+    font-weight: 650;
+  }
+  .wrap.discovery .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+  .galleryArt .saveDesign {
+    right: 4px;
+    top: 4px;
+    width: 40px;
+    height: 40px;
+  }
+  .galleryArt > button:first-child span {
+    bottom: 8px;
+    left: 8px;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .galleryCard h3 {
+    margin-top: 10px;
+    font-size: 22px;
+  }
+  .galleryCard .makeMine {
+    font-size: 13px;
+  }
+  .discovery .editShelf {
+    padding-top: 16px;
+  }
+  .discovery .editShelf + .editShelf {
+    margin-top: 18px;
+  }
+  .shelfHead {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .shelfHead p {
+    margin-top: 4px;
+  }
+  .discovery .tools {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .discovery .tools .search {
+    gap: 7px;
+    padding-inline: 10px;
+    min-width: 0;
+  }
+  .discovery .search input::placeholder {
+    font-size: 13px;
+  }
+  .discovery .results {
+    min-height: 43px;
+  }
+  .discovery .filterBtn {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .tryBand {
+    margin-top: 20px;
+  }
+  .tryBand h2 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 400px) {
+  .headrow {
+    gap: 4px;
+  }
+  .headrow .mobileProjects {
+    font-size: 12px;
+  }
+  .salonActions {
+    gap: 12px;
+  }
+  .salonActions .btn {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 365px) {
+  .headrow .mobileProjects svg {
+    display: none;
+  }
+  .salonActions .btn {
+    padding: 0 12px;
+  }
+  .salonActions .link,
+  .salonActions .btn {
+    font-size: 12px;
+  }
+}

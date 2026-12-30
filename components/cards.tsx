@@ -22,12 +22,19 @@ export function Heading({
     </div>
   );
 }
-export function Cards({ items }: { items: Design[] }) {
+export function Cards({
+  items,
+  listing = false,
+}: {
+  items: Design[];
+  listing?: boolean;
+}) {
   return (
     <div className="cards">
       {items.map((design, index) => (
         <ProductCard
           key={design.id}
+          listing={listing}
           design={design}
           loading={index < 2 ? "eager" : "lazy"}
           decoding={index < 2 ? "sync" : "async"}

@@ -1,4 +1,7 @@
 "use client";
+import { CollectionNav } from "./collection-nav";
+import { SaveDesign, useFavourites } from "./favourites";
+import { editFor } from "@/lib/showroom";
 import { fullPreview } from "@/lib/full-preview";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -76,22 +79,41 @@ export function Comparison() {
 
 function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   const router = useRouter();
+  const saved = useFavourites();
+  const query = useSearchParams();
+  const filter = query.get("edit");
+  const group = editFor(filter);
+  const current = group?.key ?? (filter === "saved" ? "saved" : "");
+  const choices = current === "saved" ? saved : (group?.items ?? catalogue);
+  const linkTo = (slug?: string) =>
+    comparePath(draft.id, slug) + (current ? "&edit=" + current : "");
   const [busy, wait] = useState(false),
     [error, warn] = useState("");
   const [selected, select] = useState(view?.slug);
-  const [slide, setSlide] = useState(() =>
+  const [position, setSlide] = useState(() =>
     Math.max(
       0,
-      catalogue.findIndex((d) => d.slug === view?.slug),
+      choices.findIndex((d) => d.slug === view?.slug),
     ),
   );
+  const slide = Math.min(position, Math.max(choices.length - 1, 0));
   const track = useRef<HTMLDivElement>(null);
-  const main = comparePath(draft.id);
+  const [overflow, setOverflow] = useState(false);
+  useEffect(() => {
+    const box = track.current;
+    if (!box) return;
+    const observer = new ResizeObserver(() => {
+      setOverflow(box.scrollWidth > box.clientWidth + 1);
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [view, current, choices.length]);
+  const main = linkTo();
   const data = draft.data;
   const editPath =
     "/create/" + draft.slug + "?draft=" + draft.id + "&compare=1";
   function slideTo(index: number, behavior: ScrollBehavior = "smooth") {
-    const clamped = Math.max(0, Math.min(catalogue.length - 1, index));
+    const clamped = Math.max(0, Math.min(choices.length - 1, index));
     setSlide(clamped);
     const el = track.current?.children[clamped] as HTMLElement | undefined;
     if (el && track.current) {
@@ -100,9 +122,24 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
       track.current.scrollTo({ left: Math.max(0, target), behavior });
     }
   }
+  function moveByOne(direction: number) {
+    const box = track.current;
+    const first = box?.children[0] as HTMLElement | undefined;
+    const second = box?.children[1] as HTMLElement | undefined;
+    if (!box || !first || !second) return;
+    box.scrollBy({
+      left: direction * (second.offsetLeft - first.offsetLeft),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
   function onTrackScroll() {
     const box = track.current;
     if (!box) return;
+    if (box.scrollLeft <= 1) return setSlide(0);
+    if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 1)
+      return setSlide(choices.length - 1);
     const center = box.scrollLeft + box.clientWidth / 2;
     let best = 0;
     let bestDist = Infinity;
@@ -119,7 +156,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   useEffect(() => {
     if (view) window.scrollTo({ top: 0, behavior: "instant" });
     if (!view && selected) {
-      const idx = catalogue.findIndex((d) => d.slug === selected);
+      const idx = choices.findIndex((d) => d.slug === selected);
       const box = track.current;
       const el =
         idx >= 0
@@ -131,7 +168,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
       }
       el?.querySelector("a")?.focus({ preventScroll: true });
     }
-  }, [view, selected]);
+  }, [view, selected, choices]);
 
   async function choose(design: Design) {
     if (busy) return;
@@ -185,7 +222,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
     </div>
   );
   if (view) {
-    const next = catalogue[(catalogue.indexOf(view) + 1) % catalogue.length];
+    const next = choices[(choices.indexOf(view) + 1) % choices.length];
     const { data: details, fallback } = personalisedView(draft, view);
     return (
       <main className="fullPreview comparePreview">
@@ -197,17 +234,19 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
             onClick={() => select(view.slug)}
           >
             <ArrowLeft size={17} />
-            All designs
+            {current ? "Back" : "All designs"}
           </Link>
           <span>{view.name}</span>
-          <Link
-            className="link nextView"
-            href={comparePath(draft.id, next.slug)}
-            replace
-            onClick={() => select(next.slug)}
-          >
-            Next <ChevronRight size={16} />
-          </Link>
+          {next && next !== view && (
+            <Link
+              className="link nextView"
+              href={linkTo(next.slug)}
+              replace
+              onClick={() => select(next.slug)}
+            >
+              Next <ChevronRight size={16} />
+            </Link>
+          )}
           <button
             disabled={busy}
             className="btn small"
@@ -269,79 +308,113 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           sections.
         </p>
       </div>
+      <CollectionNav
+        current={current}
+        count={saved.length}
+        choose={(key) => {
+          if (key === current) return;
+          select(undefined);
+          setSlide(0);
+          router.replace(comparePath(draft.id) + (key ? "&edit=" + key : ""), {
+            scroll: false,
+          });
+        }}
+      />
       {alert}
-      <div
-        className="compareSlider"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Personalised wedding invitation designs"
-      >
-        <button
-          type="button"
-          className="sliderArrow prev"
-          aria-label="Previous design"
-          disabled={slide <= 0}
-          onClick={() => slideTo(slide - 1)}
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <div className="personalGrid" ref={track} onScroll={onTrackScroll}>
-          {catalogue.map((design) => {
-            const { data: details, fallback } = personalisedView(draft, design);
-            return (
-              <article key={design.id} id={"design-" + design.slug}>
-                <Link
-                  className="personalCover"
-                  href={comparePath(draft.id, design.slug)}
-                  onClick={() => select(design.slug)}
-                >
-                  <div className="personalArt">
-                    <Cover design={design} data={details} />
-                  </div>
-                  <span className="tryCover">
-                    <Play size={12} fill="currentColor" />
-                    Preview <span className="coverTitle">{design.name}</span>
-                  </span>
-                </Link>
-                <h3>{design.name}</h3>
-                {fallback && <p className="languageNote">English headings</p>}
-                <button
-                  disabled={busy}
-                  className="btn"
-                  aria-label={"Make it yours · " + design.name}
-                  onClick={() => choose(design)}
-                >
-                  Make it yours <ArrowRight size={16} />
-                </button>
-              </article>
-            );
-          })}
+      {!choices.length ? (
+        <div className="empty">
+          <p>Tap the heart on a design to save it here.</p>
+          <Link className="link" href={comparePath(draft.id)} replace>
+            All designs
+          </Link>
         </div>
-        <button
-          type="button"
-          className="sliderArrow next"
-          aria-label="Next design"
-          disabled={slide >= catalogue.length - 1}
-          onClick={() => slideTo(slide + 1)}
-        >
-          <ChevronRight size={20} />
-        </button>
-      </div>
-      <div className="sliderDots" role="group" aria-label="Choose slide">
-        {catalogue.map((design, idx) => (
-          <button
-            key={design.id}
-            type="button"
-            className="sliderDot"
-            aria-label={design.name}
-            aria-pressed={slide === idx}
-            onClick={() => slideTo(idx)}
-          />
-        ))}
-        <span className="sliderCount" aria-live="polite">
-          {slide + 1} / {catalogue.length}
-        </span>
-      </div>
+      ) : (
+        <>
+          <div
+            key={current}
+            className="compareSlider"
+            data-overflow={overflow}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Personalised wedding invitation designs"
+          >
+            <button
+              type="button"
+              className="sliderArrow prev"
+              aria-label="Previous design"
+              disabled={slide <= 0}
+              onClick={() => moveByOne(-1)}
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <div className="personalGrid" ref={track} onScroll={onTrackScroll}>
+              {choices.map((design) => {
+                const { data: details, fallback } = personalisedView(
+                  draft,
+                  design,
+                );
+                return (
+                  <article key={design.id} id={"design-" + design.slug}>
+                    <Link
+                      className="personalCover"
+                      href={linkTo(design.slug)}
+                      onClick={() => select(design.slug)}
+                    >
+                      <div className="personalArt">
+                        <Cover design={design} data={details} />
+                      </div>
+                      <span className="tryCover">
+                        <Play size={12} fill="currentColor" />
+                        Preview{" "}
+                        <span className="coverTitle">{design.name}</span>
+                      </span>
+                    </Link>
+                    <div className="personalTitle">
+                      <h3>{design.name}</h3>
+                      <SaveDesign design={design} />
+                    </div>
+                    {fallback && (
+                      <p className="languageNote">English headings</p>
+                    )}
+                    <button
+                      disabled={busy}
+                      className="btn"
+                      aria-label={"Make it yours · " + design.name}
+                      onClick={() => choose(design)}
+                    >
+                      Make it yours <ArrowRight size={16} />
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              className="sliderArrow next"
+              aria-label="Next design"
+              disabled={slide >= choices.length - 1}
+              onClick={() => moveByOne(1)}
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+          <div className="sliderDots" role="group" aria-label="Choose slide">
+            {choices.map((design, idx) => (
+              <button
+                key={design.id}
+                type="button"
+                className="sliderDot"
+                aria-label={design.name}
+                aria-pressed={slide === idx}
+                onClick={() => slideTo(idx)}
+              />
+            ))}
+            <span className="sliderCount" aria-live="polite">
+              {slide + 1} / {choices.length}
+            </span>
+          </div>
+        </>
+      )}
       <p className="galleryFoot">
         Your draft is private to this browser. Find it again in{" "}
         <Link href="/dashboard">My Projects</Link>.

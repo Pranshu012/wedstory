@@ -117,3 +117,16 @@ test("Storefront shortcuts and package links point to available designs", () => 
     );
   }
 });
+
+import { edits, highlights, relatedTo } from "../lib/showroom";
+test("The gallery and reel each place every active invitation once", () => {
+  const ids = catalogue.map((d) => d.id).sort();
+  assert.deepEqual(edits.flatMap((e) => e.items.map((d) => d.id)).sort(), ids);
+  assert.deepEqual(highlights.map((d) => d.id).sort(), ids);
+  assert.deepEqual(
+    highlights.slice(0, edits.length),
+    edits.map((e) => e.items[0]),
+  );
+  for (const design of catalogue)
+    assert.ok(relatedTo(design).every((d) => d.id !== design.id));
+});

@@ -7,7 +7,7 @@ import { ProductCard } from "./product-card";
 import { Demo } from "./demo";
 
 type FilterKey =
-  "all" | "hindu" | "jain" | "destination" | "heritage" | "bilingual";
+  "all" | "hindu" | "jain" | "destination" | "heritage" | "christian";
 
 const filterDefs: {
   key: FilterKey;
@@ -29,9 +29,9 @@ const filterDefs: {
       d.collections.includes("Royal Heritage") || d.tags.includes("Heritage"),
   },
   {
-    key: "bilingual",
-    label: "Bilingual",
-    match: (d) => d.languages.includes("Hindi"),
+    key: "christian",
+    label: "Christian",
+    match: (d) => d.tags.includes("Christian"),
   },
 ];
 
@@ -281,17 +281,10 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
     <section className="homeReel" id="cinematic" aria-labelledby="cinemaTitle">
       <div className="wrap reelHead">
         <div>
-          <div className="eyebrow">
-            <span className="rule" />
-            Curated collection
-          </div>
           <h2 id="cinemaTitle">
-            Explore the <i>designs</i>
+            Explore <i>invitations</i>
           </h2>
-          <p>
-            Swipe through each wedding invitation inside a mobile frame. Open a
-            live preview or start personalising in seconds.
-          </p>
+          <p>Tap a cover to try it. Save your favourites with the heart.</p>
         </div>
         <div
           className="reelFilters"

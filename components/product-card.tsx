@@ -1,16 +1,20 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Play, Eye } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { sample, type Design } from "@/lib/catalogue";
 import { type WeddingContent } from "@/lib/content";
+import { thumbPath } from "@/lib/thumbs";
+import Image from "./site-image";
 import { Cover } from "./invitation/covers";
 import { preloadInvitation } from "./invitation/preload";
+import { SaveDesign } from "./favourites";
 import { Demo } from "./demo";
 
 export function ProductCard({
   design: d,
   data,
+  listing = false,
   slideLabel,
   onQuickView,
   loading = "lazy",
@@ -20,6 +24,7 @@ export function ProductCard({
 }: {
   design: Design;
   data?: WeddingContent;
+  listing?: boolean;
   slideLabel?: string;
   onQuickView?: (design: Design) => void;
   loading?: "eager" | "lazy";
@@ -28,12 +33,48 @@ export function ProductCard({
   sizes?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const previewData = data ?? sample(d);
+
   const warm = () => preloadInvitation(d);
   const handleQuickView = () => {
     if (onQuickView) onQuickView(d);
     else setOpen(true);
   };
+  if (listing)
+    return (
+      <article className="productCard galleryCard">
+        <div className="galleryArt">
+          <button
+            type="button"
+            aria-label={"Quick view of " + d.name}
+            onClick={handleQuickView}
+            onPointerEnter={warm}
+            onFocus={warm}
+          >
+            <Image
+              src={thumbPath(d.listing?.image ?? d.thumbnail)}
+              alt={d.listing?.alt ?? ""}
+              fill
+              loading={loading}
+              sizes="(max-width:680px) 44vw, 246px"
+            />
+            <span>
+              <Play size={12} fill="currentColor" />
+              Quick view
+            </span>
+          </button>
+          <SaveDesign design={d} />
+        </div>
+        <h3>
+          <Link href={"/templates/" + d.slug}>{d.name}</Link>
+        </h3>
+        <p>{d.listing?.caption ?? d.opening.name}</p>
+        <Link className="makeMine" href={"/start?design=" + d.slug}>
+          Personalise <ArrowUpRight size={15} />
+        </Link>
+        {open && <Demo design={d} close={() => setOpen(false)} />}
+      </article>
+    );
+  const previewData = data ?? sample(d);
   return (
     <article
       className="productCard reelCard"
@@ -58,10 +99,11 @@ export function ProductCard({
             />
           </div>
         </div>
-        <Link
-          href={"/templates/" + d.slug}
+        <button
+          type="button"
           className="reelPhoneLink"
-          aria-label={"View " + d.name + " details"}
+          onClick={handleQuickView}
+          aria-label={"Quick view of " + d.name}
         />
       </div>
       <div className="reelMeta">
@@ -72,15 +114,7 @@ export function ProductCard({
               <Link href={"/templates/" + d.slug}>{d.name}</Link>
             </h3>
           </div>
-          <button
-            type="button"
-            className="reelQuick"
-            onClick={handleQuickView}
-            aria-label={"Quick view of " + d.name}
-            title="Quick view"
-          >
-            <Eye size={17} strokeWidth={1.65} aria-hidden="true" />
-          </button>
+          <SaveDesign design={d} />
         </div>
         <div className="reelActions">
           <Link href={"/preview/" + d.slug} className="reelPreview">

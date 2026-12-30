@@ -7,7 +7,9 @@ import {
   jsonLd,
 } from "@/lib/seo";
 import { brand } from "@/lib/brand";
-import { catalogue } from "@/lib/catalogue";
+
+import { relatedTo } from "@/lib/showroom";
+import { SaveDesign } from "@/components/favourites";
 import { ProductTour } from "@/components/product-tour";
 import { FAQ } from "@/components/sections";
 import { Heading, Cards } from "@/components/cards";
@@ -50,7 +52,10 @@ export default async function Detail(props: ProductProps) {
       <section className="product">
         <ProductTour product={d} />
         <div className="productCopy">
-          <div className="eyebrow">{d.collections[0]}</div>
+          <div className="detailLabel">
+            <div className="eyebrow">{d.collections[0]}</div>
+            <SaveDesign design={d} text />
+          </div>
           <h1>{d.name}</h1>
 
           <div className="actions">
@@ -151,7 +156,7 @@ export default async function Detail(props: ProductProps) {
       </section>
       <section className="section noTop related">
         <Heading title="You may also love" />
-        <Cards items={catalogue.filter((t) => t.id !== d.id).slice(0, 3)} />
+        <Cards items={relatedTo(d)} />
       </section>
     </div>
   );

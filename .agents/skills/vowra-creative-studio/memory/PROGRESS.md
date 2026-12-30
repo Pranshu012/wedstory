@@ -1,3 +1,11 @@
+# D059 · Storefront discovery
+
+Organised 17 invitations into four illustrated collections. See lib/showroom.ts, tests/browser/showroom.spec.ts and L047. Shortlists use this browser. Await feedback on collection labels and ease of choosing. No new invitation.
+
+Next IDs D060, E042, L048, V024 and X01.
+
+## Earlier work
+
 # D058 · V023 Wild at Heart · r1
 
 Added w23 at /preview/wild-at-heart/. See E041, L046, docs/product/wild.target.json and tests/browser/wild.spec.ts. Reserve the embroidered zip, butterfly landing and tiger stamp for this invitation. Await owner feedback.

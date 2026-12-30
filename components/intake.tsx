@@ -4,6 +4,7 @@ import { ContactFields } from "./contact-fields";
 import { contactsSchema, type Contact } from "@/lib/contacts";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
+import { editFor } from "@/lib/showroom";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, LockKeyhole } from "lucide-react";
@@ -108,6 +109,8 @@ export function Intake({
   const [wrapDanda, setWrapDanda] = useState(true);
   const requested = getDesign(business?.slug || params.get("design") || "");
   const compare = !requested;
+  const edit =
+    params.get("edit") === "saved" ? "saved" : editFor(params.get("edit"))?.key;
   const storageKey = business ? "" : "vowra-intake:session";
   const [design, choose] = useState(requested ?? catalogue[0]);
   const [step, move] = useState(0),
@@ -368,7 +371,7 @@ export function Intake({
       await drafts.save(compare ? { ...draft, compareFirst: true } : draft);
       router.replace(
         compare
-          ? "/compare?draft=" + draft.id
+          ? "/compare?draft=" + draft.id + (edit ? "&edit=" + edit : "")
           : "/preview/" + design.slug + "?draft=" + draft.id,
       );
     } catch (err) {

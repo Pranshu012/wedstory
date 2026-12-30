@@ -1,10 +1,12 @@
 # Owner preferences for Vowra
 
-Reviewed through D058
+Reviewed through D059
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
 ## Collection defaults confirmed by the owner
+
+- **Help first-time visitors choose (D059).** Prioritise visibility and easy exploration of existing designs. For future releases, pick a primary group, check the phone crop and make sure the new design can be found, saved and tried alongside others. Treat changes in purchase rate as an open question until measured.
 
 - **Complete the RSVP journey (D047).** Buyers need a link to view responses after purchase. Verify a guest submission appears in the correct private dashboard. Keep guest sharing separate and previews demonstrative.
 
