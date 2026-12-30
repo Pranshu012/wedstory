@@ -283,16 +283,13 @@
   white-space: nowrap;
 }
 @media (min-width: 1024px) {
-  .cinemaEdit .cards,
-  .discovery .cards {
+  .cinemaEdit .cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  :is(.cinemaEdit, .discovery) .productCard {
+  .cinemaEdit .productCard {
     grid-column: span 2;
   }
-  :is(.cinemaEdit, .discovery)
-    .cards:has(> :nth-child(5):last-child)
-    > :nth-child(4) {
+  .cinemaEdit .cards:has(> :nth-child(5):last-child) > :nth-child(4) {
     grid-column: 2 / span 2;
   }
 }

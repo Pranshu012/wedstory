@@ -25,8 +25,13 @@ export function Heading({
 export function Cards({ items }: { items: Design[] }) {
   return (
     <div className="cards">
-      {items.map((design) => (
-        <ProductCard key={design.id} design={design} />
+      {items.map((design, index) => (
+        <ProductCard
+          key={design.id}
+          design={design}
+          loading={index < 2 ? "eager" : "lazy"}
+          decoding={index < 2 ? "sync" : "async"}
+        />
       ))}
     </div>
   );
