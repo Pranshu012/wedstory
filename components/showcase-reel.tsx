@@ -1,15 +1,9 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  Play,
-} from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { sample, type Design } from "@/lib/catalogue";
-import { Cover } from "./invitation/covers";
+import { ProductCard } from "./product-card";
 import { Demo } from "./demo";
 
 type FilterKey =
@@ -330,71 +324,17 @@ export function ShowcaseReel({ items }: { items: Design[] }) {
           aria-label="Invitation mobile previews"
         >
           {filtered.map((design, index) => (
-            <article
+            <ProductCard
               key={design.id}
-              className="productCard reelCard"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${filtered.length}`}
-            >
-              <div className="reelPhoneWrap">
-                <div className="reelPhone phone" aria-hidden="true">
-                  <div className="reelScreen">
-                    <Cover
-                      design={design}
-                      data={sampleMap.get(design.id)!}
-                      sizes="(max-width: 740px) 64vw, 242px"
-                      loading={index < 2 ? "eager" : "lazy"}
-                      fetchPriority={index < 2 ? undefined : "low"}
-                      decoding={index < 2 ? "sync" : "async"}
-                      thumb
-                    />
-                  </div>
-                </div>
-                <Link
-                  href={"/templates/" + design.slug}
-                  className="reelPhoneLink"
-                  aria-label={"View " + design.name + " details"}
-                />
-              </div>
-              <div className="reelMeta">
-                <div className="reelTitleRow">
-                  <div className="reelTitleText">
-                    <p>{design.listing?.caption ?? design.collections[0]}</p>
-                    <h3>
-                      <Link href={"/templates/" + design.slug}>
-                        {design.name}
-                      </Link>
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    className="reelQuick"
-                    onClick={() => setPreview(design)}
-                    aria-label={"Quick view of " + design.name}
-                    title="Quick view"
-                  >
-                    <Eye size={17} strokeWidth={1.65} aria-hidden="true" />
-                  </button>
-                </div>
-                <div className="reelActions">
-                  <Link
-                    href={"/preview/" + design.slug}
-                    className="reelPreview"
-                  >
-                    <Play size={12} fill="currentColor" aria-hidden="true" />
-                    Live preview
-                  </Link>
-                  <Link
-                    href={"/start?design=" + design.slug}
-                    className="reelChoose"
-                  >
-                    Personalise
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+              design={design}
+              data={sampleMap.get(design.id)!}
+              slideLabel={`${index + 1} of ${filtered.length}`}
+              onQuickView={setPreview}
+              sizes="(max-width: 740px) 64vw, 242px"
+              loading={index < 2 ? "eager" : "lazy"}
+              fetchPriority={index < 2 ? undefined : "low"}
+              decoding={index < 2 ? "sync" : "async"}
+            />
           ))}
         </div>
 

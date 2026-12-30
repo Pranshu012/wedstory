@@ -2,55 +2,93 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play, Eye } from "lucide-react";
-import Image from "./site-image";
-import { type Design } from "@/lib/catalogue";
-import { thumbPath } from "@/lib/thumbs";
+import { sample, type Design } from "@/lib/catalogue";
+import { type WeddingContent } from "@/lib/content";
+import { Cover } from "./invitation/covers";
 import { Demo } from "./demo";
 
-export function ProductCard({ design: d }: { design: Design }) {
+export function ProductCard({
+  design: d,
+  data,
+  slideLabel,
+  onQuickView,
+  loading = "lazy",
+  fetchPriority,
+  decoding = "async",
+  sizes = "(max-width: 519px) 272px, (max-width: 740px) 44vw, (max-width: 1119px) 30vw, 260px",
+}: {
+  design: Design;
+  data?: WeddingContent;
+  slideLabel?: string;
+  onQuickView?: (design: Design) => void;
+  loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
+  decoding?: "async" | "sync" | "auto";
+  sizes?: string;
+}) {
   const [open, setOpen] = useState(false);
+  const previewData = data ?? sample(d);
+  const handleQuickView = () => {
+    if (onQuickView) onQuickView(d);
+    else setOpen(true);
+  };
   return (
-    <article className="productCard">
-      <div className="display listingArt">
+    <article
+      className="productCard reelCard"
+      role={slideLabel ? "group" : undefined}
+      aria-roledescription={slideLabel ? "slide" : undefined}
+      aria-label={slideLabel}
+    >
+      <div className="reelPhoneWrap">
+        <div className="reelPhone phone" aria-hidden="true">
+          <div className="reelScreen">
+            <Cover
+              design={d}
+              data={previewData}
+              sizes={sizes}
+              loading={loading}
+              fetchPriority={fetchPriority}
+              decoding={decoding}
+              thumb
+            />
+          </div>
+        </div>
         <Link
           href={"/templates/" + d.slug}
+          className="reelPhoneLink"
           aria-label={"View " + d.name + " details"}
-        >
-          <Image
-            src={thumbPath(d.listing?.image ?? d.thumbnail)}
-            fill
-            decoding="async"
-            alt={d.listing?.alt ?? ""}
-            sizes="(max-width:740px) 92vw, (max-width:1100px) 46vw, 400px"
-          />
-        </Link>
-        <button
-          className="quickView"
-          onClick={() => setOpen(true)}
-          aria-label={"Quick view of " + d.name}
-        >
-          <Eye size={16} />
-          Quick view
-        </button>
+        />
       </div>
-      <div className="cardTitle">
-        <div>
-          <p>{d.listing?.caption ?? d.collections[0]}</p>
-          <h3>
-            <Link href={"/templates/" + d.slug}>{d.name}</Link>
-          </h3>
+      <div className="reelMeta">
+        <div className="reelTitleRow">
+          <div className="reelTitleText">
+            <p>{d.listing?.caption ?? d.collections[0]}</p>
+            <h3>
+              <Link href={"/templates/" + d.slug}>{d.name}</Link>
+            </h3>
+          </div>
+          <button
+            type="button"
+            className="reelQuick"
+            onClick={handleQuickView}
+            aria-label={"Quick view of " + d.name}
+            title="Quick view"
+          >
+            <Eye size={17} strokeWidth={1.65} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="reelActions">
+          <Link href={"/preview/" + d.slug} className="reelPreview">
+            <Play size={12} fill="currentColor" aria-hidden="true" />
+            Live preview
+          </Link>
+          <Link href={"/start?design=" + d.slug} className="reelChoose">
+            Personalise
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </div>
-      <div className="cardActions">
-        <Link href={"/preview/" + d.slug}>
-          <Play size={14} />
-          Live preview
-        </Link>
-        <Link href={"/start?design=" + d.slug}>
-          Personalise <ArrowUpRight size={16} />
-        </Link>
-      </div>
-      {open && <Demo design={d} close={() => setOpen(false)} />}
+      {!onQuickView && open && <Demo design={d} close={() => setOpen(false)} />}
     </article>
   );
 }
