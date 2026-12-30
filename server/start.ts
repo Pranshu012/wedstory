@@ -19,21 +19,51 @@ if (
 if (!sandbox && !env.VOWRA_DB)
   throw Error("Set VOWRA_DB to a persistent path outside the website.");
 process.umask(0o077);
-const gateway: Gateway = sandbox
+const manual = env.VOWRA_PAYMENT_MODE === "manual";
+const address = env.VOWRA_UPI_ID?.trim() || "",
+  name = env.VOWRA_UPI_NAME?.trim() || "",
+  phone = env.VOWRA_WHATSAPP?.trim() || "";
+if (
+  manual &&
+  (sandbox ||
+    local ||
+    env.VOWRA_ENABLE_LIVE !== "yes" ||
+    !env.VOWRA_ADMIN_EMAIL ||
+    !env.VOWRA_ADMIN_PASSWORD ||
+    !/^[a-z0-9._-]{2,128}@[a-z0-9.-]{2,64}$/i.test(address) ||
+    address.endsWith("@invalid") ||
+    !name ||
+    !/^[1-9]\d{7,14}$/.test(phone))
+)
+  throw Error(
+    "Manual UPI needs a hosted HTTPS origin, admin credentials, live activation, merchant UPI ID, payee name and WhatsApp number.",
+  );
+const gateway: Gateway = manual
   ? {
-      mode: "sandbox",
-      async create() {
-        return { id: randomUUID() };
+      mode: "manual",
+      upi: { address, name, phone },
+      async create(reference) {
+        return { id: reference };
       },
       async check() {
-        throw Error("No provider in sandbox");
+        throw Error("Manual payments require admin verification.");
       },
     }
-  : razorpay(
-      env.RAZORPAY_KEY_ID || "",
-      env.RAZORPAY_KEY_SECRET || "",
-      origin.origin,
-    );
+  : sandbox
+    ? {
+        mode: "sandbox",
+        async create() {
+          return { id: randomUUID() };
+        },
+        async check() {
+          throw Error("No provider in sandbox");
+        },
+      }
+    : razorpay(
+        env.RAZORPAY_KEY_ID || "",
+        env.RAZORPAY_KEY_SECRET || "",
+        origin.origin,
+      );
 if (gateway.mode === "live" && (local || env.VOWRA_ENABLE_LIVE !== "yes"))
   throw Error("Live mode requires explicit activation on an HTTPS site.");
 const service = publisher(

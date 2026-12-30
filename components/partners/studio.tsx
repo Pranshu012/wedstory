@@ -13,7 +13,7 @@ import { api } from "@/lib/owner";
 import { guestSnapshot, type Snapshot } from "@/lib/delivery";
 import { rupees } from "@/lib/brand";
 import type { Overview, Project, Customer } from "@/lib/partners";
-import { Accounts, History, Settings } from "./admin";
+import { Accounts, History, Settings, UpiApprovals } from "./admin";
 import { Landing, Rates } from "./landing";
 import { Order } from "./order";
 
@@ -315,7 +315,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
             {message}
           </div>
         )}
-        {data && data.mode !== "live" && (
+        {data && data.mode !== "live" && data.mode !== "manual" && (
           <p className="psNotice">
             {data.mode === "sandbox" ? "Sandbox" : "Test payments"} · Fictional
             clients only. No real charges.
@@ -511,6 +511,9 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                   </button>
                 ))}
               </nav>
+              {operator && data.pendingUpi && (
+                <UpiApprovals orders={data.pendingUpi} act={act} />
+              )}
               {page === "Partners" && operator && (
                 <Accounts data={data} act={act} />
               )}

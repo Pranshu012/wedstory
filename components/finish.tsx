@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { comparePath } from "@/lib/comparison";
 import { ResponseLink } from "./response-link";
+import { UpiPanel } from "./upi";
 import { Logo } from "./ornament";
 import Image from "./site-image";
 import { Modal } from "./dialog";
@@ -359,7 +360,7 @@ export function Finish() {
             {example
               ? "Sharing demo"
               : paid
-                ? order?.mode === "live"
+                ? order?.mode === "live" || order?.mode === "manual"
                   ? "Payment confirmed"
                   : "Test order · No charge"
                 : "Your wedding invitation"}
@@ -529,6 +530,7 @@ export function Finish() {
                 </div>
                 {!api ? (
                   <>
+                    <UpiPanel />
                     <p className="deliveryNote">
                       Demo only. Payments and publishing are off. Try sharing a
                       sample invitation without sending your details.
@@ -552,6 +554,27 @@ export function Finish() {
                       See my guest view on this device
                     </a>
                   </>
+                ) : order?.mode === "manual" ? (
+                  pending ? (
+                    <>
+                      <UpiPanel order={order} />
+                      <button
+                        className="btn"
+                        disabled={busy}
+                        onClick={() => act("status")}
+                      >
+                        Check payment
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      className="btn"
+                      disabled={busy}
+                      onClick={() => act("checkout")}
+                    >
+                      Pay {price} by UPI
+                    </button>
+                  )
                 ) : (
                   <>
                     {order?.mode !== "live" && (

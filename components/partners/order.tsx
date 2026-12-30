@@ -1,3 +1,4 @@
+import { UpiPanel } from "../upi";
 import { useState } from "react";
 import { getDesign } from "@/lib/catalogue";
 import { rupees } from "@/lib/brand";
@@ -229,25 +230,29 @@ export function Order({
                 One purchase covers this invitation and future edits. Payment
                 alone keeps the invitation private.
               </p>
-              <button
-                className="btn"
-                disabled={dirty}
-                onClick={() =>
-                  void execute(
-                    order.mode === "sandbox" && order.state === "pending"
-                      ? "simulate"
-                      : "checkout",
-                  )
-                }
-              >
-                {order.mode === "sandbox"
-                  ? order.state === "pending"
-                    ? "Simulate payment"
-                    : "Start test checkout"
-                  : order.state === "pending"
-                    ? "Resume payment"
-                    : "Buy for " + rupees(order.amount / 100)}
-              </button>
+              {order.mode === "manual" && order.state === "pending" ? (
+                <UpiPanel order={order} />
+              ) : (
+                <button
+                  className="btn"
+                  disabled={dirty}
+                  onClick={() =>
+                    void execute(
+                      order.mode === "sandbox" && order.state === "pending"
+                        ? "simulate"
+                        : "checkout",
+                    )
+                  }
+                >
+                  {order.mode === "sandbox"
+                    ? order.state === "pending"
+                      ? "Simulate payment"
+                      : "Start test checkout"
+                    : order.state === "pending"
+                      ? "Resume payment"
+                      : "Buy for " + rupees(order.amount / 100)}
+                </button>
+              )}
             </>
           )}
           <button

@@ -32,6 +32,12 @@ test("Show ₹999 only after personalisation, then share a sample without disclo
   await submit.click();
   await page.getByText("Make it yours", { exact: true }).click();
   await expect(page.locator(".offerTotal")).toContainText("₹999");
+  await expect(page.getByAltText("Demo UPI QR")).toHaveAttribute(
+    "src",
+    /^data:image\/png/,
+  );
+  await expect(page.locator(".upiBox")).toContainText("beyondfolio@invalid");
+  await expect(page.locator(".upiBox a")).toHaveCount(0);
   await page.getByText("Try guest sharing").click();
   const link = await page
     .getByLabel("Guest link", { exact: true })

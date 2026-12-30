@@ -2043,3 +2043,37 @@ dialog::backdrop {
     margin: 3px 0;
   }
 }
+/* Two crops of the supplied stacked lockup for compact navigation. */
+.logo .bfLockup {
+  filter: brightness(1.05) contrast(1.07);
+  width: clamp(116px, 34vw, 178px);
+  aspect-ratio: 4.75;
+  display: flex;
+  gap: 4%;
+  align-items: center;
+  background-size: 0 0;
+  mix-blend-mode: multiply;
+}
+.bfLockup span,
+.bfLockup i {
+  display: block;
+  background-image: inherit;
+  background-repeat: no-repeat;
+}
+.bfLockup span {
+  width: 23%;
+  aspect-ratio: 1.4;
+  background-size: 162% auto;
+  background-position: 49% 21%;
+}
+.bfLockup i {
+  width: 73%;
+  aspect-ratio: 4.55;
+  background-size: 109% auto;
+  background-position: 49% 94%;
+}
+@media (max-width: 740px) {
+  .logo .bfLockup {
+    max-width: 138px;
+  }
+}

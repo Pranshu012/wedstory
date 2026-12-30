@@ -303,3 +303,63 @@ test("Provider verification uses locked wholesale amount and refunds revoke the 
   assert.equal((await partner({ action: "view" })).overview.monthly, 0);
   assert.equal((await operator({ action: "view" })).overview.totals!.b2b, 0);
 });
+
+test("Manual UPI requires operator verification and a unique bank reference before publication", async (t) => {
+  const svc = publisher(
+    ":memory:",
+    {
+      ...sandbox,
+      mode: "manual",
+      upi: {
+        address: "demo@invalid",
+        name: "BeyondFolio",
+        phone: "910000000000",
+      },
+      async create(reference) {
+        return { id: reference };
+      },
+    },
+    admin,
+  );
+  t.after(() => svc.close());
+  const adminSession = (
+    await svc.partners.request("", { action: "login", ...admin })
+  ).session!;
+  const d = catalogue[0],
+    key = "a".repeat(64);
+  const base = { slug: d.slug, revision: 0 };
+  const order = await svc.run(key, { ...base, action: "checkout" });
+  assert.equal(order.state, "pending");
+  assert.equal(order.upi?.address, "demo@invalid");
+  const approve = {
+    action: "confirmUpi",
+    reference: order.reference,
+    amount: order.amount,
+    utr: "123456789012",
+  };
+  const publish = {
+    ...base,
+    action: "publish",
+    consent: true,
+    snapshot: { slug: d.slug, version: d.version, data: sample(d) },
+  };
+  await assert.rejects(svc.run(key, publish));
+  await assert.rejects(svc.run(key, { ...base, action: "simulate" }));
+  await assert.rejects(svc.partners.request("", approve));
+  await assert.rejects(
+    svc.partners.request(adminSession, { ...approve, amount: 1 }),
+  );
+  await svc.partners.request(adminSession, approve);
+  await assert.rejects(svc.partners.request(adminSession, approve));
+  const second = await svc.run("b".repeat(64), { ...base, action: "checkout" });
+  await assert.rejects(
+    svc.partners.request(adminSession, {
+      ...approve,
+      reference: second.reference,
+    }),
+  );
+  const paid = await svc.run(key, { ...base, action: "status" });
+  assert.equal(paid.state, "paid");
+  assert.ok(paid.responseKey);
+  assert.ok((await svc.run(key, publish)).guest);
+});

@@ -134,7 +134,7 @@ async function main() {
       guest.getByText("By Peony Studio", { exact: true }),
     ).toBeVisible();
     await expect(guest.locator("body")).not.toContainText(
-      /private@example|Vowra|₹/,
+      /private@example|BeyondFolio|₹/,
     );
     await shot(guest, "guest");
     await guest.locator(".lkOpen").click();

@@ -19,7 +19,7 @@ export const snapshotSchema = z
   });
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export const receiptSchema = z.object({
-  mode: z.enum(["sandbox", "test", "live"]),
+  mode: z.enum(["sandbox", "test", "live", "manual"]),
   state: z.enum(["new", "pending", "paid", "published", "expired", "refunded"]),
   amount: z.number().int().positive(),
   standard: z.number().int().positive().optional(),
@@ -39,6 +39,9 @@ export const receiptSchema = z.object({
     })
     .optional(),
   revision: z.number().int().nonnegative(),
+  upi: z
+    .object({ address: z.string(), name: z.string(), phone: z.string() })
+    .optional(),
   checkout: z.url({ protocol: /^https$/ }).optional(),
 });
 export type Receipt = z.infer<typeof receiptSchema>;

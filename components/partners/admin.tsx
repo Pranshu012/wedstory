@@ -262,3 +262,70 @@ export function History({
     </section>
   );
 }
+
+export function UpiApprovals({
+  orders,
+  act,
+}: {
+  orders: NonNullable<Overview["pendingUpi"]>;
+  act: Act;
+}) {
+  const [query, search] = useState("");
+  return (
+    <section className="psPanel psForm">
+      <h2>Verify UPI payments ({orders.length})</h2>
+      <p>
+        Match the credited amount and bank reference in your merchant account
+        before approving.
+      </p>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+        aria-label="Find UPI order"
+        placeholder="Search by order reference"
+      />
+      {orders
+        .filter((o) => o.reference.includes(query.trim().toLowerCase()))
+        .map((o) => (
+          <form
+            key={o.reference}
+            className="psPanel psForm"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const form = new FormData(e.currentTarget);
+              void act(
+                {
+                  action: "confirmUpi",
+                  reference: o.reference,
+                  amount: o.amount,
+                  utr: form.get("utr"),
+                },
+                "Payment verified. The buyer can publish.",
+              );
+            }}
+          >
+            <strong>
+              {getDesign(o.slug)?.name} · {rupees(o.amount / 100)}
+            </strong>
+            <code style={{ overflowWrap: "anywhere" }}>{o.reference}</code>
+            <label>
+              Bank reference
+              <input
+                required
+                inputMode="numeric"
+                pattern="[0-9]{12}"
+                name="utr"
+                placeholder="12 digits"
+              />
+            </label>
+            <label>
+              <input type="checkbox" required /> I verified this credit in the
+              bank account
+            </label>
+            <button className="btn">Approve payment</button>
+          </form>
+        ))}
+    </section>
+  );
+}

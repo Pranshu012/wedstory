@@ -48,6 +48,7 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
   function receipt(p?: Purchase, scope?: Scope): Receipt {
     return {
       mode: gateway.mode,
+      upi: p?.state === "pending" ? gateway.upi : undefined,
       currency: offer.currency,
       ...store.quote(scope?.partner),
       ...(p && p.state !== "expired" ? { amount: p.amount } : {}),
@@ -111,6 +112,7 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
     if (
       row?.provider &&
       gateway.mode !== "sandbox" &&
+      gateway.mode !== "manual" &&
       (row.state !== "paid" || action === "publish") &&
       ["pending", "paid"].includes(row.state)
     ) {
@@ -229,7 +231,7 @@ export function publisher(filename: string, gateway: Gateway, admin?: Admin) {
     replies,
     run: (key: string, input: unknown) => run(key, input),
     async reconcile() {
-      if (gateway.mode === "sandbox") return;
+      if (gateway.mode === "sandbox" || gateway.mode === "manual") return;
       const rows = db
         .prepare(
           "SELECT owner,slug FROM purchases WHERE state IN ('pending','paid') AND mode=? AND provider IS NOT NULL",

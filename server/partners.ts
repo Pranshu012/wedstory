@@ -28,6 +28,12 @@ const mutations = z.discriminatedUnion("action", [
     id: z.string().regex(/^[a-f0-9]{64}$/),
     status: z.enum(["approved", "suspended"]),
   }),
+  z.strictObject({
+    action: z.literal("confirmUpi"),
+    reference: z.uuid(),
+    amount: money,
+    utr: z.string().regex(/^\d{12}$/, "Enter the 12-digit bank reference."),
+  }),
   z.strictObject({ action: z.literal("pricing"), pricing: pricingSchema }),
   z.strictObject({
     action: z.literal("customer"),
@@ -109,6 +115,12 @@ export function partnerService(
     result.role = user.admin ? "admin" : "partner";
     if (user.admin) {
       result.pricing = pricing;
+      if (mode === "manual")
+        result.pendingUpi = db
+          .prepare(
+            "SELECT reference,slug,amount FROM purchases WHERE mode='manual' AND state='pending' ORDER BY rowid DESC",
+          )
+          .all() as Overview["pendingUpi"];
       result.totals = db
         .prepare(
           `SELECT coalesce(sum(CASE WHEN project IS NULL THEN amount END),0) b2c,coalesce(sum(CASE WHEN project IS NOT NULL THEN amount END),0) b2b FROM purchases WHERE state='paid' AND mode=?`,
@@ -232,6 +244,22 @@ export function partnerService(
         parsed.error.issues[0]?.message || "Please check your details.",
       );
     const m = parsed.data;
+    if (m.action === "confirmUpi") {
+      if (!user.admin || mode !== "manual")
+        throw new RequestError(403, "Manual payment administrator required.");
+      // The unique provider column reserves each bank reference across orders.
+      const changed = db
+        .prepare(
+          "UPDATE OR IGNORE purchases SET state='paid',provider=? WHERE reference=? AND mode='manual' AND state='pending' AND amount=? AND provider=reference",
+        )
+        .run("upi:" + m.utr, m.reference, m.amount);
+      if (!changed.changes)
+        throw new RequestError(
+          409,
+          "Check the amount and order status. Each bank reference can be used once.",
+        );
+      return { overview: overview(user) };
+    }
     if (m.action === "pricing" || m.action === "status") {
       if (!user.admin)
         throw new RequestError(403, "Administrator access required.");

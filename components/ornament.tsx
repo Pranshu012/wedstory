@@ -1,3 +1,4 @@
+import { publicPath } from "@/lib/assets";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 export function Lotus() {
@@ -19,9 +20,21 @@ export function Lotus() {
 }
 export function Logo() {
   return (
-    <Link href="/" className="logo">
-      <Lotus />
-      {brand.name}
+    <Link href="/" className="logo" aria-label={brand.name}>
+      {brand.name === "BeyondFolio" ? (
+        <span
+          className="bfLockup"
+          aria-hidden
+          style={{
+            backgroundImage: "url(" + publicPath("/beyondfolio.webp") + ")",
+          }}
+        >
+          <span />
+          <i />
+        </span>
+      ) : (
+        brand.name
+      )}
     </Link>
   );
 }

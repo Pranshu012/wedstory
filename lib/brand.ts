@@ -1,5 +1,5 @@
 export const brand = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || "Vowra",
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || "BeyondFolio",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

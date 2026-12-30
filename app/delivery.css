@@ -332,3 +332,40 @@
 .buyerRsvp input {
   min-width: 0;
 }
+.upiBox {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  background: #fbf6ed;
+  color: #492532;
+  border: 1px solid #dbc8af;
+  border-radius: 18px;
+  padding: 20px 14px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.upiBox > strong {
+  font: 600 28px/1.1 var(--serif);
+  color: var(--wine);
+}
+.upiBox .upiPaper {
+  width: min(100%, 184px);
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.upiBox code {
+  font-size: 14px;
+  user-select: all;
+  max-width: 100%;
+}
+.upiBox p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+.upiBox span:empty {
+  display: none;
+}

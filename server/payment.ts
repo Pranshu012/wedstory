@@ -3,6 +3,7 @@ import { offer, type Receipt } from "../lib/delivery";
 
 export interface Gateway {
   mode: Receipt["mode"];
+  upi?: Receipt["upi"];
   create(
     reference: string,
     amount?: number,
@@ -59,7 +60,7 @@ export function razorpay(key: string, secret: string, origin: string): Gateway {
           amount,
           accept_partial: false,
           reference_id: reference,
-          description: "Vowra wedding invitation",
+          description: "BeyondFolio wedding invitation",
           callback_url:
             origin +
             (project

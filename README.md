@@ -1,8 +1,8 @@
-# WedStory
+# BeyondFolio
 
-Vowra groups its digital wedding invitations into illustrated collections. The public demonstration keeps customer drafts in the original browser and shares only fictional sample weddings. See [purchase and guest delivery](docs/product/publishing.md) for the optional Node publisher, local checkout rehearsal and commercial launch prerequisites.
+BeyondFolio groups its digital wedding invitations into illustrated collections. The public demonstration keeps customer drafts in the original browser and shares only fictional sample weddings. See [purchase and guest delivery](docs/product/publishing.md) for the optional Node publisher, local checkout rehearsal and commercial launch prerequisites.
 
-The [permanent product vision and architecture audit](docs/product/README.md) defines Vowra as a self-service studio for personalised cinematic wedding invitations. The [roadmap](docs/roadmap.md) distinguishes the current local demo from proposed features.
+The [permanent product vision and architecture audit](docs/product/README.md) defines BeyondFolio as a self-service studio for personalised cinematic wedding invitations. The [roadmap](docs/roadmap.md) distinguishes the current local demo from proposed features.
 
 ## Partner programme
 
