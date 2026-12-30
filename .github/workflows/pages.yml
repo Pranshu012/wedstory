@@ -3,6 +3,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Hosted runner for this deployment
+        type: choice
+        options:
+          - ubuntu-latest
+          - macos-15
+          - ubuntu-24.04-arm
+        default: ubuntu-latest
 permissions:
   contents: read
   pages: write
@@ -12,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 15
     outputs:
       artifact: ${{ steps.package.outputs.name }}
@@ -38,7 +47,7 @@ jobs:
           path: out
   deploy:
     needs: build
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 15
     environment:
       name: github-pages
