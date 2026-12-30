@@ -160,6 +160,22 @@ function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
           <path d="M12 1V20L8 23H16L12 20M2 10Q12 4 22 10" fill="#fff1bc" />
         </g>
       );
+    case "cinema":
+      return (
+        <g fill="#9b2e20" stroke="#ffc979">
+          <circle cx="12" cy="12" r="10" />
+          {[0, 90, 180, 270].map((a) => (
+            <circle
+              key={a}
+              transform={"rotate(" + a + " 12 12)"}
+              cx="12"
+              cy="6.5"
+              r="2.4"
+              fill="#ffe3a2"
+            />
+          ))}
+        </g>
+      );
     case "sun":
       return (
         <g stroke="#8b421e" fill="#e96429">
@@ -275,6 +291,7 @@ const wakes = {
   river: "M8 0C-3 25 19 40 8 62S5 90 8 104M12 59Q3 77 11 92",
   rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
   windowSeat: "M8 0V104",
+  cinema: "M6 0V104M10 0V104",
   sun: "M8 0 Q-2 26 8 44 T8 104",
   rain: "M8 0v22m0 9v30m0 14v28",
   lake: "M8 0Q-2 7 8 14T8 28T8 42T8 56T8 70T8 84T8 98",

@@ -1,3 +1,4 @@
+import { cinemaWedding } from "./cinema";
 import { sunWedding } from "./sun";
 import { rainWedding } from "./rain";
 import { lakeWedding } from "./lake";
@@ -101,6 +102,7 @@ export const templateSchema = z.object({
     "bells",
     "lake",
     "sun",
+    "cinema",
     "rain",
   ]),
   featured: z.boolean(),
@@ -1129,6 +1131,60 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP",
     ],
   },
+  {
+    ...shared,
+    id: "w21",
+    slug: "the-sunday-show",
+    name: "The Sunday Show",
+    renderer: "cinema",
+    status: "published",
+    names: ["Rhea", "Dev"],
+    description:
+      "Start the film with a clapperboard, take a sunset drive along Mumbai’s seafront and pull the cord to see your wedding date in lights.",
+    collections: ["Illustrated Love Stories", "Destination Weddings"],
+    tags: ["Cinematic", "Mumbai", "Cinema", "Bilingual"],
+    tradition: "Modern",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/cinema-poster.webp",
+      alt: "Painted portrait of a newlywed couple above Marine Drive at sunset",
+      caption: "A love story on the big screen",
+    },
+    thumbnail: "/art/cinema-theatre.webp",
+    swatch: "/art/cinema-poster.webp",
+    assets: [
+      "/art/cinema-theatre.webp",
+      "/art/cinema-drive.webp",
+      "/art/cinema-car.webp",
+      "/art/cinema-poster.webp",
+      "/art/cinema-seats.webp",
+    ],
+    palettes: [
+      {
+        name: "Velvet & vanilla",
+        ink: "#311a1c",
+        paper: "#fff1d5",
+        accent: "#951b2a",
+      },
+      {
+        name: "Peacock & champagne",
+        ink: "#102f36",
+        paper: "#fff7e5",
+        accent: "#00605b",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Snap the clapperboard", duration: 1.5 },
+    customisation: [
+      "Personal invitation, blessing and farewell",
+      "Sunset drive and cinema marquee date reveal",
+      "Story, portrait, family and album",
+      "Ceremonies, countdown, maps and downloadable programme",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -1155,41 +1211,43 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "sun"
-      ? sunWedding
-      : d.renderer === "rain"
-        ? rainWedding
-        : d.renderer === "lake"
-          ? lakeWedding
-          : d.renderer === "bells"
-            ? bellsWedding
-            : d.renderer === "garba"
-              ? garbaWedding
-              : d.renderer === "baraat"
-                ? baraatWedding
-                : d.renderer === "jasmine"
-                  ? jasmineWedding
-                  : d.renderer === "ivory"
-                    ? ivoryWedding
-                    : d.renderer === "tide"
-                      ? tideWedding
-                      : d.renderer === "windowSeat"
-                        ? windowWedding
-                        : d.renderer === "register"
-                          ? registerWedding
-                          : d.renderer === "rooftops"
-                            ? rooftopWedding
-                            : d.renderer === "river"
-                              ? riverWedding
-                              : d.renderer === "original"
-                                ? originalWedding
-                                : d.renderer === "classic"
-                                  ? classicWedding
-                                  : d.renderer === "palace"
-                                    ? palaceWedding
-                                    : d.renderer === "hours"
-                                      ? houseWedding
-                                      : demo,
+    d.renderer === "cinema"
+      ? cinemaWedding
+      : d.renderer === "sun"
+        ? sunWedding
+        : d.renderer === "rain"
+          ? rainWedding
+          : d.renderer === "lake"
+            ? lakeWedding
+            : d.renderer === "bells"
+              ? bellsWedding
+              : d.renderer === "garba"
+                ? garbaWedding
+                : d.renderer === "baraat"
+                  ? baraatWedding
+                  : d.renderer === "jasmine"
+                    ? jasmineWedding
+                    : d.renderer === "ivory"
+                      ? ivoryWedding
+                      : d.renderer === "tide"
+                        ? tideWedding
+                        : d.renderer === "windowSeat"
+                          ? windowWedding
+                          : d.renderer === "register"
+                            ? registerWedding
+                            : d.renderer === "rooftops"
+                              ? rooftopWedding
+                              : d.renderer === "river"
+                                ? riverWedding
+                                : d.renderer === "original"
+                                  ? originalWedding
+                                  : d.renderer === "classic"
+                                    ? classicWedding
+                                    : d.renderer === "palace"
+                                      ? palaceWedding
+                                      : d.renderer === "hours"
+                                        ? houseWedding
+                                        : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

@@ -6,9 +6,11 @@ import { monogram } from "./rain";
 export function IllustratedProgramme({
   data,
   sky = false,
+  cinema = false,
 }: {
   data: WeddingContent;
   sky?: boolean;
+  cinema?: boolean;
 }) {
   const [error, setError] = useState(false),
     hi = data.language === "Hindi";
@@ -17,22 +19,33 @@ export function IllustratedProgramme({
       const art = new Image(),
         gem = new Image();
       art.src = publicPath(
-        sky ? "/art/sun-night.webp" : "/art/rain-evening.webp",
+        cinema
+          ? "/art/cinema-seats.webp"
+          : sky
+            ? "/art/sun-night.webp"
+            : "/art/rain-evening.webp",
       );
-      gem.src = publicPath(sky ? "/art/sun-dial.webp" : "/art/rain-clasp.webp");
-      await Promise.all([art.decode(), gem.decode(), document.fonts.ready]);
+      if (!cinema)
+        gem.src = publicPath(
+          sky ? "/art/sun-dial.webp" : "/art/rain-clasp.webp",
+        );
+      await Promise.all([
+        art.decode(),
+        cinema ? null : gem.decode(),
+        document.fonts.ready,
+      ]);
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
       canvas.height = 2280 + Math.max(0, data.events.length - 3) * 290;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = sky ? "#07163a" : "#002416";
+      ctx.fillStyle = cinema ? "#320d12" : sky ? "#07163a" : "#002416";
       ctx.fillRect(0, 0, 1080, canvas.height);
       ctx.drawImage(art, 0, canvas.height - 2280, 1080, 2280);
-      if (sky) {
-        ctx.fillStyle = "#07163aa8";
+      if (sky || cinema) {
+        ctx.fillStyle = cinema ? "#320d12bb" : "#07163aa8";
         ctx.fillRect(0, 0, 1080, canvas.height - 740);
       }
-      ctx.drawImage(gem, 450, 80, 180, 180);
+      if (!cinema) ctx.drawImage(gem, 450, 80, 180, 180);
       ctx.textAlign = "center";
       function line(text: string, y: number, size: number, gold = false) {
         ctx.font =
@@ -40,7 +53,9 @@ export function IllustratedProgramme({
         ctx.fillStyle = gold ? "#f4c77a" : "#fff3d6";
         ctx.fillText(text, 540, y, 965);
       }
-      if (!sky) line(monogram(data), 185, 36, true);
+      if (cinema)
+        line(hi ? "शुभ विवाह" : "★   THE WEDDING OF   ★", 210, 40, true);
+      else if (!sky) line(monogram(data), 185, 36, true);
       line(data.partner1.name + " & " + data.partner2.name, 385, 78);
       line(data.timezone, 465, 34, true);
       data.events.forEach((event, i) => {

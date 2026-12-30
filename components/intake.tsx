@@ -327,7 +327,8 @@ export function Intake({
       contacts,
       language: design.languages[0],
       palette: 0,
-      ...((design.renderer === "sun" ||
+      ...((design.renderer === "cinema" ||
+        design.renderer === "sun" ||
         design.renderer === "rain" ||
         design.renderer === "lake" ||
         design.renderer === "bells" ||

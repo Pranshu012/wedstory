@@ -59,6 +59,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     "A Postcard from Kashmir",
     "The First Rain",
     "Up Before the Sun",
+    "The Sunday Show",
   ]);
   await page.reload();
   await expect(destination).toHaveAttribute("aria-pressed", "true");
@@ -67,7 +68,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     Math.min(12, discover(new URLSearchParams({ price: "Signature" })).length),
   );
   await page.goBack();
-  await expect(page.locator(".productCard")).toHaveCount(8);
+  await expect(page.locator(".productCard")).toHaveCount(9);
   const quick = page.getByRole("button", {
     name: "Quick view of The Window Seat",
   });

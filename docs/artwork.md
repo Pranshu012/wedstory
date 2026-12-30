@@ -217,3 +217,17 @@ Five original studio illustrations created for V020 using image generation. WebP
 The fictional gallery uses classic-tea and classic-walk. The default sample reuses the existing opt-in Two Banks recording. Custom audio and silence use the shared player. No additional music is bundled.
 
 The optional sun welcome and farewell fields extend version 1 without a migration. Missing text has English and Hindi fallbacks. Removing the story, portrait, guest tools, schedule or gallery removes their corresponding cues. With all optional content disabled, the invitation keeps the couple, wedding day, message, calendar and closing. There is no AI portrait dependency.
+
+## The Sunday Show · w21
+
+Five original illustrations generated for V021. WebP assets live under public/art, with smaller catalogue copies of the theatre and poster under thumbs. The slate, lamp passing the car, electrical sign, cord, tickets and film perforations are drawn in the renderer. All lettering remains editable or localised. No reference media, actor likeness or movie soundtrack is required.
+
+| File | Composition and use |
+| --- | --- |
+| cinema-theatre.webp | Red velvet, brass surround and central aisle. The clapper sits between the proscenium and the first row. |
+| cinema-drive.webp | Marine Drive at sunset. Keep the road in the lower fifth and the invitation in the open sky. |
+| cinema-car.webp | Transparent fictional couple in a convertible. Registered wheel centres are at 23.3% and 83.8% across, 69.14% down. Keep the full canvas when replacing. |
+| cinema-poster.webp | Painted couple and promenade. The sample story and listing use it. The customer's portrait takes priority in the story. |
+| cinema-seats.webp | Projector and two seats. The beam returns at the farewell. Darkened art also backs the illustrated itinerary. |
+
+The sample album uses existing house-walk and hands images. Two Banks is the existing optional music selection. Guest playback stays manual. Uploaded music and silence are supported. The shared wedding data accepts optional cinema.welcome and cinema.farewell text without a migration. The car illustration is fixed. Hosts can customise the names, story portrait, photographs and copy. Details and calendar remain available without operating the cord.

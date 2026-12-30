@@ -1,0 +1,237 @@
+{
+  "manifestVersion": 1,
+  "profile": "target",
+  "designId": "w21",
+  "designVersion": 1,
+  "renderer": "cinema",
+  "content": {
+    "fields": [
+      "names",
+      "date",
+      "timezone",
+      "message",
+      "events",
+      "familyLines",
+      "blessing",
+      "eventLocations",
+      "story",
+      "gallery",
+      "contact",
+      "rsvp",
+      "portrait",
+      "bios"
+    ],
+    "eventLimit": 15,
+    "galleryLimit": 6,
+    "languages": [
+      "English",
+      "Hindi"
+    ]
+  },
+  "features": {
+    "countdown": "optionalOn",
+    "families": "optionalOn",
+    "timeline": "optionalOn",
+    "gallery": "optionalOn",
+    "blessing": "optionalOff",
+    "venue": "optionalOn",
+    "rsvp": "optionalOn",
+    "itinerary": "optionalOn",
+    "story": "optionalOn",
+    "assistance": "whenFilled"
+  },
+  "personalization": {
+    "palettes": "catalogue",
+    "visualControls": [
+      "palette"
+    ],
+    "aiPolicy": "disabled"
+  },
+  "artworkSlots": {
+    "portrait": {
+      "role": "portrait",
+      "inputs": [
+        "upload"
+      ],
+      "crop": "cover",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "portrait"
+    },
+    "memories": {
+      "role": "gallery",
+      "inputs": [
+        "upload"
+      ],
+      "crop": "cover",
+      "fallback": "omit",
+      "ai": "none",
+      "assetKey": "keepsakes"
+    },
+    "theatre": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "theatre"
+    },
+    "poster": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "poster"
+    },
+    "drive": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "drive"
+    },
+    "car": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "car"
+    },
+    "seats": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "seats"
+    }
+  },
+  "music": {
+    "sources": [
+      "none",
+      "library",
+      "upload"
+    ],
+    "defaultSource": "none",
+    "controls": [
+      "preview",
+      "trim",
+      "volume",
+      "playPause",
+      "mute",
+      "fade"
+    ],
+    "start": "explicitPlay",
+    "transition": "fade"
+  },
+  "interactions": {
+    "eventJump": {
+      "intent": "timeline",
+      "requires": [
+        "timeline"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "directions": {
+      "intent": "directions",
+      "requires": [
+        "venue"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "reply": {
+      "intent": "reply",
+      "requires": [
+        "rsvp"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "download": {
+      "intent": "download",
+      "requires": [
+        "timeline",
+        "itinerary"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "selectCeremony": {
+      "intent": "selectEvent",
+      "requires": [
+        "timeline"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "textList",
+      "reducedMotion": "still"
+    },
+    "browseAlbum": {
+      "intent": "browseMemories",
+      "requires": [
+        "gallery"
+      ],
+      "inputs": [
+        "tap",
+        "keyboard",
+        "swipe",
+        "scroll"
+      ],
+      "alternative": "button",
+      "reducedMotion": "immediate"
+    },
+    "snapSlate": {
+      "intent": "openInvitation",
+      "requires": [],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "directLink",
+      "reducedMotion": "immediate"
+    },
+    "marqueeCord": {
+      "intent": "revealDate",
+      "requires": [],
+      "inputs": [
+        "tap",
+        "keyboard"
+      ],
+      "alternative": "staticView",
+      "reducedMotion": "immediate"
+    }
+  }
+}

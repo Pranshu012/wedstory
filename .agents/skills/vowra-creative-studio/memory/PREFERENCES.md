@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D054
+Reviewed through D055
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -36,6 +36,8 @@ D051 calls for richer animation both during entry and inside premium invitations
 D052 confirms that subtle decoration alone did not communicate animation in V019. Let a change in the environment prompt a visible response in the central illustration after entry. Keep the couple and the action together in the first view at every width. Rain and the unfolding parasol are specific to The First Rain.
 
 D054 asks for distinct openings, visible actions inside the invitation and different story sequences in each complete premium build. Compare all three before choosing a direction.
+
+D055 adds the date interaction to this comparison. Choose a different theme, entrance, central motion and date mechanism. The cinema slate, drive and electric marquee belong to V021.
 
 ## Delivery preference · D049
 

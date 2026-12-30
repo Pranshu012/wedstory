@@ -1,0 +1,962 @@
+.cover.cinema,
+.display.cinema {
+  background: #400917;
+}
+.cover.cinema .inscription,
+.display.cinema .sampleNames {
+  inset: 21% 9% 27%;
+  text-align: center;
+  justify-content: center;
+  color: #ffdf9d;
+}
+.cover.cinema .coverNames,
+.display.cinema .sampleNames {
+  font: 600 min(13cqw, var(--cover-size))/1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.cinema .coverDate {
+  font: 650 3.6cqw var(--sans);
+}
+.cinStage {
+  --head: var(--serif);
+  --measure: min(100%, clamp(390px, 53cqh, 640px));
+  --gold: #ffda92;
+  isolation: isolate;
+  background: #22070a;
+  overflow: hidden;
+}
+.cinStage .lkBook {
+  container-type: inline-size;
+  display: block;
+  width: var(--measure);
+  background: var(--paper);
+  box-shadow: 0 0 50px #000a;
+}
+.cinStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #cf823f;
+}
+.cinStage .lkJournal {
+  box-shadow: none;
+}
+.cinStage .lkBook h2 {
+  font-size: clamp(32px, 10.4cqw, 56px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.cinBackdrop,
+.cinGate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cinBackdrop img {
+  object-fit: cover;
+  opacity: 0.34;
+}
+.cinGate {
+  container: cinGate/size;
+  touch-action: pinch-zoom;
+  overscroll-behavior: contain;
+  z-index: 6;
+  background: #170507;
+  color: var(--gold);
+}
+.cinGate > img {
+  object-fit: fill;
+  width: min(100%, 71cqh) !important;
+  margin: auto;
+}
+.cinGate:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #26060d, #640e1b 2%, #1a060a 5%);
+  opacity: 0.62;
+}
+.cinGate button {
+  color: inherit;
+  background: none;
+  border: none;
+  position: absolute;
+  cursor: pointer;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cinGate button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
+}
+.cinOpen {
+  top: 0;
+  bottom: 26%;
+  width: 100%;
+  padding: 20cqh 0 0;
+  flex-direction: column;
+}
+.cinSlate {
+  position: relative;
+  display: block;
+  width: min(74cqw, 46cqh);
+  container-type: inline-size;
+  padding: 0 0 1.5cqh;
+  border-radius: 4px;
+  background: linear-gradient(125deg, #223235, #0e1619 50%, #17272b);
+  box-shadow:
+    inset 0 0 0 2px #443528,
+    inset 0 0 0 4px #c49756,
+    0 6px #171010,
+    0 20px 30px #150002b0;
+  transform: rotate(-5deg);
+}
+.cinSlate:before,
+.cinArm {
+  content: "";
+  display: block;
+  width: 100%;
+  height: min(7cqw, 4.4cqh);
+  border-radius: 3px;
+  background: repeating-linear-gradient(50deg, #191b18 0 8%, #ffe1a5 8% 15%);
+  border: 1px solid #bd9356;
+  box-shadow:
+    inset 0 -4px 4px #0003,
+    0 2px 4px #000b;
+}
+.cinArm {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform-origin: 5% 98%;
+  transform: rotate(-16deg);
+  background: repeating-linear-gradient(-50deg, #191b18 0 8%, #ffe1a5 8% 15%);
+}
+.cinHinge {
+  position: absolute;
+  top: 0;
+  left: -1%;
+  width: 12%;
+  aspect-ratio: 1;
+  translate: 0 -55%;
+  border-radius: 25%;
+  background:
+    radial-gradient(
+      circle,
+      #473120 16%,
+      #ffde96 19%,
+      #7b4c25 29%,
+      transparent 32%
+    ),
+    linear-gradient(120deg, #ad6f35, #ffe29d, #8a531f);
+  box-shadow: 0 1px 5px #000;
+}
+.cinLabel,
+.cinTake {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font: 700 clamp(10px, 3cqw, 15px)/1.6 var(--sans);
+}
+.cinSlate .cinLabel {
+  margin: 6cqw 0 2cqw;
+  font-size: 4cqw;
+}
+.cinCast {
+  display: block;
+  width: 88%;
+  margin: auto;
+  padding: 3cqw 1cqw 5cqw;
+  border-block: 1px solid #ebc28985;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #fff1cb;
+  font: italic 600 16cqw/1.1 var(--head);
+}
+.cinCast em,
+.cinCover em {
+  font-size: 0.75em;
+  font-weight: 400;
+}
+.cinSlate[data-long="yes"] .cinCast {
+  font-size: 8cqw;
+}
+.cinSlate[data-long="very"] .cinCast {
+  font-size: 5.5cqw;
+}
+.cinTake {
+  font-size: 3.6cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3cqw 7% 0;
+}
+.cinPrompt {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  margin-top: 6cqh;
+  font: 650 clamp(15px, 2.15cqh, 22px) var(--sans);
+  color: #fff4ca;
+  text-shadow: 0 2px 5px black;
+}
+.cinPrompt span {
+  color: var(--gold);
+  font-size: 0.8em;
+}
+.cinGate .cinDirect {
+  bottom: 3%;
+  min-height: 44px;
+  gap: 6px;
+  font: 650 14px var(--sans);
+  color: #fff1cd;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: #1a0508dc;
+  padding: 0 16px;
+  border-radius: 5px;
+}
+.cinGate:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse, #fff7d2, #eca64890 63%, transparent);
+}
+.cinStage .cinCover {
+  position: relative;
+  display: block;
+  --frame-height: clamp(148cqw, 100cqh, 192cqw);
+  min-height: var(--frame-height);
+  justify-items: stretch;
+  align-content: normal;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ffdaa0;
+  color: #601421;
+}
+.cinCover header {
+  position: relative;
+  padding: 24cqw 6% 0;
+  min-height: 75cqw;
+}
+.cinStage .cinCover h1 {
+  font: italic 600 min(15cqw, var(--cover-size))/1.05 var(--head);
+  margin: 3cqw 0 4cqw;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cinStage .cinCover header[data-long="true"] h1 {
+  font-size: min(7.5cqw, var(--cover-size));
+  line-height: 1.26;
+}
+.cinCover strong {
+  display: block;
+  font: 700 4.25cqw/1.6 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.cinLinks {
+  display: flex;
+  justify-content: center;
+  gap: 5cqw;
+  flex-wrap: wrap;
+}
+.cinStage .cinLinks button,
+.cinStage .cinClosing button {
+  color: inherit;
+  background: none;
+  text-decoration: underline;
+  border: none;
+}
+.cinDown {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  margin-top: calc(var(--frame-height) - 90cqw);
+  padding: 4cqw 0 6cqw;
+  color: #fff8dc;
+  background: linear-gradient(transparent, #091b21d9);
+  font: 650 13px var(--sans);
+}
+.cinDrive {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--frame-height);
+  z-index: -1;
+  pointer-events: none;
+}
+.cinCar {
+  position: absolute;
+  width: 88%;
+  bottom: 6%;
+  left: 6%;
+  aspect-ratio: 1.5;
+  filter: drop-shadow(0 5px 4px #080809b0);
+}
+.cinCar i {
+  position: absolute;
+  bottom: 40%;
+  right: -1%;
+  aspect-ratio: 1;
+  width: 6%;
+  border-radius: 50%;
+  background: radial-gradient(#fffbde, transparent 70%);
+  mix-blend-mode: screen;
+}
+.cinWheel {
+  position: absolute;
+  top: 69.14%;
+  width: 14.3%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.cinWheel img {
+  max-width: none;
+  object-fit: fill;
+  width: 699.3% !important;
+  height: 466.2% !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-23.3%, -69.14%);
+}
+.cinWheel:nth-of-type(2) img {
+  transform: translate(-83.8%, -69.14%);
+}
+.cinRipple {
+  position: absolute;
+  top: 67%;
+  right: 11%;
+  height: 7%;
+  width: 25%;
+  background: repeating-linear-gradient(#ffc25c 0 1px, transparent 1px 6px);
+  mask-image: radial-gradient(ellipse, black, transparent 71%);
+}
+.cinLamp {
+  position: absolute;
+  bottom: 0;
+  left: -24%;
+  width: 16%;
+  filter: drop-shadow(3px 2px 3px #2808004a);
+}
+.cinStage .lkLetter {
+  min-height: 0;
+  display: block;
+  padding-bottom: 13cqw;
+}
+.cinStage .lkLetter .weddingWeek {
+  margin-top: 12cqw;
+}
+.cinStage .lkBook .cinBoard {
+  position: relative;
+  display: block;
+  grid-column: 1/-1;
+  width: 93%;
+  margin: 0 auto 65px;
+  padding: 20px;
+  background: linear-gradient(140deg, #992023, #581316);
+  color: #451c15;
+  border: 3px double #f9c779;
+  box-shadow:
+    0 5px #451715,
+    0 8px 16px #5b140c44;
+  border-radius: 8px;
+  user-select: none;
+}
+.cinBulbs {
+  position: absolute;
+  inset: 7px 2% auto;
+  display: flex;
+  justify-content: space-evenly;
+}
+.cinBulbs i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #ffcb67;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #fa9;
+}
+.cinBulbs {
+  height: calc(100% - 14px);
+  justify-content: space-around;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px #ffc55f);
+}
+.cinBulbs i:nth-child(even) {
+  align-self: end;
+}
+.cinBoard[aria-expanded="true"] i {
+  background: #fff5be;
+  box-shadow: 0 0 6px 2px #ffda62;
+}
+.cinSign {
+  display: grid;
+  align-content: center;
+  align-items: center;
+  min-height: 91px;
+  gap: 5px;
+  background: repeating-linear-gradient(#fff0c8 0 27px, #ebcf96 28px);
+  box-shadow: inset 0 1px 8px #996022;
+  padding: 8px;
+}
+.cinSign .cinLabel {
+  font-size: clamp(10px, 3.2cqw, 16px);
+}
+.cinTiles {
+  font: 700 clamp(21px, 6.7cqw, 34px)/1.3 var(--head);
+  color: #8e121b;
+}
+.cinCord {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  width: 68px;
+  height: calc(54px + var(--pull, 0px));
+  touch-action: none;
+  cursor: grab;
+  transform-origin: 50% 0;
+  background: linear-gradient(90deg, #663309, #ffd58a, #874618) center/3px 100%
+    no-repeat;
+}
+.cinCord i {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  width: 18px;
+  height: 26px;
+  border-radius: 45% 45% 15% 15%;
+  background: repeating-linear-gradient(
+    90deg,
+    #9e231b,
+    #e34a28 3px,
+    #6c1007 4px
+  );
+  border-top: 6px solid #d18c2c;
+  box-shadow: 0 3px 3px #4214073d;
+}
+.cinBoard[aria-expanded="true"] .cinCord {
+  height: 31px;
+  pointer-events: none;
+}
+.cinStage .cinRoute {
+  padding: 6cqw 0 10cqw;
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  overflow: hidden;
+}
+.cinTicket {
+  display: flex;
+  justify-content: center;
+  margin: 2cqw 0 0;
+}
+.cinTicket span {
+  flex: 0 0 31%;
+  border: 3px double currentColor;
+  background: var(--accent);
+  color: var(--paper);
+  font: 500 6cqw/1.5 var(--head);
+  mask-image:
+    radial-gradient(circle at 0 50%, transparent 6px, black 7px),
+    radial-gradient(circle at 100% 50%, transparent 6px, black 7px);
+  mask-composite: intersect;
+}
+.cinRoute[data-evening="true"] .cinTicket span {
+  background: #161427;
+  color: #ffda80;
+}
+.cinStage .cinRoute .schedule {
+  padding-block: 5cqw;
+}
+.cinStage .cinRoute summary small {
+  letter-spacing: 0.04em;
+}
+.cinStage .lkDays button[aria-pressed="true"] {
+  border-bottom: 2px solid currentColor;
+}
+.cinStage .cinVoices {
+  display: block;
+  background: var(--paper);
+  padding: 11cqw 8%;
+  text-align: center;
+}
+.cinMemory {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 4/5;
+  margin: 0 auto 10cqw;
+  box-shadow:
+    0 0 0 6px #fff8e7,
+    0 0 0 7px #cc9454,
+    0 12px 24px #430e144d;
+  transform: rotate(-3deg);
+  overflow: hidden;
+}
+.cinMemory img {
+  object-fit: cover;
+}
+.cinStage .lkBook .cinStory.story {
+  display: block;
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--ink);
+}
+.cinStory p,
+.cinFamily p,
+.cinVoices blockquote {
+  font: 500 clamp(17px, 4.8cqw, 23px)/1.6 var(--body);
+}
+.cinStory p:first-letter {
+  float: left;
+  font: 600 3em/0.85 var(--head);
+  color: var(--accent);
+  margin: 5px 6px 0 0;
+}
+.cinVoices blockquote {
+  margin: 9cqw 0 0;
+  color: var(--accent);
+  text-align: left;
+  padding: 0 13% 0 0;
+  font-style: italic;
+}
+.cinVoices blockquote + blockquote {
+  text-align: right;
+  padding: 0 0 0 13%;
+}
+.cinVoices cite,
+.cinFamily b {
+  display: block;
+  font: 700 16px/1.55 var(--sans);
+  margin: 8px 0;
+}
+.cinFamily {
+  border-top: 3px double var(--accent);
+  margin-top: 10cqw;
+  padding-top: 9cqw;
+}
+.cinFamily p + p {
+  margin-top: 6cqw;
+}
+.cinStage .cinStrip {
+  position: relative;
+  overflow: hidden;
+  background: #241418;
+  color: #ffdfab;
+}
+.cinStrip:before,
+.cinStrip:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 2%;
+  width: 3%;
+  background: repeating-linear-gradient(transparent 0 12px, #ffeaca 12px 22px);
+}
+.cinStrip:after {
+  left: auto;
+  right: 2%;
+}
+.cinStage .lkReply {
+  border: none;
+}
+.cinReturn {
+  position: relative;
+  min-height: 177cqw;
+  isolation: isolate;
+  padding: 12cqw 10% 108cqw;
+  background: #210708;
+  color: #ffe5b5;
+}
+.cinReturn > img {
+  z-index: -1;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.cinClosing p {
+  font: italic 600 7cqw/1.2 var(--head);
+}
+.cinStage .cinClosing button {
+  margin-top: 3cqw;
+}
+@container lake (max-width:480px) {
+  .cinStage .lkBook {
+    width: 100%;
+  }
+  .cinStage > .edgeDetail {
+    right: 0;
+  }
+}
+@container cinGate (max-height:500px) {
+  .cinOpen {
+    padding-top: 12cqh;
+  }
+  .cinPrompt {
+    font-size: 13px;
+    margin-top: 4cqh;
+  }
+  .cinTake {
+    display: none;
+  }
+  .cinSlate .cinLabel {
+    font-size: 5cqw;
+  }
+  .cinGate .cinDirect {
+    bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cinStage[data-film="ready"] .cinArm {
+    animation: cinReady 2.6s ease-in-out 4;
+  }
+  .cinStage[data-film="rolling"] .cinArm {
+    animation: cinSnap 0.46s ease-in both;
+  }
+  .cinStage[data-film="rolling"] .cinSlate {
+    animation: cinImpact 0.55s 0.36s ease-out both;
+  }
+  .cinStage[data-film="rolling"] .cinGate:after {
+    animation: cinProject 1s 0.38s both;
+  }
+  .cinStage[data-film="rolling"] .cinGate {
+    animation: cinFeed 0.76s 0.74s cubic-bezier(0.7, 0, 0.28, 1) both;
+  }
+  .cinStage[data-film="rolling"] .cinGate:before {
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(#fff1cb 0 12px, transparent 12px 25px)
+      50% 0/96% 100%;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 1%,
+      #000 1% 3%,
+      transparent 3% 97%,
+      #000 97% 99%,
+      transparent 99%
+    );
+    animation: cinProject 0.65s 0.67s both;
+  }
+  .cinStage[data-film="playing"] .cinCar {
+    animation: cinArrival 3.8s cubic-bezier(0.15, 0.55, 0.28, 1) both;
+  }
+  .cinStage[data-film="playing"] .cinWheel {
+    animation: cinRoll 3.8s cubic-bezier(0.15, 0.55, 0.28, 1) both;
+  }
+  .cinStage[data-film="playing"] .cinLamp {
+    animation: cinPass 1.58s 0.12s ease-out both;
+  }
+  .cinStage[data-film="playing"] .cinDrive > img {
+    animation: cinPan 4s ease-out both;
+  }
+  .cinStage[data-film="playing"] .cinCar i {
+    animation: cinBeam 1.3s 2.7s both;
+  }
+  .cinStage[data-film="playing"] .cinRipple {
+    animation: cinGlint 2.4s alternate 5;
+  }
+  .cinStage[data-film="playing"] .cinCover header {
+    animation: cinTitle 1.3s ease-out both;
+  }
+  .cinBoard[aria-expanded="false"] .cinCord:not(:active) {
+    animation: cinSwing 2.3s ease-in-out infinite;
+  }
+  .cinBoard[aria-expanded="true"] .cinCord {
+    animation: cinRelease 0.65s ease-out;
+  }
+  .cinBoard[aria-expanded="true"] .cinBulbs i {
+    animation: cinLight 0.55s ease-out 2;
+  }
+  .cinBoard[aria-expanded="true"] .cinBulbs i:nth-child(3n) {
+    animation-delay: 0.14s;
+  }
+  .cinBoard[aria-expanded="true"] .cinBulbs i:nth-child(3n + 1) {
+    animation-delay: 0.27s;
+  }
+  .cinBoard[aria-expanded="true"] .cinSign {
+    animation: cinWarm 1.1s both;
+  }
+  .cinTiles {
+    animation: cinTitle 0.62s 0.12s both;
+  }
+  .cinSeen .cinTicket span:first-child {
+    animation: cinTear 1.2s both;
+  }
+  .cinSeen .cinTicket span:last-child {
+    animation: cinTear 1.2s both;
+    scale: -1 1;
+  }
+  .cinTicket span {
+    transition:
+      background 0.4s,
+      color 0.4s;
+  }
+  .cinMemory.cinSeen {
+    animation: cinPrint 1.4s ease-out;
+  }
+  .cinFamily.cinSeen p {
+    animation: cinCredits 1.2s ease-out;
+  }
+  .cinFamily.cinSeen p + p {
+    animation-delay: 0.2s;
+  }
+  .cinStrip.cinSeen:before,
+  .cinStrip.cinSeen:after {
+    animation: cinReel 1s ease-out;
+  }
+  .cinReturn.cinSeen > img {
+    animation: cinSeats 2.3s ease-out both;
+  }
+}
+@keyframes cinReady {
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+@keyframes cinSnap {
+  0% {
+    transform: rotate(-16deg);
+  }
+  76%,
+  100% {
+    transform: rotate(0);
+  }
+  86% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes cinImpact {
+  30% {
+    transform: rotate(-1deg) scale(0.96);
+  }
+  100% {
+    transform: rotate(0) scale(1.12);
+  }
+}
+@keyframes cinProject {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+}
+@keyframes cinFeed {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes cinArrival {
+  from {
+    transform: translateX(-135%);
+  }
+}
+@keyframes cinRoll {
+  from {
+    transform: rotate(-886.6deg);
+  }
+}
+@keyframes cinPass {
+  from {
+    transform: translateX(825%);
+  }
+}
+@keyframes cinPan {
+  from {
+    transform: scale(1.11) translateX(4%);
+  }
+}
+@keyframes cinBeam {
+  50% {
+    box-shadow: 0 0 22px 10px #fff4a4;
+    background: #fffadb;
+  }
+}
+@keyframes cinGlint {
+  to {
+    transform: translateX(-5%) scaleX(0.67);
+    opacity: 0.36;
+  }
+}
+@keyframes cinTitle {
+  from {
+    clip-path: inset(0 49.9%);
+    transform: scale(1.08);
+  }
+  to {
+    clip-path: inset(-8%);
+  }
+}
+@keyframes cinSwing {
+  25% {
+    rotate: 9deg;
+  }
+  75% {
+    rotate: -9deg;
+  }
+}
+@keyframes cinRelease {
+  0% {
+    height: 76px;
+  }
+  35% {
+    height: 18px;
+  }
+  63% {
+    height: 40px;
+  }
+}
+@keyframes cinLight {
+  50% {
+    box-shadow: 0 0 12px 5px #fff280;
+  }
+}
+@keyframes cinWarm {
+  from {
+    filter: brightness(0.55);
+  }
+  60% {
+    filter: brightness(1.16);
+  }
+}
+@keyframes cinTear {
+  from {
+    transform: translateY(25%) rotate(10deg);
+  }
+  30% {
+    transform: none;
+  }
+  to {
+    transform: translateX(-9%) rotate(-6deg);
+  }
+}
+@keyframes cinPrint {
+  from {
+    transform: perspective(750px) rotateX(-24deg) rotate(7deg) scale(0.86);
+    filter: sepia(1);
+  }
+}
+@keyframes cinCredits {
+  from {
+    transform: translateY(32px);
+    clip-path: inset(0 0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes cinReel {
+  from {
+    background-position-y: -132px;
+  }
+}
+@keyframes cinSeats {
+  from {
+    filter: brightness(0.24) saturate(0.2);
+  }
+}
+
+.cinStage .cinRoute .schedule {
+  background: transparent;
+}
+.cinStage .cinRoute .rainSave {
+  color: var(--accent);
+}
+.cinStage .cinBoard[aria-expanded="true"] .cinCord i {
+  background: #932324;
+  box-shadow: 0 1px 3px #2007;
+}
+.cinStage .cinCover header {
+  width: 100%;
+}
+.cinStage .lkLetter {
+  justify-items: stretch;
+  align-content: normal;
+}
+.cinStage .cinDrive > img {
+  object-fit: fill;
+}
+
+.cinDrive {
+  overflow: hidden;
+}
+.cinStage .cinRoute .schedule article details[open] > div {
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cinStage .cinRoute .schedule article details[open] > div {
+    animation: cinStub 0.46s ease-out;
+  }
+  .cinRoute[data-evening="true"] .cinTicket span {
+    box-shadow: inset 0 0 17px #ffc24b55;
+  }
+  .cinReturn.cinSeen:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 17% 46%, #fff3a571, transparent 61%);
+    clip-path: polygon(10% 46%, 100% 20%, 100% 63%, 10% 47%);
+    animation: cinProject 2s 0.35s both;
+  }
+}
+@keyframes cinStub {
+  from {
+    clip-path: inset(0 0 0 100%);
+    translate: 7px 0;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@container lake (max-height:540px) and (min-width:480px) {
+  .cinStage .lkBook {
+    width: min(100%, 710px);
+  }
+  .cinStage > .edgeDetail {
+    right: calc((100% - min(100%, 710px)) / 2);
+  }
+  .cinStage .cinCover {
+    min-height: 100cqh;
+    display: grid;
+    grid-template-columns: 1fr min(48%, 64cqh);
+    align-content: center;
+    justify-items: center;
+  }
+  .cinStage .cinCover header {
+    grid-column: 1;
+    container-type: inline-size;
+    min-height: 0;
+    padding: 20px 5% 0;
+  }
+  .cinStage .cinDrive {
+    height: 100cqh;
+    left: auto;
+    width: min(48%, 64cqh);
+    bottom: auto;
+    top: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 10%);
+  }
+  .cinDown {
+    grid-column: 1;
+    color: inherit;
+    background: none;
+    padding: 0 0 18px;
+    margin: 0;
+  }
+  .cinCar {
+    bottom: 10%;
+  }
+  .cinLinks {
+    gap: 0 4cqw;
+  }
+}

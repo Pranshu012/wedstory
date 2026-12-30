@@ -22,6 +22,7 @@ for (const { slug, renderer } of catalogue) {
           "garba",
           "bells",
           "lake",
+          "cinema",
           "sun",
           "rain",
         ].includes(renderer);
@@ -29,7 +30,10 @@ for (const { slug, renderer } of catalogue) {
       const scroll = scope.locator(
         original
           ? "html"
-          : renderer === "sun" || renderer === "rain" || renderer === "lake"
+          : renderer === "cinema" ||
+              renderer === "sun" ||
+              renderer === "rain" ||
+              renderer === "lake"
             ? ".lkScroll"
             : renderer === "bells"
               ? ".blScroll"
@@ -62,6 +66,10 @@ for (const { slug, renderer } of catalogue) {
       } else if (!detail) {
         await page.locator(".hoursOpen,button.unseal").first().press("Enter");
         await expect(page.locator(".coverFrame")).toHaveCount(0);
+      }
+      if (renderer === "cinema") {
+        await page.locator(".cinOpen").click();
+        await expect(page.locator(".cinGate")).toHaveCount(0);
       }
       if (renderer === "sun") {
         await page.locator(".sunOpen").click();
@@ -122,6 +130,7 @@ for (const { slug, renderer } of catalogue) {
         expect(rail!.y).toBeCloseTo(box!.y, 0);
         expect(rail!.height).toBeCloseTo(box!.height, 0);
         if (
+          renderer === "cinema" ||
           renderer === "sun" ||
           renderer === "rain" ||
           renderer === "lake" ||

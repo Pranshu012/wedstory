@@ -1,3 +1,11 @@
+# D055 · V021 The Sunday Show · r1
+
+Added w21 at /preview/the-sunday-show/. See E036, L043, docs/product/cinema.target.json and tests/browser/cinema.spec.ts. Keep D049 delivery and D050 timing. Preserve V019 through V021 as distinct premium mechanics. Await feedback on the cinema direction. Pricing unchanged.
+
+Next IDs D056, E037, L044, V022 and X01.
+
+## Earlier work
+
 # D054 · V020 Up Before the Sun · r1
 
 Added w20 at /preview/up-before-the-sun/. See E035, L042, docs/product/sun.target.json and tests/browser/sun.spec.ts. Preserve optional music, D049 delivery, D050 timing and D052 visible action. Await owner review. No separate price was specified.
