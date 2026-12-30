@@ -75,6 +75,7 @@ export function guestSnapshot(input: Snapshot, includeRSVP = false): Snapshot {
     rsvp: collect ? data.rsvp : { deadline: "", guestLimit: 1 },
   };
   delete clean.music;
+  if (slug !== "up-before-the-sun") delete clean.sun;
   if (slug !== "the-first-rain") delete clean.rain;
   if (slug !== "a-postcard-from-kashmir") delete clean.lake;
   if (slug !== "after-the-bells") delete clean.bells;

@@ -114,6 +114,7 @@ try {
     "After the Bells",
     "A Postcard from Kashmir",
     "The First Rain",
+    "Up Before the Sun",
   ]);
   await page.reload();
   await page.getByRole("heading", { name: "The Window Seat" }).click();

@@ -93,7 +93,13 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   await page.getByRole("link", { name: "Next" }).click();
   await page.locator(".rainOpen").click();
   await expect(page.locator(".rainTitle h1")).toContainText("Amar & Tanvi");
-  await expect(page.locator(".rainTitle strong")).toContainText("21 March 2030");
+  await expect(page.locator(".rainTitle strong")).toContainText(
+    "21 March 2030",
+  );
+  await page.getByRole("link", { name: "Next" }).click();
+  await page.locator(".sunOpen").click();
+  await expect(page.locator(".sunCover h1")).toContainText("Amar & Tanvi");
+  await expect(page.locator(".sunCover strong")).toContainText("21 March 2030");
   await page.getByRole("link", { name: "Next" }).click();
   await expect(
     page
@@ -168,6 +174,7 @@ test("A saved wedding can add contacts once, change designs and remove contacts"
     const scope = original ? page.frameLocator("iframe") : page;
     if (original)
       await scope.getByRole("button", { name: /Open Amar/ }).click();
+    if (design.renderer === "sun") await page.locator(".sunDirect").click();
     const section = scope.locator(original ? "#contact" : ".guestContacts");
     await expect(
       scope.getByRole("heading", { name: /get in touch/i }),

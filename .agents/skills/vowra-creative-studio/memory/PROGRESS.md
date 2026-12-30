@@ -1,3 +1,11 @@
+# D054 · V020 Up Before the Sun · r1
+
+Added w20 at /preview/up-before-the-sun/. See E035, L042, docs/product/sun.target.json and tests/browser/sun.spec.ts. Preserve optional music, D049 delivery, D050 timing and D052 visible action. Await owner review. No separate price was specified.
+
+Next IDs D055, E036, L043, V021 and X01.
+
+## Earlier work
+
 # D052 · V019 The First Rain · r4
 
 The arrival now has one reading order across devices, three entrance compositions and a rain-to-shelter scene. See E034, L041, docs/artwork.md and tests/browser/rain.spec.ts. Await owner feedback. Maintain D049 and D050. Pricing is unchanged.

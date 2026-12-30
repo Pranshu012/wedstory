@@ -1,7 +1,8 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
 import { RainScene } from "./rain-scene";
-import { RainGate, RainPrint } from "./rain";
+import { IllustratedProgramme } from "./illustrated-programme";
+import { RainGate } from "./rain";
 import { ArrowRight, ArrowUp, ChevronDown } from "lucide-react";
 
 import { displayDate } from "@/lib/content";
@@ -398,7 +399,9 @@ export function Lake({
                   />
                   {rain &&
                     settings?.timeline !== false &&
-                    settings?.itinerary !== false && <RainPrint data={data} />}
+                    settings?.itinerary !== false && (
+                      <IllustratedProgramme data={data} />
+                    )}
                 </section>
               )}
               {album && (

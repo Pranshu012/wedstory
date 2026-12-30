@@ -135,7 +135,12 @@ test("A guest can reveal the wedding week with a keyboard and save the correct c
     await page.goto("/preview/" + design.slug);
     if (design.renderer === "rain" || design.renderer === "lake")
       await page.getByRole("button", { name: "Tap to Open" }).press("Enter");
-    if (design.renderer === "rain") await expect(page.locator(".rainGate")).toHaveCount(0);
+    if (design.renderer === "rain")
+      await expect(page.locator(".rainGate")).toHaveCount(0);
+    if (design.renderer === "sun") {
+      await page.locator(".sunOpen").press("Enter");
+      await expect(page.locator(".sunGate")).toHaveCount(0);
+    }
     const view = page.locator(".weddingWeek"),
       data = sample(design);
     await view.locator("summary").press("Enter");

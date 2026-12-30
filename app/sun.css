@@ -1,0 +1,894 @@
+.cover.sun,
+.display.sun {
+  background: #051339;
+}
+.cover.sun .inscription,
+.display.sun .sampleNames {
+  inset: 12% 6% 48%;
+  text-align: center;
+  justify-content: center;
+  color: #ffe0a0;
+}
+.cover.sun .coverNames,
+.display.sun .sampleNames {
+  font: 600 min(14cqw, var(--cover-size, 14cqw))/1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.sun .coverDate {
+  font: 650 3.8cqw var(--sans);
+}
+.sunStage {
+  --head: var(--serif);
+  --measure: min(100%, clamp(360px, 53cqh, 620px));
+  --gold: #ffdc94;
+  background: #040e2b;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sunBackdrop,
+.sunGate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sunBackdrop {
+  background: #061237;
+}
+.sunBackdrop img {
+  object-fit: cover;
+  opacity: 0.35;
+  object-position: 50% 55%;
+}
+.sunStage .lkBook {
+  width: var(--measure);
+  display: block;
+  background: var(--paper);
+  box-shadow: 0 0 60px #0006;
+}
+.sunStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+  color: #d4853a;
+}
+.sunStage .lkJournal {
+  box-shadow: none;
+}
+.sunStage .lkCover,
+.sunStage .lkLetter {
+  position: relative;
+  min-height: 0;
+}
+.sunStage .lkBook h2 {
+  font-size: clamp(32px, 10cqw, 52px);
+  line-height: 1.04;
+}
+.sunStage .lkBook p {
+  overflow-wrap: anywhere;
+}
+.sunGate {
+  z-index: 5;
+  touch-action: pinch-zoom;
+  overscroll-behavior: contain;
+  background: #051439;
+  color: var(--gold);
+  container: sungate/size;
+}
+.sunGate:before,
+.sunGate:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sun-night) center 51% / cover no-repeat;
+  opacity: 0.36;
+}
+.sunGate:after {
+  background-size: auto 100%;
+  background-position: center;
+  opacity: 1;
+  mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent);
+}
+.sunGate button {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  z-index: 1;
+  left: 50%;
+  translate: -50% 0;
+}
+.sunGate button:focus-visible {
+  outline: 3px solid #ffe3a3;
+  outline-offset: -4px;
+}
+.sunOpen {
+  inset-block: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.7cqh;
+  padding-top: 8cqh;
+}
+.sunLabel {
+  font: 700 clamp(10px, 3.1cqw, 14px)/1.65 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sunOpen .sunLabel {
+  font-size: clamp(10px, 1.53cqh, 16px);
+}
+.sunDial {
+  position: relative;
+  display: block;
+  width: min(75cqw, 37cqh);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 16px #000b);
+}
+.sunDial > span,
+.sunDial:after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(26.9% at 50% 49%);
+}
+.sunDial:after {
+  content: "";
+  background: radial-gradient(#fffde1, #ffce60 22%, transparent 50%);
+  opacity: 0;
+}
+.sunPrompt {
+  font: italic 600 clamp(22px, 3.65cqh, 38px)/1.1 var(--head);
+  color: #fff4d9;
+  text-shadow: 0 2px 5px #06113d;
+}
+.sunGate .sunDirect {
+  top: calc(18cqh + min(75cqw, 37cqh) + 21px);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 650 clamp(13px, 1.85cqh, 17px) var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 5px #02091c,
+    0 0 12px #010511;
+}
+.sunStage .sunCover {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  color: #272140;
+  background: #ffe0ad;
+  isolation: isolate;
+  justify-content: space-between;
+  min-height: min(100cqh, 203cqw);
+}
+.sunCover header {
+  padding: clamp(24px, 6cqh, 56px) 5% 0;
+  position: relative;
+}
+.sunCover header h1 {
+  margin: 2.6cqw auto 3cqw;
+  font: 600 min(15cqw, var(--cover-size))/1 var(--head);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.sunCover h1 em,
+.sunClosing em {
+  font-size: 0.72em;
+  color: #aa3414;
+}
+.sunCover header strong {
+  font: 700 clamp(13px, 3.5cqw, 18px) var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.sunLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6cqw;
+}
+.sunStage .sunLinks button {
+  color: #74290d;
+  text-decoration: underline;
+}
+.sunDown {
+  position: relative;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  font: 600 13px var(--sans);
+  padding: 18cqw 10px 27px;
+  background: linear-gradient(transparent, #12142ed9);
+  margin-top: 113cqw;
+}
+.sunSky {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 131cqw;
+  z-index: -1;
+}
+.sunSky > img {
+  height: 190cqw !important;
+  inset: auto 0 0 !important;
+  mask-image: linear-gradient(transparent, black 14%);
+}
+.sunBalloon {
+  position: absolute;
+  top: 2%;
+  left: 38%;
+  width: 44%;
+  aspect-ratio: 2/3;
+  transform-origin: 50% 27%;
+}
+.sunBalloon img,
+.sunLanding img {
+  object-fit: contain;
+}
+.sunBalloon i {
+  position: absolute;
+  inset: 43% 22% 21%;
+  background: radial-gradient(
+    ellipse at 50% 72%,
+    #fffed5,
+    #ffa62b75 35%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.sunDisc {
+  position: absolute;
+  left: 18%;
+  bottom: 68%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffbd7;
+  box-shadow: 0 0 44px 24px #fff0a4c7;
+}
+.sunSwifts {
+  position: absolute;
+  top: 16%;
+  left: 9%;
+  width: 19%;
+  fill: #492d2a;
+}
+.sunStage .sunBlessing {
+  padding: 32px 22px 0;
+  color: var(--accent);
+  font: 600 22px/1.5 var(--head);
+}
+.sunStage .sunVoices {
+  display: block;
+  padding: 12cqw 8% 10cqw;
+  text-align: center;
+  overflow: hidden;
+  background: var(--paper);
+}
+.sunMemory {
+  position: relative;
+  width: 88%;
+  aspect-ratio: 1;
+  margin: 6cqw auto 9cqw;
+  border-radius: 50% 50% 3px 3px;
+  box-shadow:
+    0 0 0 5px var(--paper),
+    0 0 0 6px #ad7935;
+  overflow: hidden;
+}
+.sunMemory img {
+  object-fit: cover;
+}
+.sunStage .lkBook .sunStory.story {
+  display: block;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  padding: 0;
+  text-align: left;
+  box-shadow: none;
+}
+.sunStory p {
+  font: 500 clamp(17px, 4.7cqw, 23px)/1.6 var(--body);
+}
+.sunStory p:first-letter {
+  font: 600 3em/0.85 var(--head);
+  color: var(--accent);
+  float: left;
+  margin: 5px 6px 0 0;
+}
+.sunVoices blockquote {
+  margin: 8cqw 0 0;
+  text-align: left;
+  padding-right: 10%;
+  color: var(--accent);
+  font: italic 600 clamp(24px, 6.6cqw, 32px)/1.15 var(--head);
+}
+.sunVoices blockquote:nth-of-type(even) {
+  text-align: right;
+  padding: 0 0 0 10%;
+}
+.sunVoices cite {
+  display: block;
+  margin-top: 9px;
+  font: 700 13px/1.5 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.sunStage .lkAlbum .rgPrint {
+  aspect-ratio: 1;
+  border-radius: 48% 48% 3px 3px;
+  outline: 1px solid #ffd982;
+  outline-offset: 4px;
+}
+.sunStage .lkAlbum .rgPrint:before,
+.sunStage .lkAlbum .rgPrint:after {
+  display: none;
+}
+.sunStage .lkLetter {
+  padding-top: 12cqw;
+}
+.sunMeridian {
+  position: relative;
+  margin: auto;
+  width: 26cqw;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 5px 4px #12092745);
+}
+.sunStage .lkLetter .lkPage {
+  padding-top: 5cqw;
+}
+.sunFamily {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 auto 4cqw;
+}
+.sunFamily b {
+  font: 600 7.5cqw/1.25 var(--head);
+  display: block;
+}
+.sunStage .lkBook .sunBoard {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin: 8px auto 20px;
+  padding: 22px 15px 24px;
+  background: #101a38;
+  color: var(--gold);
+  box-shadow: 0 7px 0 #081029;
+  outline: 1px solid #bc904c;
+  outline-offset: -6px;
+}
+.sunBoard .sunLabel {
+  font-size: clamp(10px, 2.85cqw, 14px);
+}
+.sunTiles {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 0.6fr 1.95fr 1fr;
+  gap: 5px;
+  font: 600 clamp(14px, 4.4cqw, 23px) var(--sans);
+  perspective: 500px;
+}
+.sunTiles > span {
+  position: relative;
+  color: white;
+  line-height: 2.35;
+  background: linear-gradient(#2e3d5f, #1c2949);
+  border-radius: 3px;
+  box-shadow: 0 3px 0 #060c1d;
+  min-width: 0;
+}
+.sunTiles i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #304060;
+  backface-visibility: hidden;
+  transform: rotateX(-180deg);
+}
+.sunTiles > span:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #07112787;
+}
+.sunSr {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.sunStage .lkProgram {
+  background: var(--paper);
+  padding-bottom: 9cqw;
+}
+.sunHorizon {
+  position: relative;
+  aspect-ratio: 2.2;
+  overflow: hidden;
+  color: var(--ink);
+}
+.sunHorizon img {
+  object-fit: cover;
+  object-position: center 73%;
+}
+.sunHorizon img:nth-child(2) {
+  opacity: 0;
+}
+.sunRoute[data-evening="true"] .sunHorizon img:nth-child(2) {
+  opacity: 1;
+}
+.sunHorizon svg {
+  width: 100%;
+  position: absolute;
+  top: 10%;
+  left: 0;
+  color: #fffbdf;
+}
+.sunHorizon i {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  left: 16%;
+  top: 29%;
+  border-radius: 50%;
+  background: #fff7b4;
+  box-shadow: 0 0 24px #ffdf5b;
+}
+.sunRoute[data-evening="true"] .sunHorizon i {
+  left: 73%;
+  background: #fff;
+  box-shadow: 0 0 24px #dbecff;
+}
+.sunStage .lkProgram .schedule {
+  padding-bottom: 4cqw;
+}
+.sunStage .lkProgram summary small {
+  letter-spacing: 0.04em;
+}
+.sunStage .lkDays button[aria-pressed="true"] {
+  border-bottom: 2px solid currentColor;
+}
+.sunStage .lkReply {
+  border: 0;
+  box-shadow: inset 0 2px var(--accent);
+}
+.sunStage .sunReturn {
+  min-height: 191cqw;
+  position: relative;
+  background: #051536;
+  color: #ffdfac;
+  overflow: hidden;
+  padding-bottom: 118cqw;
+  isolation: isolate;
+}
+.sunReturn > img {
+  height: 190cqw !important;
+  inset: auto 0 0 !important;
+  mask-image: linear-gradient(transparent, black 20%);
+  z-index: -1;
+}
+.sunClosing {
+  padding: 12cqw 9% 0;
+}
+.sunClosing h2 {
+  font-style: italic;
+}
+.sunClosing p {
+  font: 600 7.5cqw var(--head);
+}
+.sunClosing em {
+  color: #fbb763;
+}
+.sunStage .sunClosing button {
+  color: #ffe2b3;
+  text-decoration: underline;
+  margin-top: 12px;
+}
+.sunLanding {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 2/3;
+  bottom: 84cqw;
+  left: 60%;
+}
+@container lake (max-width:480px) {
+  .sunStage .lkBook {
+    width: 100%;
+  }
+  .sunStage > .edgeDetail {
+    right: 0;
+  }
+}
+@container sungate (max-height:490px) {
+  .sunOpen {
+    padding-top: 4cqh;
+    gap: 1.5cqh;
+  }
+  .sunGate .sunDirect {
+    top: 57%;
+    background: #051437c9;
+    padding: 0 12px;
+    border-radius: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sunStage[data-light="night"] .sunDial > span {
+    animation: sunTick 12s ease-in-out both;
+  }
+  .sunStage[data-light="night"] .sunDial:after {
+    animation: sunBeat 3s 4 ease-out;
+  }
+  .sunStage[data-light="turn"] .sunDial {
+    animation: sunCompass 1.65s cubic-bezier(0.57, 0.04, 0.15, 1) both;
+  }
+  .sunStage[data-light="turn"] .sunDial > span {
+    animation: sunCounter 1.65s ease both;
+  }
+  .sunStage[data-light="turn"] .sunDial:after {
+    animation: sunLight 0.95s 0.14s both;
+  }
+  .sunStage[data-light="turn"] :is(.sunLabel, .sunPrompt, .sunDirect) {
+    opacity: 0;
+    transition: opacity 0.24s;
+  }
+  .sunStage[data-light="turn"] > .lkScroll {
+    z-index: 6;
+    animation: sunAperture 1.16s 0.68s both cubic-bezier(0.67, 0, 0.22, 1);
+    pointer-events: none;
+  }
+  .sunStage:is([data-light="turn"], [data-light="day"]) .sunSky > img {
+    animation: sunMorning 4.2s ease both;
+  }
+  .sunStage:is([data-light="turn"], [data-light="day"]) .sunDisc {
+    animation: sunRise 4.8s 0.72s ease-out both;
+  }
+  .sunStage:is([data-light="turn"], [data-light="day"]) .sunBalloon {
+    animation: sunLift 7s 1s cubic-bezier(0.3, 0.03, 0.25, 1) both;
+  }
+  .sunStage:is([data-light="turn"], [data-light="day"]) .sunBalloon i {
+    animation: sunBurn 2.5s 1.6s 2 both;
+  }
+  .sunStage:is([data-light="turn"], [data-light="day"]) .sunSwifts {
+    animation: sunCross 5.5s 1.7s both;
+  }
+  .sunSwifts path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sunFlight 0.48s ease-in-out 15 alternate;
+  }
+  .sunMemory.sunSeen {
+    animation: sunDevelop 1.4s ease-out;
+  }
+  .sunVoices.sunSeen blockquote {
+    animation: sunLines 1.1s ease-out;
+  }
+  .sunVoices.sunSeen blockquote:nth-of-type(even) {
+    animation-direction: normal;
+    --start: 8%;
+  }
+  .sunTiles i {
+    animation: sunFlip 0.68s both ease-in;
+  }
+  .sunRoute.sunSeen .sunHorizon svg {
+    animation: sunTrail 1.3s both ease-out;
+  }
+  .sunHorizon img {
+    transition: opacity 0.65s;
+  }
+  .sunHorizon i {
+    transition:
+      left 0.85s cubic-bezier(0.4, 0.1, 0.3, 1),
+      background 0.6s;
+  }
+  .sunRoute[data-evening="true"] .sunHorizon i {
+    animation: sunArc 0.85s ease-in-out;
+  }
+  .sunRoute[data-evening="false"] .sunHorizon i {
+    animation: sunArcBack 0.85s ease-in-out;
+  }
+  .sunRoute .schedule details[open] > div {
+    animation: sunFold 0.45s ease-out;
+    transform-origin: top;
+  }
+  .sunReturn.sunSeen .sunLanding {
+    animation: sunLand 6s ease-in-out both;
+  }
+  .sunReturn.sunSeen > img {
+    animation: sunLamps 3s ease-out both;
+  }
+}
+@keyframes sunTick {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+@keyframes sunBeat {
+  0%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+}
+@keyframes sunLight {
+  to {
+    opacity: 1;
+    scale: 1.7;
+  }
+}
+@keyframes sunCompass {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-13deg) scale(0.94);
+  }
+  100% {
+    transform: rotate(123deg) scale(2.8);
+  }
+}
+@keyframes sunCounter {
+  to {
+    rotate: -303deg;
+  }
+}
+@keyframes sunAperture {
+  from {
+    clip-path: circle(0% at 50% 32%);
+  }
+  to {
+    clip-path: circle(116% at 50% 32%);
+  }
+}
+@keyframes sunMorning {
+  0%,
+  25% {
+    filter: brightness(0.82) saturate(0.72) hue-rotate(-30deg);
+  }
+  to {
+    filter: none;
+  }
+}
+@keyframes sunRise {
+  from {
+    transform: translateY(139%) scale(0.68);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sunLift {
+  0%,
+  12% {
+    transform: translate(32%, 80%) scale(0.54) rotate(3deg);
+  }
+  27% {
+    transform: translate(18%, 63%) scale(0.69) rotate(-5deg);
+  }
+  61% {
+    transform: translate(-17%, 15%) scale(0.92) rotate(4deg);
+  }
+  86% {
+    transform: translate(-3%, -2%) rotate(-2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sunBurn {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  23%,
+  37% {
+    opacity: 0.96;
+  }
+  30% {
+    opacity: 0.62;
+  }
+}
+@keyframes sunCross {
+  0% {
+    transform: translate(-190%, 90%) scale(0.55);
+  }
+  65% {
+    transform: translate(66%, -50%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sunFlight {
+  to {
+    scale: 1 0.25;
+  }
+}
+@keyframes sunDevelop {
+  from {
+    clip-path: inset(0 0 85%);
+    filter: sepia(1);
+  }
+  to {
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+@keyframes sunLines {
+  from {
+    translate: var(--start, -8%) 0;
+  }
+}
+@keyframes sunFlip {
+  0% {
+    transform: rotateX(0);
+  }
+  60% {
+    transform: rotateX(-92deg);
+    background: #01091d;
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+@keyframes sunTrail {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sunArc {
+  50% {
+    translate: 0 -80%;
+  }
+}
+@keyframes sunArcBack {
+  50% {
+    translate: 0 -80%;
+  }
+}
+@keyframes sunFold {
+  from {
+    transform: perspective(400px) rotateX(-42deg);
+  }
+}
+@keyframes sunLand {
+  from {
+    transform: translate(-250%, -90%) scale(0.4) rotate(-8deg);
+  }
+  70% {
+    transform: translate(-42%, -8%) scale(0.88) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sunLamps {
+  from {
+    filter: brightness(0.53);
+  }
+  to {
+    filter: none;
+  }
+}
+
+.sunStage .lkBook .sunBoard {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sunStage .sunRoute .schedule {
+  padding-top: 6cqw;
+}
+.sunStage .lkKin.sunVoices {
+  background-image: none;
+}
+.sunStage .sunCover header {
+  z-index: 1;
+}
+.sunStage .sunDown {
+  padding-top: 15cqw;
+}
+.sunStage .sunClosing h2 {
+  overflow-wrap: anywhere;
+}
+.sunStage .sunRoute .sunHorizon img {
+  object-position: center 62%;
+}
+.sunStage .sunRoute .sunHorizon img:nth-child(2) {
+  object-position: center 77%;
+}
+.sunDial {
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+.sunDial img {
+  pointer-events: none;
+}
+@container lake (max-height:510px) and (min-width:520px) {
+  .sunStage .lkBook {
+    width: min(100%, 660px);
+  }
+  .sunStage > .edgeDetail {
+    right: calc((100% - min(100%, 660px)) / 2);
+  }
+  .sunStage .sunCover {
+    min-height: 100cqh;
+    display: grid;
+    grid-template-columns: 53% 47%;
+    align-content: center;
+  }
+  .sunCover header {
+    container-type: inline-size;
+    grid-column: 1;
+    padding: 16px 5%;
+  }
+  .sunStage .sunCover header h1 {
+    font-size: min(14cqw, var(--cover-size));
+  }
+  .sunCover .sunLabel {
+    font-size: 11px;
+  }
+  .sunCover .sunLinks {
+    gap: 0 18px;
+  }
+  .sunStage .sunDown {
+    display: none;
+  }
+  .sunStage .sunSky {
+    left: auto;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 18%);
+  }
+  .sunSky > img {
+    height: 100% !important;
+    object-fit: cover;
+    object-position: 50% 82%;
+    mask-image: none;
+  }
+  .sunBalloon {
+    width: min(44%, 36cqh);
+    top: 10%;
+    left: 45%;
+  }
+  .sunDisc {
+    width: min(17%, 16cqh);
+    bottom: 65%;
+  }
+  .sunSwifts {
+    left: 16%;
+    top: 8%;
+  }
+}

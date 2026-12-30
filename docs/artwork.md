@@ -201,3 +201,19 @@ Five original V019 studio illustrations in public/art, exported as WebP from the
 The sample reuses classic-tea and classic-walk for replaceable memories and the opt-in Two Banks library recording. No new audio is bundled.
 
 The r4 revision adds two WebP assets made with image generation from V019 originals. rain-square recomposes the kingfisher gate for intermediate aspect ratios. rain-lake keeps the couple at the same coordinates as rain-arrival with the parasol removed. The canvas scene draws the brass shaft, silk panels, trim and rain independently and masks the shaft behind the couple. Keep the illustration registered at 863 × 1823 or revise the scene coordinates with it. The original rain-arrival remains the finished still for reduced motion, missing animation assets and unsupported browsers.
+
+## Up Before the Sun · w20
+
+Five original studio illustrations created for V020 using image generation. WebP masters are under public/art. The catalogue uses smaller copies of the night and portrait artwork in thumbs. No training media is shipped.
+
+| File | Registration and use |
+| --- | --- |
+| sun-night.webp | Indigo banquet terrace. Leave the quiet sky above the table for the opening dial, print and closing message. |
+| sun-dial.webp | Transparent enamel planisphere, face on. Keep the sun concentric with the disc so the inner ring can turn independently. |
+| sun-dawn.webp | Empty peach sky above Jaipur. Keep the skyline below the balloon and outside the name field. |
+| sun-flight.webp | Transparent striped silk balloon and basket with the couple. The burner and flight path are separate runtime effects. |
+| sun-portrait.webp | Chai on the roof. An uploaded portrait replaces this illustration inside the invitation. |
+
+The fictional gallery uses classic-tea and classic-walk. The default sample reuses the existing opt-in Two Banks recording. Custom audio and silence use the shared player. No additional music is bundled.
+
+The optional sun welcome and farewell fields extend version 1 without a migration. Missing text has English and Hindi fallbacks. Removing the story, portrait, guest tools, schedule or gallery removes their corresponding cues. With all optional content disabled, the invitation keeps the couple, wedding day, message, calendar and closing. There is no AI portrait dependency.
