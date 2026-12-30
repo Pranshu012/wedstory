@@ -60,12 +60,11 @@ function Departures({
 function Sky({ assets, hi }: { assets: string[]; hi: boolean }) {
   return (
     <div className="sunSky">
-      <Photo src={assets[1]} alt="" priority />
+      <Photo src={assets[1]} alt="" />
       <div className="sunDisc" />
       <div className="sunBalloon">
         <Photo
           src={assets[2]}
-          priority
           alt={
             hi
               ? "जयपुर के ऊपर गुब्बारे में दूल्हा और दुल्हन"

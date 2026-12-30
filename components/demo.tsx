@@ -1,22 +1,21 @@
 "use client";
-import dynamic from "next/dynamic";
+import { Suspense, lazy, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { sample, type Design } from "@/lib/catalogue";
+import { Cover } from "./invitation/covers";
+import { preloadRenderer } from "./invitation/preload";
 import { Modal } from "./dialog";
 
-const Device = dynamic(
-  () => import("./invitation/viewer").then((mod) => mod.Device),
-  {
-    loading: () => (
-      <div className="loading" role="status">
-        Opening invitation…
-      </div>
-    ),
-  },
+const Device = lazy(() =>
+  import("./invitation/viewer").then((mod) => ({ default: mod.Device })),
 );
 
 export function Demo({ design, close }: { design: Design; close: () => void }) {
+  const data = sample(design);
+  useEffect(() => {
+    preloadRenderer(design);
+  }, [design]);
   return (
     <Modal
       label="Live invitation demo"
@@ -30,7 +29,29 @@ export function Demo({ design, close }: { design: Design; close: () => void }) {
           Open full screen <ArrowUpRight size={16} />
         </Link>
       </div>
-      <Device design={design} data={sample(design)} />
+      <Suspense
+        fallback={
+          <div className="device">
+            <div className="deviceTools" aria-hidden="true">
+              <span className="demoBootLabel">Opening preview…</span>
+            </div>
+            <div className="screen phone">
+              <div className="previewBoot" role="status" aria-live="polite">
+                <Cover
+                  design={design}
+                  data={data}
+                  thumb
+                  priority
+                  sizes="340px"
+                />
+                <span className="previewBootPill">Opening preview…</span>
+              </div>
+            </div>
+          </div>
+        }
+      >
+        <Device design={design} data={data} />
+      </Suspense>
       <Link className="link" href={"/start?design=" + design.slug}>
         Personalise this design <ArrowUpRight size={16} />
       </Link>

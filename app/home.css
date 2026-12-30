@@ -798,3 +798,46 @@
     gap: 5px;
   }
 }
+
+/* Instant cover placeholder shown inside the phone frame while a template chunk loads */
+.previewBoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cream);
+  isolation: isolate;
+}
+
+.previewBoot .cover {
+  width: 100%;
+  height: 100%;
+}
+
+.previewBootPill {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fffaf2ed;
+  border: 1px solid #d5c7b5;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px #331e1426;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.demoBootLabel {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding-inline: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sub);
+}

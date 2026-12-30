@@ -235,7 +235,7 @@ export function Lake({
                       <Photo src={design.assets[0]} alt="" />
                     </span>
                     <span className="lkSleeve">
-                      <Photo src="/art/lake-envelope.webp" priority alt="" />
+                      <Photo src="/art/lake-envelope.webp" alt="" />
                     </span>
                   </span>
                   <span className="lkOpenLabel">
@@ -264,7 +264,7 @@ export function Lake({
                   <div className="rainWater">
                     <Photo
                       src={design.assets[1]}
-                      priority
+                      priority={!sealed}
                       alt={
                         hi
                           ? "झील के किनारे एक छतरी में युगल"
@@ -291,7 +291,7 @@ export function Lake({
                       <div className="lkScene">
                         <Photo
                           src={design.assets[0]}
-                          priority
+                          priority={!sealed}
                           alt={
                             hi
                               ? "पहाड़ों के बीच शिकारे में दूल्हा और दुल्हन"

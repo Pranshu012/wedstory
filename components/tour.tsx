@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { featured, sample, type Design } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
+import { preloadInvitation } from "./invitation/preload";
 
 const Device = dynamic(
   () => import("./invitation/viewer").then((mod) => mod.Device),
@@ -61,18 +62,22 @@ export function Tour({ product }: { product?: Design }) {
   const [revision, reset] = useState(0);
   const container = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(!!product);
+  const warm = () => preloadInvitation(design);
   useEffect(() => {
     const node = container.current;
     if (!node || ready) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) setReady(true);
+        if (entries.some((entry) => entry.isIntersecting)) {
+          preloadInvitation(design);
+          setReady(true);
+        }
       },
       { rootMargin: "180px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [ready]);
+  }, [design, ready]);
   const data = sample(design);
   const controls = (
     <div
@@ -87,7 +92,10 @@ export function Tour({ product }: { product?: Design }) {
           <button
             key={v.label}
             aria-pressed={view === v}
+            onPointerEnter={warm}
+            onFocus={warm}
             onClick={() => {
+              warm();
               setReady(true);
               choose(v);
               reset(revision + 1);

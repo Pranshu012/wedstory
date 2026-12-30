@@ -199,7 +199,7 @@ export function Cinema({
         lang={hi ? "hi" : "en"}
       >
         <div className="cinBackdrop" aria-hidden>
-          <Photo src={assets[0]} alt="" priority sizes="100vw" />
+          <Photo src={assets[0]} alt="" sizes="100vw" />
         </div>
         {locked ? (
           <div

@@ -1,8 +1,7 @@
 "use client";
 import { GuestTools } from "./guest-tools";
 import { MarginTrail } from "./margin-trail";
-import { useState, useRef, useEffect } from "react";
-import dynamic from "next/dynamic";
+import { Suspense, lazy, useState, useRef, useEffect } from "react";
 import {
   Monitor,
   Smartphone,
@@ -14,73 +13,35 @@ import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
 import { scrollReader } from "./scroll-reader";
+import { loadRenderer, preloadRenderer } from "./preload";
 
-const Loading = () => (
-  <div className="loading" role="status">
-    Opening preview…
-  </div>
-);
+function CoverFallback({ design, data }: InviteProps) {
+  return (
+    <div className="previewBoot" role="status" aria-live="polite">
+      <Cover design={design} data={data} thumb priority sizes="340px" />
+      <span className="previewBootPill">Opening preview…</span>
+    </div>
+  );
+}
 
-const Cinema = dynamic(() => import("./cinema").then((m) => m.Cinema), {
-  loading: Loading,
-});
-const Sun = dynamic(() => import("./sun").then((m) => m.Sun), {
-  loading: Loading,
-});
-const Lake = dynamic(() => import("./lake").then((m) => m.Lake), {
-  loading: Loading,
-});
-const Bells = dynamic(() => import("./bells").then((m) => m.Bells), {
-  loading: Loading,
-});
-const Garba = dynamic(() => import("./garba").then((m) => m.Garba), {
-  loading: Loading,
-});
-const Baraat = dynamic(() => import("./baraat").then((m) => m.Baraat), {
-  loading: Loading,
-});
-const Jasmine = dynamic(() => import("./jasmine").then((m) => m.Jasmine), {
-  loading: Loading,
-});
-const Ivory = dynamic(() => import("./ivory").then((m) => m.Ivory), {
-  loading: Loading,
-});
-const Tide = dynamic(() => import("./tide").then((m) => m.Tide), {
-  loading: Loading,
-});
-const WindowSeat = dynamic(
-  () => import("./window-seat").then((m) => m.WindowSeat),
-  { loading: Loading },
-);
-const RegisterInvitation = dynamic(
-  () => import("./register").then((m) => m.RegisterInvitation),
-  { loading: Loading },
-);
-const Rooftops = dynamic(() => import("./rooftops").then((m) => m.Rooftops), {
-  loading: Loading,
-});
-const RiverInvitation = dynamic(
-  () => import("./river").then((m) => m.RiverInvitation),
-  { loading: Loading },
-);
-const OriginalInvitation = dynamic(
-  () => import("./original").then((m) => m.OriginalInvitation),
-  { loading: Loading },
-);
-const PalaceCover = dynamic(
-  () => import("./palace").then((m) => m.PalaceCover),
-  { loading: Loading },
-);
-const HouseCover = dynamic(() => import("./house").then((m) => m.HouseCover), {
-  loading: Loading,
-});
-const Inside = dynamic(() => import("./inside").then((m) => m.Inside), {
-  loading: Loading,
-});
-const LegacyOpening = dynamic(
-  () => import("./legacy-opening").then((m) => m.LegacyOpening),
-  { loading: Loading },
-);
+const Cinema = lazy(() => loadRenderer("cinema"));
+const Sun = lazy(() => loadRenderer("sun"));
+const Lake = lazy(() => loadRenderer("lake"));
+const Bells = lazy(() => loadRenderer("bells"));
+const Garba = lazy(() => loadRenderer("garba"));
+const Baraat = lazy(() => loadRenderer("baraat"));
+const Jasmine = lazy(() => loadRenderer("jasmine"));
+const Ivory = lazy(() => loadRenderer("ivory"));
+const Tide = lazy(() => loadRenderer("tide"));
+const WindowSeat = lazy(() => loadRenderer("windowSeat"));
+const RegisterInvitation = lazy(() => loadRenderer("register"));
+const Rooftops = lazy(() => loadRenderer("rooftops"));
+const RiverInvitation = lazy(() => loadRenderer("river"));
+const OriginalInvitation = lazy(() => loadRenderer("original"));
+const PalaceCover = lazy(() => loadRenderer("palace"));
+const HouseCover = lazy(() => loadRenderer("house"));
+const Inside = lazy(() => loadRenderer("inside"));
+const LegacyOpening = lazy(() => loadRenderer("legacyOpening"));
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -146,52 +107,103 @@ export function Invitation({
     observer.observe(el, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [step, phase, target, design.renderer]);
+  const fallback = <CoverFallback design={design} data={data} />;
   if (design.renderer === "cinema")
-    return <Cinema {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Cinema {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "sun")
-    return <Sun {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Sun {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "rain" || design.renderer === "lake")
-    return <Lake {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Lake {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "bells")
-    return <Bells {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Bells {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "garba")
-    return <Garba {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Garba {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "baraat")
-    return <Baraat {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Baraat {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "jasmine")
-    return <Jasmine {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Jasmine {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "ivory")
-    return <Ivory {...{ design, data, target, step, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Ivory {...{ design, data, target, step, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "tide")
-    return <Tide {...{ design, data, step, target, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Tide {...{ design, data, step, target, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "windowSeat")
-    return <WindowSeat {...{ design, data, step, target, startOpen }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <WindowSeat {...{ design, data, step, target, startOpen }} />
+      </Suspense>
+    );
   if (design.renderer === "register")
     return (
-      <RegisterInvitation {...{ design, data, step, target, startOpen }} />
+      <Suspense fallback={fallback}>
+        <RegisterInvitation {...{ design, data, step, target, startOpen }} />
+      </Suspense>
     );
   if (design.renderer === "rooftops")
-    return <Rooftops {...{ design, data, step, target, startOpen, onPage }} />;
+    return (
+      <Suspense fallback={fallback}>
+        <Rooftops {...{ design, data, step, target, startOpen, onPage }} />
+      </Suspense>
+    );
   if (design.renderer === "river")
     return (
-      <RiverInvitation
-        design={design}
-        data={data}
-        step={step}
-        target={target}
-        startOpen={startOpen}
-        onPage={onPage}
-      />
+      <Suspense fallback={fallback}>
+        <RiverInvitation
+          design={design}
+          data={data}
+          step={step}
+          target={target}
+          startOpen={startOpen}
+          onPage={onPage}
+        />
+      </Suspense>
     );
   if (design.renderer === "original")
     return (
-      <OriginalInvitation
-        data={data}
-        startOpen={startOpen}
-        step={step}
-        target={target}
-        onPage={onPage}
-      />
+      <Suspense fallback={fallback}>
+        <OriginalInvitation
+          data={data}
+          startOpen={startOpen}
+          step={step}
+          target={target}
+          onPage={onPage}
+        />
+      </Suspense>
     );
   const hi = data.language === "Hindi";
   const open = () => {
@@ -224,69 +236,75 @@ export function Invitation({
           ref={reader}
         >
           <ReaderContext.Provider value={reader}>
-            <Inside
-              design={design}
-              data={data}
-              initialEvent={
-                target === ".schedule article:last-of-type"
-                  ? data.events.length - 1
-                  : 0
-              }
-            >
-              <button
-                type="button"
-                className="link"
-                onClick={() => {
-                  if (
-                    design.renderer === "hours" ||
-                    design.renderer === "palace" ||
-                    design.renderer === "classic"
-                  ) {
-                    const parent = reader.current?.parentElement;
-                    requestAnimationFrame(() =>
-                      parent
-                        ?.querySelector<HTMLButtonElement>(
-                          ".hoursOpen, .pgOpen",
-                        )
-                        ?.focus({ preventScroll: true }),
-                    );
-                  }
-                  change("closed");
-                  onPage?.(false);
-                }}
+            <Suspense fallback={fallback}>
+              <Inside
+                design={design}
+                data={data}
+                initialEvent={
+                  target === ".schedule article:last-of-type"
+                    ? data.events.length - 1
+                    : 0
+                }
               >
-                {hi ? "फिर से खोलें" : "Back to cover"}
-              </button>
-            </Inside>
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => {
+                    if (
+                      design.renderer === "hours" ||
+                      design.renderer === "palace" ||
+                      design.renderer === "classic"
+                    ) {
+                      const parent = reader.current?.parentElement;
+                      requestAnimationFrame(() =>
+                        parent
+                          ?.querySelector<HTMLButtonElement>(
+                            ".hoursOpen, .pgOpen",
+                          )
+                          ?.focus({ preventScroll: true }),
+                      );
+                    }
+                    change("closed");
+                    onPage?.(false);
+                  }}
+                >
+                  {hi ? "फिर से खोलें" : "Back to cover"}
+                </button>
+              </Inside>
+            </Suspense>
           </ReaderContext.Provider>
         </div>
       )}
       {phase !== "open" && (
         <div className="coverFrame">
           {design.renderer === "palace" || design.renderer === "classic" ? (
-            <PalaceCover
-              design={design}
-              data={data}
-              opening={phase === "opening"}
-              onOpen={() => (reduce ? open() : change("opening"))}
-              onSkip={open}
-              onEvents={() => {
-                agenda.current = true;
-                open();
-              }}
-            />
+            <Suspense fallback={fallback}>
+              <PalaceCover
+                design={design}
+                data={data}
+                opening={phase === "opening"}
+                onOpen={() => (reduce ? open() : change("opening"))}
+                onSkip={open}
+                onEvents={() => {
+                  agenda.current = true;
+                  open();
+                }}
+              />
+            </Suspense>
           ) : design.renderer === "hours" ? (
-            <HouseCover
-              design={design}
-              data={data}
-              opening={phase === "opening"}
-              onOpen={() => (reduce ? open() : change("opening"))}
-              onSkip={open}
-              onEvents={() => {
-                agenda.current = true;
-                open();
-              }}
-            />
+            <Suspense fallback={fallback}>
+              <HouseCover
+                design={design}
+                data={data}
+                opening={phase === "opening"}
+                onOpen={() => (reduce ? open() : change("opening"))}
+                onSkip={open}
+                onEvents={() => {
+                  agenda.current = true;
+                  open();
+                }}
+              />
+            </Suspense>
           ) : phase === "closed" ? (
             <button
               className="unseal"
@@ -300,7 +318,9 @@ export function Invitation({
               </span>
             </button>
           ) : (
-            <LegacyOpening design={design} data={data} onOpen={open} />
+            <Suspense fallback={fallback}>
+              <LegacyOpening design={design} data={data} onOpen={open} />
+            </Suspense>
           )}
         </div>
       )}
@@ -327,6 +347,9 @@ export function Device({
   const [desktop, wide] = useState(false),
     [key, restart] = useState(0),
     [detail, setDetail] = useState(!!target || (editor && step !== 5));
+  useEffect(() => {
+    preloadRenderer(design);
+  }, [design]);
   return (
     <div className="device">
       <div className="deviceTools">

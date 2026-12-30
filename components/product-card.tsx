@@ -5,6 +5,7 @@ import { ArrowUpRight, Play, Eye } from "lucide-react";
 import { sample, type Design } from "@/lib/catalogue";
 import { type WeddingContent } from "@/lib/content";
 import { Cover } from "./invitation/covers";
+import { preloadInvitation } from "./invitation/preload";
 import { Demo } from "./demo";
 
 export function ProductCard({
@@ -28,6 +29,7 @@ export function ProductCard({
 }) {
   const [open, setOpen] = useState(false);
   const previewData = data ?? sample(d);
+  const warm = () => preloadInvitation(d);
   const handleQuickView = () => {
     if (onQuickView) onQuickView(d);
     else setOpen(true);
@@ -38,6 +40,9 @@ export function ProductCard({
       role={slideLabel ? "group" : undefined}
       aria-roledescription={slideLabel ? "slide" : undefined}
       aria-label={slideLabel}
+      onPointerEnter={warm}
+      onFocus={warm}
+      onTouchStart={warm}
     >
       <div className="reelPhoneWrap">
         <div className="reelPhone phone" aria-hidden="true">

@@ -5,11 +5,13 @@ import Image from "./site-image";
 import { ArrowDown, MoveRight, Play } from "lucide-react";
 import { catalogue, featured, sample } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
+import { preloadInvitation } from "./invitation/preload";
 import { Demo } from "./demo";
 
 export function Hero() {
   const [demo, show] = useState(false);
   const design = featured[0];
+  const warm = () => preloadInvitation(design);
   return (
     <section className={"hero firstLook scene-" + design.renderer}>
       <Image
@@ -56,7 +58,13 @@ export function Hero() {
                 <Cover data={sample(design)} design={design} priority thumb />
               </div>
             </div>
-            <button className="sampleCaption" onClick={() => show(true)}>
+            <button
+              className="sampleCaption"
+              onPointerEnter={warm}
+              onFocus={warm}
+              onTouchStart={warm}
+              onClick={() => show(true)}
+            >
               <Play size={14} fill="currentColor" />
               Open sample invitation
             </button>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./ornament";
 import Image from "./site-image";
 import { cinematic } from "@/lib/catalogue";
+import { preloadInvitation } from "./invitation/preload";
 export function Header() {
   const [menu, setMenu] = useState(false),
     [explore, setExplore] = useState(false);
@@ -82,7 +83,13 @@ export function Header() {
                   All invitations <ArrowUpRight size={16} />
                 </Link>
                 {cinematic.map((d) => (
-                  <Link href={"/templates/" + d.slug} key={d.id}>
+                  <Link
+                    href={"/templates/" + d.slug}
+                    key={d.id}
+                    onPointerEnter={() => preloadInvitation(d)}
+                    onFocus={() => preloadInvitation(d)}
+                    onTouchStart={() => preloadInvitation(d)}
+                  >
                     <Image
                       src={d.listing?.image ?? d.swatch ?? d.thumbnail}
                       width={44}
