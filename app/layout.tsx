@@ -33,6 +33,7 @@ import "./lake.css";
 import "./rain.css";
 import "./sun.css";
 import "./ocean.css";
+import "./wild.css";
 import "./cinema.css";
 import "./delivery.css";
 import "./comparison.css";

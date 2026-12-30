@@ -19,6 +19,7 @@ export function theme({ design, data }: InviteProps) {
   const [max, width] = {
     cinema: [14, 92],
     ocean: [14, 92],
+    wild: [14, 92],
     sun: [14, 96],
     rain: [15, 100],
     lake: [14, 99],
@@ -147,6 +148,7 @@ function HouseMini({ data }: InviteProps) {
 const covers = {
   cinema: HouseMini,
   ocean: HouseMini,
+  wild: HouseMini,
   sun: HouseMini,
   rain: HouseMini,
   lake: HouseMini,

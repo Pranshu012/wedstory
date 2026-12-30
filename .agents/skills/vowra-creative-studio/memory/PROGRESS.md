@@ -1,3 +1,11 @@
+# D058 · V023 Wild at Heart · r1
+
+Added w23 at /preview/wild-at-heart/. See E041, L046, docs/product/wild.target.json and tests/browser/wild.spec.ts. Reserve the embroidered zip, butterfly landing and tiger stamp for this invitation. Await owner feedback.
+
+Next IDs D059, E042, L047, V024 and X01.
+
+## Earlier work
+
 # D057 · V022 A Sea of Stars · r1
 
 Added w22 at /preview/a-sea-of-stars/. See E040, L045, docs/product/ocean.target.json and tests/browser/ocean.spec.ts. Reserve the pearl dive, whale meeting and shoal for this design. Keep the D050 timers and D056 pacing in future work. Await owner feedback.

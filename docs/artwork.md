@@ -245,3 +245,18 @@ Five original generated cut-paper illustrations for V022, exported as WebP in pu
 | ocean-moon.webp | Moonlit boat. The horizon changes colour with the selected ceremony. At farewell the entire composition returns, with live text in the sky. |
 
 The sample uses the existing tide-boat and tide-walk album images and opt-in Two Banks score. The artwork in the boat and whale sequence stays fixed. The customer can choose a portrait, album, palette, copy, audio or silence. Missing ocean.welcome and ocean.farewell use localised defaults. The optional v1 fields need no migration and are stripped from other designs at delivery. The date is readable above the whales and via the calendar without operating the fish.
+
+## Wild at Heart · w23
+
+Six original studio images generated for this fictional Ranthambore wedding using OpenAI image generation, 30 December 2026. WebP exports in public/art. No reference footage or customer likeness was used. Cover and listing thumbnails are derivatives of the matching artwork.
+
+| File | Composition and replacement guidance |
+| --- | --- |
+| wild-canvas.webp | Embroidered velvet with two tigers. Both flaps use the same full image and split at 50%. Preserve the centre for editable names, zipper and initials. |
+| wild-tiger.webp | Daybreak. Preserve the full 2:3 picture, clear sky, nose at 69.4% × 50.3% and blink registered at 588 × 773 of 1024 × 1536. The wing pair, lid and light are independent layers. |
+| wild-ride.webp | Listing and story fallback. Hosts can replace the story portrait. Keep faces near the middle of a square crop. |
+| wild-tickets.webp | Sample album keepsake for the butterfly sketch story. All album images are editable. |
+| wild-camp.webp | Daytime camp and wedding pavilion. Keep the tent in the middle band at landscape width. |
+| wild-night.webp | Lanterns, lit dinner and lake. Reframe the centre for evening ceremonies and show the whole scene for farewell. Also used by the downloadable programme. |
+
+The tent, tigers and other landscape elements stay fixed. Names, date, ink impression, monogram, host message, optional blessing, story, families, events, guest services, photos and palette use the wedding record. The existing Two Banks library track, upload and silence are supported, with explicit guest play. Optional wild.welcome and wild.farewell extend v1 without a migration and are removed from other designs on publication. The target manifest describes the architecture, including future audio editing, separately from the editor available today.

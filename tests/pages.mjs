@@ -130,6 +130,7 @@ try {
     "Up Before the Sun",
     "The Sunday Show",
     "A Sea of Stars",
+    "Wild at Heart",
   ]);
   await page.reload();
   await page.getByRole("heading", { name: "The Window Seat" }).click();

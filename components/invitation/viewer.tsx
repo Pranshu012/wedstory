@@ -30,6 +30,7 @@ function CoverFallback({ design, data }: InviteProps) {
 }
 
 const Ocean = lazy(() => loadRenderer("ocean"));
+const Wild = lazy(() => loadRenderer("wild"));
 const Cinema = lazy(() => loadRenderer("cinema"));
 const Sun = lazy(() => loadRenderer("sun"));
 const Lake = lazy(() => loadRenderer("lake"));
@@ -131,6 +132,7 @@ export function Invitation({
     );
   }
   if (design.renderer === "ocean") return pick("ocean", Ocean, shared);
+  if (design.renderer === "wild") return pick("wild", Wild, shared);
   if (design.renderer === "cinema") return pick("cinema", Cinema, shared);
   if (design.renderer === "sun") return pick("sun", Sun, shared);
   if (design.renderer === "rain" || design.renderer === "lake")

@@ -67,6 +67,7 @@ async function main() {
       if (original)
         await scope.getByRole("button", { name: "RSVP", exact: true }).click();
       if (d.renderer === "ocean") await guest.locator(".ocOpen").tap();
+      if (d.renderer === "wild") await guest.locator(".wiOpen").tap();
       if (d.renderer === "cinema") await guest.locator(".cinOpen").tap();
       if (d.renderer === "sun") await guest.locator(".sunOpen").tap();
       if (d.renderer === "rain") await guest.locator(".rainOpen").tap();

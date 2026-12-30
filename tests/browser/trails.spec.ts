@@ -23,6 +23,7 @@ for (const { slug, renderer } of catalogue) {
           "bells",
           "lake",
           "ocean",
+          "wild",
           "cinema",
           "sun",
           "rain",
@@ -32,6 +33,7 @@ for (const { slug, renderer } of catalogue) {
         original
           ? "html"
           : renderer === "ocean" ||
+              renderer === "wild" ||
               renderer === "cinema" ||
               renderer === "sun" ||
               renderer === "rain" ||
@@ -72,6 +74,10 @@ for (const { slug, renderer } of catalogue) {
       if (renderer === "ocean") {
         await page.locator(".ocOpen").click();
         await expect(page.locator(".ocGate")).toHaveCount(0);
+      }
+      if (renderer === "wild") {
+        await page.locator(".wiOpen").click();
+        await expect(page.locator(".wiGate")).toHaveCount(0);
       }
       if (renderer === "cinema") {
         await page.locator(".cinOpen").click();
@@ -137,6 +143,7 @@ for (const { slug, renderer } of catalogue) {
         expect(rail!.height).toBeCloseTo(box!.height, 0);
         if (
           renderer === "ocean" ||
+          renderer === "wild" ||
           renderer === "cinema" ||
           renderer === "sun" ||
           renderer === "rain" ||

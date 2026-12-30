@@ -4,6 +4,7 @@ import { type Design } from "@/lib/catalogue";
 
 export type RendererKey =
   | "ocean"
+  | "wild"
   | "cinema"
   | "sun"
   | "lake"
@@ -25,6 +26,7 @@ export type RendererKey =
 
 export const rendererLoaders = {
   ocean: () => import("./ocean").then((m) => ({ default: m.Ocean })),
+  wild: () => import("./wild").then((m) => ({ default: m.Wild })),
   cinema: () => import("./cinema").then((m) => ({ default: m.Cinema })),
   sun: () => import("./sun").then((m) => ({ default: m.Sun })),
   lake: () => import("./lake").then((m) => ({ default: m.Lake })),

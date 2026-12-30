@@ -1,4 +1,5 @@
 import { cinemaWedding } from "./cinema";
+import { wildWedding } from "./wild";
 import { oceanWedding } from "./ocean";
 import { sunWedding } from "./sun";
 import { rainWedding } from "./rain";
@@ -103,6 +104,7 @@ export const templateSchema = z.object({
     "bells",
     "lake",
     "sun",
+    "wild",
     "ocean",
     "cinema",
     "rain",
@@ -1241,6 +1243,61 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP",
     ],
   },
+
+  {
+    ...shared,
+    id: "w23",
+    slug: "wild-at-heart",
+    name: "Wild at Heart",
+    renderer: "wild",
+    status: "published",
+    names: ["Leela", "Kabir"],
+    description:
+      "Unzip an embroidered safari tent at dawn. Follow a blue butterfly into the forest, stamp your wedding date into a field journal and meet by lantern light.",
+    collections: ["Illustrated Love Stories", "Destination Weddings"],
+    tags: ["Cinematic", "Ranthambore", "Safari", "Bilingual"],
+    tradition: "Modern",
+    medium: "Illustration",
+    price: packages[1].price,
+    listing: {
+      image: "/art/wild-ride.webp",
+      alt: "A couple in a safari jeep beneath a flowering tree in Ranthambore",
+      caption: "A wedding in the wild",
+    },
+    thumbnail: "/art/wild-canvas.webp",
+    swatch: "/art/wild-ride.webp",
+    assets: [
+      "/art/wild-canvas.webp",
+      "/art/wild-tiger.webp",
+      "/art/wild-ride.webp",
+      "/art/wild-camp.webp",
+      "/art/wild-night.webp",
+    ],
+    palettes: [
+      {
+        name: "Teak & saffron",
+        ink: "#123d31",
+        paper: "#fff3d7",
+        accent: "#983815",
+      },
+      {
+        name: "Lac & rose",
+        ink: "#4d2024",
+        paper: "#fff0e6",
+        accent: "#923041",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Unzip the safari tent", duration: 3.6 },
+    customisation: [
+      "Personal invitation, blessing and farewell",
+      "A monogrammed tent and a field journal date stamp",
+      "Couple portrait, family, story and photo album",
+      "Day and night celebrations, maps, countdown and illustrated programme",
+      "Two Banks, uploaded MP3 or silence",
+      "Guest contacts and RSVP",
+    ],
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -1269,43 +1326,45 @@ export function sample(d: Design): WeddingContent {
   const data = structuredClone(
     d.renderer === "cinema"
       ? cinemaWedding
-      : d.renderer === "ocean"
-        ? oceanWedding
-        : d.renderer === "sun"
-          ? sunWedding
-          : d.renderer === "rain"
-            ? rainWedding
-            : d.renderer === "lake"
-              ? lakeWedding
-              : d.renderer === "bells"
-                ? bellsWedding
-                : d.renderer === "garba"
-                  ? garbaWedding
-                  : d.renderer === "baraat"
-                    ? baraatWedding
-                    : d.renderer === "jasmine"
-                      ? jasmineWedding
-                      : d.renderer === "ivory"
-                        ? ivoryWedding
-                        : d.renderer === "tide"
-                          ? tideWedding
-                          : d.renderer === "windowSeat"
-                            ? windowWedding
-                            : d.renderer === "register"
-                              ? registerWedding
-                              : d.renderer === "rooftops"
-                                ? rooftopWedding
-                                : d.renderer === "river"
-                                  ? riverWedding
-                                  : d.renderer === "original"
-                                    ? originalWedding
-                                    : d.renderer === "classic"
-                                      ? classicWedding
-                                      : d.renderer === "palace"
-                                        ? palaceWedding
-                                        : d.renderer === "hours"
-                                          ? houseWedding
-                                          : demo,
+      : d.renderer === "wild"
+        ? wildWedding
+        : d.renderer === "ocean"
+          ? oceanWedding
+          : d.renderer === "sun"
+            ? sunWedding
+            : d.renderer === "rain"
+              ? rainWedding
+              : d.renderer === "lake"
+                ? lakeWedding
+                : d.renderer === "bells"
+                  ? bellsWedding
+                  : d.renderer === "garba"
+                    ? garbaWedding
+                    : d.renderer === "baraat"
+                      ? baraatWedding
+                      : d.renderer === "jasmine"
+                        ? jasmineWedding
+                        : d.renderer === "ivory"
+                          ? ivoryWedding
+                          : d.renderer === "tide"
+                            ? tideWedding
+                            : d.renderer === "windowSeat"
+                              ? windowWedding
+                              : d.renderer === "register"
+                                ? registerWedding
+                                : d.renderer === "rooftops"
+                                  ? rooftopWedding
+                                  : d.renderer === "river"
+                                    ? riverWedding
+                                    : d.renderer === "original"
+                                      ? originalWedding
+                                      : d.renderer === "classic"
+                                        ? classicWedding
+                                        : d.renderer === "palace"
+                                          ? palaceWedding
+                                          : d.renderer === "hours"
+                                            ? houseWedding
+                                            : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

@@ -1,6 +1,6 @@
 # Owner preferences for Vowra
 
-Reviewed through D057
+Reviewed through D058
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 
@@ -40,6 +40,8 @@ D054 asks for distinct openings, visible actions inside the invitation and diffe
 D055 adds the date interaction to this comparison. Choose a different theme, entrance, central motion and date mechanism. The cinema slate, drive and electric marquee belong to V021.
 
 D056 preserves the recent opening designs and calls for slower cinematic movement. Give the release weight and let the scene settle gently while the guest can read. See Threshold Studio for pacing checks.
+
+D058 continues the one-pass premium brief. Keep the slow opening rhythm while changing the guest action, interior event and date discovery. V023 is awaiting owner feedback.
 
 D057 reaffirms a different premise, entrance, interior action and interactive date for each complete premium invitation. V022 is the studio’s interpretation.
 

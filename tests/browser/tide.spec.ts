@@ -149,6 +149,10 @@ test("A guest can reveal the wedding week with a keyboard and save the correct c
       await page.locator(".ocOpen").press("Enter");
       await expect(page.locator(".ocGate")).toHaveCount(0);
     }
+    if (design.renderer === "wild") {
+      await page.locator(".wiOpen").press("Enter");
+      await expect(page.locator(".wiGate")).toHaveCount(0);
+    }
     const view = page.locator(".weddingWeek"),
       data = sample(design);
     await view.locator("summary").press("Enter");

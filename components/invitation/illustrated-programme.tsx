@@ -7,28 +7,32 @@ export function IllustratedProgramme({
   data,
   sky = false,
   cinema = false,
+  wild = false,
   ocean = false,
 }: {
   data: WeddingContent;
   sky?: boolean;
   cinema?: boolean;
+  wild?: boolean;
   ocean?: boolean;
 }) {
   const [error, setError] = useState(false),
     hi = data.language === "Hindi";
   async function save() {
     try {
-      const plain = cinema || ocean;
+      const plain = cinema || ocean || wild;
       const art = new Image(),
         gem = new Image();
       art.src = publicPath(
-        ocean
-          ? "/art/ocean-reef.webp"
-          : cinema
-            ? "/art/cinema-seats.webp"
-            : sky
-              ? "/art/sun-night.webp"
-              : "/art/rain-evening.webp",
+        wild
+          ? "/art/wild-night.webp"
+          : ocean
+            ? "/art/ocean-reef.webp"
+            : cinema
+              ? "/art/cinema-seats.webp"
+              : sky
+                ? "/art/sun-night.webp"
+                : "/art/rain-evening.webp",
       );
       if (!plain)
         gem.src = publicPath(
@@ -43,21 +47,25 @@ export function IllustratedProgramme({
       canvas.width = 1080;
       canvas.height = 2280 + Math.max(0, data.events.length - 3) * 290;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = ocean
-        ? "#022644"
-        : cinema
-          ? "#320d12"
-          : sky
-            ? "#07163a"
-            : "#002416";
+      ctx.fillStyle = wild
+        ? "#032e21"
+        : ocean
+          ? "#022644"
+          : cinema
+            ? "#320d12"
+            : sky
+              ? "#07163a"
+              : "#002416";
       ctx.fillRect(0, 0, 1080, canvas.height);
       ctx.drawImage(art, 0, canvas.height - 2280, 1080, 2280);
       if (sky || plain) {
-        ctx.fillStyle = ocean
-          ? "#001c38bd"
-          : cinema
-            ? "#320d12bb"
-            : "#07163aa8";
+        ctx.fillStyle = wild
+          ? "#012619da"
+          : ocean
+            ? "#001c38bd"
+            : cinema
+              ? "#320d12bb"
+              : "#07163aa8";
         ctx.fillRect(0, 0, 1080, canvas.height - 740);
       }
       if (!plain) ctx.drawImage(gem, 450, 80, 180, 180);

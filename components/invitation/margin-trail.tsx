@@ -176,6 +176,21 @@ function EdgeMark({ theme }: { theme: keyof typeof wakes }) {
           ))}
         </g>
       );
+    case "wild":
+      return (
+        <g fill="#9d411d" stroke="#ffdaa0" strokeWidth=".8">
+          <path d="M4 18C3 15 8 10 12 10S22 16 20 20C18 24 15 21 12 21S5 24 4 18Z" />
+          {[4, 9, 15, 20].map((x) => (
+            <ellipse
+              key={x}
+              cx={x}
+              cy={x === 4 || x === 20 ? 10 : 5}
+              rx="2.6"
+              ry="3.6"
+            />
+          ))}
+        </g>
+      );
     case "ocean":
       return (
         <g stroke="#a1612b" strokeWidth=".8">
@@ -300,6 +315,7 @@ const wakes = {
   rooftops: "M12 0C-9 26 23 56 8 80Q2 89 8 104",
   windowSeat: "M8 0V104",
   cinema: "M6 0V104M10 0V104",
+  wild: "M4 4l1 3m6 11-1 3M4 32l1 3m6 11-1 3M4 60l1 3m6 11-1 3M4 88l1 3m6 10-1 3",
   ocean: "M8 0Q0 13 8 26T8 52T8 78T8 104",
   sun: "M8 0 Q-2 26 8 44 T8 104",
   rain: "M8 0v22m0 9v30m0 14v28",

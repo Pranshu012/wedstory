@@ -50,7 +50,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     exact: true,
   });
   await destination.click();
-  await expect(page.locator(".productCard h3")).toHaveText([
+  const destinationNames = [
     "The River in the Hem",
     "The Two O’Clock Roofs",
     "The Window Seat",
@@ -61,7 +61,9 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     "Up Before the Sun",
     "The Sunday Show",
     "A Sea of Stars",
-  ]);
+    "Wild at Heart",
+  ];
+  await expect(page.locator(".productCard h3")).toHaveText(destinationNames);
   await page.reload();
   await expect(destination).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Remove Destination Weddings").click();
@@ -69,7 +71,7 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
     Math.min(12, discover(new URLSearchParams({ price: "Signature" })).length),
   );
   await page.goBack();
-  await expect(page.locator(".productCard")).toHaveCount(10);
+  await expect(page.locator(".productCard h3")).toHaveText(destinationNames);
   const quick = page.getByRole("button", {
     name: "Quick view of The Window Seat",
   });
