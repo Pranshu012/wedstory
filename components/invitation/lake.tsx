@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
+import { RainScene } from "./rain-scene";
 import { RainGate, RainPrint } from "./rain";
 import { ArrowRight, ArrowUp, ChevronDown } from "lucide-react";
 
@@ -151,6 +152,11 @@ export function Lake({
         style={theme({ design, data })}
         lang={hi ? "hi" : "en"}
       >
+        {rain && (
+          <div className="rainWings" aria-hidden="true">
+            <Photo src="/art/rain-wide.webp" alt="" sizes="100vw" />
+          </div>
+        )}
         {rain && arrival ? (
           <RainGate
             data={data}
@@ -255,9 +261,7 @@ export function Lake({
                           : "A couple under a red parasol by the lake"
                       }
                     />
-                    <i />
-                    <i />
-                    <i />
+                    <RainScene active={!arrival} />
                   </div>
                 </div>
               ) : (

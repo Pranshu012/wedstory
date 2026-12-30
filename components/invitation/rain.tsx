@@ -84,14 +84,24 @@ export function RainGate({
   const ref = useRef<HTMLDivElement>(null),
     uid = useId().replace(/[^a-z0-9]/gi, ""),
     hi = data.language === "Hindi";
-  const [wide, setWide] = useState(false);
+  const [ratio, setRatio] = useState(0);
   useEffect(() => {
-    const ro = new ResizeObserver(([e]) =>
-      setWide(e.contentRect.width >= e.contentRect.height),
-    );
+    const ro = new ResizeObserver(([{ contentRect }]) => {
+      if (contentRect.height) setRatio(contentRect.width / contentRect.height);
+    });
     ro.observe(ref.current!);
     return () => ro.disconnect();
   }, []);
+  // Choose the composition by invitation viewport (including embedded previews).
+  // Crop only the outer leaf tips. Keep the clasp registered to the four cuts.
+  const wide = ratio >= 1.32;
+  const [art, aspect] = wide
+    ? (["wide", 1672 / 941] as const)
+    : ratio >= 0.68
+      ? (["square", 1] as const)
+      : (["cover", 863 / 1823] as const);
+  const sw = 400 * Math.min(1.22, Math.max(1, aspect / (ratio || aspect)));
+  const sh = 844 * Math.min(1.22, Math.max(1, ratio / aspect));
   useVisibleDelay(ref, 15000, !opening, enter);
   useEffect(() => {
     if (opening) {
@@ -135,15 +145,18 @@ export function RainGate({
                 <clipPath id={uid + i}>
                   <path d={path} />
                 </clipPath>
-                <image
-                  href={publicPath(
-                    wide ? "/art/rain-wide.webp" : "/art/rain-cover.webp",
-                  )}
-                  width="400"
-                  height="844"
-                  preserveAspectRatio="none"
-                  clipPath={"url(#" + uid + i + ")"}
-                />
+                <path d={path} fill="#00261e" />
+                {ratio > 0 && (
+                  <image
+                    href={publicPath("/art/rain-" + art + ".webp")}
+                    x={(400 - sw) / 2}
+                    y={(844 - sh) / 2}
+                    width={sw}
+                    height={sh}
+                    preserveAspectRatio="none"
+                    clipPath={"url(#" + uid + i + ")"}
+                  />
+                )}
                 <path
                   d={path}
                   fill="none"

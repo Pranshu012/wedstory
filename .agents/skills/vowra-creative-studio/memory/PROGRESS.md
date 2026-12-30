@@ -1,3 +1,11 @@
+# D052 · V019 The First Rain · r4
+
+The arrival now has one reading order across devices, three entrance compositions and a rain-to-shelter scene. See E034, L041, docs/artwork.md and tests/browser/rain.spec.ts. Await owner feedback. Maintain D049 and D050. Pricing is unchanged.
+
+Next IDs D053, E035, L042, V020 and X01.
+
+## Earlier work
+
 # D051 · V019 The First Rain · r3
 
 Premium motion extends inside the reader. See E033 and L040. Await owner feedback. D049 and D050 remain active.

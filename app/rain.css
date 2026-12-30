@@ -252,44 +252,15 @@
   height: 130cqw;
   z-index: -1;
 }
-.rainWater img {
+.rainWater :is(img, canvas) {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  pointer-events: none;
   height: 211cqw !important;
   top: auto !important;
   bottom: 0 !important;
   object-fit: cover;
-}
-.rainWater i {
-  position: absolute;
-  width: 12%;
-  height: 2%;
-  border: 1px solid #ffefbf;
-  border-radius: 50%;
-  left: 12%;
-  top: 53%;
-  opacity: 0;
-}
-.rainWater i:nth-of-type(2) {
-  left: 76%;
-  top: 43%;
-  animation-delay: 1s !important;
-}
-.rainWater i:nth-of-type(3) {
-  left: 24%;
-  top: 25%;
-  animation-delay: 2s !important;
-}
-.lkScroll:not([inert]) .rainWater i {
-  animation: rainDrop 3s ease-out 4;
-}
-@keyframes rainDrop {
-  from {
-    scale: 0.05;
-    opacity: 1;
-  }
-  to {
-    scale: 1.25;
-    opacity: 0;
-  }
 }
 .rainStage .lkBook .lkStory.story {
   text-align: center;
@@ -376,13 +347,57 @@
   top: auto !important;
   bottom: 0 !important;
 }
-@container lake (min-width:800px) and (min-height:570px) {
-  .rainStage .lkCover {
-    background: #00261e;
+/* Keep the entry centred on the clasp, with a single reading order on
+   every device. The landscape painting frames the page outside the book. */
+.rainStage {
+  --measure: min(100%, clamp(360px, 54cqh, 620px));
+}
+.rainWings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #00261e;
+}
+.rainWings img {
+  object-fit: cover;
+  opacity: 0.47;
+}
+.rainStage .lkBook {
+  display: block;
+  width: var(--measure);
+  box-shadow:
+    0 0 0 2px #d7af62,
+    0 0 60px #0009;
+}
+.rainStage > .edgeDetail {
+  right: calc((100% - var(--measure)) / 2);
+}
+.rainStage .lkCover {
+  display: block;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.rainStage .lkLetter {
+  min-height: 0;
+}
+.rainStage .lkJournal {
+  box-shadow: none;
+}
+.rainStage .rainTitle {
+  min-height: clamp(52cqw, calc(100cqh - 130cqw), 80cqw);
+  padding: 3cqw 5%;
+  gap: 1.15cqw;
+}
+@container lake (max-width: 480px) {
+  .rainStage .lkBook {
+    width: 100%;
   }
-  .rainVista {
-    width: min(100%, 48cqh);
-    background: #ffe2ab;
+  .rainStage > .edgeDetail {
+    right: 0;
+  }
+  .rainWings {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -439,7 +454,7 @@
   }
   .rainStage:is([data-rain-phase="opening"], [data-rain-phase="open"])
     .rainWater
-    img {
+    :is(img, canvas) {
     transform-origin: 50% 76%;
     animation: rainApproach 3.1s cubic-bezier(0.28, 0.05, 0.16, 1) both;
   }
@@ -461,13 +476,6 @@
     margin: 5px auto -6px;
     background: linear-gradient(90deg, transparent, #b57b21, transparent);
     animation: rainThread 1s 0.12s both;
-  }
-  .rainWater i:after {
-    content: "";
-    position: absolute;
-    inset: -38%;
-    border: 1px solid #fff8d184;
-    border-radius: 50%;
   }
   .lkSeen .rainSilk g {
     transform-origin: 80px 10px;

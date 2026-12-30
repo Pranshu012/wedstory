@@ -22,6 +22,10 @@ Lock the first viewport, including the reader behind it. A tap or keyboard activ
 
 Choreograph contact, material release and the first interior view as one continuous shot. Carry a motif into the story, give ceremony changes a physical response, and transform the motif or light at farewell. Design these beats for each world. Reserve the parasol and boat lamp for V019. Start chapter motion on view after unlock, reset on replay, settle quickly around text and leave controls available. Add no taps or delays. Check real animation triggers, silent entry and reduced motion.
 
+## Signature scene · D052
+
+Direct a visible event in the main illustration after entry. Establish the situation, show a change in the environment and give the couple or a meaningful object a physical response. Make the result understandable without any explanation, sound or extra controls. Hold the same focal point and reading sequence across phone, tablet and desktop, adapting the artwork around it. Check three rendered moments, including the intermediate action. A CSS trigger alone cannot demonstrate that a guest can see it. For V019 the rain prompts a folded parasol to rise and open over the couple. Invent a different action for the next design.
+
 ## Design the whole pattern
 
 1. Write the line the couple would say when the guest arrives. Give it a concrete memory, a material and an image that changes meaning at the end. Identify one thing the family can personalise that changes the art. Use fictional details in studies.

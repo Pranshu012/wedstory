@@ -117,6 +117,26 @@
       "fallback": "typography",
       "ai": "none",
       "assetKey": "evening"
+    },
+    "square": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "square"
+    },
+    "lake": {
+      "role": "scene",
+      "inputs": [
+        "studio"
+      ],
+      "crop": "registered",
+      "fallback": "typography",
+      "ai": "none",
+      "assetKey": "lake"
     }
   },
   "music": {

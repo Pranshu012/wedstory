@@ -81,3 +81,64 @@ test("Rain carries the opening into the reader and respects reduced motion", asy
     await page.emulateMedia({ reducedMotion: "no-preference" });
   }
 });
+
+test("The rain arrives before the parasol unfolds over the couple", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await page.locator(".rainOpen").tap();
+  const scene = page.locator(".rainScene");
+  // Count red silk above the turban rather than just checking a CSS trigger.
+  const redPixels = () =>
+    scene.evaluate((canvas: HTMLCanvasElement) => {
+      const pixels = canvas
+        .getContext("2d")!
+        .getImageData(250, 975, 360, 115).data;
+      let red = 0;
+      for (let i = 0; i < pixels.length; i += 4)
+        if (pixels[i] > 125 && pixels[i + 1] < 85 && pixels[i + 2] < 60) red++;
+      return red;
+    });
+  await expect(scene).toHaveAttribute("data-scene", "shower");
+  expect(await redPixels()).toBeLessThan(500);
+  await expect(scene).toHaveAttribute("data-scene", "raising");
+  await expect(scene).toHaveAttribute("data-scene", "shelter");
+  expect(await redPixels()).toBeGreaterThan(13000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(scene).not.toHaveAttribute("data-scene", /./);
+  await expect(page.locator(".rainWater img")).toBeVisible();
+});
+
+test("The opening and the lake stay centred in one reading column across viewports", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [
+    [360, 740],
+    [390, 844],
+    [430, 932],
+    [768, 1024],
+    [1024, 768],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    const gate = page.locator(".rainGate");
+    await expect(gate.locator("image").first()).toHaveAttribute(
+      "href",
+      /rain-(wide|square|cover).webp/,
+    );
+    const area = (await gate.boundingBox())!;
+    await page.locator(".rainOpen").click();
+    const cover = (await page.locator(".rainVista").boundingBox())!;
+    const journal = (await page.locator(".lkJournal").boundingBox())!;
+    expect(cover.x + cover.width / 2).toBeCloseTo(area.x + area.width / 2, 0);
+    expect(journal.y).toBeGreaterThanOrEqual(cover.y + cover.height - 1);
+    expect(
+      await page
+        .locator(".lkScroll")
+        .evaluate((e) => e.scrollWidth - e.clientWidth),
+    ).toBeLessThanOrEqual(1);
+    if (width >= 768) expect(cover.height).toBeLessThanOrEqual(area.height + 2);
+  }
+});
