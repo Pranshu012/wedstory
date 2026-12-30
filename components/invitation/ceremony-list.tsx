@@ -14,9 +14,11 @@ export function CeremonyList({
   data,
   last,
   variant,
+  onSelect,
 }: {
   data: WeddingContent;
   last: boolean;
+  onSelect?: (hour: number) => void;
   variant: "lk" | "bl" | "ba" | "ga";
 }) {
   const hi = data.language === "Hindi",
@@ -64,7 +66,16 @@ export function CeremonyList({
               type="button"
               key={date}
               aria-pressed={date === active}
-              onClick={() => setDay(date)}
+              onClick={() => {
+                setDay(date);
+                onSelect?.(
+                  Number(
+                    data.events
+                      .find((e) => !date || e.date === date)
+                      ?.time.slice(0, 2),
+                  ),
+                );
+              }}
             >
               {date ? displayDate(date, hi) : hi ? "सभी दिन" : "All days"}
             </button>
@@ -92,6 +103,7 @@ export function CeremonyList({
                     // invitation reader, leaving the surrounding editor in place.
                     const panel = event.currentTarget.closest("details");
                     if (!panel || panel.open) return;
+                    onSelect?.(Number(e.time.slice(0, 2)));
                     requestAnimationFrame(() => {
                       const root = panel.closest<HTMLElement>("[role=region]");
                       if (!root || !panel.open) return;

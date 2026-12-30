@@ -31,6 +31,7 @@ import "./garba.css";
 import "./bells.css";
 import "./lake.css";
 import "./rain.css";
+import "./sun.css";
 import "./delivery.css";
 import "./comparison.css";
 import "./home.css";
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body
         style={
           {
+            "--sun-night": "url(" + publicPath("/art/sun-night.webp") + ")",
             "--art-lake": "url(" + publicPath("/art/lake.webp") + ")",
             "--art-flowers": "url(" + publicPath("/art/flowers.webp") + ")",
           } as CSSProperties

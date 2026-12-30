@@ -21,6 +21,9 @@ const Loading = () => (
   </div>
 );
 
+const Sun = dynamic(() => import("./sun").then((m) => m.Sun), {
+  loading: Loading,
+});
 const Lake = dynamic(() => import("./lake").then((m) => m.Lake), {
   loading: Loading,
 });
@@ -140,6 +143,8 @@ export function Invitation({
     observer.observe(el, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [step, phase, target, design.renderer]);
+  if (design.renderer === "sun")
+    return <Sun {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "rain" || design.renderer === "lake")
     return <Lake {...{ design, data, target, step, startOpen }} />;
   if (design.renderer === "bells")
