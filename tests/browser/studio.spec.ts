@@ -126,7 +126,7 @@ test("Filter URL, search, sorting and product preview toggles", async ({
   await expect(page.locator(".cards article")).toHaveCount(1);
   await page.getByText("The Window Seat", { exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "The Window Seat" }),
+    page.getByRole("heading", { name: "The Window Seat", exact: true }),
   ).toBeVisible();
   await capture(page, "template-detail");
   await page.getByLabel("Desktop preview").click();

@@ -13,7 +13,7 @@ import {
 import { type Design, sample } from "@/lib/catalogue";
 import { createDraft, drafts, type Draft } from "@/lib/drafts";
 import { comparePath } from "@/lib/comparison";
-import { Invitation } from "./invitation/viewer";
+import { DirectInvitation as Invitation } from "./invitation/direct";
 export function Project({
   design,
   children,

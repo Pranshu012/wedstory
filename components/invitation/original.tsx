@@ -4,11 +4,7 @@ import { ReplyChannel } from "./live-reply";
 import { GuestLink } from "./guest-tools";
 import { useContext, useEffect, useRef, useCallback, useState } from "react";
 import { publicPath } from "@/lib/assets";
-import { getDraftDesign } from "@/lib/catalogue";
 import type { WeddingContent } from "@/lib/content";
-import { Cover } from "./covers";
-
-const originalDesign = getDraftDesign("palace-garden-original");
 
 type Props = {
   data: WeddingContent;
@@ -57,19 +53,7 @@ export function OriginalInvitation({
   }, [sync]);
   useDeviceFit(frame);
   return (
-    <div className="invitation originalFrame">
-      {!ready && originalDesign && (
-        <div className="previewBoot originalBoot" aria-hidden="true">
-          <Cover
-            design={originalDesign}
-            data={data}
-            thumb
-            priority
-            sizes="340px"
-          />
-          <span className="previewBootPill">Opening preview…</span>
-        </div>
-      )}
+    <div className="invitation originalFrame" style={{ background: "#3a0d1c" }}>
       <iframe
         ref={frame}
         src={publicPath("/folio/guest.html")}
@@ -85,7 +69,7 @@ export function OriginalInvitation({
           display: "block",
           transformOrigin: "top left",
           opacity: ready ? 1 : 0,
-          transition: "opacity 0.24s ease-out",
+          transition: "opacity 0.2s ease-out",
         }}
       />
     </div>
