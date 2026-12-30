@@ -48,6 +48,7 @@ export const rendererLoaders = {
 } as const;
 
 const cachedModules = new Map<string, Promise<unknown>>();
+const resolvedModules = new Map<string, unknown>();
 const warmedImages = new Set<string>();
 let viewerWarmed = false;
 
@@ -62,10 +63,21 @@ function saveDataEnabled(): boolean {
 export function loadRenderer<K extends RendererKey>(key: K) {
   let promise = cachedModules.get(key);
   if (!promise) {
-    promise = rendererLoaders[key]();
+    promise = rendererLoaders[key]().then((mod) => {
+      if (typeof window !== "undefined") {
+        resolvedModules.set(key, mod.default);
+      }
+      return mod;
+    });
     cachedModules.set(key, promise);
   }
   return promise as ReturnType<(typeof rendererLoaders)[K]>;
+}
+
+export function getLoadedRenderer<K extends RendererKey>(key: K) {
+  if (typeof window === "undefined") return undefined;
+  return resolvedModules.get(key) as
+    Awaited<ReturnType<(typeof rendererLoaders)[K]>>["default"] | undefined;
 }
 
 export function rendererKeyFor(design: Design): RendererKey {

@@ -85,8 +85,80 @@ export function Project({
   );
 }
 export function Preview({ design }: { design: Design }) {
+  const query = useSearchParams();
+  const hasDraft = query.has("draft");
   const [key, restart] = useState(0);
   const [mobile, setMobile] = useState(false);
+
+  if (!hasDraft) {
+    if (design.status === "archived") {
+      return (
+        <main className="intro">
+          <h1>This design is archived</h1>
+          <p>
+            Existing drafts are available in My Projects on the browser where
+            you saved them.
+          </p>
+          <div className="actions">
+            <Link className="btn" href="/templates">
+              Explore current invitations
+            </Link>
+            <Link className="link" href="/dashboard">
+              My Projects
+            </Link>
+          </div>
+        </main>
+      );
+    }
+    return (
+      <main className={mobile ? "fullPreview narrowView" : "fullPreview"}>
+        <div className="previewNav">
+          <div>
+            <Link
+              className="link"
+              aria-label="Exit preview"
+              href={"/templates/" + design.slug}
+            >
+              <ArrowLeft size={16} />{" "}
+              <span className="previewExitText">Exit preview</span>
+            </Link>
+            <button
+              className="icon"
+              aria-label="Restart opening"
+              title="Restart opening"
+              onClick={() => restart(key + 1)}
+            >
+              <RotateCcw size={18} />
+            </button>
+          </div>
+          <div className="previewSize">
+            <p>{design.name} · Sample wedding</p>
+            <button
+              className="icon"
+              aria-label="Mobile preview"
+              aria-pressed={mobile}
+              onClick={() => setMobile(true)}
+            >
+              <Smartphone size={17} />
+            </button>
+            <button
+              className="icon"
+              aria-label="Desktop preview"
+              aria-pressed={!mobile}
+              onClick={() => setMobile(false)}
+            >
+              <Monitor size={18} />
+            </button>
+          </div>
+          <Link className="btn small" href={"/start?design=" + design.slug}>
+            Personalise <MoveRight size={17} />
+          </Link>
+        </div>
+        <Invitation design={design} data={sample(design)} key={key} />
+      </main>
+    );
+  }
+
   return (
     <Project design={design}>
       {(draft, existing) => (

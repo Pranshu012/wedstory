@@ -851,18 +851,3 @@
   font-weight: 600;
   color: var(--sub);
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .screen.phone > :not(.previewBoot) {
-    animation: previewReveal 0.28s ease-out both;
-  }
-
-  @keyframes previewReveal {
-    from {
-      opacity: 0.72;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-}

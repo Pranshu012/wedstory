@@ -13,7 +13,12 @@ import Link from "next/link";
 import { Cover, theme, type InviteProps } from "./covers";
 import { ReaderContext } from "./classic/model";
 import { scrollReader } from "./scroll-reader";
-import { loadRenderer, preloadRenderer } from "./preload";
+import {
+  getLoadedRenderer,
+  loadRenderer,
+  preloadInvitation,
+  type RendererKey,
+} from "./preload";
 
 function CoverFallback({ design, data }: InviteProps) {
   return (
@@ -108,103 +113,48 @@ export function Invitation({
     return () => observer.disconnect();
   }, [step, phase, target, design.renderer]);
   const fallback = <CoverFallback design={design} data={data} />;
-  if (design.renderer === "cinema")
+  const shared = { design, data, target, step, startOpen };
+  function pick<K extends RendererKey>(
+    key: K,
+    Lazy: React.ComponentType<never>,
+    props: object,
+  ) {
+    const Loaded = getLoadedRenderer(key) as
+      React.ComponentType<object> | undefined;
+    if (Loaded) return <Loaded {...props} />;
+    const LazyComp = Lazy as React.ComponentType<object>;
     return (
       <Suspense fallback={fallback}>
-        <Cinema {...{ design, data, target, step, startOpen }} />
+        <LazyComp {...props} />
       </Suspense>
     );
-  if (design.renderer === "sun")
-    return (
-      <Suspense fallback={fallback}>
-        <Sun {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
+  }
+  if (design.renderer === "cinema") return pick("cinema", Cinema, shared);
+  if (design.renderer === "sun") return pick("sun", Sun, shared);
   if (design.renderer === "rain" || design.renderer === "lake")
-    return (
-      <Suspense fallback={fallback}>
-        <Lake {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
-  if (design.renderer === "bells")
-    return (
-      <Suspense fallback={fallback}>
-        <Bells {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
-  if (design.renderer === "garba")
-    return (
-      <Suspense fallback={fallback}>
-        <Garba {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
-  if (design.renderer === "baraat")
-    return (
-      <Suspense fallback={fallback}>
-        <Baraat {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
-  if (design.renderer === "jasmine")
-    return (
-      <Suspense fallback={fallback}>
-        <Jasmine {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
-  if (design.renderer === "ivory")
-    return (
-      <Suspense fallback={fallback}>
-        <Ivory {...{ design, data, target, step, startOpen }} />
-      </Suspense>
-    );
-  if (design.renderer === "tide")
-    return (
-      <Suspense fallback={fallback}>
-        <Tide {...{ design, data, step, target, startOpen }} />
-      </Suspense>
-    );
+    return pick("lake", Lake, shared);
+  if (design.renderer === "bells") return pick("bells", Bells, shared);
+  if (design.renderer === "garba") return pick("garba", Garba, shared);
+  if (design.renderer === "baraat") return pick("baraat", Baraat, shared);
+  if (design.renderer === "jasmine") return pick("jasmine", Jasmine, shared);
+  if (design.renderer === "ivory") return pick("ivory", Ivory, shared);
+  if (design.renderer === "tide") return pick("tide", Tide, shared);
   if (design.renderer === "windowSeat")
-    return (
-      <Suspense fallback={fallback}>
-        <WindowSeat {...{ design, data, step, target, startOpen }} />
-      </Suspense>
-    );
+    return pick("windowSeat", WindowSeat, shared);
   if (design.renderer === "register")
-    return (
-      <Suspense fallback={fallback}>
-        <RegisterInvitation {...{ design, data, step, target, startOpen }} />
-      </Suspense>
-    );
+    return pick("register", RegisterInvitation, shared);
   if (design.renderer === "rooftops")
-    return (
-      <Suspense fallback={fallback}>
-        <Rooftops {...{ design, data, step, target, startOpen, onPage }} />
-      </Suspense>
-    );
+    return pick("rooftops", Rooftops, { ...shared, onPage });
   if (design.renderer === "river")
-    return (
-      <Suspense fallback={fallback}>
-        <RiverInvitation
-          design={design}
-          data={data}
-          step={step}
-          target={target}
-          startOpen={startOpen}
-          onPage={onPage}
-        />
-      </Suspense>
-    );
+    return pick("river", RiverInvitation, { ...shared, onPage });
   if (design.renderer === "original")
-    return (
-      <Suspense fallback={fallback}>
-        <OriginalInvitation
-          data={data}
-          startOpen={startOpen}
-          step={step}
-          target={target}
-          onPage={onPage}
-        />
-      </Suspense>
-    );
+    return pick("original", OriginalInvitation, {
+      data,
+      startOpen,
+      step,
+      target,
+      onPage,
+    });
   const hi = data.language === "Hindi";
   const open = () => {
     change("open");
@@ -348,7 +298,7 @@ export function Device({
     [key, restart] = useState(0),
     [detail, setDetail] = useState(!!target || (editor && step !== 5));
   useEffect(() => {
-    preloadRenderer(design);
+    preloadInvitation(design);
   }, [design]);
   return (
     <div className="device">
