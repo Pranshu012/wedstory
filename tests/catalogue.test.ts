@@ -37,14 +37,14 @@ test("All public artwork, collections, demos and drafts resolve", () => {
 });
 test("Filters intersect, prices sort and the original order stays intact", () => {
   const query = (q: string) => discover(new URLSearchParams(q));
-  assert.equal(query("medium=Photo&language=Hindi").length, 0);
+  assert.equal(query("medium=Photo&language=Hindi").length, 1);
   assert.equal(
     query("q=palace&style=Heritage&collection=Royal+Heritage")[0].slug,
     "palace-garden-original",
   );
   assert.equal(query("sort=asc")[0].price, packages[0].price);
   assert.equal(query("sort=desc")[0].price, packages[2].price);
-  assert.equal(query("price=Essential").length, 3);
+  assert.equal(query("price=Essential").length, 5);
   assert.ok(archived.length >= 6);
   assert.deepEqual(
     query("").map((d) => d.slug),
@@ -66,6 +66,8 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
       "the-sunday-show",
       "a-sea-of-stars",
       "wild-at-heart",
+      "the-marigold-letter",
+      "ivory-and-ink",
     ],
   );
   assert.equal(catalogue[0].slug, "palace-garden-original");

@@ -10,15 +10,18 @@ export function fullPreview(
   const example = sample(design);
   const hi = data.language === "Hindi";
   const words = (text: string) =>
-    text.replace(/\b(Mira|Kabir|Devika|Rohan|Elise|Jude)\b/g, (name) => {
-      const first = example.partner1.name.split(" ")[0];
-      const second = example.partner2.name.split(" ")[0];
-      return name === first
-        ? data.partner1.name
-        : name === second
-          ? data.partner2.name
-          : name;
-    });
+    text.replace(
+      /\b(Mira|Leon|Ira|Neel|Kabir|Devika|Rohan|Elise|Jude)\b/g,
+      (name) => {
+        const first = example.partner1.name.split(" ")[0];
+        const second = example.partner2.name.split(" ")[0];
+        return name === first
+          ? data.partner1.name
+          : name === second
+            ? data.partner2.name
+            : name;
+      },
+    );
   const partner = (key: "partner1" | "partner2") => {
     const person = data[key],
       model = example[key];
@@ -56,35 +59,39 @@ export function fullPreview(
         ? hi
           ? ["स्वागत कहवा", "संगीत"]
           : ["Welcome kahwa", "Sangeet"]
-        : design.renderer === "bells"
+        : design.id === "w25"
           ? hi
-            ? ["स्वागत चाय", "रात्रिभोज"]
-            : ["Welcome tea", "Rehearsal supper"]
-          : design.renderer === "garba"
+            ? ["स्वागत", "रात्रिभोज"]
+            : ["Welcome drinks", "Supper"]
+          : design.renderer === "bells"
             ? hi
-              ? ["पिठी", "गरबा"]
-              : ["Pithi", "Garba"]
-            : design.renderer === "baraat"
+              ? ["स्वागत चाय", "रात्रिभोज"]
+              : ["Welcome tea", "Rehearsal supper"]
+            : design.renderer === "garba"
               ? hi
-                ? ["मेहंदी", "संगीत"]
-                : ["Mehendi", "Sangeet"]
-              : design.renderer === "jasmine"
+                ? ["पिठी", "गरबा"]
+                : ["Pithi", "Garba"]
+              : design.renderer === "baraat"
                 ? hi
-                  ? ["स्वागत", "संगीत संध्या"]
-                  : ["Family welcome", "Evening music"]
-                : design.renderer === "ivory"
+                  ? ["मेहंदी", "संगीत"]
+                  : ["Mehendi", "Sangeet"]
+                : design.renderer === "jasmine"
                   ? hi
-                    ? ["परिवार का मिलन", "मेहंदी"]
-                    : ["Family gathering", "Mehendi"]
-                  : hi
-                    ? ["हल्दी", "संगीत"]
-                    : design.renderer === "tide"
-                      ? ["Mehendi & chai", "Dinner by the sea"]
-                      : design.renderer === "windowSeat"
-                        ? ["Welcome lunch", "Dinner & dancing"]
-                        : design.renderer === "register"
-                          ? ["Welcome chai", "Sangeet"]
-                          : ["Haldi", "Sangeet"];
+                    ? ["स्वागत", "संगीत संध्या"]
+                    : ["Family welcome", "Evening music"]
+                  : design.renderer === "ivory"
+                    ? hi
+                      ? ["परिवार का मिलन", "मेहंदी"]
+                      : ["Family gathering", "Mehendi"]
+                    : hi
+                      ? ["हल्दी", "संगीत"]
+                      : design.renderer === "tide"
+                        ? ["Mehendi & chai", "Dinner by the sea"]
+                        : design.renderer === "windowSeat"
+                          ? ["Welcome lunch", "Dinner & dancing"]
+                          : design.renderer === "register"
+                            ? ["Welcome chai", "Sangeet"]
+                            : ["Haldi", "Sangeet"];
     if (date < main.date && date.length === 10)
       events = [
         ...titles.map((title, i) => ({

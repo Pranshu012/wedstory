@@ -18,7 +18,7 @@ export const packages = [
     name: "Essential",
     price: 699,
     description:
-      "Let the scenery tell your story. A gentle scroll through painted landscapes.",
+      "Names, date and an elegant scroll. Choose illustrated stationery or a photographic invitation.",
     cover: "w12",
   },
   {
@@ -37,7 +37,7 @@ export const packages = [
   },
 ] as const;
 export function bandFor(id: string): Band {
-  if (["w10", "w12", "w17"].includes(id)) return "Essential";
+  if (["w10", "w12", "w17", "w24", "w25"].includes(id)) return "Essential";
   if (["w19", "w20", "w21", "w22", "w23"].includes(id)) return "Cinematic";
   return "Signature";
 }

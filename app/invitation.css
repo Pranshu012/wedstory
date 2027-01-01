@@ -1096,3 +1096,37 @@
 .cover.cinema .coverDate {
   font: 650 3.6cqw var(--sans);
 }
+.cover.stationery,
+.display.stationery {
+  background: var(--paper, #fff4dd);
+}
+.cover.stationery > img,
+.display.stationery > img {
+  height: 68% !important;
+  top: auto !important;
+  object-fit: cover;
+}
+.cover.stationery .inscription,
+.display.stationery .sampleNames {
+  inset: 0 6% 68%;
+  text-align: center;
+  justify-content: center;
+  color: var(--ink, #381907);
+  text-shadow: none;
+}
+.cover.stationery .coverNames,
+.display.stationery .sampleNames {
+  font: 600 min(11cqw, var(--cover-size, 11cqw))/1.1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.cover.stationery .coverDate {
+  font: 700 3.6cqw/1.6 var(--sans);
+}
+.cover.stationery.w25 > img {
+  filter: grayscale(1);
+  top: 0 !important;
+  bottom: auto !important;
+}
+.cover.stationery.w25 .inscription {
+  inset: 68% 6% 0;
+}

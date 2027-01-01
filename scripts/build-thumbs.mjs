@@ -13,6 +13,8 @@ for (const entry of entries) {
   if (assetsMatch) {
     const first = assetsMatch[1].match(/"(\/art\/[^"]+\.webp)"/);
     if (first) coverTargets.add(first[1]);
+    for (const [asset] of assetsMatch[1].matchAll(/\/art\/[a-z0-9-]+\.webp/g))
+      coverTargets.add(asset);
   }
   const listingMatch = entry.match(
     /listing:\s*\{[^}]*image:\s*"(\/art\/[^"]+\.webp)"/s,
@@ -25,6 +27,7 @@ for (const entry of entries) {
   }
 }
 
+coverTargets.add("/art/lake-envelope.webp");
 const outDir = "public/art/thumbs";
 await mkdir(outDir, { recursive: true });
 

@@ -80,7 +80,15 @@ export function WeddingWeek({
   children,
 }: {
   data: WeddingContent;
-  scene: Setting | "lake" | "rain" | "sun" | "cinema" | "ocean" | "wild";
+  scene:
+    | Setting
+    | "stationery"
+    | "lake"
+    | "rain"
+    | "sun"
+    | "cinema"
+    | "ocean"
+    | "wild";
   children?: React.ReactNode;
   active?: boolean;
   still?: boolean;
@@ -89,7 +97,8 @@ export function WeddingWeek({
   const hi = data.language === "Hindi";
   return (
     <div className="weddingWeek" data-scene={scene} data-still={still}>
-      {scene === "wild" ||
+      {scene === "stationery" ||
+      scene === "wild" ||
       scene === "ocean" ||
       scene === "cinema" ||
       scene === "sun" ? (

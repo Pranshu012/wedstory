@@ -20,6 +20,7 @@ for (const { slug, renderer } of catalogue) {
           "jasmine",
           "baraat",
           "garba",
+          "stationery",
           "bells",
           "lake",
           "ocean",
@@ -39,7 +40,7 @@ for (const { slug, renderer } of catalogue) {
               renderer === "rain" ||
               renderer === "lake"
             ? ".lkScroll"
-            : renderer === "bells"
+            : renderer === "stationery" || renderer === "bells"
               ? ".blScroll"
               : renderer === "garba"
                 ? ".gaScroll"
@@ -148,6 +149,7 @@ for (const { slug, renderer } of catalogue) {
           renderer === "sun" ||
           renderer === "rain" ||
           renderer === "lake" ||
+          renderer === "stationery" ||
           renderer === "bells" ||
           renderer === "garba" ||
           renderer === "baraat" ||

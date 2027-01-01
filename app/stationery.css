@@ -1,0 +1,246 @@
+.blStage.stPage {
+  background: color-mix(in srgb, var(--paper) 83%, var(--ink));
+  --measure: min(100%, clamp(440px, 65cqh, 670px));
+}
+.stPage::after,
+.stPage::before {
+  display: none;
+}
+.stPage .blBook {
+  box-shadow: 0 4px 44px #33291124;
+}
+.stPage .stCover {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  min-height: 100cqh;
+}
+.stArt {
+  position: relative;
+  overflow: hidden;
+  flex: auto;
+  min-height: min(110cqw, 54cqh);
+}
+.stArt img {
+  object-fit: cover;
+  object-position: center 62%;
+}
+.stTitle {
+  position: relative;
+  padding: 11cqw 7cqw 2cqw;
+  z-index: 1;
+}
+.stTitle p,
+.stTitle time {
+  font: 700 clamp(11px, 3.1cqw, 16px)/1.5 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.stTitle h1 {
+  font: 600 max(28px, var(--cover-size))/1.05 var(--head);
+  margin: 4cqw 0;
+  letter-spacing: -0.05em;
+}
+.stTitle h1 em {
+  color: var(--accent);
+  font: italic 500 0.65em var(--head);
+}
+.stTitle time {
+  position: relative;
+  display: inline-block;
+  color: var(--accent);
+  letter-spacing: 0.13em;
+  font-size: clamp(14px, 4cqw, 20px);
+}
+.stTitle .stPlace {
+  margin-top: 2cqw;
+  letter-spacing: 0.1em;
+}
+.stGold .stArt {
+  margin-top: -5cqw;
+  mask-image: linear-gradient(transparent, #000 26%);
+}
+.stGold .stCover:after {
+  content: "";
+  position: absolute;
+  inset: 4cqw;
+  pointer-events: none;
+  border: 1px solid #b48044;
+  outline: 1px solid #b4804466;
+  outline-offset: 4px;
+}
+.stGold .stTitle:before {
+  content: "✥";
+  display: block;
+  font: 7cqw/1 var(--head);
+  color: var(--accent);
+  margin-bottom: 2cqw;
+}
+.stLinks {
+  display: flex;
+  justify-content: center;
+  gap: 4cqw;
+  padding: 2cqw 4cqw max(66px, 14cqw);
+}
+.stLinks button,
+.stEnd button {
+  text-decoration: underline;
+}
+.stPage .stLinks button {
+  font-size: clamp(12px, 3.5cqw, 16px);
+}
+.stGold .stLinks {
+  background: var(--ink);
+  color: var(--paper);
+}
+.stPage .stStory {
+  display: block;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+}
+.stStory p,
+.stVoice blockquote,
+.stEnd p {
+  font: 500 clamp(21px, 6cqw, 32px)/1.38 var(--head);
+}
+.stVoice + .stVoice {
+  border-top: 1px solid;
+  margin-top: 8cqw;
+  padding-top: 8cqw;
+}
+.stVoice blockquote {
+  font-style: italic;
+  margin-top: 3cqw;
+}
+.stEnd {
+  padding: 14cqw 9cqw max(96px, 20cqw);
+  background: var(--ink);
+  color: var(--paper);
+}
+.stEnd button {
+  margin-top: 6cqw;
+}
+.stInk {
+  --head: "Bodoni Moda", "Noto Serif Devanagari", serif;
+  --hand: var(--head);
+}
+.stInk .stTitle {
+  text-align: left;
+  padding: 5cqw 6cqw 3cqw;
+}
+.stInk .stTitle h1 {
+  font-size: max(26px, min(13.5cqw, var(--cover-size)));
+  line-height: 1.15;
+  font-weight: 400;
+}
+.stInk .stArt {
+  min-height: min(110cqw, 50cqh);
+  margin: 4cqw 4cqw 0;
+}
+.stInk .stArt img,
+.stInk .rgPrint img {
+  filter: grayscale(1);
+}
+.stInk .stTitle time {
+  border-top: 1px solid;
+  display: block;
+  padding-top: 3cqw;
+}
+.stInk .stLinks {
+  justify-content: flex-start;
+  padding-left: 6cqw;
+}
+.stInk .blLetter,
+.stInk .blKin,
+.stInk .stEnd {
+  text-align: left;
+}
+.stInk .blLetter h2,
+.stInk .stStory h2,
+.stInk .stEnd h2 {
+  font: italic 400 9cqw/1.22 var(--head);
+}
+.stInk .blLetter p,
+.stInk .stVoice blockquote,
+.stInk .stStory p {
+  font: 400 clamp(16px, 4.5cqw, 21px)/1.65 var(--sans);
+}
+.stInk .blLetter,
+.stInk .blKin {
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+}
+.stInk .blLetter .weddingWeek {
+  text-align: center;
+}
+.stInk .stVoice h3 {
+  font-style: italic;
+}
+.stPage .blLetter .weddingWeek {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stGold .stArt img {
+    animation: stSettle 5s ease-out both;
+  }
+  .stInk .stArt {
+    animation: stPrint 1.55s cubic-bezier(0.2, 0.68, 0.2, 1) both;
+  }
+  .stTitle time:after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    border-bottom: 1px solid;
+    transform-origin: left;
+    animation: stRule 1.3s 0.24s both;
+  }
+  .stInk .stTitle time:after {
+    display: none;
+  }
+  @keyframes stRule {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes stSettle {
+    from {
+      transform: scale(1.075) translateY(-2%);
+    }
+  }
+  @keyframes stPrint {
+    from {
+      clip-path: inset(0 0 85%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+.stPage .blAlbum {
+  padding: 10cqw 7.5%;
+}
+.stInk .blAlbum .rgPrint {
+  transform: none;
+  border: 0;
+  aspect-ratio: 4/5;
+}
+.stPage .countdown span {
+  font-size: min(6.6cqw, 30px);
+}
+.stPage .stTitle h1 {
+  overflow-wrap: anywhere;
+}
+.stPage .stArt img {
+  max-width: none;
+}
+.stPage .stVoice p {
+  margin-top: 8px;
+}
+.stPage .stStory p {
+  white-space: pre-line;
+}
+.stInk .blAlbum :is(.rgKicker, .rgOutline, .rgCount) {
+  color: var(--paper);
+}

@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { cinematic } from "../../lib/catalogue";
-test("Cinematic designs open a clean required form and create private editable invitations", async ({
+import { catalogue } from "../../lib/catalogue";
+test("Featured designs open a clean required form and create private editable invitations", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator("#cinematic .productCard")).toHaveCount(
-    cinematic.length,
+    catalogue.length,
   );
   await page
     .locator("#cinematic .productCard")

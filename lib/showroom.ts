@@ -3,6 +3,8 @@ import { catalogue, type Design } from "./catalogue";
 import { packages, bandFor } from "./brand";
 const priority = [
   "w12",
+  "w24",
+  "w25",
   "w10",
   "w17",
   "w7",

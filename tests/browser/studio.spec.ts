@@ -152,6 +152,7 @@ for (const d of catalogue.filter(
     design.renderer !== "sun" &&
     design.renderer !== "rain" &&
     design.renderer !== "lake" &&
+    design.renderer !== "stationery" &&
     design.renderer !== "bells" &&
     design.renderer !== "garba" &&
     design.renderer !== "baraat" &&

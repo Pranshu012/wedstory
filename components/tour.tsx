@@ -1,5 +1,6 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { thumbPath } from "@/lib/thumbs";
+import { useMemo, useState, useRef, useEffect } from "react";
 import {
   MoveRight,
   MailOpen,
@@ -48,18 +49,22 @@ export function Tour({ product }: { product?: Design }) {
     product ??
     featured.find((item) => item.renderer === "windowSeat") ??
     featured[0];
+  const compact = useMemo(
+    () => ({ ...design, assets: design.assets.map(thumbPath) }),
+    [design],
+  );
   const [view, choose] = useState(product ? views[0] : views[1]);
   const [revision, reset] = useState(0);
   const container = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(!!product);
-  const warm = () => preloadInvitation(design);
+  const warm = () => preloadInvitation(compact);
   useEffect(() => {
     const node = container.current;
     if (!node || ready) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          preloadInvitation(design);
+          preloadInvitation(compact);
           setReady(true);
         }
       },
@@ -67,7 +72,7 @@ export function Tour({ product }: { product?: Design }) {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [design, ready]);
+  }, [compact, ready]);
   const data = trySample(design, useCouple());
   const controls = (
     <div
@@ -108,7 +113,7 @@ export function Tour({ product }: { product?: Design }) {
   const media = (
     <Device
       revision={revision}
-      design={design}
+      design={compact}
       data={data}
       target={view.target}
       onReturn={() => choose(views[0])}

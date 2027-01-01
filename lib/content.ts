@@ -79,6 +79,10 @@ export const weddingSchema = z
       .object({ welcome: z.string().max(100), farewell: z.string().max(120) })
       .partial()
       .optional(),
+    stationery: z
+      .object({ welcome: z.string().max(100), farewell: z.string().max(120) })
+      .partial()
+      .optional(),
     bells: z
       .object({ welcome: z.string().max(100), farewell: z.string().max(120) })
       .partial()

@@ -20,6 +20,7 @@ const Wild = lazy(() => loadRenderer("wild"));
 const Cinema = lazy(() => loadRenderer("cinema"));
 const Sun = lazy(() => loadRenderer("sun"));
 const Lake = lazy(() => loadRenderer("lake"));
+const Stationery = lazy(() => loadRenderer("stationery"));
 const Bells = lazy(() => loadRenderer("bells"));
 const Garba = lazy(() => loadRenderer("garba"));
 const Baraat = lazy(() => loadRenderer("baraat"));
@@ -113,6 +114,7 @@ export function Invitation({
     if (design.renderer === "sun") return <Sun {...shared} />;
     if (design.renderer === "rain" || design.renderer === "lake")
       return <Lake {...shared} />;
+    if (design.renderer === "stationery") return <Stationery {...shared} />;
     if (design.renderer === "bells") return <Bells {...shared} />;
     if (design.renderer === "garba") return <Garba {...shared} />;
     if (design.renderer === "baraat") return <Baraat {...shared} />;

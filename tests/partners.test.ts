@@ -557,6 +557,8 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
   });
   for (const [slug, amount, cost] of [
     ["two-keys-on-cloth", 69900, 39900],
+    ["the-marigold-letter", 69900, 39900],
+    ["ivory-and-ink", 69900, 39900],
     ["the-first-rain", 149900, 99900],
     ["the-window-seat", 99900, 49900],
   ] as const) {
@@ -585,7 +587,7 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
     report.schedule?.Cinematic.map((x) => x.price),
     [999, 899, 799, 699],
   );
-  assert.equal(report.insights?.length, 3);
+  assert.equal(report.insights?.length, 5);
   const plan = report.cards!.Essential;
   await operator({
     action: "pricing",

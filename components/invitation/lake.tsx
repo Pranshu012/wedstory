@@ -1,5 +1,6 @@
 "use client";
 import "@/app/lake.css";
+import { thumbPath } from "@/lib/thumbs";
 import "@/app/rain.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { RainScene } from "./rain-scene";
@@ -231,13 +232,21 @@ export function Lake({
                 >
                   <span className="lkEnvelope" aria-hidden>
                     <span className="lkFlap">
-                      <Photo src="/art/lake-envelope.webp" priority alt="" />
+                      <Photo
+                        src={thumbPath("/art/lake-envelope.webp")}
+                        priority
+                        alt=""
+                      />
                     </span>
                     <span className="lkInsert">
                       <Photo src={design.assets[0]} alt="" />
                     </span>
                     <span className="lkSleeve">
-                      <Photo src="/art/lake-envelope.webp" alt="" />
+                      <Photo
+                        src={thumbPath("/art/lake-envelope.webp")}
+                        priority
+                        alt=""
+                      />
                     </span>
                   </span>
                   <span className="lkOpenLabel">
@@ -327,11 +336,13 @@ export function Lake({
                   </h2>
                   <p>{data.message}</p>
                 </div>
-                <WeddingWeek
-                  active={!arrival}
-                  scene={rain ? "rain" : "lake"}
-                  data={data}
-                />
+                {(rain || !sealed) && (
+                  <WeddingWeek
+                    active={!arrival}
+                    scene={rain ? "rain" : "lake"}
+                    data={data}
+                  />
+                )}
                 {data.enabled.countdown && (
                   <Countdown
                     data={data}
@@ -370,10 +381,12 @@ export function Lake({
                 <section className="lkKin lkPage" tabIndex={-1}>
                   {data.portrait && (
                     <div className="lkPortrait">
-                      <Photo
-                        src={data.portrait}
-                        alt={data.partner1.name + " & " + data.partner2.name}
-                      />
+                      {(rain || !sealed) && (
+                        <Photo
+                          src={data.portrait}
+                          alt={data.partner1.name + " & " + data.partner2.name}
+                        />
+                      )}
                     </div>
                   )}
                   <h2 className="lkLabel">{hi ? "सप्रेम" : "With love from"}</h2>
@@ -393,14 +406,16 @@ export function Lake({
                 <section className="lkProgram">
                   {!rain && (
                     <div className="lkDeck">
-                      <Photo
-                        src={design.assets[1]}
-                        alt={
-                          hi
-                            ? "झील के किनारे मंडप"
-                            : "Marigolds frame a mandap above the lake"
-                        }
-                      />
+                      {!sealed && (
+                        <Photo
+                          src={design.assets[1]}
+                          alt={
+                            hi
+                              ? "झील के किनारे मंडप"
+                              : "Marigolds frame a mandap above the lake"
+                          }
+                        />
+                      )}
                     </div>
                   )}
                   <CeremonyList

@@ -23,6 +23,7 @@ export function theme({ design, data }: InviteProps) {
     sun: [14, 96],
     rain: [15, 100],
     lake: [14, 99],
+    stationery: [16, 98],
     bells: [17, 100],
     garba: [15, 106],
     baraat: [14, 96],
@@ -152,6 +153,7 @@ const covers = {
   sun: HouseMini,
   rain: HouseMini,
   lake: HouseMini,
+  stationery: HouseMini,
   bells: HouseMini,
   garba: HouseMini,
   baraat: HouseMini,
@@ -200,7 +202,9 @@ export function Cover({
         "cover " +
         (design.renderer === "original" || design.renderer === "classic"
           ? "palace classic"
-          : design.renderer) +
+          : design.renderer === "stationery"
+            ? "stationery " + design.id
+            : design.renderer) +
         (/[\u0900-\u097F]/.test(data.partner1.name + data.partner2.name)
           ? " indicNames"
           : "")

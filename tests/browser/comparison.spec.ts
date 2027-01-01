@@ -115,6 +115,15 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   await expect(page.locator(".wiCover time")).toContainText("21 March 2030");
   await page.locator(".wiStamp").click();
   await expect(page.locator(".wiInk")).toContainText("21 March 2030");
+  for (const style of [".stGold", ".stInk"]) {
+    await page.getByRole("link", { name: "Next" }).click();
+    await expect(page.locator(style + " .stTitle h1")).toContainText(
+      "Amar & Tanvi",
+    );
+    await expect(page.locator(style + " .stTitle time")).toContainText(
+      "21 March 2030",
+    );
+  }
   await page.getByRole("link", { name: "Next" }).click();
   await expect(
     page

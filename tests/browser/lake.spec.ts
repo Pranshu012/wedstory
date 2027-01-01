@@ -112,7 +112,7 @@ test("Lake · Hindi, custom copy, private draft and disabled chapters", async ({
   for (const name of [
     "Love story",
     "Photo gallery",
-    "RSVP demo",
+    /^(RSVP demo|Collect guest RSVPs)$/,
     "Countdown",
     "Family introductions",
     "Addresses and directions",

@@ -94,6 +94,7 @@ export function guestSnapshot(input: Snapshot, includeRSVP = false): Snapshot {
   if (slug !== "up-before-the-sun") delete clean.sun;
   if (slug !== "the-first-rain") delete clean.rain;
   if (slug !== "a-postcard-from-kashmir") delete clean.lake;
+  if (getDesign(slug)?.renderer !== "stationery") delete clean.stationery;
   if (slug !== "after-the-bells") delete clean.bells;
   if (slug !== "one-more-round") delete clean.garba;
   if (slug !== "the-moonlit-baraat") delete clean.baraat;

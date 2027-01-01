@@ -4,6 +4,7 @@ import { oceanWedding } from "./ocean";
 import { sunWedding } from "./sun";
 import { rainWedding } from "./rain";
 import { lakeWedding } from "./lake";
+import { letterWedding, inkWedding } from "./stationery";
 import { bellsWedding } from "./bells";
 import { garbaWedding } from "./garba";
 import { baraatWedding } from "./baraat";
@@ -101,6 +102,7 @@ export const templateSchema = z.object({
     "jasmine",
     "baraat",
     "garba",
+    "stationery",
     "bells",
     "lake",
     "sun",
@@ -1298,6 +1300,74 @@ const records = z.array(templateSchema).parse([
       "Guest contacts and RSVP",
     ],
   },
+  {
+    ...shared,
+    id: "w24",
+    slug: "the-marigold-letter",
+    name: "The Marigold Letter",
+    names: ["Ira", "Neel"],
+    renderer: "stationery",
+    status: "published",
+    description:
+      "A saffron wedding letter on warm ivory paper. Two cranes stand at the water’s edge beneath a flowering tree. Read the date at a glance and follow the letter straight to the festivities.",
+    collections: ["Traditional Elegance", "Illustrated Love Stories"],
+    tags: ["Hindu", "Jain", "Marigold", "Indian miniature", "Stationery"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    price: packages[0].price,
+    thumbnail: "/art/marigold-letter.webp",
+    listing: {
+      image: "/art/marigold-letter.webp",
+      caption: "A painted lakeside letter",
+      alt: "Two cranes beside a pavilion under a marigold tree",
+    },
+    assets: ["/art/marigold-letter.webp"],
+    palettes: [
+      {
+        name: "Saffron lake",
+        ink: "#692113",
+        paper: "#fff4dc",
+        accent: "#96370d",
+      },
+      { name: "Peacock", ink: "#093d3d", paper: "#fff8e8", accent: "#17605c" },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Printed lakeside letter", duration: 1.4 },
+  },
+  {
+    ...shared,
+    id: "w25",
+    slug: "ivory-and-ink",
+    name: "Ivory & Ink",
+    names: ["Mira", "Leon"],
+    renderer: "stationery",
+    status: "published",
+    description:
+      "A black-and-white wedding editorial with a full-bleed photograph, oversized names and a clean running order. Replace the cover with your own portrait.",
+    collections: ["Modern Editorial", "Destination Weddings"],
+    tags: ["Photography", "Minimal", "Editorial", "Western"],
+    tradition: "Modern",
+    medium: "Photo",
+    price: packages[0].price,
+    thumbnail: "/art/ivory-ink.webp",
+    listing: {
+      image: "/art/ivory-ink.webp",
+      caption: "A wedding in monochrome",
+      alt: "A newlywed couple walking under sunlit stone arches",
+    },
+    assets: ["/art/ivory-ink.webp"],
+    palettes: [
+      { name: "Carbon", ink: "#191917", paper: "#faf8f1", accent: "#51483b" },
+      {
+        name: "Aubergine",
+        ink: "#351b2c",
+        paper: "#fff7f4",
+        accent: "#71405d",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Editorial portrait", duration: 1.6 },
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -1324,47 +1394,51 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.renderer === "cinema"
-      ? cinemaWedding
-      : d.renderer === "wild"
-        ? wildWedding
-        : d.renderer === "ocean"
-          ? oceanWedding
-          : d.renderer === "sun"
-            ? sunWedding
-            : d.renderer === "rain"
-              ? rainWedding
-              : d.renderer === "lake"
-                ? lakeWedding
-                : d.renderer === "bells"
-                  ? bellsWedding
-                  : d.renderer === "garba"
-                    ? garbaWedding
-                    : d.renderer === "baraat"
-                      ? baraatWedding
-                      : d.renderer === "jasmine"
-                        ? jasmineWedding
-                        : d.renderer === "ivory"
-                          ? ivoryWedding
-                          : d.renderer === "tide"
-                            ? tideWedding
-                            : d.renderer === "windowSeat"
-                              ? windowWedding
-                              : d.renderer === "register"
-                                ? registerWedding
-                                : d.renderer === "rooftops"
-                                  ? rooftopWedding
-                                  : d.renderer === "river"
-                                    ? riverWedding
-                                    : d.renderer === "original"
-                                      ? originalWedding
-                                      : d.renderer === "classic"
-                                        ? classicWedding
-                                        : d.renderer === "palace"
-                                          ? palaceWedding
-                                          : d.renderer === "hours"
-                                            ? houseWedding
-                                            : demo,
+    d.id === "w24"
+      ? letterWedding
+      : d.id === "w25"
+        ? inkWedding
+        : d.renderer === "cinema"
+          ? cinemaWedding
+          : d.renderer === "wild"
+            ? wildWedding
+            : d.renderer === "ocean"
+              ? oceanWedding
+              : d.renderer === "sun"
+                ? sunWedding
+                : d.renderer === "rain"
+                  ? rainWedding
+                  : d.renderer === "lake"
+                    ? lakeWedding
+                    : d.renderer === "bells"
+                      ? bellsWedding
+                      : d.renderer === "garba"
+                        ? garbaWedding
+                        : d.renderer === "baraat"
+                          ? baraatWedding
+                          : d.renderer === "jasmine"
+                            ? jasmineWedding
+                            : d.renderer === "ivory"
+                              ? ivoryWedding
+                              : d.renderer === "tide"
+                                ? tideWedding
+                                : d.renderer === "windowSeat"
+                                  ? windowWedding
+                                  : d.renderer === "register"
+                                    ? registerWedding
+                                    : d.renderer === "rooftops"
+                                      ? rooftopWedding
+                                      : d.renderer === "river"
+                                        ? riverWedding
+                                        : d.renderer === "original"
+                                          ? originalWedding
+                                          : d.renderer === "classic"
+                                            ? classicWedding
+                                            : d.renderer === "palace"
+                                              ? palaceWedding
+                                              : d.renderer === "hours"
+                                                ? houseWedding
+                                                : demo,
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

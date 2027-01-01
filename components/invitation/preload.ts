@@ -8,6 +8,7 @@ export type RendererKey =
   | "cinema"
   | "sun"
   | "lake"
+  | "stationery"
   | "bells"
   | "garba"
   | "baraat"
@@ -30,6 +31,8 @@ export const rendererLoaders = {
   cinema: () => import("./cinema").then((m) => ({ default: m.Cinema })),
   sun: () => import("./sun").then((m) => ({ default: m.Sun })),
   lake: () => import("./lake").then((m) => ({ default: m.Lake })),
+  stationery: () =>
+    import("./stationery").then((m) => ({ default: m.Stationery })),
   bells: () => import("./bells").then((m) => ({ default: m.Bells })),
   garba: () => import("./garba").then((m) => ({ default: m.Garba })),
   baraat: () => import("./baraat").then((m) => ({ default: m.Baraat })),
@@ -121,8 +124,8 @@ export function preloadInvitation(design: Design) {
   const opener =
     design.renderer === "hours" ? design.assets[1] : design.assets[0];
   warmImage(thumbPath(opener));
-  warmImage(opener);
-  if (design.renderer === "lake" || design.renderer === "rain") {
-    warmImage("/art/lake-envelope.webp");
+
+  if (design.renderer === "lake") {
+    warmImage(thumbPath("/art/lake-envelope.webp"));
   }
 }

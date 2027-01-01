@@ -11,6 +11,11 @@ async function build() {
     });
     mkdirSync("public/share", { recursive: true });
     for (const d of [undefined, ...catalogue]) {
+      if (
+        process.argv.length > 2 &&
+        (!d || !process.argv.slice(2).includes(d.slug))
+      )
+        continue;
       const image = src(
         "public" +
           (d?.listing?.image ?? d?.thumbnail ?? "/art/baraat-portrait.webp"),

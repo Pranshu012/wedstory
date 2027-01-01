@@ -56,6 +56,7 @@ const steps: [string, Path[]][] = [
       "jasmine",
       "baraat",
       "garba",
+      "stationery",
       "bells",
       "lake",
       "cinema",
@@ -343,6 +344,7 @@ export function Form({
       path.startsWith("sun.") ||
       path.startsWith("rain.") ||
       path.startsWith("lake.") ||
+      path.startsWith("stationery.") ||
       path.startsWith("bells.") ||
       path.startsWith("garba.") ||
       path.startsWith("baraat.") ||
@@ -406,6 +408,7 @@ export function Form({
             design.renderer === "sun" ||
             design.renderer === "rain" ||
             design.renderer === "lake" ||
+            design.renderer === "stationery" ||
             design.renderer === "bells" ||
             design.renderer === "garba" ||
             design.renderer === "baraat" ||
@@ -454,6 +457,7 @@ export function Form({
           design.renderer === "sun" ||
           design.renderer === "rain" ||
           design.renderer === "lake" ||
+          design.renderer === "stationery" ||
           design.renderer === "bells" ||
           design.renderer === "garba" ||
           design.renderer === "baraat" ||
@@ -678,6 +682,7 @@ export function Form({
                   design.renderer === "jasmine" ||
                   design.renderer === "baraat" ||
                   design.renderer === "garba" ||
+                  design.renderer === "stationery" ||
                   design.renderer === "bells" ||
                   design.renderer === "cinema" ||
                   design.renderer === "ocean" ||
@@ -792,6 +797,7 @@ export function Form({
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake" ||
+                  design.renderer === "stationery" ||
                   design.renderer === "bells" ||
                   design.renderer === "garba" ||
                   design.renderer === "baraat" ||
@@ -932,6 +938,7 @@ export function Form({
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake" ||
+                  design.renderer === "stationery" ||
                   design.renderer === "bells" ||
                   design.renderer === "garba" ||
                   design.renderer === "baraat" ||
@@ -962,6 +969,7 @@ export function Form({
                     design.renderer === "sun" ||
                     design.renderer === "rain" ||
                     design.renderer === "lake" ||
+                    design.renderer === "stationery" ||
                     design.renderer === "bells" ||
                     design.renderer === "garba" ||
                     design.renderer === "baraat" ||
@@ -1135,6 +1143,7 @@ export function Form({
                   design.renderer === "sun" ||
                   design.renderer === "rain" ||
                   design.renderer === "lake" ||
+                  design.renderer === "stationery" ||
                   design.renderer === "bells" ||
                   design.renderer === "garba" ||
                   design.renderer === "baraat" ||
@@ -1152,6 +1161,7 @@ export function Form({
                         design.renderer === "sun" ||
                         design.renderer === "rain" ||
                         design.renderer === "lake" ||
+                        design.renderer === "stationery" ||
                         design.renderer === "bells" ||
                         design.renderer === "garba" ||
                         design.renderer === "baraat" ||

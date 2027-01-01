@@ -9,7 +9,7 @@ test("Names appear across all covers and carry into the editor without sample ve
   await form.getByLabel("Partner’s name").fill("Tarun");
   await form.getByLabel("Wedding date").fill("2032-03-21");
   await form.getByRole("button", { name: /Show our/ }).click();
-  await expect(page.locator(".galleryArt .cover")).toHaveCount(17);
+  await expect(page.locator(".galleryArt .cover")).toHaveCount(19);
   expect(page.url()).not.toContain("Reema");
   await page
     .getByRole("button", { name: "Quick view of The Window Seat" })
