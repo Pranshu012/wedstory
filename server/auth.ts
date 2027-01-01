@@ -42,25 +42,33 @@ function derive(password: string, salt: string) {
   );
 }
 async function passwordKey(password: string, salt: string) {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
-  return Buffer.from(
-    await crypto.subtle.deriveBits(
-      {
-        name: "PBKDF2",
-        salt: new TextEncoder().encode(salt),
-        iterations: 600000,
-        hash: "SHA-256",
-      },
-      key,
-      256,
-    ),
-  );
+  // Workers cap a single PBKDF2 invocation at 100,000 iterations. Version
+  // the new format: chained calls are NOT interchangeable with legacy hashes.
+  const stages = salt.startsWith("pbkdf2-v2-") ? 6 : 1;
+  const encoder = new TextEncoder();
+  let material: Uint8Array<ArrayBuffer> = encoder.encode(password);
+  for (let stage = 0; stage < stages; stage++) {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      material,
+      "PBKDF2",
+      false,
+      ["deriveBits"],
+    );
+    material = new Uint8Array(
+      await crypto.subtle.deriveBits(
+        {
+          name: "PBKDF2",
+          salt: encoder.encode(stages === 1 ? salt : salt + ":" + stage),
+          iterations: stages === 1 ? 600000 : 100000,
+          hash: "SHA-256",
+        },
+        key,
+        256,
+      ),
+    );
+  }
+  return Buffer.from(material);
 }
 export function validAdmin(admin: Admin) {
   return (
@@ -149,55 +157,64 @@ export function auth(db: Store, admin?: Admin) {
       const account = db
         .prepare("SELECT id,hash,status FROM partners WHERE email=?")
         .get(data.email);
-      const [salt, hash] = account
-        ? String(account.hash).split(":")
-        : ["pbkdf2-" + token(), ""];
-      const key = await derive(data.password, salt);
       const operator = admin && data.email === admin.email.trim().toLowerCase();
       let id: string;
-      if (data.action === "register") {
-        id = token();
-        db.atomic(() => {
-          if (
-            operator ||
-            !db
-              .prepare(
-                "DELETE FROM partner_invites WHERE email=? AND digest=? AND expires>?",
-              )
-              .run(data.email, digest(data.invite), Date.now()).changes
-          )
-            throw new RequestError(
-              403,
-              "Invitation invalid or expired. Ask the studio for a new code.",
-            );
-          if (
-            !db
-              .prepare(
-                "INSERT OR IGNORE INTO partners(id,email,name,hash) VALUES(?,?,?,?)",
-              )
-              .run(id, data.email, data.name, salt + ":" + key.toString("hex"))
-              .changes
-          )
-            throw new RequestError(
-              409,
-              "Registration unavailable. Try signing in.",
-            );
-        });
-      } else if (
+      if (
+        data.action === "login" &&
         operator &&
+        admin &&
         timingSafeEqual(
-          Buffer.from(digest(admin!.password)),
+          Buffer.from(digest(admin.password)),
           Buffer.from(digest(data.password)),
         )
-      )
+      ) {
         id = adminId;
-      else if (
-        !operator &&
-        account &&
-        timingSafeEqual(key, Buffer.from(hash, "hex"))
-      )
-        id = String(account.id);
-      else throw new RequestError(401, "Email or password is incorrect.");
+      } else {
+        const [salt, hash] = account
+          ? String(account.hash).split(":")
+          : ["pbkdf2-v2-" + token(), ""];
+        // Run the same work for incorrect admin, unknown and partner logins.
+        const key = await derive(data.password, salt);
+        if (data.action === "register") {
+          id = token();
+          db.atomic(() => {
+            if (
+              operator ||
+              !db
+                .prepare(
+                  "DELETE FROM partner_invites WHERE email=? AND digest=? AND expires>?",
+                )
+                .run(data.email, digest(data.invite), Date.now()).changes
+            )
+              throw new RequestError(
+                403,
+                "Invitation invalid or expired. Ask the studio for a new code.",
+              );
+            if (
+              !db
+                .prepare(
+                  "INSERT OR IGNORE INTO partners(id,email,name,hash) VALUES(?,?,?,?)",
+                )
+                .run(
+                  id,
+                  data.email,
+                  data.name,
+                  salt + ":" + key.toString("hex"),
+                ).changes
+            )
+              throw new RequestError(
+                409,
+                "Registration unavailable. Try signing in.",
+              );
+          });
+        } else if (
+          !operator &&
+          account &&
+          timingSafeEqual(key, Buffer.from(hash, "hex"))
+        )
+          id = String(account.id);
+        else throw new RequestError(401, "Email or password is incorrect.");
+      }
       if (
         account &&
         !operator &&

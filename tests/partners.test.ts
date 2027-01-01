@@ -508,3 +508,39 @@ test("Offline orders lock retail and wholesale quotes and require separate admin
   assert.equal(done.overview.partners[0].monthly, 1);
   await assert.rejects(operator(confirm));
 });
+
+test("Worker sign-in respects the runtime limit and admin access is independent of partner derivation", async (t) => {
+  const service = publisher(":memory:", sandbox, admin);
+  t.after(() => service.close());
+  const derive = crypto.subtle.deriveBits.bind(crypto.subtle);
+  const calls: number[] = [];
+  t.mock.method(
+    crypto.subtle,
+    "deriveBits",
+    (params: Pbkdf2Params, key: CryptoKey, length: number) => {
+      assert.ok(params.iterations <= 100000);
+      calls.push(params.iterations);
+      return derive(params, key, length);
+    },
+  );
+  const { register } = await setup(service);
+  assert.equal(calls.length, 0);
+  const { credentials } = await register("Worker");
+  assert.equal(
+    calls.reduce((a, b) => a + b, 0),
+    600000,
+  );
+  const login = (input: typeof admin) =>
+    service.partners.request("", { action: "login", ...input });
+  assert.equal((await login(credentials)).overview.role, "partner");
+  for (const input of [
+    admin,
+    credentials,
+    { ...admin, email: "missing@example.test" },
+  ]) {
+    await assert.rejects(
+      login({ ...input, password: randomUUID() }),
+      /incorrect/,
+    );
+  }
+});
