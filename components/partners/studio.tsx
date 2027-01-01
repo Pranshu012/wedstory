@@ -12,7 +12,7 @@ import { catalogue, getDesign } from "@/lib/catalogue";
 import { publicPath } from "@/lib/assets";
 import { api } from "@/lib/owner";
 import { guestSnapshot, type Snapshot } from "@/lib/delivery";
-import { rupees } from "@/lib/brand";
+import { bands, bandFor, type Band, rupees } from "@/lib/brand";
 import type { Overview, Project, Customer } from "@/lib/partners";
 import {
   Accounts,
@@ -37,6 +37,7 @@ type Page =
   | "Transactions"
   | "Activations"
   | "Partners"
+  | "Insights"
   | "Pricing"
   | "Order"
   | "Preview"
@@ -64,6 +65,7 @@ async function request(body: object) {
 export function PartnerStudio({ admin = false }: { admin?: boolean }) {
   const [code, issue] = useState("");
   const [copied, copy] = useState(false);
+  const [band, selectBand] = useState<Band>("Signature");
   const [data, set] = useState<Overview>();
   const [page, show] = useState<Page>(admin ? "Partners" : "Invitations");
   const [form, auth] = useState<"login" | "register" | null>("login");
@@ -197,6 +199,26 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
       lock.current = false;
     }
   }
+  const pickBand = (
+    <label
+      className="psPanel"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 15,
+        flexWrap: "wrap",
+      }}
+    >
+      Experience{" "}
+      <select value={band} onChange={(e) => selectBand(e.target.value as Band)}>
+        {bands.map((b) => (
+          <option key={b}>{b}</option>
+        ))}
+      </select>{" "}
+      Monthly volume includes all three collections.
+    </label>
+  );
+  const card = data?.cards?.[band] ?? data?.pricing;
   const logged = data && data.role !== "visitor",
     operator = data?.role === "admin";
   const clientName = (id: string) =>
@@ -281,8 +303,8 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
   }
   const tabs: Page[] = operator
     ? data.activations
-      ? ["Activations", "Partners", "Pricing", "Transactions"]
-      : ["Partners", "Pricing", "Transactions"]
+      ? ["Activations", "Partners", "Pricing", "Insights", "Transactions"]
+      : ["Partners", "Pricing", "Insights", "Transactions"]
     : ["Invitations", "Customers", "Templates", "Transactions"];
   return (
     <main className="ps">
@@ -495,7 +517,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                       Paid this month<strong>{data.monthly}</strong>
                     </div>
                     <div>
-                      Next purchase<strong>{rupees(data.rate)}</strong>
+                      Signature · next<strong>{rupees(data.rate)}</strong>
                     </div>
                     <div>
                       Client balance due
@@ -607,12 +629,60 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                   <Accounts data={data} act={act} />
                 </>
               )}
-              {page === "Pricing" && data.pricing && (
-                <Settings
-                  key={data.pricing.revision}
-                  config={data.pricing}
-                  act={act}
-                />
+              {page === "Pricing" && card && (
+                <>
+                  {" "}
+                  {pickBand}
+                  <Settings
+                    key={band + card.revision}
+                    band={band}
+                    config={card}
+                    act={act}
+                  />
+                </>
+              )}
+              {page === "Insights" && operator && (
+                <section className="psPanel">
+                  <h2>This month’s activity</h2>
+                  <p>
+                    Anonymous actions, not unique visitors. Requests are unpaid
+                    until confirmed. Sales are separated by channel. Refunds are
+                    shown separately.
+                  </p>
+                  <div style={{ overflowX: "auto" }}>
+                    <table
+                      style={{
+                        width: "100%",
+                        textAlign: "left",
+                        minWidth: 460,
+                      }}
+                    >
+                      <thead>
+                        <tr>
+                          <th>Design</th>
+                          <th>Action</th>
+                          <th>Count</th>
+                          <th>Confirmed / refunded</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.insights?.map((r) => (
+                          <tr key={r.slug + r.event}>
+                            <td>{getDesign(r.slug)?.name ?? "Storefront"}</td>
+                            <td>{r.event.replace("pending", "requests")}</td>
+                            <td>{r.n}</td>
+                            <td>
+                              {r.value && !r.event.endsWith("pending")
+                                ? rupees(r.value / 100)
+                                : "—"}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {!data.insights?.length && <p>No activity yet.</p>}
+                </section>
               )}
               {page === "Transactions" && (
                 <History
@@ -627,7 +697,11 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
               )}
               {page === "Invitations" && !operator && (
                 <>
-                  <Earnings tiers={data.tiers} paid={data.monthly} />
+                  {pickBand}
+                  <Earnings
+                    tiers={data.schedule?.[band] ?? data.tiers}
+                    paid={data.monthly}
+                  />
                   <section className="psPanel">
                     <h2>Invitations</h2>
                     {!data.projects.length ? (
@@ -790,6 +864,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                           alt=""
                         />
                         <h3>{d.name}</h3>
+                        <small>{bandFor(d.id)}</small>
                         <div className="psActions">
                           <Link
                             className="link"
@@ -812,7 +887,12 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                               go("Intake");
                             }}
                           >
-                            Create · {rupees(data.rate)}
+                            Create ·{" "}
+                            {rupees(
+                              data.schedule?.[bandFor(d.id)]
+                                ?.filter((t) => t.from <= data.monthly + 1)
+                                .at(-1)?.price ?? data.rate,
+                            )}
                           </button>
                         </div>
                       </article>

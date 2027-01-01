@@ -1,4 +1,5 @@
 "use client";
+import { Price, VisitCount } from "./market";
 import { CollectionNav } from "./collection-nav";
 import { SaveDesign, useFavourites } from "./favourites";
 import { editFor } from "@/lib/showroom";
@@ -237,6 +238,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
             <ArrowLeft size={17} />
             {current ? "Back" : "All designs"}
           </Link>
+          <VisitCount event="Preview" slug={view.slug} />
           <span>{view.name}</span>
           {next && next !== view && (
             <Link
@@ -382,7 +384,10 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
                       </span>
                     </Link>
                     <div className="personalTitle">
-                      <h3>{design.name}</h3>
+                      <div>
+                        <h3>{design.name}</h3>
+                        <Price id={design.id} />
+                      </div>
                       <SaveDesign design={design} />
                     </div>
                     {fallback && (

@@ -42,9 +42,9 @@ test("Filters intersect, prices sort and the original order stays intact", () =>
     query("q=palace&style=Heritage&collection=Royal+Heritage")[0].slug,
     "palace-garden-original",
   );
-  assert.equal(query("sort=asc")[0].price, packages[1].price);
-  assert.equal(query("sort=desc")[0].price, packages[1].price);
-  assert.equal(query("price=Essential").length, 0);
+  assert.equal(query("sort=asc")[0].price, packages[0].price);
+  assert.equal(query("sort=desc")[0].price, packages[2].price);
+  assert.equal(query("price=Essential").length, 3);
   assert.ok(archived.length >= 6);
   assert.deepEqual(
     query("").map((d) => d.slug),
@@ -110,12 +110,11 @@ test("Storefront shortcuts and package links point to available designs", () => 
     if (!filters[key][1].some((option) => option === value)) continue;
     assert.ok(discover(new URLSearchParams({ [key]: value })).length > 0);
   }
-  for (const tier of packages.filter((tier) => tier.name !== "Essential")) {
-    assert.ok(existsSync("public" + tier.art));
-    assert.ok(
-      discover(new URL(tier.url, "https://example.org").searchParams).length >
-        0,
-    );
+  for (const tier of packages) {
+    const cover = catalogue.find((d) => d.id === tier.cover)!;
+    assert.equal(cover.price, tier.price);
+    assert.ok(existsSync("public" + cover.thumbnail));
+    assert.ok(discover(new URLSearchParams({ price: tier.name })).length > 0);
   }
 });
 

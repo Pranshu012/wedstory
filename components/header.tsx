@@ -113,6 +113,7 @@ export function Header() {
             How it works
           </Link>
 
+          <Link href="/pricing">Prices</Link>
           <SavedLink />
           <Link
             prefetch={false}

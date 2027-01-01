@@ -11,50 +11,36 @@ export const brand = {
     "Discover and personalise digital Indian wedding invitations with illustrated openings, ceremony schedules, venue directions and a live preview.",
 };
 export const invitationPrice = 999;
+export const bands = ["Essential", "Signature", "Cinematic"] as const;
+export type Band = (typeof bands)[number];
 export const packages = [
   {
     name: "Essential",
     price: 699,
-    art: "/art/arches.webp",
-    description: "For a wedding website built around your favourite portrait.",
-    features: [
-      "Personalised invitation",
-      "Ceremonies and directions",
-      "A story and photo gallery",
-    ],
-    action: "Explore Essential",
-    url: "/templates?price=Essential",
+    description:
+      "Let the scenery tell your story. A gentle scroll through painted landscapes.",
+    cover: "w12",
   },
   {
     name: "Signature",
     price: invitationPrice,
-    art: "/art/palace.webp",
     description:
-      "For an illustrated invitation with a little theatre in the opening.",
-    features: [
-      "Everything in Essential",
-      "Illustrated opening sequence",
-      "Coordinated colour palettes",
-    ],
-    action: "Explore Signature",
-    url: "/templates?price=Signature",
+      "Give guests a part to play. Open a curtain, light a rooftop or develop a postcard.",
+    cover: "w7",
   },
   {
-    name: "Bespoke Studio",
-    price: 4999,
-    art: "/art/hands.webp",
+    name: "Cinematic",
+    price: 1999,
     description:
-      "A design created around your celebration, from the first sketch.",
-    features: [
-      "Custom art direction",
-      "Bespoke illustrations",
-      "Matching stationery design",
-    ],
-    action: "Explore existing designs",
-    url: "/templates",
-    from: true,
+      "Begin with a full-screen scene. Unlock the monsoon or dive beneath the stars.",
+    cover: "w19",
   },
 ] as const;
+export function bandFor(id: string): Band {
+  if (["w10", "w12", "w17"].includes(id)) return "Essential";
+  if (["w19", "w20", "w21", "w22", "w23"].includes(id)) return "Cinematic";
+  return "Signature";
+}
 export const rupees = (price: number) => "₹" + price.toLocaleString("en-IN");
 
 export const standardPrice = 1999;

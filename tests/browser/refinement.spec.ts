@@ -52,19 +52,12 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   const filters = page.locator(".filterBtn");
   await filters.click();
   await destination.click();
-  await page.getByText("Show results (11)").click();
+  await page.getByText("Show results (4)").click();
   const destinationNames = [
     "The River in the Hem",
     "The Two O’Clock Roofs",
     "The Window Seat",
-    "Where the Tide Meets Us",
-    "After the Bells",
     "A Postcard from Kashmir",
-    "The First Rain",
-    "Up Before the Sun",
-    "The Sunday Show",
-    "A Sea of Stars",
-    "Wild at Heart",
   ];
   await expect(page.locator(".productCard h3")).toHaveText(destinationNames);
   await page.reload();

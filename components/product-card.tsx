@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
-import { sample, type Design } from "@/lib/catalogue";
+import { Price, useCouple, trySample } from "./market";
+import { type Design } from "@/lib/catalogue";
 import { type WeddingContent } from "@/lib/content";
 import { thumbPath } from "@/lib/thumbs";
 import Image from "./site-image";
@@ -34,6 +35,7 @@ export function ProductCard({
 }) {
   const [open, setOpen] = useState(false);
 
+  const couple = useCouple();
   const warm = () => preloadInvitation(d);
   const handleQuickView = () => {
     if (onQuickView) onQuickView(d);
@@ -42,7 +44,7 @@ export function ProductCard({
   if (listing)
     return (
       <article className="productCard galleryCard">
-        <div className="galleryArt">
+        <div className={couple ? "galleryArt bfTall" : "galleryArt"}>
           <button
             type="button"
             aria-label={"Quick view of " + d.name}
@@ -50,13 +52,22 @@ export function ProductCard({
             onPointerEnter={warm}
             onFocus={warm}
           >
-            <Image
-              src={thumbPath(d.listing?.image ?? d.thumbnail)}
-              alt={d.listing?.alt ?? ""}
-              fill
-              loading={loading}
-              sizes="(max-width:680px) 44vw, 246px"
-            />
+            {couple ? (
+              <Cover
+                design={d}
+                data={trySample(d, couple)}
+                thumb
+                sizes="(max-width:680px) 44vw, 246px"
+              />
+            ) : (
+              <Image
+                src={thumbPath(d.listing?.image ?? d.thumbnail)}
+                alt={d.listing?.alt ?? ""}
+                fill
+                loading={loading}
+                sizes="(max-width:680px) 44vw, 246px"
+              />
+            )}
             <span>
               <Play size={12} fill="currentColor" />
               Quick view
@@ -69,7 +80,18 @@ export function ProductCard({
             {d.name}
           </Link>
         </h3>
-        <p>{d.listing?.caption ?? d.opening.name}</p>
+        <Price id={d.id} />
+        <p>
+          {couple
+            ? couple.first +
+              " & " +
+              couple.second +
+              " · " +
+              new Date(couple.date + "T12:00").toLocaleDateString("en-IN", {
+                dateStyle: "medium",
+              })
+            : (d.listing?.caption ?? d.opening.name)}
+        </p>
         <Link
           prefetch={false}
           className="makeMine"
@@ -80,7 +102,7 @@ export function ProductCard({
         {open && <Demo design={d} close={() => setOpen(false)} />}
       </article>
     );
-  const previewData = data ?? sample(d);
+  const previewData = couple ? trySample(d, couple) : (data ?? trySample(d));
   return (
     <article
       className="productCard reelCard"

@@ -1,9 +1,10 @@
 "use client";
+import { trySample, useCouple } from "./market";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "./site-image";
 import { ArrowDown, MoveRight, Play } from "lucide-react";
-import { featured, sample, type Design } from "@/lib/catalogue";
+import { featured, type Design } from "@/lib/catalogue";
 import { edits } from "@/lib/showroom";
 import { thumbPath } from "@/lib/thumbs";
 import { Cover } from "./invitation/covers";
@@ -12,6 +13,7 @@ import { Demo } from "./demo";
 export function Hero() {
   const [demo, show] = useState<Design | null>(null);
   const design = featured[0];
+  const couple = useCouple();
   const sides = edits
     .filter((g) => g.key === "grand" || g.key === "escapes")
     .map((g) => g.items[0]);
@@ -39,14 +41,15 @@ export function Hero() {
             <i>brought to life.</i>
           </h1>
           <p>
-            Add your names, music, maps and RSVP. Preview every design for free.
+            See your names in 17 illustrated invitations. Try the music, explore
+            the ceremonies and preview for free.
           </p>
           <div className="salonActions">
-            <a className="btn" href="#collections">
-              Explore designs <ArrowDown size={18} />
+            <a className="btn" href="#personal">
+              Try your names <ArrowDown size={18} />
             </a>
-            <Link prefetch={false} className="link" href="/start">
-              Add wedding details <MoveRight size={18} />
+            <Link prefetch={false} className="link" href="#collections">
+              Explore designs <MoveRight size={18} />
             </Link>
           </div>
         </div>
@@ -75,7 +78,12 @@ export function Hero() {
           <div className="sampleOpener">
             <div className="heroPhone phone">
               <div className="artScreen">
-                <Cover data={sample(design)} design={design} priority thumb />
+                <Cover
+                  data={trySample(design, couple)}
+                  design={design}
+                  priority
+                  thumb
+                />
               </div>
             </div>
             <button

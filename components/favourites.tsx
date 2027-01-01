@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
+import { count } from "./market";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { catalogue, type Design } from "@/lib/catalogue";
@@ -59,7 +60,10 @@ export function SaveDesign({
       aria-pressed={saved}
       aria-label={(saved ? "Saved " : "Save ") + design.name}
       title={saved ? "Remove from favourites" : "Save to favourites"}
-      onClick={() => toggle(design.id)}
+      onClick={() => {
+        if (!saved) count("Saved", design.slug);
+        toggle(design.id);
+      }}
     >
       <Heart
         size={19}

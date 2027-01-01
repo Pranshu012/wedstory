@@ -1,0 +1,23 @@
+import { test, expect } from "@playwright/test";
+test("Names appear across all covers and carry into the editor without sample venues", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const form = page.locator(".bfTry");
+  await form.getByLabel("Your name").fill("Reema");
+  await form.getByLabel("Partner’s name").fill("Tarun");
+  await form.getByLabel("Wedding date").fill("2032-03-21");
+  await form.getByRole("button", { name: /Show our/ }).click();
+  await expect(page.locator(".galleryArt .cover")).toHaveCount(17);
+  expect(page.url()).not.toContain("Reema");
+  await page
+    .getByRole("button", { name: "Quick view of The Window Seat" })
+    .click();
+  await expect(page.locator(".wsPoster")).toContainText("Tarun");
+  await page.getByText("Personalise this design").click();
+  await expect(page.getByLabel("First partner’s name")).toHaveValue("Reema");
+  await page.locator(".makeNav button[type=submit]").click();
+  await expect(page.getByLabel("Wedding date")).toHaveValue("2032-03-21");
+  await expect(page.getByLabel("Venue")).toHaveValue("");
+});

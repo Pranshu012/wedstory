@@ -19,6 +19,7 @@ export default function Shop({ children }: { children: React.ReactNode }) {
             </div>
             <div>
               <Link href="/templates">Invitations</Link>
+              <Link href="/pricing">Collections & prices</Link>
             </div>
             <div>
               <Link href="/about">About {brand.name}</Link>
@@ -39,7 +40,9 @@ export default function Shop({ children }: { children: React.ReactNode }) {
           </div>
           <div className="footerBase">
             <span>© {brand.name}</span>
-            <span>Privacy & terms · Coming soon</span>
+            <span>
+              <>Anonymous activity counts · No advertising cookies</>
+            </span>
           </div>
         </div>
       </footer>

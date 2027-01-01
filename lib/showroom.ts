@@ -6,9 +6,9 @@ const shelves = [
   {
     key: "grand",
     name: "Grand openings",
-    line: "Lift a pearl, unzip a tent or start a film.",
-    cover: "w22",
-    ids: ["w22", "w23", "w19", "w21", "w20"],
+    line: "Unlock the monsoon, lift a pearl or start a film.",
+    cover: "w19",
+    ids: ["w19", "w22", "w21", "w23", "w20"],
   },
   {
     key: "heritage",

@@ -1,0 +1,279 @@
+.bfLast {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.sampleDemo .demoHead p {
+  display: block;
+  font-size: 12px;
+}
+.sampleDemo .demoHead .bfPrice {
+  display: inline;
+}
+.bfTry,
+.bfHelp {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: clamp(25px, 5vw, 84px);
+  padding-block: clamp(36px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 82px;
+}
+.bfTry h2,
+.bfHelp h2 {
+  margin: 12px 0 16px;
+  overflow-wrap: anywhere;
+}
+.bfTry p,
+.bfQuestions p,
+.bfPlans p {
+  color: var(--sub);
+  line-height: 1.7;
+  max-width: 620px;
+}
+.bfTry form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.bfTry label {
+  font-weight: 700;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.bfTry input,
+.bfFamily input {
+  font-size: 16px;
+  min-width: 0;
+  width: 100%;
+  height: 52px;
+  background: #fffdf9;
+  border: 1px solid #bba896;
+  padding: 10px 14px;
+  border-radius: 7px;
+  color: var(--brown);
+  box-sizing: border-box;
+}
+.bfTry .btn {
+  min-height: 52px;
+  padding-inline: 10px;
+  font-size: 14px;
+}
+.bfResume {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bfResume button,
+.bfFamily summary {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.bfBands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 55px;
+}
+.bfBand {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 110px 110px 10px 10px;
+  overflow: hidden;
+  background: #fffcf7;
+}
+.bfBand img {
+  height: clamp(190px, 21vw, 300px);
+  width: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: filter 0.35s;
+}
+.bfBand:hover img {
+  filter: brightness(1.09);
+}
+.bfBand > div {
+  padding: clamp(18px, 2vw, 32px);
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.bfBand p {
+  margin: 10px 0 30px;
+}
+.bfBand strong {
+  margin-top: auto;
+  color: var(--wine);
+}
+.bfSignature {
+  background: #5e1f31;
+  color: #fff6e2;
+  border-color: #5e1f31;
+}
+.bfSignature p,
+.bfSignature strong {
+  color: #fff4e0;
+}
+.bfBand small {
+  position: absolute;
+  top: -18px;
+  left: 24px;
+  background: #f7dda1;
+  color: #552825;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 11px;
+}
+.bfPrice {
+  display: block;
+  font: 750 13px/1.6 var(--sans);
+  color: var(--wine);
+  margin: 5px 0;
+}
+.bfBand .bfPrice {
+  font: 600 clamp(26px, 2.4vw, 37px)/1.2 var(--serif);
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+.bfQuestions {
+  margin: 25px 0;
+}
+.bfQuestions details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.bfQuestions summary {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+.bfQuestions summary::after {
+  content: "+";
+  font-size: 22px;
+  color: var(--wine);
+}
+.bfQuestions details[open] summary::after {
+  content: "−";
+}
+.bfQuestions p {
+  margin-top: 12px;
+}
+.bfFamily {
+  max-width: 390px;
+  margin: 10px auto;
+  font-size: 13px;
+  text-align: center;
+}
+.bfFamily input {
+  height: 42px;
+}
+.bfSample {
+  background: var(--wine);
+  color: #fff6e4;
+  text-align: center;
+  padding: 6px;
+  font-size: 12px;
+  position: relative;
+  z-index: 5;
+}
+.bfReview {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.bfReview small {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.bfReview h2 {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.galleryCard p,
+.galleryHeading p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .bfTry,
+  .bfHelp {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .bfHelp .bfQuestions {
+    margin: 0;
+  }
+  .bfBands {
+    gap: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .bfBands {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .bfBand {
+    border-radius: 54px 54px 8px 8px;
+  }
+  .bfBand img {
+    height: 200px;
+  }
+  .bfBand p {
+    margin-bottom: 16px;
+  }
+  .bfTry form {
+    gap: 12px;
+  }
+  .bfTry label:nth-child(3),
+  .bfTry form button {
+    grid-column: span 2;
+  }
+  .bfTry h2 {
+    font-size: 36px;
+  }
+  .bfTry p,
+  .bfQuestions {
+    font-size: 14px;
+  }
+  .bfTry input {
+    padding-inline: 9px;
+  }
+  .bfTry input[type="date"] {
+    appearance: none;
+  }
+  .bfResume .btn {
+    width: 100%;
+  }
+  .bfPrice {
+    font-size: 12px;
+  }
+  .bfHelp {
+    padding-block: 36px;
+  }
+}
+.galleryArt.bfTall {
+  aspect-ratio: 390/780;
+}
+.bfTall .cover {
+  width: 100%;
+  height: 100%;
+}
+.bfTall > button:first-child > span:last-child {
+  z-index: 4;
+}

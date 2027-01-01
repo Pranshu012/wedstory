@@ -37,7 +37,7 @@ export default function Page() {
               "How do I contact the studio?",
               brand.email
                 ? "Use the email link below."
-                : "Direct enquiries will open when the studio launches. We don’t collect messages during the preview.",
+                : "For help with activation, leave your name and number at checkout. The studio will contact you before payment. Keep your order reference handy.",
             ],
           ]}
         />

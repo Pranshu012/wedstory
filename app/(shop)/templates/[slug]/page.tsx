@@ -1,3 +1,4 @@
+import { Price } from "@/components/market";
 import { publicPath } from "@/lib/assets";
 import {
   paths,
@@ -57,6 +58,7 @@ export default async function Detail(props: ProductProps) {
             <SaveDesign design={d} text />
           </div>
           <h1>{d.name}</h1>
+          <Price id={d.id} />
 
           <div className="actions">
             <Link className="btn" href={"/start?design=" + d.slug}>

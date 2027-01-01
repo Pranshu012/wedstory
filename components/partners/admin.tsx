@@ -1,9 +1,17 @@
 import { useState } from "react";
 import type { Overview, Pricing } from "@/lib/partners";
 import { getDesign } from "@/lib/catalogue";
-import { rupees } from "@/lib/brand";
+import { rupees, type Band } from "@/lib/brand";
 export type Act = (command: object, success?: string) => Promise<boolean>;
-export function Settings({ config, act }: { config: Pricing; act: Act }) {
+export function Settings({
+  config,
+  act,
+  band,
+}: {
+  config: Pricing;
+  act: Act;
+  band: Band;
+}) {
   const [tiers, change] = useState(config.tiers);
   return (
     <form
@@ -14,6 +22,7 @@ export function Settings({ config, act }: { config: Pricing; act: Act }) {
         void act(
           {
             action: "pricing",
+            band,
             pricing: {
               revision: config.revision,
               tiers,
@@ -28,7 +37,7 @@ export function Settings({ config, act }: { config: Pricing; act: Act }) {
         );
       }}
     >
-      <h2>Pricing & offers</h2>
+      <h2>{band} pricing & offers</h2>
       <p>
         Changes apply to new checkouts. End dates are inclusive in India. Leave
         dates blank for no expiry.

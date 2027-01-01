@@ -35,8 +35,10 @@ export function Earnings({
   return (
     <section className="psEarnings">
       <div>
-        <div className="psKicker">Partner pricing · No subscription</div>
-        <h2>Pay as you publish</h2>
+        <div className="psKicker">
+          Partner pricing · Pay once per activation
+        </div>
+        <h2>Your wholesale rate</h2>
         <p>
           {next ? (
             <>

@@ -1,3 +1,4 @@
+import type { Band } from "./brand";
 import { z } from "zod";
 import { standardPrice, invitationPrice, wholesaleRates } from "./brand";
 import type { Receipt, Snapshot } from "./delivery";
@@ -109,6 +110,10 @@ export type Overview = {
   month: string;
   tiers: Pricing["tiers"];
   pricing?: Pricing;
+  cards?: Record<Band, Pricing>;
+  schedule?: Record<Band, Pricing["tiers"]>;
+
+  insights?: { slug: string; event: string; n: number; value: number }[];
   activations?: {
     reference: string;
     slug: string;

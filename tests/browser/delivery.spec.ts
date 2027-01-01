@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { catalogue } from "../../lib/catalogue";
-test("Show ₹999 only after personalisation, then share a sample without disclosing the draft", async ({
+test("Show prices during discovery and keep intake free of prices, then share a sample without disclosing the draft", async ({
   page,
   browser,
 }) => {
@@ -14,10 +14,9 @@ test("Show ₹999 only after personalisation, then share a sample without disclo
     "/start?design=the-window-seat",
   ]) {
     await page.goto(url);
-    await expect(page.locator("body")).not.toContainText(
-      /₹|Pricing|planned price/i,
-      { useInnerText: true },
-    );
+    if (url === "/" || url.startsWith("/start"))
+      await expect(page.locator("body")).not.toContainText(/₹/);
+    else await expect(page.locator("body")).toContainText("₹999");
   }
   const submit = page.locator(".makeNav button[type=submit]");
   await page.getByLabel("First partner’s name").fill("Ira");

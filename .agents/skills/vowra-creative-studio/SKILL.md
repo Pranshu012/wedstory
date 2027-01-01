@@ -15,6 +15,10 @@ For the premium full-screen opening collection (D048, D050, locked entrance with
 
 For routine delivery follow D049. Skip walkthroughs, extra presentation assets and routine GitHub deployment polling. Run relevant local checks and push authorized changes to main.
 
+## Storefront handoff
+
+When listing or auditing a design, use the sibling beyondfolio-growth guide. Check its shelf, experience band, personalised preview and activation quote. Record the commercial rationale separately from artistic approval.
+
 ## Apply feedback in every mode
 
 When a request includes a creative preference, approval, rejection or correction, run [FEEDBACK](references/learning.md) alongside the requested mode. Apply it now and persist its scope, consequence and next check before handoff. Update the living preference file and affected guidance. Use the latest owner instruction over an older default. Never assume a new session can see earlier chat.

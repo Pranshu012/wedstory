@@ -1,4 +1,5 @@
 "use client";
+import { trySample, useCouple, useFamily, VisitCount } from "./market";
 import { fullPreview } from "@/lib/full-preview";
 import Link from "next/link";
 import { useState, useEffect, type ReactNode } from "react";
@@ -89,10 +90,19 @@ export function Project({
 export function Preview({ design }: { design: Design }) {
   const query = useSearchParams();
   const hasDraft = query.has("draft");
+  const couple = useCouple(),
+    family = useFamily(design.slug);
   const [key, restart] = useState(0);
   const [mobile, setMobile] = useState(false);
 
   if (!hasDraft) {
+    if (family === null)
+      return (
+        <main className="empty">
+          <h1>Family preview unavailable</h1>
+          <p>This link may have expired. Ask for a new preview.</p>
+        </main>
+      );
     if (design.status === "archived") {
       return (
         <main className="intro">
@@ -114,6 +124,12 @@ export function Preview({ design }: { design: Design }) {
     }
     return (
       <main className={mobile ? "fullPreview narrowView" : "fullPreview"}>
+        <VisitCount event="Preview" slug={design.slug} />
+        {family && (
+          <div className="bfSample">
+            Family preview · Sample details · Not a live invitation
+          </div>
+        )}
         <div className="previewNav">
           <div>
             <Link
@@ -168,7 +184,11 @@ export function Preview({ design }: { design: Design }) {
               : guestUrl("sample=" + design.slug, design.slug)
           }
         >
-          <Invitation design={design} data={sample(design)} key={key} />
+          <Invitation
+            design={design}
+            data={trySample(design, family ?? couple)}
+            key={JSON.stringify([key, family ?? couple])}
+          />
         </GuestLink.Provider>
       </main>
     );

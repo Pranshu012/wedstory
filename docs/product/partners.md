@@ -8,7 +8,7 @@ Keep the direct route unchanged. Add account ownership to the existing publisher
 
 ## Journeys
 
-- Customers continue through /start, comparison or a specific design, the editor and /finish. The final step alone shows ₹1,999 standard and ₹999 introductory by default. On a connected site it reads current pricing or the existing order amount from the server. Their browser credentials never confer partner rights.
+- Customers continue through /start, comparison or a specific design, the editor and /finish. Public retail prices appear during exploration. The initial rates are ₹699 Essential, ₹999 Signature and ₹1,999 Cinematic. On a connected site it reads current pricing or the existing order amount from the server. Their browser credentials never confer partner rights.
 - On the connected site, sign in at /admin, select Partners, enter the recipient’s email and choose Create invitation code. Use Copy partner invitation and send the message directly to the recipient. The code is bound to that email, usable once within 72 hours, and only its digest is stored. Generating a replacement invalidates the previous code. At /partners the seller chooses Use an invitation, enters the code and matching email, sets a business name and password, then requests approval. Refresh Partners after the seller registers and approve their account. Only approved sellers and administrators receive wholesale rates. Existing approved accounts retain access. Suspend an account to revoke access. There is no subscription. Before approval the operator should verify control of the supplied address and the business independently. Registration alone does not verify email ownership.
 - The approved seller adds a customer, picks a template, completes the usual intake and opens a private server draft. **Edit invitation** uses the shared six-step editor with explicit **Save & return**. Unsaved changes are lost on reload. Customer session storage and local drafts are bypassed. Each project is bound to one design. Start another invitation for a different design.
 - The seller sets a retail price and total received, both in whole rupees. They collect from their customer separately. Changes in the amount received produce dated private collection records. Corrections can be negative. These figures never enter platform revenue.
@@ -20,12 +20,14 @@ Keep the direct route unchanged. Add account ownership to the existing publisher
 
 Default charge per invitation, including the threshold purchase:
 
-| Purchase this month | Wholesale |
-| --- | --- |
-| 1–9 | ₹499 |
-| 10–24 | ₹449 |
-| 25–49 | ₹399 |
-| 50 onward | ₹349 |
+| Purchase this month | Essential | Signature | Cinematic |
+| --- | --- | --- | --- |
+| 1–9 | ₹399 | ₹499 | ₹999 |
+| 10–24 | ₹349 | ₹449 | ₹899 |
+| 25–49 | ₹299 | ₹399 | ₹799 |
+| 50 onward | ₹249 | ₹349 | ₹699 |
+
+Admin → Pricing selects one collection. Its retail offer, discount, volume schedule and revision are independent. The original settings row remains Signature. Existing pending and paid amounts stay locked. See [launch reasoning](merchandising.md).
 
 The server counts verified paid projects for the account in the active payment environment from the first of the month in India. The date is the first successful server confirmation, including a reconciliation run. Pending, expired and refunded orders do not qualify. The next price uses that count plus one. Fifty sequential confirmed purchases cost ₹21,550. Past orders are never repriced. Parallel pending orders can have the same tier. A pending checkout retains its quote over month boundaries, after new offers or as volume changes. If a quote expires a fresh checkout uses the then-current rate.
 

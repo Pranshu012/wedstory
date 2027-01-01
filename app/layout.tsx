@@ -26,6 +26,7 @@ import "./comparison.css";
 import "./home.css";
 import "./showroom.css";
 import "./contacts.css";
+import "./market.css";
 import { brand } from "@/lib/brand";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export const metadata: Metadata = {

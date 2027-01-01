@@ -40,7 +40,7 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   const id = new URL(page.url()).searchParams.get("draft");
   expect(id).toBeTruthy();
   expect(page.url()).not.toMatch(/Amar|Tara|Lotus/);
-  await expect(page.locator("body")).not.toContainText("₹");
+  await expect(gallery).toContainText("Signature · ₹999");
   await expect(page.locator(".galleryIntro")).toContainText("Lotus Villa");
   await page.getByText("Edit wedding details").click();
   await page.getByLabel("Second partner’s name").fill("Tanvi");

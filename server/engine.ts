@@ -6,6 +6,7 @@ import {
   offer,
   type Receipt,
 } from "../lib/delivery";
+import { market } from "./market";
 import { getDesign } from "../lib/catalogue";
 import { responseStore } from "./replies";
 import { commerce } from "./commerce";
@@ -50,13 +51,17 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
   const summary = db.prepare(
     "SELECT json_extract(snapshot, '$.data.partner1.name') AS first,json_extract(snapshot, '$.data.partner2.name') AS second,json_extract(snapshot, '$.data.date') AS date,json_extract(snapshot,'$.data.enabled.rsvp') AS rsvp FROM purchases WHERE guest=?",
   );
-  function receipt(p?: Purchase, scope?: Scope): Receipt {
+  function receipt(
+    p: Purchase | undefined,
+    scope: Scope | undefined,
+    slug: string,
+  ): Receipt {
     return {
       mode: gateway.mode,
       checkoutPaused: paused || undefined,
       upi: p?.state === "pending" ? gateway.upi : undefined,
       currency: offer.currency,
-      ...store.quote(scope?.partner),
+      ...store.quote(scope?.partner, slug),
       ...(p && p.state !== "expired" ? { amount: p.amount } : {}),
       revision: p?.revision ?? 0,
       state: p?.guest ? "published" : (p?.state ?? "new"),
@@ -94,7 +99,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
       if (row?.state !== "paid")
         throw new RequestError(403, "A paid invitation is required.");
       replies.rotate(owner);
-      return receipt(row, scope);
+      return receipt(row, scope, slug);
     }
     if (action === "withdraw") {
       if (!row?.guest || revision !== row.revision)
@@ -105,7 +110,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
       db.prepare(
         "UPDATE purchases SET guest=NULL,snapshot=NULL,revision=revision+1 WHERE owner=?",
       ).run(owner);
-      return receipt(lookup(owner), scope);
+      return receipt(lookup(owner), scope, slug);
     }
     if (action === "simulate") {
       if (
@@ -152,7 +157,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
       (!row || row.state === "expired" || row.state === "pending")
     ) {
       if (!row || row.state === "expired") {
-        const { amount } = store.quote(scope?.partner);
+        const { amount } = store.quote(scope?.partner, slug);
         if (
           (scope ||
             gateway.mode === "offline" ||
@@ -182,7 +187,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
               Date.now(),
             );
           });
-          return receipt(lookup(owner), scope);
+          return receipt(lookup(owner), scope, slug);
         }
         db.prepare(
           `INSERT INTO purchases(owner,slug,reference,mode,state,amount,project) VALUES(?,?,?,?,'pending',?,?)
@@ -203,7 +208,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
         row = lookup(owner)!;
       }
       scope?.verify();
-      return { ...receipt(row, scope), checkout: row.url ?? undefined };
+      return { ...receipt(row, scope, slug), checkout: row.url ?? undefined };
     }
     if (action === "publish") {
       if (row?.state !== "paid")
@@ -229,7 +234,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
         );
       row = lookup(owner);
     }
-    return receipt(row, scope);
+    return receipt(row, scope, slug);
   }
   async function run(key: string, input: unknown, scope?: Scope) {
     if (!scope && !/^[a-f0-9]{64}$/.test(key))
@@ -255,9 +260,10 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
     gateway.mode,
     admin,
     (scope, input) => run("", input, scope),
-    (scope) => receipt(lookup("partner:" + scope.id), scope),
+    (scope) => receipt(lookup("partner:" + scope.id), scope, scope.slug),
   );
   return {
+    market: market(db, store),
     partners,
     replies,
     run: (key: string, input: unknown) => run(key, input),

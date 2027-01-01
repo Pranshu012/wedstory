@@ -1,4 +1,5 @@
 "use client";
+import { readCouple, count } from "./market";
 import { api } from "@/lib/owner";
 import { ContactFields } from "./contact-fields";
 import { contactsSchema, type Contact } from "@/lib/contacts";
@@ -126,11 +127,36 @@ export function Intake({
     if (!storageKey) return;
     try {
       const saved = window.sessionStorage.getItem(storageKey);
+      const couple = readCouple();
+      if (couple && !saved)
+        update({
+          ...initial,
+          first: couple.first,
+          second: couple.second,
+          date: couple.date,
+        });
       if (saved) {
         const parsed = intakeDraftSchema.safeParse(JSON.parse(saved));
         if (parsed.success) {
           const data = parsed.data;
-          if (hasProgress(data.entry, data.contacts, data.ownBlessing)) {
+          const progress = hasProgress(
+            data.entry,
+            data.contacts,
+            data.ownBlessing,
+          );
+          if (
+            couple &&
+            (!progress ||
+              (!data.entry.venue &&
+                !data.entry.time &&
+                !data.entry.address &&
+                !data.contacts.length &&
+                !data.ownBlessing &&
+                data.entry.message === initial.message &&
+                !data.entry.blessing))
+          ) {
+            update({ ...initial, ...couple });
+          } else if (progress) {
             update(data.entry);
             setContacts(data.contacts);
             setCustom(data.custom);
@@ -369,6 +395,7 @@ export function Intake({
       }
       const draft = createDraft(design, result.data);
       await drafts.save(compare ? { ...draft, compareFirst: true } : draft);
+      count("Details completed", compare ? "" : design.slug);
       router.replace(
         compare
           ? "/compare?draft=" + draft.id + (edit ? "&edit=" + edit : "")

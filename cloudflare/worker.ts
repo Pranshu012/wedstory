@@ -84,9 +84,14 @@ export class Studio {
       // reads, submissions, private order checks and account actions independent.
       const bucket = path.startsWith("/guest/")
         ? "guest"
-        : ["/owner", "/partner", "/reply", "/responses", "/vault"].includes(
-              path,
-            )
+        : [
+              "/owner",
+              "/partner",
+              "/reply",
+              "/responses",
+              "/vault",
+              "/market",
+            ].includes(path)
           ? path
           : "invalid";
       const key =
@@ -108,7 +113,14 @@ export class Studio {
       if (id && request.method === "GET") return json(this.service.read(id));
       if (
         request.method !== "POST" ||
-        !["/vault", "/partner", "/owner", "/reply", "/responses"].includes(path)
+        ![
+          "/market",
+          "/vault",
+          "/partner",
+          "/owner",
+          "/reply",
+          "/responses",
+        ].includes(path)
       )
         throw new RequestError(404, "Unavailable");
       if (
@@ -126,8 +138,11 @@ export class Studio {
         throw new RequestError(401, "Private access required.");
       const input = await read(
         request,
-        path === "/reply" || path === "/responses" ? 4096 : 6 * 1024 * 1024,
+        path === "/market" || path === "/reply" || path === "/responses"
+          ? 4096
+          : 6 * 1024 * 1024,
       );
+      if (path === "/market") return json(this.service.market(input));
       // Reserve at least half the free object for orders and guest responses.
       if (path === "/vault") {
         if (

@@ -544,3 +544,77 @@ test("Worker sign-in respects the runtime limit and admin access is independent 
     );
   }
 });
+
+test("Experience rates, minimal family links, aggregate counts and admin access", async (t) => {
+  const service = publisher(":memory:", sandbox, admin);
+  t.after(() => service.close());
+  const { operator, register } = await setup(service);
+  const { partner, customer } = await register("Gallery");
+  assert.deepEqual(service.market({ action: "prices" }), {
+    Essential: 699,
+    Signature: 999,
+    Cinematic: 1999,
+  });
+  for (const [slug, amount, cost] of [
+    ["two-keys-on-cloth", 69900, 39900],
+    ["the-first-rain", 199900, 99900],
+    ["the-window-seat", 99900, 49900],
+  ] as const) {
+    const design = catalogue.find((d) => d.slug === slug)!;
+    const receipt = await service.run(
+      randomUUID().replaceAll("-", "").repeat(2),
+      { action: "status", slug, revision: 0 },
+    );
+    assert.equal(receipt.amount, amount);
+    const project = (
+      await partner({
+        action: "create",
+        customer,
+        draft: { slug, version: design.version, data: sample(design) },
+      })
+    ).project!;
+    assert.equal(project.order.amount, cost);
+    service.market({ action: "count", event: "Preview", slug });
+  }
+  assert.equal(
+    (await partner({ action: "view" })).overview.insights,
+    undefined,
+  );
+  const report = (await operator({ action: "view" })).overview;
+  assert.deepEqual(
+    report.schedule?.Cinematic.map((x) => x.price),
+    [999, 899, 799, 699],
+  );
+  assert.equal(report.insights?.length, 3);
+  const plan = report.cards!.Essential;
+  await operator({
+    action: "pricing",
+    band: "Essential",
+    pricing: { ...plan, standard: 749 },
+  });
+  assert.deepEqual(service.market({ action: "prices" }), {
+    Essential: 749,
+    Signature: 999,
+    Cinematic: 1999,
+  });
+  const sampleLink = {
+    action: "share",
+    slug: d.slug,
+    first: "Mira",
+    second: "Karan",
+    date: "2031-05-17",
+    consent: true,
+  };
+  assert.throws(() => service.market({ ...sampleLink, phone: "never" }));
+  assert.throws(() => service.market({ ...sampleLink, consent: false }));
+  const { id } = service.market(sampleLink) as { id: string };
+  assert.deepEqual(service.market({ action: "read", id }), {
+    slug: d.slug,
+    first: "Mira",
+    second: "Karan",
+    date: "2031-05-17",
+  });
+  const later = Date.now() + 86400010;
+  t.mock.method(Date, "now", () => later);
+  assert.throws(() => service.market({ action: "read", id }), /expired/);
+});

@@ -1,3 +1,5 @@
+import { bands } from "../lib/brand";
+import { cardId } from "./commerce";
 import { randomUUID } from "node:crypto";
 import type { Store } from "./store";
 import { z } from "zod";
@@ -15,6 +17,7 @@ import type { Commerce } from "./commerce";
 import { auth, type Admin, type Identity } from "./auth";
 export type { Admin };
 export type Scope = {
+  slug: string;
   id: string;
   partner: string;
   credit: string;
@@ -40,7 +43,11 @@ const mutations = z.discriminatedUnion("action", [
     amount: money,
     utr: z.string().regex(/^\d{12}$/, "Enter the 12-digit bank reference."),
   }),
-  z.strictObject({ action: z.literal("pricing"), pricing: pricingSchema }),
+  z.strictObject({
+    action: z.literal("pricing"),
+    band: z.enum(bands).default("Signature"),
+    pricing: pricingSchema,
+  }),
   z.strictObject({
     action: z.literal("customer"),
     id: z.uuid().optional(),
@@ -118,10 +125,27 @@ export function partnerService(
       hasMore: false,
     };
     if (!user) return result;
+    if (user.admin || user.status === "approved")
+      result.schedule = Object.fromEntries(
+        bands.map((b) => [b, rates(store.prices(b))]),
+      ) as Overview["schedule"];
     result.name = user.name;
     result.role = user.admin ? "admin" : "partner";
     if (user.admin) {
       result.pricing = pricing;
+      result.cards = Object.fromEntries(
+        bands.map((b) => [b, store.prices(b)]),
+      ) as Overview["cards"];
+      result.insights = db
+        .prepare(
+          `SELECT slug,event,sum(n) n,0 value FROM activity WHERE day>=? GROUP BY slug,event
+UNION ALL SELECT slug,CASE WHEN project IS NULL THEN 'Retail ' ELSE 'Partner ' END || event,count(*),sum(amount) FROM transactions_log WHERE mode=? AND at>=? AND event IN ('pending','paid','refunded') GROUP BY slug,event,project IS NULL`,
+        )
+        .all(
+          month + "-01",
+          mode,
+          Date.parse(month + "-01T00:00:00+05:30"),
+        ) as Overview["insights"];
       if (mode === "offline")
         result.activations = db
           .prepare(
@@ -209,6 +233,7 @@ export function partnerService(
         ProjectRow | undefined;
       if (!row) throw missing();
       const scope: Scope = {
+        slug: row.slug,
         partner,
         id,
         credit: row.credit,
@@ -316,11 +341,12 @@ export function partnerService(
       if (!user.admin)
         throw new RequestError(403, "Administrator access required.");
       if (m.action === "pricing") {
-        const current = store.prices();
+        const current = store.prices(m.band);
         if (current.revision !== m.pricing.revision)
           throw new RequestError(409, "Rates changed. Refresh and try again.");
-        db.prepare("UPDATE pricing SET config=? WHERE id=1").run(
+        db.prepare("UPDATE pricing SET config=? WHERE id=?").run(
           JSON.stringify({ ...m.pricing, revision: current.revision + 1 }),
+          cardId(m.band),
         );
       } else {
         if (

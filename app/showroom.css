@@ -389,7 +389,7 @@
   object-fit: cover;
   transition: transform 0.6s;
 }
-.galleryArt > button:first-child span {
+.galleryArt > button:first-child > span:last-child {
   position: absolute;
   bottom: 12px;
   left: 12px;
@@ -674,7 +674,7 @@
     width: 40px;
     height: 40px;
   }
-  .galleryArt > button:first-child span {
+  .galleryArt > button:first-child > span:last-child {
     bottom: 8px;
     left: 8px;
     font-size: 12px;

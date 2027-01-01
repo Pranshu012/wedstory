@@ -1,4 +1,6 @@
 "use client";
+import { bandFor } from "@/lib/brand";
+import { usePrices, useCouple, VisitCount } from "./market";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { edits, editFor } from "@/lib/showroom";
@@ -10,6 +12,7 @@ import { filters, discover, shortcuts } from "@/lib/catalogue";
 import { Cards } from "./cards";
 import { Modal } from "./dialog";
 export function Discovery() {
+  const couple = useCouple();
   const search = useSearchParams();
   const [show, toggle] = useState(false);
   const params = new URLSearchParams(search);
@@ -18,6 +21,14 @@ export function Discovery() {
   const favourites = params.get("edit") === "saved";
   const current = group?.key ?? (favourites ? "saved" : "");
   const matches = discover(params);
+  const prices = usePrices();
+  const sortKey = params.get("sort");
+  if (prices && (sortKey === "asc" || sortKey === "desc"))
+    matches.sort(
+      (a, b) =>
+        (sortKey === "desc" ? -1 : 1) *
+        (prices[bandFor(a.id)] - prices[bandFor(b.id)]),
+    );
   const pool = favourites ? saved : group?.items;
   const items = pool
     ? params.get("sort")
@@ -47,9 +58,7 @@ export function Discovery() {
     const url = window.location.pathname + (current ? "?edit=" + current : "");
     window.history.pushState(null, "", url);
   }
-  const active = Object.keys(filters).filter(
-    (k) => k !== "price" && params.has(k),
-  );
+  const active = Object.keys(filters).filter((k) => params.has(k));
   const sort = (
     <select
       aria-label="Sort by"
@@ -57,6 +66,8 @@ export function Discovery() {
       onChange={(e) => update("sort", e.target.value)}
     >
       <option value="">Recommended</option>
+      <option value="asc">Price · low to high</option>
+      <option value="desc">Price · high to low</option>
       <option value="name">Name · A to Z</option>
     </select>
   );
@@ -82,7 +93,7 @@ export function Discovery() {
         })}
       </div>
       {Object.entries(filters)
-        .filter(([key, [, options]]) => key !== "price" && options.length > 1)
+        .filter(([, [, options]]) => options.length > 1)
         .map(([key, [label, options]]) => (
           <label key={key}>
             {label}
@@ -108,6 +119,7 @@ export function Discovery() {
   );
   return (
     <div className="wrap discovery">
+      <VisitCount event="Browse" />
       <div className="galleryHeading">
         <div>
           <h1>
@@ -116,10 +128,20 @@ export function Discovery() {
               : (group?.name ?? "Wedding invitations")}
           </h1>
           <p>
-            {favourites
-              ? "Your favourites on this browser. Try them with your names and date."
-              : (group?.line ??
-                "Preview a design or tap the heart to save it for later.")}
+            {couple ? (
+              <>
+                {couple.first} &amp; {couple.second} · Open a quick view to see
+                your names and date.{" "}
+                <Link className="link" href="/#personal">
+                  Edit
+                </Link>
+              </>
+            ) : favourites ? (
+              "Your favourites on this browser. Try them with your names and date."
+            ) : (
+              (group?.line ??
+              "Preview a design or tap the heart to save it for later.")
+            )}
           </p>
         </div>
         {(!favourites || saved.length > 0) && (
@@ -226,7 +248,7 @@ export function Discovery() {
       {items.length > 0 && (
         <div className="tryBand">
           <h2>
-            See your names <i>on the invitation</i>
+            Compare designs <i>side by side</i>
           </h2>
           <p>Enter your details once to compare designs for free.</p>
           <Link

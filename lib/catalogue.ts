@@ -18,7 +18,7 @@ import { originalWedding } from "./original";
 import { classicWedding } from "./classic";
 import { palaceWedding } from "./palace";
 import { z } from "zod";
-import { packages } from "./brand";
+import { packages, bandFor } from "./brand";
 import { houseWedding } from "./hours";
 import { sections, demo, type WeddingContent } from "./content";
 export const collections = [
@@ -510,7 +510,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Woodblock", "Bilingual"],
     tradition: "Traditional",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[0].price,
     listing: {
       image: "/art/listing-silk.webp",
       caption: "Painted silk and marigolds",
@@ -622,7 +622,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Beach", "Cinematic", "Bilingual", "Goa"],
     tradition: "Modern",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[0].price,
     listing: {
       image: "/art/listing-tide.webp",
       caption: "From the shore to a lantern-lit dinner",
@@ -925,7 +925,7 @@ const records = z.array(templateSchema).parse([
     ],
     tradition: "Traditional",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[0].price,
     listing: {
       image: "/art/listing-bells.webp",
       caption: "A country chapel in summer",
@@ -1041,7 +1041,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Udaipur", "Monsoon", "Bilingual"],
     tradition: "Traditional",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[2].price,
     listing: {
       image: "/art/rain-arrival.webp",
       caption: "A monsoon wedding in Udaipur",
@@ -1095,7 +1095,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Jaipur", "Sunrise", "Bilingual"],
     tradition: "Modern",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[2].price,
     listing: {
       image: "/art/sun-portrait.webp",
       alt: "Two cups of chai on a Jaipur rooftop at dawn",
@@ -1149,7 +1149,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Mumbai", "Cinema", "Bilingual"],
     tradition: "Modern",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[2].price,
     listing: {
       image: "/art/cinema-poster.webp",
       alt: "Painted portrait of a newlywed couple above Marine Drive at sunset",
@@ -1203,7 +1203,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Andaman", "Ocean", "Bilingual"],
     tradition: "Modern",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[2].price,
     listing: {
       image: "/art/ocean-portrait.webp",
       alt: "A couple framed by coral and a starry whale in layered cut paper",
@@ -1258,7 +1258,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Ranthambore", "Safari", "Bilingual"],
     tradition: "Modern",
     medium: "Illustration",
-    price: packages[1].price,
+    price: packages[2].price,
     listing: {
       image: "/art/wild-ride.webp",
       alt: "A couple in a safari jeep beneath a flowering tree in Ranthambore",
@@ -1376,14 +1376,7 @@ const unique = (xs: string[]) => Array.from(new Set(xs));
 export const filters = {
   style: ["Style", unique(catalogue.flatMap((d) => d.tags))],
   collection: ["Collection", activeCollections.map((c) => c[0])],
-  price: [
-    "Price range",
-    unique(
-      catalogue.map((d) =>
-        d.price <= packages[0].price ? "Essential" : "Signature",
-      ),
-    ),
-  ],
+  price: ["Experience", unique(catalogue.map((d) => bandFor(d.id)))],
   tradition: ["Design", unique(catalogue.map((d) => d.tradition))],
   medium: ["Imagery", unique(catalogue.map((d) => d.medium))],
   language: ["Language", unique(catalogue.flatMap((d) => d.languages))],
@@ -1424,9 +1417,7 @@ export function discover(params: URLSearchParams) {
         .includes(q) &&
       matches("style", d.tags) &&
       matches("collection", d.collections) &&
-      matches("price", [
-        d.price <= packages[0].price ? "Essential" : "Signature",
-      ]) &&
+      matches("price", [bandFor(d.id)]) &&
       matches("tradition", [d.tradition]) &&
       matches("medium", [d.medium]) &&
       matches("language", d.languages) &&

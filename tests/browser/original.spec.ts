@@ -13,7 +13,9 @@ test("Original guest invitation keeps the curtain, scratch date, PDF, gallery, c
     .getByRole("link", { name: "Live preview", exact: true })
     .first()
     .click();
-  const guest = page.frameLocator(frame);
+  // The product tour and full invitation use the same iframe title.
+  await expect(page).toHaveURL(/\/preview\/palace-garden-original\/?$/);
+  const guest = page.locator(".fullPreview").frameLocator(frame);
   const open = guest.getByRole("button", {
     name: /Open Aarav & Mahi wedding invitation/i,
   });

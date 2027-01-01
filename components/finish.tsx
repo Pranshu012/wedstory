@@ -24,7 +24,8 @@ import { Modal } from "./dialog";
 import { drafts, type Draft } from "@/lib/drafts";
 import { getDesign, sample } from "@/lib/catalogue";
 import { displayDate, type WeddingContent } from "@/lib/content";
-import { invitationPrice, standardPrice, rupees } from "@/lib/brand";
+import { VisitCount } from "./market";
+import { bandFor, rupees } from "@/lib/brand";
 import { guestSnapshot, type Command, type Receipt } from "@/lib/delivery";
 import {
   api,
@@ -256,8 +257,8 @@ export function Finish() {
   const paid = order?.state === "paid" || !!order?.guest;
   const pending = order?.state === "pending";
   const review = paid && (!shared || change);
-  const current = order ? order.amount / 100 : invitationPrice;
-  const standard = order?.standard ? order.standard / 100 : standardPrice;
+  const current = order ? order.amount / 100 : design.price;
+  const standard = order?.standard ? order.standard / 100 : design.price;
   const price = rupees(current);
   const guest = example
     ? guestUrl("sample=" + design.slug, design.slug)
@@ -509,13 +510,26 @@ export function Finish() {
           ) : (
             (!api || order) && (
               <>
-                <p>
-                  One wedding website, ready to open on any phone. Your guests
-                  won’t need an account.
-                </p>
+                {!pending && <VisitCount event="Review" slug={design.slug} />}
+                <div className="bfReview">
+                  <small>{bandFor(design.id)} collection</small>
+                  <h2>
+                    {data.partner1.name} <i>&amp;</i> {data.partner2.name}
+                  </h2>
+                  <p>
+                    {design.opening.name} ·{" "}
+                    {new Date(data.date + "T12:00").toLocaleDateString(
+                      "en-IN",
+                      { dateStyle: "long" },
+                    )}
+                  </p>
+                </div>
                 <ul>
                   {[
-                    "A guest link for your invitation",
+                    "A guest link without a guest login",
+                    ...(data.enabled.rsvp && design.sections.includes("rsvp")
+                      ? ["Your private RSVP dashboard"]
+                      : []),
                     "WhatsApp sharing and a printable QR code",
                     "Update details without changing the link",
                   ].map((item) => (
@@ -530,7 +544,7 @@ export function Finish() {
                     One-time payment
                     {current < standard && (
                       <small style={{ display: "block" }}>
-                        Introductory offer · <s>{rupees(standard)}</s>
+                        Studio rate · No subscription
                       </small>
                     )}
                   </span>

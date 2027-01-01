@@ -35,7 +35,9 @@ test("Explore, save and personalise a shortlist without re-entering details", as
   const covers = page.locator(".personalCover");
   await expect(covers).toHaveCount(2);
   await expect(covers.first()).toContainText("Amar");
-  await expect(page.locator("body")).not.toContainText("₹");
+  await expect(page.locator(".personalGrid")).toContainText(
+    "Cinematic · ₹1,999",
+  );
   await covers.first().click();
   const title = page.locator(".comparePreview .previewNav > span");
   const names = edits[0].items.slice(0, 2).map((d) => d.name);

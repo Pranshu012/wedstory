@@ -2,7 +2,8 @@
 import { Suspense, lazy, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { sample, type Design } from "@/lib/catalogue";
+import { useCouple, trySample, Family, Price, VisitCount } from "./market";
+import { type Design } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
 import { preloadRenderer } from "./invitation/preload";
 import { SaveDesign } from "./favourites";
@@ -13,7 +14,8 @@ const Device = lazy(() =>
 );
 
 export function Demo({ design, close }: { design: Design; close: () => void }) {
-  const data = sample(design);
+  const couple = useCouple(),
+    data = trySample(design, couple);
   useEffect(() => {
     preloadRenderer(design);
   }, [design]);
@@ -25,7 +27,11 @@ export function Demo({ design, close }: { design: Design; close: () => void }) {
     >
       <div className="demoHead">
         <h2>{design.name}</h2>
-        <p>Sample wedding · Try the invitation</p>
+        <VisitCount event="Preview" slug={design.slug} />
+        <p>
+          <Price id={design.id} /> ·{" "}
+          {couple ? "Sample details" : "Sample wedding"}
+        </p>
         <Link className="expandSample" href={"/preview/" + design.slug}>
           Open full screen <ArrowUpRight size={16} />
         </Link>
@@ -53,6 +59,7 @@ export function Demo({ design, close }: { design: Design; close: () => void }) {
       >
         <Device design={design} data={data} />
       </Suspense>
+      {couple && <Family key={design.id} d={design} c={couple} />}
       <div className="demoChoices">
         <SaveDesign design={design} text />
         <Link className="link" href={"/start?design=" + design.slug}>

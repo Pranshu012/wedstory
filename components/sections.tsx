@@ -24,7 +24,7 @@ export function Steps() {
           {[
             [
               "Add your details once",
-              "Start with your names, wedding date, time and venue.",
+              "Start with two names and your wedding date. Add the time and venue when you’re ready.",
             ],
             [
               "Compare your invitations",
@@ -32,7 +32,7 @@ export function Steps() {
             ],
             [
               "Make it yours",
-              "Choose your favourite. Add photos and ceremonies, or come back to My Projects later.",
+              "Add photos and ceremonies. Request activation, pay offline and publish from My Projects.",
             ],
           ].map(([title, text], i) => (
             <div className="step" key={title}>
@@ -123,7 +123,7 @@ export function Finale() {
         Invite them into <i>your story.</i>
       </h2>
       <Link href="/start" className="btn">
-        Add my details <MoveRight size={20} />
+        Add wedding details <MoveRight size={20} />
       </Link>
     </section>
   );

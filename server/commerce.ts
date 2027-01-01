@@ -1,3 +1,8 @@
+import { bandFor, packages, type Band } from "../lib/brand";
+import { getDesign } from "../lib/catalogue";
+export const cardId = (band: Band) =>
+  ({ Signature: 1, Essential: 2, Cinematic: 3 })[band];
+export const experience = (slug: string) => bandFor(getDesign(slug)?.id ?? "");
 import type { Store } from "./store";
 import {
   defaults,
@@ -41,14 +46,32 @@ export function commerce(db: Store, mode: string) {
  UPDATE purchases SET paid_at=CASE WHEN new.state='paid' THEN date('now','+330 minutes') WHEN new.state='pending' THEN NULL ELSE paid_at END WHERE owner=new.owner;
  INSERT INTO transactions_log(reference,slug,mode,project,amount,event,at) VALUES(new.reference,new.slug,new.mode,new.project,new.amount,new.state,unixepoch('subsec')*1000);
  END;`);
-  db.prepare("INSERT OR IGNORE INTO pricing VALUES(1,?)").run(
-    JSON.stringify(defaults),
-  );
-  const prices = () =>
+  for (const item of packages) {
+    const plan =
+      item.name === "Signature"
+        ? defaults
+        : {
+            ...defaults,
+            standard: item.price,
+            introductory: null,
+            tiers: defaults.tiers.map((t, i) => ({
+              ...t,
+              price: (item.name === "Essential"
+                ? [399, 349, 299, 249]
+                : [999, 899, 799, 699])[i],
+            })),
+          };
+    db.prepare("INSERT OR IGNORE INTO pricing VALUES(?,?)").run(
+      cardId(item.name),
+      JSON.stringify(plan),
+    );
+  }
+  const prices = (band: Band = "Signature") =>
     pricingSchema.parse(
       JSON.parse(
         String(
-          db.prepare("SELECT config FROM pricing WHERE id=1").get()!.config,
+          db.prepare("SELECT config FROM pricing WHERE id=?").get(cardId(band))!
+            .config,
         ),
       ),
     );
@@ -60,8 +83,8 @@ export function commerce(db: Store, mode: string) {
         )
         .get(partner, mode, indiaDate().slice(0, 7) + "-01")!.n,
     );
-  function quote(partner?: string) {
-    const p = prices();
+  function quote(partner?: string, slug = "") {
+    const p = prices(experience(slug));
     return {
       amount: 100 * (partner ? nextRate(p, monthly(partner)) : retail(p)),
       standard: partner ? undefined : p.standard * 100,

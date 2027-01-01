@@ -9,7 +9,8 @@ import {
   MailCheck,
 } from "lucide-react";
 import Link from "next/link";
-import { featured, sample, type Design } from "@/lib/catalogue";
+import { trySample, useCouple } from "./market";
+import { featured, type Design } from "@/lib/catalogue";
 import { Cover } from "./invitation/covers";
 import { Device } from "./invitation/viewer";
 import { preloadInvitation } from "./invitation/preload";
@@ -67,7 +68,7 @@ export function Tour({ product }: { product?: Design }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [design, ready]);
-  const data = sample(design);
+  const data = trySample(design, useCouple());
   const controls = (
     <div
       className="tourOptions"
@@ -130,8 +131,8 @@ export function Tour({ product }: { product?: Design }) {
             <i>your guests’ eyes.</i>
           </h2>
           <p>
-            Step inside {design.names.join(" and ")}’s sample wedding. Choose a
-            moment to see it in the invitation.
+            Step inside {[data.partner1.name, data.partner2.name].join(" and ")}
+            ’s sample wedding. Choose a moment to see it in the invitation.
           </p>
           {controls}
           <Link
