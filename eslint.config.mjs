@@ -11,6 +11,8 @@ export default defineConfig([
   },
   globalIgnores([
     ".next/**",
+    "**/.wrangler/**",
+    "out/**",
     "public/folio/**",
     "test-results/**",
     "playwright-report/**",

@@ -1,4 +1,4 @@
-import type { DatabaseSync } from "node:sqlite";
+import type { Store } from "./store";
 import {
   defaults,
   indiaDate,
@@ -8,7 +8,7 @@ import {
 } from "../lib/partners";
 
 // Add columns in place. Historical B2C receipts used the original fixed ₹999 offer.
-export function commerce(db: DatabaseSync, mode: string) {
+export function commerce(db: Store, mode: string) {
   db.exec(`PRAGMA foreign_keys=ON;
  CREATE TABLE IF NOT EXISTS partners(id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL,name TEXT NOT NULL,hash TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending');
  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,account TEXT NOT NULL,expires INTEGER NOT NULL);

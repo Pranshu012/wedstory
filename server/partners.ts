@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { DatabaseSync } from "node:sqlite";
+import type { Store } from "./store";
 import { z } from "zod";
 import { snapshotSchema, type Receipt, type Snapshot } from "../lib/delivery";
 import {
@@ -84,7 +84,7 @@ type Result = {
 };
 
 export function partnerService(
-  db: DatabaseSync,
+  db: Store,
   store: Commerce,
   mode: Receipt["mode"],
   admin: Admin | undefined,

@@ -1,4 +1,5 @@
 "use client";
+import { CloudProjects } from "./cloud-projects";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Copy, Trash2, MoveRight, Plus } from "lucide-react";
@@ -74,6 +75,9 @@ export function Dashboard() {
         Saved on this device in this browser. Clearing site data erases your
         drafts.
       </p>
+      {api === "/api" && process.env.NEXT_PUBLIC_CF_BACKUPS === "1" && list && (
+        <CloudProjects projects={list} />
+      )}
       {error && (
         <p className="error" role="alert">
           {error}

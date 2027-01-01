@@ -39,6 +39,7 @@ export const receiptSchema = z.object({
     })
     .optional(),
   revision: z.number().int().nonnegative(),
+  checkoutPaused: z.boolean().optional(),
   upi: z
     .object({ address: z.string(), name: z.string(), phone: z.string() })
     .optional(),

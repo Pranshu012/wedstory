@@ -7,7 +7,11 @@ import { receiptSchema } from "../lib/delivery";
 async function main() {
   const root = process.env.VOWRA_TEST_SITE!,
     api = process.env.NEXT_PUBLIC_VOWRA_API!;
-  if (![root, api].every((s) => /^http:\/\/127\.0\.0\.1:\d+$/.test(s)))
+  if (
+    ![root, api.replace(/\/api$/, "")].every((s) =>
+      /^http:\/\/127\.0\.0\.1:\d+$/.test(s),
+    )
+  )
     throw Error("Use loopback sandbox origins.");
   const b = await (
     process.env.ENGINE === "webkit" ? webkit : chromium
@@ -61,7 +65,7 @@ async function main() {
         snapshot: { data, slug: d.slug, version: d.version },
       });
       expect(published.responseKey).toBe(key);
-      await guest.goto(root + "/i/" + published.guest);
+      await guest.goto(root + "/invite/" + d.slug + "/?id=" + published.guest);
       const original = d.renderer === "original",
         scope = original ? guest.frameLocator("iframe") : guest;
       if (original)

@@ -16,7 +16,9 @@
     "predev": "npm run build:original",
     "prebuild": "npm run build:original",
     "build:original": "node scripts/build-original.mjs",
-    "publisher": "tsx server/start.ts"
+    "publisher": "tsx server/start.ts",
+    "build:cloudflare": "VOWRA_STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL=https://invites.beyondfolio.in NEXT_PUBLIC_VOWRA_API=/api NEXT_PUBLIC_CF_BACKUPS=1 next build",
+    "prebuild:cloudflare": "npm run build:original"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",

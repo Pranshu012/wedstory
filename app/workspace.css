@@ -838,3 +838,60 @@
     font-size: 14px;
   }
 }
+
+.bfCloud {
+  margin: 1.3rem 0;
+  max-width: 680px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffdf8;
+  padding: 16px 20px;
+}
+.bfCloud summary,
+.bfCloud fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.bfCloud summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--wine);
+}
+.bfCloud summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.bfCloud[open] summary:after {
+  content: "−";
+}
+.bfCloud fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.bfCloud p,
+.bfCloud label {
+  margin: 12px 0;
+  font-size: 15px;
+}
+.bfCloud input {
+  display: block;
+  font-size: 16px;
+  padding: 12px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #95877a;
+  background: white;
+}
+.bfCloud fieldset > div {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding-top: 10px;
+}
+.bfCloud button {
+  min-height: 44px;
+}

@@ -238,7 +238,7 @@ export function Finish() {
       </main>
     );
   const design = getDesign(draft.slug)!;
-  const example = demo && !api;
+  const example = demo && (!api || !!order?.checkoutPaused);
   // The caption and share message must match the published version until an update is approved.
   const publicCopy = !change && order?.published;
   const data = example
@@ -528,7 +528,7 @@ export function Finish() {
                   </span>
                   <strong>{price}</strong>
                 </div>
-                {!api ? (
+                {!api || order?.checkoutPaused ? (
                   <>
                     <UpiPanel />
                     <p className="deliveryNote">

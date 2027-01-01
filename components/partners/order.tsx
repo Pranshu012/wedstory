@@ -230,7 +230,9 @@ export function Order({
                 One purchase covers this invitation and future edits. Payment
                 alone keeps the invitation private.
               </p>
-              {order.mode === "manual" && order.state === "pending" ? (
+              {order.checkoutPaused ? (
+                <p>Payments are currently disabled. Your draft is saved.</p>
+              ) : order.mode === "manual" && order.state === "pending" ? (
                 <UpiPanel order={order} />
               ) : (
                 <button

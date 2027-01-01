@@ -1,0 +1,14 @@
+{
+  "name": "beyondfolio-invites",
+  "compatibility_date": "2026-06-01",
+  "pages_build_output_dir": "out",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "STUDIO",
+        "class_name": "Studio",
+        "script_name": "beyondfolio-engine",
+      },
+    ],
+  },
+}

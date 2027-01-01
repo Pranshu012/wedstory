@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { DatabaseSync } from "node:sqlite";
+import type { Store } from "./store";
 import { RequestError } from "./error";
 import { closed, replySchema, type ResponseList } from "../lib/replies";
 
@@ -16,8 +16,8 @@ type Wedding = {
 };
 
 // Never read or return an invitation's media to display attendance.
-export function responseStore(db: DatabaseSync, mode: string) {
-  db.function("response_token", () => randomBytes(32).toString("hex"));
+export function responseStore(db: Store, mode: string) {
+  const fresh = () => randomBytes(32).toString("hex");
   db.exec(`
  CREATE TABLE IF NOT EXISTS response_links(
  owner TEXT PRIMARY KEY REFERENCES purchases(owner),token TEXT UNIQUE NOT NULL);
@@ -25,20 +25,18 @@ export function responseStore(db: DatabaseSync, mode: string) {
  owner TEXT NOT NULL REFERENCES purchases(owner), editor TEXT NOT NULL,
  name TEXT NOT NULL,attending INTEGER NOT NULL,party INTEGER NOT NULL,note TEXT NOT NULL,
  updated INTEGER NOT NULL,PRIMARY KEY(owner,editor));
- CREATE TRIGGER IF NOT EXISTS grant_response_link AFTER UPDATE OF state ON purchases
- WHEN new.state='paid' AND old.state<>'paid' BEGIN
- INSERT OR IGNORE INTO response_links VALUES(new.owner,response_token());
- END;
+ DROP TRIGGER IF EXISTS grant_response_link;
+ DROP TRIGGER IF EXISTS replace_response_link;
  CREATE TRIGGER IF NOT EXISTS revoke_response_link AFTER UPDATE OF state ON purchases
  WHEN new.state='refunded' BEGIN
  DELETE FROM response_links WHERE owner=new.owner;
  DELETE FROM guest_replies WHERE owner=new.owner;
  END;
- CREATE TRIGGER IF NOT EXISTS replace_response_link AFTER UPDATE OF guest ON purchases
+ CREATE TRIGGER IF NOT EXISTS clear_response_link AFTER UPDATE OF guest ON purchases
  WHEN old.guest IS NOT NULL AND new.guest IS NULL BEGIN
- UPDATE response_links SET token=response_token() WHERE owner=new.owner;
+ DELETE FROM response_links WHERE owner=new.owner;
  END;
- INSERT OR IGNORE INTO response_links SELECT owner,response_token() FROM purchases WHERE state='paid';
+
  `);
   const select = `SELECT o.owner,o.guest,
  json_extract(snapshot,'$.data.partner1.name') first,json_extract(snapshot,'$.data.partner2.name') second,
@@ -52,9 +50,7 @@ export function responseStore(db: DatabaseSync, mode: string) {
     select + "o.owner=(SELECT owner FROM response_links WHERE token=?)",
   );
   const lookup = db.prepare("SELECT token FROM response_links WHERE owner=?");
-  const change = db.prepare(
-    "UPDATE response_links SET token=response_token() WHERE owner=?",
-  );
+  const change = db.prepare("UPDATE response_links SET token=? WHERE owner=?");
   const rows = db.prepare(
     "SELECT name,attending,party,note,updated FROM guest_replies WHERE owner=? ORDER BY updated DESC",
   );
@@ -112,21 +108,25 @@ export function responseStore(db: DatabaseSync, mode: string) {
       date: wedding.date ?? "",
       state: state(wedding),
       deadline: wedding.deadline ?? "",
-      replies: rows
-        .all(wedding.owner)
-        .map((r) => ({
-          name: String(r.name),
-          attending: !!r.attending,
-          party: Number(r.party),
-          note: String(r.note),
-          updated: Number(r.updated),
-        })),
+      replies: rows.all(wedding.owner).map((r) => ({
+        name: String(r.name),
+        attending: !!r.attending,
+        party: Number(r.party),
+        note: String(r.note),
+        updated: Number(r.updated),
+      })),
     };
   }
   return {
     submit,
     list,
-    token: (owner: string) => lookup.get(owner)?.token as string | undefined,
-    rotate: (owner: string) => change.run(owner),
+    token(owner: string) {
+      const existing = lookup.get(owner)?.token;
+      if (existing) return String(existing);
+      const key = fresh();
+      db.prepare("INSERT INTO response_links VALUES(?,?)").run(owner, key);
+      return key;
+    },
+    rotate: (owner: string) => change.run(fresh(), owner),
   };
 }

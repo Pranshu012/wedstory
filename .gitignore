@@ -22,3 +22,7 @@ next-env.d.ts
 # Owner orders and private published data
 *.sqlite
 *.sqlite-*
+
+# Local Cloudflare state and secret bindings
+.wrangler/
+.dev.vars*

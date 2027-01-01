@@ -1,5 +1,6 @@
+import { Buffer } from "node:buffer";
 import { randomBytes, createHash, scrypt, timingSafeEqual } from "node:crypto";
-import type { DatabaseSync } from "node:sqlite";
+import type { Store } from "./store";
 import { RequestError } from "./error";
 import { z } from "zod";
 
@@ -29,6 +30,7 @@ export type Identity = {
 };
 
 function derive(password: string, salt: string) {
+  if (salt.startsWith("pbkdf2-")) return passwordKey(password, salt);
   return new Promise<Buffer>((resolve, reject) =>
     scrypt(
       password,
@@ -39,7 +41,28 @@ function derive(password: string, salt: string) {
     ),
   );
 }
-export function auth(db: DatabaseSync, admin?: Admin) {
+async function passwordKey(password: string, salt: string) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
+  );
+  return Buffer.from(
+    await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: new TextEncoder().encode(salt),
+        iterations: 600000,
+        hash: "SHA-256",
+      },
+      key,
+      256,
+    ),
+  );
+}
+export function auth(db: Store, admin?: Admin) {
   // A restart or credential rotation invalidates all operator sessions.
   const adminId = "admin:" + token();
   if (
@@ -125,14 +148,13 @@ export function auth(db: DatabaseSync, admin?: Admin) {
         .get(data.email);
       const [salt, hash] = account
         ? String(account.hash).split(":")
-        : [token(), ""];
+        : ["pbkdf2-" + token(), ""];
       const key = await derive(data.password, salt);
       const operator = admin && data.email === admin.email.trim().toLowerCase();
       let id: string;
       if (data.action === "register") {
         id = token();
-        db.exec("BEGIN IMMEDIATE");
-        try {
+        db.atomic(() => {
           if (
             operator ||
             !db
@@ -157,11 +179,7 @@ export function auth(db: DatabaseSync, admin?: Admin) {
               409,
               "Registration unavailable. Try signing in.",
             );
-          db.exec("COMMIT");
-        } catch (e) {
-          db.exec("ROLLBACK");
-          throw e;
-        }
+        });
       } else if (
         operator &&
         timingSafeEqual(
