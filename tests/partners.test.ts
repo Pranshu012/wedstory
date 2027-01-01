@@ -69,10 +69,18 @@ async function setup(service: Service) {
       email: name + "@example.test",
       password: randomUUID(),
     };
+    const { invite } = await operator({
+      action: "invite",
+      email: credentials.email,
+    });
     const session = (
-      await call("", { action: "register", name, ...credentials })
+      await call("", { action: "register", name, invite, ...credentials })
     ).session!;
     const partner = (input: object) => call(session, input);
+    assert.deepEqual((await partner({ action: "view" })).overview.tiers, []);
+    await assert.rejects(
+      partner({ action: "invite", email: "other@example.test" }),
+    );
     await assert.rejects(
       partner({ action: "customer", name: "Private", contact: "" }),
       /Approved/,
@@ -362,4 +370,37 @@ test("Manual UPI requires operator verification and a unique bank reference befo
   assert.equal(paid.state, "paid");
   assert.ok(paid.responseKey);
   assert.ok((await svc.run(key, publish)).guest);
+});
+
+test("Only an admin can issue a partner invite. Codes are email bound, replaceable and single use", async (t) => {
+  const service = publisher(":memory:", sandbox, admin);
+  t.after(() => service.close());
+  const request = service.partners.request,
+    { operator } = await setup(service);
+  const email = "owner@example.test",
+    issue = { action: "invite", email },
+    apply = {
+      action: "register",
+      email,
+      name: "Studio",
+      password: randomUUID(),
+    };
+  assert.deepEqual((await request("", { action: "view" })).overview.tiers, []);
+  await assert.rejects(request("", issue));
+  await assert.rejects(request("", apply));
+  const old = await operator(issue),
+    { invite } = await operator(issue);
+  await assert.rejects(
+    request("", { ...apply, invite: old.invite }),
+    /invalid or expired/,
+  );
+  await assert.rejects(
+    request("", { ...apply, invite, email: "someone@example.test" }),
+    /invalid or expired/,
+  );
+  assert.equal(
+    (await request("", { ...apply, invite })).overview.status,
+    "pending",
+  );
+  await assert.rejects(request("", { ...apply, invite }), /invalid or expired/);
 });

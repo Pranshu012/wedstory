@@ -130,7 +130,11 @@ function Visit({
       )}
       <GuestLink.Provider
         value={
-          id ? publishedUrl(id) : local ? "" : guestUrl("sample=" + design.slug)
+          id
+            ? publishedUrl(id, design.slug)
+            : local
+              ? ""
+              : guestUrl("sample=" + design.slug, design.slug)
         }
       >
         <ReplyChannel.Provider

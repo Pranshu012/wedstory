@@ -6,7 +6,7 @@ The [permanent product vision and architecture audit](docs/product/README.md) de
 
 ## Partner programme
 
-The [partner and admin guide](docs/product/partners.md) covers the public programme, local sandbox, private partner studio, wholesale pricing, operator setup and deployment. GitHub Pages is a preview. Approved accounts, orders and publishing use the existing Node service.
+The [partner and admin guide](docs/product/partners.md) covers the invitation-only programme, local sandbox, private partner studio, wholesale pricing, operator setup and deployment. GitHub Pages is a preview. Approved accounts, orders and publishing use the existing Node service.
 
 ## Local development
 
@@ -89,3 +89,7 @@ The export contains per-route HTML, navigation data, fonts and style and script 
 ## Storage and privacy
 
 The application keeps draft text and uploaded photos in this browser. Browser storage is accessible to other people who use the same profile. Clearing site data, using a private window or losing the device can remove projects. Keep separate originals. Do not use real guest information in a demonstration. External directions open the supplied HTTPS map link or a Google Maps search for the venue and address. The RSVP form demonstrates the interaction and discards the reply.
+
+## Sharing images
+
+Run `npx tsx scripts/share-cards.ts` with Playwright Chromium installed when a design or its artwork changes. Commit the generated public/share JPEGs with the catalogue update. The website uses the brand card. Template pages and new sample and published guest links use a design-specific card. Only public illustrations and catalogue names appear on the cards. Preserve the guest query when sharing. Existing generic invitation URLs still open but cannot select an image by query on static hosting.

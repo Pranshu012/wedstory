@@ -12,8 +12,7 @@
 .psTitle,
 .psRow,
 .psActions,
-.psTabs,
-.psHero small {
+.psTabs {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -65,65 +64,12 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-.psHero {
-  display: grid;
-  grid-template-columns: 1fr 0.95fr;
-  gap: 6%;
-  align-items: center;
-  padding: clamp(24px, 5vw, 72px) 0;
-}
 .psKicker {
   color: var(--wine);
   text-transform: uppercase;
   letter-spacing: 0.17em;
   font-size: 12px;
   font-weight: 800;
-}
-.psHero h1 {
-  margin: 18px 0 22px;
-  font-size: clamp(55px, 6.3vw, 94px);
-  line-height: 0.98;
-  letter-spacing: -0.052em;
-}
-.psHero p:not(.psNotice) {
-  font-size: clamp(16px, 1.28vw, 19px);
-  max-width: 32em;
-}
-.psHero small {
-  gap: 6px;
-  color: var(--sub);
-  font-weight: 650;
-}
-.psHero .psActions {
-  margin: 28px 0 14px;
-}
-.psMontage {
-  position: relative;
-  aspect-ratio: 1.12;
-}
-.psMontage img {
-  position: absolute;
-  width: 57%;
-  border: 6px solid white;
-  box-shadow: 0 16px 40px #613c2c30;
-  object-fit: cover;
-  aspect-ratio: 1.18;
-}
-.psMontage img:first-child {
-  left: 1%;
-  top: 5%;
-  transform: rotate(-9deg);
-}
-.psMontage img:nth-child(2) {
-  right: 1%;
-  top: 16%;
-  transform: rotate(9deg);
-}
-.psMontage img:last-child {
-  width: 65%;
-  bottom: 2%;
-  left: 15%;
-  transform: rotate(-3deg);
 }
 .psBlock,
 .psDetails {
@@ -134,15 +80,12 @@
   max-width: 52em;
   margin: 14px 0;
 }
-.psRates,
-.psCalc,
 .psMetrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 22px 0;
 }
-.psRates li,
 .psMetrics > div {
   padding: 20px clamp(14px, 2vw, 30px);
   border: 1px solid var(--line);
@@ -152,31 +95,16 @@
   font-weight: 650;
   font-size: 14px;
 }
-.psRates li[aria-current],
 .psMetrics > div:first-child {
   background: var(--wine);
   color: #fff7e9;
   border-color: var(--wine);
 }
-.psRates strong,
-.psMetrics strong,
-.psCalc strong {
+.psMetrics strong {
   display: block;
   font: 600 clamp(29px, 3vw, 45px)/1.15 var(--serif);
   margin-top: 6px;
   font-variant-numeric: lining-nums;
-}
-.psRates small,
-.psCalc small {
-  font: 600 14px var(--sans);
-}
-.psCalc {
-  background: #eee5d8;
-  align-items: center;
-  padding: 24px;
-  border-radius: 14px;
-  gap: 24px;
-  margin-bottom: 8px;
 }
 .psHint,
 .ps small {
@@ -394,21 +322,12 @@
   min-height: 0;
 }
 @media (max-width: 840px) {
-  .psGallery,
-  .psCalc {
+  .psGallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .psHero,
   .psSplit {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-  .psMontage {
-    width: min(90%, 430px);
-    margin: auto;
-  }
-  .psRates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .psLead .psActions {
     margin-left: 0;
@@ -429,24 +348,11 @@
     gap: 10px;
     min-height: 68px;
   }
-  .psHero h1 {
-    font-size: clamp(44px, 12.6vw, 68px);
-  }
   .psActions {
     gap: 12px;
   }
-  .psHero .psActions {
-    margin: 20px 0 12px;
-  }
   .ps .btn {
     padding: 10px 18px;
-  }
-  .psCalc {
-    padding: 16px;
-    gap: 14px;
-  }
-  .psCalc strong {
-    font-size: 26px;
   }
   .psTabs {
     gap: 0 12px;
@@ -477,13 +383,133 @@
     flex-direction: column;
     justify-content: space-between;
   }
-  .psRates li {
-    font-size: 13px;
-  }
   .psLead img {
     display: none;
   }
   .psGallery h3 {
     font-size: 29px;
+  }
+}
+.psEarnings {
+  background: #fffdf8;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(20px, 4vw, 65px);
+  border: 1px solid #e4d6c3;
+  border-radius: 22px;
+  padding: clamp(16px, 3vw, 42px);
+  margin: 24px 0;
+  align-items: center;
+  box-shadow: 0 16px 45px #46251a09;
+}
+.psEarnings h2 {
+  font: 600 clamp(32px, 4vw, 54px)/1 var(--serif);
+  margin: 13px 0;
+}
+.psEarnings p,
+.psEarnings small {
+  color: #6b574b;
+}
+.psEarnings ol {
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.psEarnings li,
+.psForecast dl div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 12px 10px;
+  border-bottom: 1px solid #ebdfcf;
+  font-size: 15px;
+}
+.psEarnings li strong {
+  font-size: 19px;
+  margin-left: auto;
+}
+.psEarnings li[aria-current] {
+  background: #f8e8dd;
+  color: #731835;
+  border-radius: 10px;
+  border-color: transparent;
+}
+.psEarnings li small {
+  font-weight: bold;
+  color: inherit;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.psForecast {
+  background:
+    radial-gradient(ellipse at top right, #89354b, transparent 65%), #3e1124;
+  color: #fff9ef;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 38px);
+  min-width: 0;
+}
+.psForecast .psKicker {
+  color: #ffe1b4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.psForecast small {
+  color: #f1d7cd;
+}
+.psNumbers {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 14px;
+  margin-top: 25px;
+}
+.psNumbers label {
+  font-size: 14px;
+  color: #fff7e9;
+}
+.ps .psNumbers input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  border: 1px solid #ce99a4;
+  background: #fff9f4;
+  color: #391325;
+  border-radius: 9px;
+  padding: 11px;
+  font-weight: 700;
+  font-size: 18px;
+}
+.psForecast dl {
+  margin: 18px 0;
+  border-bottom: 1px solid #ffffff42;
+  padding-bottom: 15px;
+}
+.psForecast dl div {
+  padding: 4px 0;
+  border: 0;
+}
+.psForecast dd {
+  margin: 0;
+  font-weight: 700;
+}
+.psForecast strong {
+  display: block;
+  font: 600 clamp(38px, 5vw, 65px)/1.1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: #ffdda8;
+  margin: 6px 0;
+}
+@media (max-width: 820px) {
+  .psEarnings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .psEarnings li {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+  .psEarnings li small {
+    font-size: 10px;
   }
 }

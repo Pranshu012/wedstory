@@ -52,7 +52,7 @@ export function GuestTools({
       : "Share invitation";
   const link = useContext(GuestLink);
   const text = sharing
-    ? [invitationText(data, settings?.venue !== false, schedule), link]
+    ? [link, invitationText(data, settings?.venue !== false, schedule)]
         .filter(Boolean)
         .join("\n\n")
     : "";

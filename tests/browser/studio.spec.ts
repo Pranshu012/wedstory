@@ -385,7 +385,7 @@ test("Public SEO and local project isolation", async ({ page, request }) => {
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    /listing-window.webp$/,
+    /share\/the-window-seat\.jpg$/,
   );
   await page.goto("/create/in-full-bloom?draft=missing");
   await expect(page.getByText("Draft unavailable")).toBeVisible();

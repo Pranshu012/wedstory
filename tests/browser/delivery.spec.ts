@@ -42,7 +42,7 @@ test("Show ₹999 only after personalisation, then share a sample without disclo
   const link = await page
     .getByLabel("Guest link", { exact: true })
     .inputValue();
-  expect(link).toMatch(/\/invite\/\?sample=the-window-seat$/);
+  expect(link).toMatch(/\/invite\/the-window-seat\/\?sample=the-window-seat$/);
   const text = await page
     .getByRole("link", { name: "Share on WhatsApp" })
     .getAttribute("href");
@@ -68,7 +68,11 @@ test("All active samples open as independent invitations without store or editor
   page,
 }) => {
   for (const design of catalogue) {
-    await page.goto("/invite?sample=" + design.slug);
+    await page.goto("/invite/" + design.slug + "/?sample=" + design.slug);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      new RegExp("/share/" + design.slug + ".jpg$"),
+    );
     await expect(page.locator(".guestVisit>.invitation")).toBeVisible();
     await expect(page.locator(".previewNav,.sitehead,.studioBar")).toHaveCount(
       0,
@@ -96,4 +100,27 @@ test("A private RSVP page requires the buyer link and keeps its sample separate"
   await expect(page.getByText("No matching replies.")).toBeVisible();
   await page.getByLabel("Filter attendance").selectOption("All");
   await expect(page.locator("article")).toContainText("Mira Kapoor");
+});
+
+test("Public storefront keeps partner rates private and provides a large social card", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("a[href*='/partners']")).toHaveCount(0);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /share\/beyondfolio\.jpg$/,
+  );
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+    "content",
+    "1200",
+  );
+  await page.goto("/partners");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+  await expect(page.locator("body")).not.toContainText(
+    /₹|Pay as you publish|Wholesale rates/,
+  );
 });

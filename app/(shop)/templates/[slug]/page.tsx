@@ -22,7 +22,7 @@ export async function generateMetadata(props: ProductProps) {
     d.name + " | Indian wedding invitation",
     d.description,
     "/templates/" + d.slug,
-    d.listing?.image ?? d.thumbnail,
+    "/share/" + d.slug + ".jpg",
   );
 }
 export default async function Detail(props: ProductProps) {

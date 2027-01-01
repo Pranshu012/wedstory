@@ -112,9 +112,7 @@ export function Header() {
           >
             How it works
           </Link>
-          <Link prefetch={false} href="/partners">
-            Partners
-          </Link>
+
           <SavedLink />
           <Link
             prefetch={false}

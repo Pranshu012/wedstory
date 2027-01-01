@@ -14,6 +14,10 @@ const login = z
   .strict();
 const register = login.extend({
   action: z.literal("register"),
+  invite: z
+    .string()
+    .trim()
+    .regex(/^[a-f0-9]{64}$/),
   name: z.string().trim().min(2).max(80),
 });
 export const sessionSeconds = 8 * 3600;
@@ -47,6 +51,24 @@ export function auth(db: DatabaseSync, admin?: Admin) {
     throw Error(
       "Use a valid admin email and a separate 16–128 character secret.",
     );
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS partner_invites(email TEXT PRIMARY KEY, digest TEXT NOT NULL, expires INTEGER NOT NULL)",
+  );
+  function invite(address: string) {
+    const recipient = email.parse(address);
+    if (
+      !admin ||
+      recipient === admin.email.trim().toLowerCase() ||
+      db.prepare("SELECT 1 FROM partners WHERE email=?").get(recipient)
+    )
+      throw new RequestError(409, "Use a new partner email address.");
+    const code = token();
+    db.prepare("DELETE FROM partner_invites WHERE expires<=?").run(Date.now());
+    db.prepare(
+      "INSERT OR REPLACE INTO partner_invites(email,digest,expires) VALUES(?,?,?)",
+    ).run(recipient, digest(code), Date.now() + 72 * 3600000);
+    return code;
+  }
   const attempts = new Map<string, number[]>();
   let busy = 0;
   function identify(session: string): Identity | undefined {
@@ -81,7 +103,7 @@ export function auth(db: DatabaseSync, admin?: Admin) {
     if (!parsed.success)
       throw new RequestError(
         400,
-        "Check the business name, email and password (12–128 characters).",
+        "Check your sign-in details and invitation code.",
       );
     const data = parsed.data;
     const now = Date.now();
@@ -109,19 +131,37 @@ export function auth(db: DatabaseSync, admin?: Admin) {
       let id: string;
       if (data.action === "register") {
         id = token();
-        if (
-          operator ||
-          !db
-            .prepare(
-              "INSERT OR IGNORE INTO partners(id,email,name,hash) VALUES(?,?,?,?)",
-            )
-            .run(id, data.email, data.name, salt + ":" + key.toString("hex"))
-            .changes
-        )
-          throw new RequestError(
-            409,
-            "Registration unavailable. Try signing in.",
-          );
+        db.exec("BEGIN IMMEDIATE");
+        try {
+          if (
+            operator ||
+            !db
+              .prepare(
+                "DELETE FROM partner_invites WHERE email=? AND digest=? AND expires>?",
+              )
+              .run(data.email, digest(data.invite), Date.now()).changes
+          )
+            throw new RequestError(
+              403,
+              "Invitation invalid or expired. Ask the studio for a new code.",
+            );
+          if (
+            !db
+              .prepare(
+                "INSERT OR IGNORE INTO partners(id,email,name,hash) VALUES(?,?,?,?)",
+              )
+              .run(id, data.email, data.name, salt + ":" + key.toString("hex"))
+              .changes
+          )
+            throw new RequestError(
+              409,
+              "Registration unavailable. Try signing in.",
+            );
+          db.exec("COMMIT");
+        } catch (e) {
+          db.exec("ROLLBACK");
+          throw e;
+        }
       } else if (
         operator &&
         timingSafeEqual(
@@ -160,6 +200,7 @@ export function auth(db: DatabaseSync, admin?: Admin) {
     }
   }
   return {
+    invite,
     sign,
     identify,
     logout: (session: string) =>

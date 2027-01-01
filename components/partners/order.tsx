@@ -270,7 +270,7 @@ export function Order({
           <SharePanel
             key={order.revision}
             example={false}
-            url={publishedUrl(order.guest)}
+            url={publishedUrl(order.guest, design.slug)}
             data={{
               ...p.draft.data,
               partner1: { name: published.first },

@@ -1,4 +1,4 @@
-import { basePath, publicPath } from "./assets";
+import { publicPath } from "./assets";
 import {
   receiptSchema,
   type Command,
@@ -13,14 +13,16 @@ const orderKey = (ref: string) => "vowra.order." + ref;
 export function returnDraft(ref: string) {
   return localStorage.getItem(orderKey(ref));
 }
-export function publishedUrl(guest: string) {
+export function publishedUrl(guest: string, slug: string) {
+  return guestUrl("id=" + encodeURIComponent(guest), slug);
+}
+export function guestUrl(query: string, slug?: string) {
   return new URL(
-    basePath ? publicPath("/invite/") + "?id=" + guest : "/i/" + guest,
+    publicPath("/invite/" + (slug ? encodeURIComponent(slug) + "/" : "")) +
+      "?" +
+      query,
     location.origin,
   ).href;
-}
-export function guestUrl(query: string) {
-  return new URL(publicPath("/invite/") + "?" + query, location.origin).href;
 }
 export async function requestOrder(
   draft: Draft,

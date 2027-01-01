@@ -9,15 +9,17 @@ import { Form } from "../editor";
 import { Invitation } from "../invitation/viewer";
 import { GuestLink } from "../invitation/guest-tools";
 import { catalogue, getDesign } from "@/lib/catalogue";
+import { publicPath } from "@/lib/assets";
 import { api } from "@/lib/owner";
 import { guestSnapshot, type Snapshot } from "@/lib/delivery";
 import { rupees } from "@/lib/brand";
 import type { Overview, Project, Customer } from "@/lib/partners";
 import { Accounts, History, Settings, UpiApprovals } from "./admin";
-import { Landing, Rates } from "./landing";
+import { Earnings } from "./landing";
 import { Order } from "./order";
 
 type ResponseData = {
+  invite?: string;
   overview: Overview;
   project?: Project;
   checkout?: string;
@@ -53,11 +55,11 @@ async function request(body: object) {
   return result as ResponseData;
 }
 export function PartnerStudio({ admin = false }: { admin?: boolean }) {
+  const [code, issue] = useState("");
+  const [copied, copy] = useState(false);
   const [data, set] = useState<Overview>();
   const [page, show] = useState<Page>(admin ? "Partners" : "Invitations");
-  const [form, auth] = useState<"login" | "register" | null>(
-    admin ? "login" : null,
-  );
+  const [form, auth] = useState<"login" | "register" | null>("login");
   const [project, select] = useState<Project>();
   const [client, choose] = useState("");
   const [editing, change] = useState<Customer>();
@@ -141,6 +143,8 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
     try {
       const result = await request(body);
       apply(result);
+      issue(result.invite ?? "");
+      copy(false);
       if (
         "action" in body &&
         ["login", "logout", "register"].includes(String(body.action))
@@ -151,7 +155,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
             : null;
         c?.postMessage(true);
         c?.close();
-        auth(admin ? "login" : null);
+        auth("login");
         choose("");
         change(undefined);
         turn(0);
@@ -299,7 +303,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
               auth(form === "login" ? "register" : "login");
             }}
           >
-            {form === "login" ? "Join free" : "Sign in"}{" "}
+            {form === "login" ? "Use an invitation" : "Sign in"}{" "}
             <ArrowRight size={16} />
           </button>
         )}
@@ -345,13 +349,23 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                 <div className="psKicker">
                   {admin ? "Administration" : "Partner account"}
                 </div>
-                <h2>{form === "register" ? "Join for free" : "Sign in"}</h2>
+                <h2>{form === "register" ? "Accept invitation" : "Sign in"}</h2>
                 {form === "register" && (
                   <>
                     <p>
                       After approval, create and sell invitations without a
                       subscription.
                     </p>
+                    <label>
+                      Invitation code
+                      <input
+                        name="invite"
+                        required
+                        autoComplete="off"
+                        maxLength={64}
+                        minLength={64}
+                      />
+                    </label>
                     <label>
                       Business name
                       <input
@@ -391,30 +405,21 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                   <small>Use at least 12 characters.</small>
                 )}
                 <button className="btn">
-                  {form === "register" ? "Apply for free" : "Sign in"}
+                  {form === "register" ? "Request approval" : "Sign in"}
                 </button>
-                {!admin && (
-                  <button
-                    className="link"
-                    type="button"
-                    onClick={() => {
-                      warn("");
-                      auth(null);
-                    }}
-                  >
-                    Back to programme
-                  </button>
-                )}
               </form>
             ) : (
-              <Landing
-                tiers={data?.tiers}
-                auth={(register) => {
-                  warn("");
-                  auth(register ? "register" : "login");
-                  window.scrollTo(0, 0);
-                }}
-              />
+              <section className="psPanel psLogin">
+                <div className="psKicker">By invitation only</div>
+                <h1>Private studio</h1>
+                <p>
+                  Please use the sign-in address supplied by your account
+                  manager.
+                </p>
+                <Link className="btn" href="/">
+                  Explore invitations
+                </Link>
+              </section>
             )
           ) : !operator && data.status !== "approved" ? (
             <section className="psPanel psLogin">
@@ -515,7 +520,74 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                 <UpiApprovals orders={data.pendingUpi} act={act} />
               )}
               {page === "Partners" && operator && (
-                <Accounts data={data} act={act} />
+                <>
+                  <form
+                    className="psPanel psForm"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      issue("");
+                      void act({
+                        action: "invite",
+                        email: new FormData(e.currentTarget).get("email"),
+                      });
+                    }}
+                  >
+                    <h2>Invite a partner</h2>
+                    <p>
+                      Send the code privately with the partner sign-in address.
+                      It expires in 72 hours. Issuing a new code replaces the
+                      last one for this email.
+                    </p>
+                    <label>
+                      Partner email
+                      <input
+                        name="email"
+                        type="email"
+                        required
+                        maxLength={254}
+                        onChange={() => issue("")}
+                      />
+                    </label>
+                    <button className="btn">Create invitation code</button>
+                    {code && (
+                      <>
+                        <label>
+                          One-time code
+                          <input
+                            readOnly
+                            value={code}
+                            onFocus={(e) => e.target.select()}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          className="link"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(
+                                "Open " +
+                                  new URL(
+                                    publicPath("/partners/"),
+                                    location.origin,
+                                  ).href +
+                                  " and choose Use an invitation. Your one-time code is " +
+                                  code,
+                              );
+                              copy(true);
+                            } catch {
+                              warn("Select and copy the code above.");
+                            }
+                          }}
+                        >
+                          {copied
+                            ? "Invitation copied"
+                            : "Copy partner invitation"}
+                        </button>
+                      </>
+                    )}
+                  </form>
+                  <Accounts data={data} act={act} />
+                </>
               )}
               {page === "Pricing" && data.pricing && (
                 <Settings
@@ -537,14 +609,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
               )}
               {page === "Invitations" && !operator && (
                 <>
-                  <details className="psDetails">
-                    <summary>Monthly volume rates</summary>
-                    <Rates tiers={data.tiers} paid={data.monthly} />
-                    <p>
-                      Confirmed purchases reset monthly in India. Each new
-                      checkout locks its rate.
-                    </p>
-                  </details>
+                  <Earnings tiers={data.tiers} paid={data.monthly} />
                   <section className="psPanel">
                     <h2>Invitations</h2>
                     {!data.projects.length ? (

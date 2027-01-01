@@ -8,20 +8,34 @@ export function seo(
   title: string,
   description: string,
   path: string,
-  art = "/art/lake.webp",
+  art = "/share/beyondfolio.jpg",
   privatePage = false,
 ): Metadata {
   return {
     title,
     description,
     alternates: { canonical: publicPath(path) },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [publicPath(art)],
+    },
     openGraph: {
       title: title + " | " + brand.name,
       description,
       url: publicPath(path),
       siteName: brand.name,
       type: "website",
-      images: [{ url: publicPath(art), alt: title }],
+      images: [
+        {
+          url: publicPath(art),
+          alt: title,
+          ...(art.startsWith("/share/")
+            ? { width: 1200, height: 630, type: "image/jpeg" }
+            : {}),
+        },
+      ],
     },
     ...(privatePage ? { robots: { index: false, follow: false } } : {}),
   };

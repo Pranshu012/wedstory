@@ -41,15 +41,6 @@ async function main() {
       if (process.env.SHOTS)
         await p.screenshot({ path: process.env.SHOTS + "/" + name + ".png" });
     }
-    await agency.goto(root + "/partners");
-    await expect(agency.getByText(/Sandbox ·/)).toBeVisible();
-    await shot(agency, "landing");
-    await click(agency, "Join for free");
-    await field(agency, "Business name", "Peony Studio");
-    await field(agency, "Email", email);
-    await field(agency, "Password", password);
-    await click(agency, "Apply for free");
-    await expect(agency.getByText("Application received")).toBeVisible();
     await operator.goto(root + "/admin");
     await field(operator, "Email", admin);
     await field(operator, "Password", secret);
@@ -57,6 +48,21 @@ async function main() {
       .locator("form button[type=submit],form button.btn")
       .first()
       .click();
+    await field(operator, "Partner email", email);
+    await click(operator, "Create invitation code");
+    await expect(operator.getByLabel("One-time code")).toBeVisible();
+    const invite = await operator.getByLabel("One-time code").inputValue();
+    await agency.goto(root + "/partners");
+    await expect(agency.getByText(/Sandbox ·/)).toBeVisible();
+    await shot(agency, "landing");
+    await click(agency, "Use an invitation");
+    await field(agency, "Invitation code", invite);
+    await field(agency, "Business name", "Peony Studio");
+    await field(agency, "Email", email);
+    await field(agency, "Password", password);
+    await click(agency, "Request approval");
+    await expect(agency.getByText("Application received")).toBeVisible();
+    await click(operator, "Partners");
     await operator
       .locator(".psRow")
       .filter({ hasText: email })
@@ -75,6 +81,12 @@ async function main() {
     await expect(operator.getByText(/Rates saved/)).toBeVisible();
     await click(agency, "Invitations");
     await expect(agency.locator(".psMetrics")).toContainText("₹499");
+    await expect(agency.locator(".psEarnings")).toContainText("₹10,050");
+    await shot(agency, "approved-rates");
+    await field(agency, "Orders", "50");
+    await expect(agency.locator(".psForecast")).toContainText("₹21,550");
+    await field(agency, "Selling price (₹)", "1000");
+    await expect(agency.locator(".psForecast")).toContainText("₹28,450");
     await click(agency, "New invitation");
     await field(agency, "Customer name", "Test Client");
     await field(agency, "Email or phone (optional)", "private@example.test");
@@ -188,7 +200,7 @@ async function main() {
     );
     await expect(host.locator("article")).toHaveCount(0);
     await agency.reload();
-    await expect(agency.locator(".psHero")).toBeVisible();
+    await expect(agency.locator(".psLogin")).toBeVisible();
     await expect(agency.locator("body")).not.toContainText("Mira & Rishi");
     expect(errors).toEqual([]);
     console.log(

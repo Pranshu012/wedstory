@@ -76,6 +76,7 @@ const read = z.strictObject({
   page: z.number().int().min(0).max(1000000).optional(),
 });
 type Result = {
+  invite?: string;
   session?: string;
   overview: Overview;
   project?: Project;
@@ -103,7 +104,7 @@ export function partnerService(
       month,
       monthly: 0,
       rate: 0,
-      tiers: rates(pricing),
+      tiers: user?.admin || user?.status === "approved" ? rates(pricing) : [],
       customers: [],
       projects: [],
       partners: [],
@@ -237,6 +238,21 @@ export function partnerService(
         project: view.data.id ? project(view.data.id).value : undefined,
       };
     if (!user) throw new RequestError(401, "Sign in again to continue.");
+    if (action.data.action === "invite") {
+      if (!user.admin)
+        throw new RequestError(403, "Administrator access required.");
+      const request = z
+        .strictObject({
+          action: z.literal("invite"),
+          email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+        })
+        .safeParse(input);
+      if (!request.success) throw new RequestError(400, "Enter a valid email.");
+      return {
+        overview: overview(user),
+        invite: access.invite(request.data.email),
+      };
+    }
     const parsed = mutations.safeParse(input);
     if (!parsed.success)
       throw new RequestError(

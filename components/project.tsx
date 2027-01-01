@@ -13,6 +13,8 @@ import {
 import { type Design, sample } from "@/lib/catalogue";
 import { createDraft, drafts, type Draft } from "@/lib/drafts";
 import { comparePath } from "@/lib/comparison";
+import { GuestLink } from "./invitation/guest-tools";
+import { guestUrl } from "@/lib/owner";
 import { Invitation } from "./invitation/viewer";
 export function Project({
   design,
@@ -159,7 +161,15 @@ export function Preview({ design }: { design: Design }) {
             Personalise <MoveRight size={17} />
           </Link>
         </div>
-        <Invitation design={design} data={sample(design)} key={key} />
+        <GuestLink.Provider
+          value={
+            typeof window === "undefined"
+              ? ""
+              : guestUrl("sample=" + design.slug, design.slug)
+          }
+        >
+          <Invitation design={design} data={sample(design)} key={key} />
+        </GuestLink.Provider>
       </main>
     );
   }

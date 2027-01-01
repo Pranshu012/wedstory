@@ -259,9 +259,9 @@ export function Finish() {
   const standard = order?.standard ? order.standard / 100 : standardPrice;
   const price = rupees(current);
   const guest = example
-    ? guestUrl("sample=" + design.slug)
+    ? guestUrl("sample=" + design.slug, design.slug)
     : order?.guest
-      ? publishedUrl(order.guest)
+      ? publishedUrl(order.guest, design.slug)
       : "";
   const trial = order?.mode === "sandbox";
   async function act(action: Command["action"]) {
