@@ -10,16 +10,16 @@ export const brand = {
   description:
     "Discover and personalise digital Indian wedding invitations with illustrated openings, ceremony schedules, venue directions and a live preview.",
 };
-export const invitationPrice = 999;
+export const invitationPrice = 799;
 export const bands = ["Essential", "Signature", "Cinematic"] as const;
 export type Band = (typeof bands)[number];
 export const packages = [
   {
     name: "Essential",
-    price: 699,
+    price: 499,
     description:
       "Names, date and an elegant scroll. Choose illustrated stationery or a photographic invitation.",
-    cover: "w12",
+    cover: "w24",
   },
   {
     name: "Signature",
@@ -30,20 +30,20 @@ export const packages = [
   },
   {
     name: "Cinematic",
-    price: 1499,
+    price: 1199,
     description:
       "Begin with a full-screen scene. Unlock the monsoon or dive beneath the stars.",
     cover: "w19",
   },
 ] as const;
 export function bandFor(id: string): Band {
-  if (["w10", "w12", "w17", "w24", "w25"].includes(id)) return "Essential";
+  if (["w24", "w25", "w26", "w27", "w28"].includes(id)) return "Essential";
   if (["w19", "w20", "w21", "w22", "w23"].includes(id)) return "Cinematic";
   return "Signature";
 }
 export const rupees = (price: number) => "₹" + price.toLocaleString("en-IN");
 
-export const standardPrice = 1999;
+export const standardPrice = invitationPrice;
 export const wholesaleRates = [
   { from: 1, price: 499 },
   { from: 10, price: 449 },

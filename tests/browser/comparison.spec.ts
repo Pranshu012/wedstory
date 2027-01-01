@@ -40,7 +40,7 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   const id = new URL(page.url()).searchParams.get("draft");
   expect(id).toBeTruthy();
   expect(page.url()).not.toMatch(/Amar|Tara|Lotus/);
-  await expect(gallery).toContainText("Signature · ₹999");
+  await expect(gallery).toContainText("Signature · ₹799");
   await expect(page.locator(".galleryIntro")).toContainText("Lotus Villa");
   await page.getByText("Edit wedding details").click();
   await page.getByLabel("Second partner’s name").fill("Tanvi");
@@ -115,7 +115,13 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   await expect(page.locator(".wiCover time")).toContainText("21 March 2030");
   await page.locator(".wiStamp").click();
   await expect(page.locator(".wiInk")).toContainText("21 March 2030");
-  for (const style of [".stGold", ".stInk"]) {
+  for (const style of [
+    ".stGold",
+    ".stInk",
+    ".stTemple",
+    ".stPressed",
+    ".stNews",
+  ]) {
     await page.getByRole("link", { name: "Next" }).click();
     await expect(page.locator(style + " .stTitle h1")).toContainText(
       "Amar & Tanvi",
@@ -134,7 +140,7 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   await page
     .getByRole("button", { name: "Make it yours · The Window Seat" })
     .click();
-  await expect(page.locator(".offerTotal")).toContainText("999");
+  await expect(page.locator(".offerTotal")).toContainText("799");
   await expect(
     page.getByText("The Window Seat", { exact: true }).first(),
   ).toBeVisible();
@@ -160,7 +166,7 @@ test("Selecting another design from a saved single-design project preserves the 
     .click();
   await expect(page.locator(".rtScene h1")).toContainText("Amar & Tara");
   await page.getByRole("button", { name: "Make it yours" }).click();
-  await expect(page.locator(".offerTotal")).toContainText("999");
+  await expect(page.locator(".offerTotal")).toContainText("799");
   await page.goto("/dashboard");
   await expect(page.locator(".drafts article")).toHaveCount(2);
   await page.goto(original);

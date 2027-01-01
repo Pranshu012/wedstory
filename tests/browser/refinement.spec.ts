@@ -52,11 +52,13 @@ test("Style shortcuts, history, keyboard quick view and prices", async ({
   const filters = page.locator(".filterBtn");
   await filters.click();
   await destination.click();
-  await page.getByText("Show results (4)").click();
+  await page.getByText("Show results (6)").click();
   const destinationNames = [
     "The River in the Hem",
     "The Two O’Clock Roofs",
     "The Window Seat",
+    "Where the Tide Meets Us",
+    "After the Bells",
     "A Postcard from Kashmir",
   ];
   await expect(page.locator(".productCard h3")).toHaveText(destinationNames);

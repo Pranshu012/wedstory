@@ -16,7 +16,7 @@ test("Show prices during discovery and keep intake free of prices, then share a 
     await page.goto(url);
     if (url.startsWith("/start"))
       await expect(page.locator("body")).not.toContainText(/₹/);
-    else await expect(page.locator("body")).toContainText("₹999");
+    else await expect(page.locator("body")).toContainText("₹799");
   }
   const submit = page.locator(".makeNav button[type=submit]");
   await page.getByLabel("First partner’s name").fill("Ira");
@@ -30,7 +30,7 @@ test("Show prices during discovery and keep intake free of prices, then share a 
   await expect(page.locator("body")).not.toContainText("₹");
   await submit.click();
   await page.getByText("Make it yours", { exact: true }).click();
-  await expect(page.locator(".offerTotal")).toContainText("₹999");
+  await expect(page.locator(".offerTotal")).toContainText("₹799");
   await expect(page.getByAltText("Demo UPI QR")).toHaveAttribute(
     "src",
     /^data:image\/png/,

@@ -34,6 +34,14 @@ export function Stationery({
     schedule,
   } = useBookReader(data, "bl", { target, step, startOpen });
   const ink = design.medium === "Photo";
+  const style =
+    (
+      { w26: "stTemple", w27: "stPressed", w28: "stNews" } as Record<
+        string,
+        string
+      >
+    )[design.id] ?? (ink ? "stInk" : "stGold");
+  const programmeFirst = ink || style === "stNews";
   const image = ink && data.portrait ? data.portrait : design.assets[0];
   const family = [data.partner1, data.partner2];
   const event = data.events.find((e) => e.date === data.date);
@@ -44,7 +52,16 @@ export function Stationery({
   );
   const title = (
     <div className="stTitle">
-      <p>{hi ? "शुभ विवाह" : "The wedding of"}</p>
+      {style === "stNews" ? (
+        <>
+          <div className="stMast">
+            {hi ? "विवाह समाचार" : "The Wedding Gazette"}
+          </div>
+          <p>{hi ? "विशेष संस्करण" : "Special edition"}</p>
+        </>
+      ) : (
+        <p>{hi ? "शुभ विवाह" : "The wedding of"}</p>
+      )}
       <h1>
         <Names data={data} />
       </h1>
@@ -92,7 +109,7 @@ export function Stationery({
   return (
     <div className="invitation blFrame">
       <div
-        className={"blStage stPage " + (ink ? "stInk" : "stGold")}
+        className={"blStage stPage " + style}
         style={theme({ design, data })}
         ref={stage}
         lang={hi ? "hi" : "en"}
@@ -157,14 +174,22 @@ export function Stationery({
                 />
               )}
             </section>
-            {ink ? programme : voices}
+            {programmeFirst ? programme : voices}
             {story && (
               <section className="story blPage stStory" tabIndex={-1}>
-                <h2>{hi ? "हमारी कहानी" : "Our story"}</h2>
+                <h2>
+                  {hi
+                    ? "हमारी कहानी"
+                    : style === "stNews"
+                      ? "How they met"
+                      : style === "stPressed"
+                        ? "Between the pages"
+                        : "Our story"}
+                </h2>
                 <p>{data.story}</p>
               </section>
             )}
-            {ink ? voices : programme}
+            {programmeFirst ? voices : programme}
             {album && (
               <section className="gallery blAlbum" tabIndex={-1}>
                 <GuestAlbum data={data} />

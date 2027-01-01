@@ -38,6 +38,7 @@ for (const src of listingTargets) {
   targets.set(src, Math.max(targets.get(src) ?? 0, 480));
 }
 
+targets.set("/art/temple-courtyard.webp", 440);
 let beforeBytes = 0;
 let afterBytes = 0;
 const generated = [];

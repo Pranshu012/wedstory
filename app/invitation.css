@@ -1130,3 +1130,29 @@
 .cover.stationery.w25 .inscription {
   inset: 68% 6% 0;
 }
+.cover.stationery.w26 {
+  background: var(--ink);
+}
+.cover.stationery.w26 .inscription {
+  color: var(--paper);
+}
+.cover.stationery.w26 > img {
+  border-radius: 50% 50% 0 0/25% 25% 0 0;
+}
+.cover.stationery.w27 > img {
+  height: 100% !important;
+}
+.cover.stationery.w27 .inscription {
+  inset: 24% 10%;
+  background: var(--paper);
+  padding: 4%;
+  border-radius: 50% 50% 0 0/22% 22% 0 0;
+}
+.cover.stationery.w28 .inscription {
+  border-bottom: 3px double;
+}
+.cover.stationery.w28 .inscription:before {
+  content: "The Wedding Gazette";
+  font: 800 6cqw var(--serif);
+  border-bottom: 1px solid;
+}

@@ -75,17 +75,31 @@ export function commerce(db: Store, mode: string) {
         ),
       ),
     );
-  // Migrate only the original Cinematic retail rate, never stored quotes or wholesale tiers.
-  const cinematic = prices("Cinematic");
-  if (cinematic.standard === 1999 && cinematic.revision === 0) {
-    db.prepare("UPDATE pricing SET config=? WHERE id=?").run(
-      JSON.stringify({
-        ...cinematic,
-        standard: packages[2].price,
-        revision: 1,
-      }),
-      cardId("Cinematic"),
-    );
+  // Migrate the shipped retail schedules once. Keep manual overrides, wholesale
+  // rates and the amounts on all pending and published orders intact.
+  for (const item of packages) {
+    const old = prices(item.name);
+    const original =
+      item.name === "Signature"
+        ? old.revision === 0 &&
+          old.standard === 1999 &&
+          old.introductory === 999
+        : old.introductory === null &&
+          (item.name === "Essential"
+            ? old.revision === 0 && old.standard === 699
+            : (old.standard === 1499 && old.revision <= 1) ||
+              (old.standard === 1999 && old.revision === 0));
+    if (original && !old.introductoryEnd) {
+      db.prepare("UPDATE pricing SET config=? WHERE id=?").run(
+        JSON.stringify({
+          ...old,
+          standard: item.price,
+          introductory: null,
+          revision: old.revision + 1,
+        }),
+        cardId(item.name),
+      );
+    }
   }
   const monthly = (partner: string) =>
     Number(

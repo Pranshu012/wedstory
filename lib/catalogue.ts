@@ -4,7 +4,7 @@ import { oceanWedding } from "./ocean";
 import { sunWedding } from "./sun";
 import { rainWedding } from "./rain";
 import { lakeWedding } from "./lake";
-import { letterWedding, inkWedding } from "./stationery";
+import { letterWedding, inkWedding, stationerySamples } from "./stationery";
 import { bellsWedding } from "./bells";
 import { garbaWedding } from "./garba";
 import { baraatWedding } from "./baraat";
@@ -512,7 +512,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Cinematic", "Woodblock", "Bilingual"],
     tradition: "Traditional",
     medium: "Illustration",
-    price: packages[0].price,
+    price: packages[1].price,
     listing: {
       image: "/art/listing-silk.webp",
       caption: "Painted silk and marigolds",
@@ -624,7 +624,7 @@ const records = z.array(templateSchema).parse([
     tags: ["Beach", "Cinematic", "Bilingual", "Goa"],
     tradition: "Modern",
     medium: "Illustration",
-    price: packages[0].price,
+    price: packages[1].price,
     listing: {
       image: "/art/listing-tide.webp",
       caption: "From the shore to a lantern-lit dinner",
@@ -927,7 +927,7 @@ const records = z.array(templateSchema).parse([
     ],
     tradition: "Traditional",
     medium: "Illustration",
-    price: packages[0].price,
+    price: packages[1].price,
     listing: {
       image: "/art/listing-bells.webp",
       caption: "A country chapel in summer",
@@ -1368,6 +1368,113 @@ const records = z.array(templateSchema).parse([
     languages: ["English", "Hindi"],
     opening: { name: "Editorial portrait", duration: 1.6 },
   },
+  {
+    ...shared,
+    price: packages[0].price,
+    id: "w26",
+    slug: "the-temple-courtyard",
+    name: "The Temple Courtyard",
+    names: ["Anu", "Hari"],
+    renderer: "stationery",
+    status: "published",
+    description:
+      "A temple tank at sunrise, etched in peacock green and antique gold. An arched print opens onto a family invitation, a morning ceremony and a feast.",
+    collections: ["Traditional Elegance", "Illustrated Love Stories"],
+    tags: ["Hindu", "Temple", "South Indian", "Heritage"],
+    tradition: "Traditional",
+    medium: "Illustration",
+    thumbnail: "/art/temple-courtyard.webp",
+    listing: {
+      image: "/art/temple-courtyard.webp",
+      caption: "Dawn at the temple tank",
+      alt: "A couple at a carved temple reflected in a still pool",
+    },
+    assets: ["/art/temple-courtyard.webp"],
+    palettes: [
+      {
+        name: "Temple brass",
+        ink: "#123d38",
+        paper: "#fff4dc",
+        accent: "#794513",
+      },
+      {
+        name: "Sandalwood",
+        ink: "#522725",
+        paper: "#f9f1dc",
+        accent: "#7e342a",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "Dawn at the temple tank", duration: 1.6 },
+  },
+  {
+    ...shared,
+    price: packages[0].price,
+    id: "w27",
+    slug: "pressed-memories",
+    name: "Pressed Memories",
+    names: ["Tia", "Neil"],
+    renderer: "stationery",
+    status: "published",
+    description:
+      "White cosmos preserved in a deep blue sun print. A botanical keepsake with a handwritten dedication, a personal story and a garden wedding programme.",
+    collections: ["Romantic Florals", "Illustrated Love Stories"],
+    tags: ["Botanical", "Minimal", "Cyanotype", "Garden"],
+    tradition: "Modern",
+    medium: "Illustration",
+    thumbnail: "/art/pressed-memories.webp",
+    listing: {
+      image: "/art/pressed-memories.webp",
+      caption: "A botanical sun print",
+      alt: "White wildflowers and delicate grasses on indigo paper",
+    },
+    assets: ["/art/pressed-memories.webp"],
+    palettes: [
+      { name: "Indigo", ink: "#142f61", paper: "#fbfaf2", accent: "#294d86" },
+      {
+        name: "Eucalyptus",
+        ink: "#153f41",
+        paper: "#f6fcfa",
+        accent: "#176164",
+      },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "A botanical sun print", duration: 1.6 },
+  },
+  {
+    ...shared,
+    price: packages[0].price,
+    id: "w28",
+    slug: "the-wedding-gazette",
+    name: "The Wedding Gazette",
+    names: ["Zara", "Sam"],
+    renderer: "stationery",
+    status: "published",
+    description:
+      "A front-page announcement for two. A vintage getaway photograph, the story behind the headline and a neatly typeset wedding edition.",
+    collections: ["Modern Editorial", "Illustrated Love Stories"],
+    tags: ["Vintage", "Newsprint", "Editorial", "Mumbai"],
+    tradition: "Modern",
+    medium: "Illustration",
+    thumbnail: "/art/wedding-gazette.webp",
+    listing: {
+      image: "/art/wedding-gazette.webp",
+      caption: "A special wedding edition",
+      alt: "Newlyweds wave from a vintage convertible along the seafront",
+    },
+    assets: ["/art/wedding-gazette.webp"],
+    palettes: [
+      {
+        name: "Letterpress",
+        ink: "#211c18",
+        paper: "#f6efdf",
+        accent: "#872319",
+      },
+      { name: "Midnight", ink: "#162d39", paper: "#f8f6ee", accent: "#324867" },
+    ],
+    languages: ["English", "Hindi"],
+    opening: { name: "A special wedding edition", duration: 1.6 },
+  },
 ]);
 for (const key of ["id", "slug"] as const)
   if (new Set(records.map((d) => d[key])).size !== records.length)
@@ -1394,51 +1501,52 @@ export const getDraftDesign = (slug: string) =>
   getDesign(slug) ?? archived.find((d) => d.slug === slug);
 export function sample(d: Design): WeddingContent {
   const data = structuredClone(
-    d.id === "w24"
-      ? letterWedding
-      : d.id === "w25"
-        ? inkWedding
-        : d.renderer === "cinema"
-          ? cinemaWedding
-          : d.renderer === "wild"
-            ? wildWedding
-            : d.renderer === "ocean"
-              ? oceanWedding
-              : d.renderer === "sun"
-                ? sunWedding
-                : d.renderer === "rain"
-                  ? rainWedding
-                  : d.renderer === "lake"
-                    ? lakeWedding
-                    : d.renderer === "bells"
-                      ? bellsWedding
-                      : d.renderer === "garba"
-                        ? garbaWedding
-                        : d.renderer === "baraat"
-                          ? baraatWedding
-                          : d.renderer === "jasmine"
-                            ? jasmineWedding
-                            : d.renderer === "ivory"
-                              ? ivoryWedding
-                              : d.renderer === "tide"
-                                ? tideWedding
-                                : d.renderer === "windowSeat"
-                                  ? windowWedding
-                                  : d.renderer === "register"
-                                    ? registerWedding
-                                    : d.renderer === "rooftops"
-                                      ? rooftopWedding
-                                      : d.renderer === "river"
-                                        ? riverWedding
-                                        : d.renderer === "original"
-                                          ? originalWedding
-                                          : d.renderer === "classic"
-                                            ? classicWedding
-                                            : d.renderer === "palace"
-                                              ? palaceWedding
-                                              : d.renderer === "hours"
-                                                ? houseWedding
-                                                : demo,
+    stationerySamples[d.id] ??
+      (d.id === "w24"
+        ? letterWedding
+        : d.id === "w25"
+          ? inkWedding
+          : d.renderer === "cinema"
+            ? cinemaWedding
+            : d.renderer === "wild"
+              ? wildWedding
+              : d.renderer === "ocean"
+                ? oceanWedding
+                : d.renderer === "sun"
+                  ? sunWedding
+                  : d.renderer === "rain"
+                    ? rainWedding
+                    : d.renderer === "lake"
+                      ? lakeWedding
+                      : d.renderer === "bells"
+                        ? bellsWedding
+                        : d.renderer === "garba"
+                          ? garbaWedding
+                          : d.renderer === "baraat"
+                            ? baraatWedding
+                            : d.renderer === "jasmine"
+                              ? jasmineWedding
+                              : d.renderer === "ivory"
+                                ? ivoryWedding
+                                : d.renderer === "tide"
+                                  ? tideWedding
+                                  : d.renderer === "windowSeat"
+                                    ? windowWedding
+                                    : d.renderer === "register"
+                                      ? registerWedding
+                                      : d.renderer === "rooftops"
+                                        ? rooftopWedding
+                                        : d.renderer === "river"
+                                          ? riverWedding
+                                          : d.renderer === "original"
+                                            ? originalWedding
+                                            : d.renderer === "classic"
+                                              ? classicWedding
+                                              : d.renderer === "palace"
+                                                ? palaceWedding
+                                                : d.renderer === "hours"
+                                                  ? houseWedding
+                                                  : demo),
   );
   data.partner1.name = d.names[0];
   data.partner2.name = d.names[1];

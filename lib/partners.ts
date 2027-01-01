@@ -1,6 +1,6 @@
 import type { Band } from "./brand";
 import { z } from "zod";
-import { standardPrice, invitationPrice, wholesaleRates } from "./brand";
+import { standardPrice, wholesaleRates } from "./brand";
 import type { Receipt, Snapshot } from "./delivery";
 
 const price = z.number().int().positive().max(1000000);
@@ -32,7 +32,7 @@ export const pricingSchema = z
 export type Pricing = z.infer<typeof pricingSchema>;
 export const defaults: Pricing = {
   standard: standardPrice,
-  introductory: invitationPrice,
+  introductory: null,
   introductoryEnd: null,
   tiers: wholesaleRates,
   discount: 0,

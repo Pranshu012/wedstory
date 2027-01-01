@@ -336,13 +336,12 @@ export function Lake({
                   </h2>
                   <p>{data.message}</p>
                 </div>
-                {(rain || !sealed) && (
-                  <WeddingWeek
-                    active={!arrival}
-                    scene={rain ? "rain" : "lake"}
-                    data={data}
-                  />
-                )}
+                {/* Reserve the calendar's height while the envelope is closed. */}
+                <WeddingWeek
+                  active={rain ? !arrival : !sealed}
+                  scene={rain ? "rain" : "lake"}
+                  data={data}
+                />
                 {data.enabled.countdown && (
                   <Countdown
                     data={data}

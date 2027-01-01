@@ -106,7 +106,7 @@ export function WeddingWeek({
       ) : scene === "rain" ? (
         <RainDate active={active} data={data} key={data.date} />
       ) : scene === "lake" ? (
-        <LakeCamera key={data.date} data={data} />
+        <LakeCamera active={active} key={data.date} data={data} />
       ) : (
         <DateReveal
           key={data.date + scene}

@@ -19,6 +19,8 @@ test("Monthly bands include each threshold and promotions expire at Indian midni
   );
   const promo = {
     ...defaults,
+    standard: 1999,
+    introductory: 999,
     discount: 10,
     discountEnd: "2030-05-31",
     introductoryEnd: "2030-05-31",
@@ -235,7 +237,12 @@ test("Fifty confirmed partner purchases, duplicate retries, price locks and sepa
     if (i === 50) {
       await operator({
         action: "pricing",
-        pricing: { ...defaults, introductory: null, discount: 10 },
+        pricing: {
+          ...defaults,
+          standard: 1999,
+          introductory: null,
+          discount: 10,
+        },
       });
       await assert.rejects(
         operator({ action: "pricing", pricing: defaults }),
@@ -423,7 +430,7 @@ test("Offline orders lock retail and wholesale quotes and require separate admin
   const { partner, customer, id } = await register("agency");
   const key = "e".repeat(64);
   const base = { slug: d.slug, revision: 0 };
-  const order = { ...base, action: "checkout", expectedAmount: 99900 };
+  const order = { ...base, action: "checkout", expectedAmount: 79900 };
   const buyer = { name: "Buyer", phone: "+910000000000" };
   await assert.rejects(service.run(key, order));
   await assert.rejects(
@@ -469,7 +476,7 @@ test("Offline orders lock retail and wholesale quotes and require separate admin
   const activate = {
     action: "activateOffline",
     reference: retail.reference,
-    amount: 99900,
+    amount: 79900,
     received: true,
   };
   await assert.rejects(partner(activate));
@@ -478,7 +485,7 @@ test("Offline orders lock retail and wholesale quotes and require separate admin
   await assert.rejects(operator({ ...activate, amount: 1 }));
   const retailPaid = await operator(activate);
   assert.equal(retailPaid.overview.activations!.length, 1);
-  assert.deepEqual({ ...retailPaid.overview.totals }, { b2c: 99900, b2b: 0 });
+  assert.deepEqual({ ...retailPaid.overview.totals }, { b2c: 79900, b2b: 0 });
   await assert.rejects(operator(activate));
   const paid = await service.run(key, { ...base, action: "status" });
   assert.equal(paid.state, "paid");
@@ -504,7 +511,7 @@ test("Offline orders lock retail and wholesale quotes and require separate admin
   await operator({ action: "status", id, status: "approved" });
   const done = await operator(confirm);
   assert.equal(done.overview.activations!.length, 0);
-  assert.deepEqual({ ...done.overview.totals }, { b2c: 99900, b2b: 49900 });
+  assert.deepEqual({ ...done.overview.totals }, { b2c: 79900, b2b: 49900 });
   assert.equal(done.overview.partners[0].monthly, 1);
   await assert.rejects(operator(confirm));
 });
@@ -551,16 +558,21 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
   const { operator, register } = await setup(service);
   const { partner, customer } = await register("Gallery");
   assert.deepEqual(service.market({ action: "prices" }), {
-    Essential: 699,
-    Signature: 999,
-    Cinematic: 1499,
+    Essential: 499,
+    Signature: 799,
+    Cinematic: 1199,
   });
   for (const [slug, amount, cost] of [
-    ["two-keys-on-cloth", 69900, 39900],
-    ["the-marigold-letter", 69900, 39900],
-    ["ivory-and-ink", 69900, 39900],
-    ["the-first-rain", 149900, 99900],
-    ["the-window-seat", 99900, 49900],
+    ["two-keys-on-cloth", 79900, 49900],
+    ["where-the-tide-meets-us", 79900, 49900],
+    ["after-the-bells", 79900, 49900],
+    ["the-temple-courtyard", 49900, 39900],
+    ["pressed-memories", 49900, 39900],
+    ["the-wedding-gazette", 49900, 39900],
+    ["the-marigold-letter", 49900, 39900],
+    ["ivory-and-ink", 49900, 39900],
+    ["the-first-rain", 119900, 99900],
+    ["the-window-seat", 79900, 49900],
   ] as const) {
     const design = catalogue.find((d) => d.slug === slug)!;
     const receipt = await service.run(
@@ -587,7 +599,7 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
     report.schedule?.Cinematic.map((x) => x.price),
     [999, 899, 799, 699],
   );
-  assert.equal(report.insights?.length, 5);
+  assert.equal(report.insights?.length, 10);
   const plan = report.cards!.Essential;
   await operator({
     action: "pricing",
@@ -596,8 +608,8 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
   });
   assert.deepEqual(service.market({ action: "prices" }), {
     Essential: 749,
-    Signature: 999,
-    Cinematic: 1499,
+    Signature: 799,
+    Cinematic: 1199,
   });
   const sampleLink = {
     action: "share",
@@ -653,4 +665,61 @@ test("Exclusive design requests are private, validated, retry-safe and removable
     (await operator({ action: "closeEnquiry", id })).overview.enquiries,
     [],
   );
+});
+
+test("All Essential designs support offline activation, private RSVP and guest updates", async (t) => {
+  const service = publisher(":memory:", { ...sandbox, mode: "offline" }, admin);
+  t.after(() => service.close());
+  const { operator } = await setup(service);
+  const designs = catalogue.filter((d) => d.price === 499);
+  assert.equal(designs.length, 5);
+  for (const design of designs) {
+    const key = randomUUID().replaceAll("-", "").repeat(2);
+    const base = { slug: design.slug, revision: 0 };
+    const order = await service.run(key, {
+      ...base,
+      action: "checkout",
+      expectedAmount: 49900,
+      buyer: { name: "Customer", phone: "+910000000000" },
+    });
+    assert.equal(order.amount, 49900);
+    assert.equal(order.responseKey, undefined);
+    await operator({
+      action: "activateOffline",
+      reference: order.reference,
+      amount: 49900,
+      received: true,
+    });
+    const data = sample(design);
+    const published = await service.run(key, {
+      ...base,
+      action: "publish",
+      snapshot: { slug: design.slug, version: design.version, data },
+      consent: true,
+    });
+    assert.ok(published.guest && published.responseKey);
+    assert.equal(service.read(published.guest).slug, design.slug);
+    assert.ok(
+      !JSON.stringify(service.read(published.guest)).includes(
+        published.responseKey,
+      ),
+    );
+    const reply = {
+      guest: published.guest,
+      editKey: randomUUID(),
+      name: "Guest " + design.id,
+      party: 2,
+      attending: true,
+      note: "",
+    };
+    service.replies.submit(reply);
+    assert.equal(
+      service.replies.list(published.responseKey).replies[0].party,
+      2,
+    );
+    service.replies.submit({ ...reply, attending: false, party: 0 });
+    const rows = service.replies.list(published.responseKey).replies;
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].attending, false);
+  }
 });

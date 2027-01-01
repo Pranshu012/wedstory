@@ -92,7 +92,7 @@ async function main() {
     await field(agency, "Customer name", "Test Client");
     await field(agency, "Email or phone (optional)", "private@example.test");
     await click(agency, "Save & choose design");
-    await expect(agency.locator(".psGallery article")).toHaveCount(19);
+    await expect(agency.locator(".psGallery article")).toHaveCount(22);
     await shot(agency, "designs");
     await agency
       .locator(".psGallery article")
@@ -158,7 +158,7 @@ async function main() {
       await expect(agency.locator(".upiBox,.buyerRsvp")).toHaveCount(0);
       await operator.getByRole("button", { name: /^Activations/ }).click();
       for (const [q, channel, rate] of [
-        ["Retail Buyer", "Retail", "₹999"],
+        ["Retail Buyer", "Retail", "₹799"],
         ["Peony Studio", "Wholesale", "₹499"],
       ]) {
         const card = operator

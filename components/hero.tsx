@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "./site-image";
 import { ArrowDown, MoveRight } from "lucide-react";
-import { featured, type Design } from "@/lib/catalogue";
+import { catalogue, featured, type Design } from "@/lib/catalogue";
 import { edits } from "@/lib/showroom";
 import { thumbPath } from "@/lib/thumbs";
 import { Cover } from "./invitation/covers";
@@ -42,8 +42,8 @@ export function Hero() {
             <i>brought to life.</i>
           </h1>
           <p>
-            See your names in 17 illustrated invitations. Try the music, explore
-            the ceremonies and preview for free.
+            See your names in {catalogue.length} invitations. Try the music,
+            explore the ceremonies and preview for free.
           </p>
           <div className="salonActions">
             <a className="btn" href="#personal">

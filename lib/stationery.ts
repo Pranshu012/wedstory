@@ -80,3 +80,113 @@ function invitation(ink: boolean) {
 }
 export const letterWedding = invitation(false),
   inkWedding = invitation(true);
+
+function edition(
+  date: string,
+  place: string,
+  families: [string, string],
+  lines: [string, string],
+  opening: string,
+  message: string,
+  story: string,
+  closing: string,
+  programme: string[][],
+  gallery: string[],
+  contact: string,
+  blessing = "",
+) {
+  const day = (offset: number) =>
+    new Date(Date.parse(date + "T12:00:00Z") + offset * 86400000)
+      .toISOString()
+      .slice(0, 10);
+  return weddingSchema.parse({
+    partner1: { name: "First", family: families[0], bio: lines[0] },
+    partner2: { name: "Second", family: families[1], bio: lines[1] },
+    date,
+    timezone: "Asia/Kolkata",
+    blessing,
+    stationery: { welcome: opening, farewell: closing },
+    message,
+    story,
+    events: programme.map(([title, time, venue], i) => ({
+      title,
+      time,
+      venue,
+      address: place,
+      date: day(i === 0 ? -1 : 0),
+      map: "",
+    })),
+    gallery: gallery.map((file) => "/art/" + file + ".webp"),
+    contacts: [
+      { name: contact, relation: "Guest assistance", phone: "0000000000" },
+    ],
+    rsvp: { deadline: day(-18), guestLimit: 4 },
+    language: "English",
+    enabled: { countdown: true, story: true, gallery: true, rsvp: true },
+    palette: 0,
+    rooftops: { track: "library" },
+  });
+}
+export const stationerySamples: Record<string, typeof letterWedding> = {
+  w26: edition(
+    "2031-01-12",
+    "Thanjavur, Tamil Nadu",
+    ["Daughter of Vani and Suresh", "Son of Uma and Raman"],
+    [
+      "I learned the first few notes of his favourite raga.",
+      "She played them at sunrise on the day we got engaged.",
+    ],
+    "With our families",
+    "Please bless our marriage in the temple courtyard. Join us for music the evening before and a banana-leaf feast after the ceremony.",
+    "We sat on opposite steps of the tank during a winter music festival. We both stayed when the last song ended.\n\nFor three years we returned to the same steps. This January, we’ll walk down them together.",
+    "May we meet by the lamps.",
+    [
+      ["Evening concert", "18:00", "Lotus Hall"],
+      ["Muhurtham", "08:15", "Nandi Courtyard"],
+      ["Wedding feast", "11:30", "Mango Grove"],
+    ],
+    ["hands", "silk-vows"],
+    "Kavya",
+    "श्री गणेशाय नमः",
+  ),
+  w27: edition(
+    "2031-03-08",
+    "Landour, Uttarakhand",
+    ["The Roy family", "The Das family"],
+    [
+      "I still have the first flower he left between the pages.",
+      "It was the only way I knew to bookmark a poem.",
+    ],
+    "A note for you",
+    "Meet us among the cedar trees for an afternoon wedding. Bring a warm layer and stay for supper under the lights.",
+    "A blue notebook went back and forth between two houses on the hill. One of us filled it with poems, the other with flowers.\n\nOn the last page we wrote a date. We’d love you to be there.",
+    "Keep a flower for us.",
+    [
+      ["Tea on the terrace", "16:00", "Cedar Lodge"],
+      ["Garden vows", "15:30", "Fern Bank"],
+      ["Supper", "18:30", "The Glasshouse"],
+    ],
+    ["flowers", "bells-supper"],
+    "Ria",
+  ),
+  w28: edition(
+    "2030-12-14",
+    "Colaba, Mumbai",
+    ["The Pinto family", "The D’Silva family"],
+    [
+      "I wrote the listings for the city paper.",
+      "I bought it every Friday just to read her column.",
+    ],
+    "You’re on the guest list",
+    "Join us for a seaside wedding, a long lunch and a very late last dance. The band takes requests.",
+    "It started with a correction. The Sunday jazz show was at six, not seven. The reader who spotted the mistake offered to save the columnist a seat.\n\nFour years later, that same band is playing at our wedding.",
+    "That’s all for this edition.",
+    [
+      ["Jazz night", "19:30", "The Record Room"],
+      ["Wedding ceremony", "11:30", "Harbour House"],
+      ["Lunch & dancing", "13:00", "The Sea Club"],
+    ],
+    ["tide-rings", "bells-supper"],
+    "Ruth",
+  ),
+};

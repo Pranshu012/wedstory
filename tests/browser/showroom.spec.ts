@@ -36,7 +36,7 @@ test("Explore, save and personalise a shortlist without re-entering details", as
   await expect(covers).toHaveCount(2);
   await expect(covers.first()).toContainText("Amar");
   await expect(page.locator(".personalGrid")).toContainText(
-    "Cinematic · ₹1,499",
+    "Cinematic · ₹1,199",
   );
   await covers.first().click();
   const title = page.locator(".comparePreview .previewNav > span");

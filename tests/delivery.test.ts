@@ -28,7 +28,7 @@ test("A paid project publishes only an approved guest copy and preserves its lin
   const checkout = { ...command, action: "checkout" };
   const pending = await db.run(key, checkout);
   assert.equal(pending.state, "pending");
-  assert.equal(pending.amount, 99900);
+  assert.equal(pending.amount, 79900);
   assert.equal((await db.run(key, checkout)).reference, pending.reference);
   assert.equal(creates, 1);
   await assert.rejects(db.run(key, publish), /Confirm payment/);
@@ -115,7 +115,7 @@ test("Razorpay adapter confirms the matching captured INR payment through server
     short_url: "https://example.com/pay",
     ...offer,
     status: "paid",
-    amount_paid: 99900,
+    amount_paid: 79900,
     payments: [{ payment_id: "pay_fixture", status: "captured" }],
   };
   const payment = {
@@ -132,7 +132,7 @@ test("Razorpay adapter confirms the matching captured INR payment through server
   global.fetch = async (url, init) => {
     if (init?.body) {
       const body = JSON.parse(String(init.body));
-      assert.equal(body.amount, 99900);
+      assert.equal(body.amount, 79900);
       assert.equal(body.currency, "INR");
       assert.equal(body.accept_partial, false);
     }
@@ -143,7 +143,7 @@ test("Razorpay adapter confirms the matching captured INR payment through server
   const gateway = razorpay("rzp_test_fixture", "dummy", "https://example.com");
   const created = await gateway.create("fixture");
   assert.equal(await gateway.check(created.id, "fixture"), "paid");
-  payment.amount_refunded = 99900;
+  payment.amount_refunded = 79900;
   assert.equal(await gateway.check(created.id, "fixture"), "refunded");
 });
 

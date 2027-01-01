@@ -3,6 +3,9 @@ import { test, expect } from "@playwright/test";
 for (const [slug, name, date] of [
   ["the-marigold-letter", "Ira", "16 February 2030"],
   ["ivory-and-ink", "Mira", "20 April 2030"],
+  ["the-temple-courtyard", "Anu", "12 January 2031"],
+  ["pressed-memories", "Tia", "8 March 2031"],
+  ["the-wedding-gazette", "Zara", "14 December 2030"],
 ]) {
   test(
     slug +

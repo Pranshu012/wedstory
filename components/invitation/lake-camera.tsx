@@ -47,7 +47,13 @@ async function postcard(first: string, second: string, date: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
 
-export function LakeCamera({ data }: { data: WeddingContent }) {
+export function LakeCamera({
+  data,
+  active,
+}: {
+  data: WeddingContent;
+  active: boolean;
+}) {
   const [open, setOpen] = useState(false),
     [failed, setFailed] = useState(false);
   const hi = data.language === "Hindi",
@@ -68,7 +74,7 @@ export function LakeCamera({ data }: { data: WeddingContent }) {
           setFailed(false);
         }}
       >
-        <Photo src="/art/lake-camera.webp" alt="" />
+        {active && <Photo src="/art/lake-camera.webp" alt="" />}
         <span className="lkIris" aria-hidden />
       </button>
       <div className="lkSlot" aria-hidden={!open}>
