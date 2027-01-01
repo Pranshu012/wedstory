@@ -78,7 +78,7 @@
 }
 .bfBands {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
   margin-bottom: 55px;
 }
@@ -91,7 +91,7 @@
   background: #fffcf7;
 }
 .bfBand img {
-  height: clamp(190px, 21vw, 300px);
+  height: clamp(178px, 17vw, 270px);
   width: 100%;
   object-fit: cover;
   object-position: center 42%;
@@ -101,7 +101,7 @@
   filter: brightness(1.09);
 }
 .bfBand > div {
-  padding: clamp(18px, 2vw, 32px);
+  padding: clamp(16px, 1.5vw, 26px);
   position: relative;
   flex: 1;
   display: flex;
@@ -142,8 +142,35 @@
   color: var(--wine);
   margin: 5px 0;
 }
+.bfBand h2 {
+  font: 600 clamp(27px, 2.1vw, 36px)/1.12 var(--serif);
+  margin-top: 6px;
+}
+.bfCustom {
+  background: #f5ecdc;
+  border-color: #d7bc91;
+}
+.bfCustom .bfPrice {
+  color: var(--wine);
+}
+@media (max-width: 1120px) {
+  .bfBands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bfBrief .bfWhatsapp {
+  background: #135941;
+  color: white;
+  justify-content: center;
+}
+.bfBrief .bfWhatsapp:hover {
+  background: #0d4533;
+}
+.bfBrief .bfOnly {
+  justify-self: center;
+}
 .bfBand .bfPrice {
-  font: 600 clamp(26px, 2.4vw, 37px)/1.2 var(--serif);
+  font: 700 17px/1.4 var(--sans);
   letter-spacing: -0.035em;
   color: inherit;
 }

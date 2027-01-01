@@ -2,6 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, LogOut, Plus } from "lucide-react";
 import Link from "next/link";
+import { replyChat } from "@/lib/custom-chat";
 import { Logo } from "../ornament";
 import Image from "../site-image";
 import { Intake } from "../intake";
@@ -674,6 +675,16 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                       <a className="link" href={"tel:" + r.phone}>
                         {r.phone}
                       </a>
+                      {replyChat(r) && (
+                        <a
+                          href={replyChat(r)}
+                          className="link"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Reply on WhatsApp ↗
+                        </a>
+                      )}
                       <p>Wedding date · {r.date || "To be decided"}</p>
                       <p style={{ whiteSpace: "pre-wrap" }}>{r.idea}</p>
                       <button

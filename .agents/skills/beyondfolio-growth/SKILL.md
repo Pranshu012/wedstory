@@ -12,3 +12,5 @@ Read docs/product/merchandising.md and the current gallery before deciding. Owne
 3. Review the price shown on product, compare and final review. Simulate an authenticated wholesale draft, pending lock, stale quote and activation locally. Admin settings override initial rates. Keep promo terms honest and wholesale data out of public responses.
 4. Use the operator’s Insights and Transactions data only when authorised. Compare like time periods. Separate preview actions, pending requests, confirmations and refunds. Record totals without individual customer information. A visitor may take multiple actions.
 5. Update the merchandising record with evidence, counterexample, next test and owner response. Mark proposed changes separately from deployed changes. Never fabricate sales, reviews or urgency.
+
+Keep Custom Design as the fourth pricing card by quote. Save enquiries in Admin before offering the customer a WhatsApp draft. Preserve submission without WhatsApp.

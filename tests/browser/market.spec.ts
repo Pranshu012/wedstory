@@ -21,3 +21,16 @@ test("Names appear across all covers and carry into the editor without sample ve
   await expect(page.getByLabel("Wedding date")).toHaveValue("2032-03-21");
   await expect(page.getByLabel("Venue")).toHaveValue("");
 });
+test("Custom Design is the fourth pricing option", async ({ page }) => {
+  await page.goto("/pricing/");
+  const cards = page.locator(".bfBands .bfBand");
+  await expect(cards.locator("h2")).toHaveText([
+    "Essential",
+    "Signature",
+    "Cinematic",
+    "Custom Design",
+  ]);
+  await expect(cards.last()).toContainText("By quote");
+  await cards.last().click();
+  await expect(page.locator(".bfBrief [name=idea]")).toBeVisible();
+});

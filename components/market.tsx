@@ -277,15 +277,33 @@ export function Plans() {
               />
               <div>
                 {i === 1 && <small>Studio pick</small>}
-                <Price id={d.id} />
+                <h2>{b}</h2>
+                <Price compact id={d.id} />
                 <p>{p.description}</p>
                 <strong>Explore {b} →</strong>
               </div>
             </Link>
           );
         })}
+        <Link className="bfBand bfCustom" href="/custom">
+          <Image
+            alt=""
+            width={500}
+            height={270}
+            sizes="(max-width:700px) 90vw, 26vw"
+            src="/art/hands.webp"
+          />
+          <div>
+            <h2>Custom Design</h2>
+            <span className="bfPrice">By quote</span>
+            <p>
+              Commission an exclusive invitation with original artwork and
+              animation inspired by your story.
+            </p>
+            <strong>Request a free quote →</strong>
+          </div>
+        </Link>
       </div>
-      <CustomLink />
       <h2>
         Every design <i>includes</i>
       </h2>

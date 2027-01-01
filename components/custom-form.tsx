@@ -1,11 +1,14 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
+import { briefChat } from "@/lib/custom-chat";
 import { api } from "@/lib/owner";
 import { call, useCouple } from "./market";
 export function CustomForm() {
   const couple = useCouple();
   const token = useRef("");
+  const [chat, setChat] = useState("");
   const [busy, setBusy] = useState(false),
     [sent, setSent] = useState(""),
     [error, warn] = useState(false);
@@ -20,6 +23,18 @@ export function CustomForm() {
           Our studio will contact you to discuss the design, timeline and quote.
           Nothing has been charged.
         </p>
+        {chat && (
+          <>
+            <p>
+              For a faster conversation, open the prepared message and tap{" "}
+              <strong>Send</strong> in WhatsApp. Your enquiry is already saved.
+            </p>
+            <a href={chat} className="btn bfWhatsapp" rel="noreferrer">
+              <MessageCircle size={19} />
+              Open WhatsApp
+            </a>
+          </>
+        )}
         <Link className="link" href="/templates">
           Explore invitations →
         </Link>
@@ -32,21 +47,28 @@ export function CustomForm() {
         e.preventDefault();
         if (!api || busy) return;
         const fields = new FormData(e.currentTarget);
+        const open =
+          (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") ===
+          "whatsapp";
         setBusy(true);
         warn(false);
         try {
           token.current ||= crypto.randomUUID();
-          const result = await call({
+          const request = {
             action: "enquire",
             id: token.current,
             name: String(fields.get("name")).trim(),
             phone: String(fields.get("phone")).replace(/[\s()-]/g, ""),
-            date: fields.get("date"),
+            date: String(fields.get("date") || ""),
             idea: String(fields.get("idea")).trim(),
             consent: true,
-          });
+          };
+          const result = await call(request);
           if (result.id !== token.current) throw Error();
+          const url = briefChat(result.whatsapp, request);
+          setChat(url);
           setSent(result.id);
+          if (open && url) window.location.assign(url);
         } catch {
           warn(true);
         } finally {
@@ -110,9 +132,29 @@ export function CustomForm() {
         </p>
       )}
       {api ? (
-        <button className="btn" disabled={busy}>
-          {busy ? "Sending…" : "Request my quote →"}
-        </button>
+        <>
+          <p>
+            Save your request and open WhatsApp with your name, number, wedding
+            date and idea. Tap Send in WhatsApp to start the chat.
+          </p>
+          <button
+            type="submit"
+            value="whatsapp"
+            className="btn bfWhatsapp"
+            disabled={busy}
+          >
+            <MessageCircle size={19} />
+            {busy ? "Saving…" : "Save & open WhatsApp"}
+          </button>
+          <button
+            type="submit"
+            className="link bfOnly"
+            value="only"
+            disabled={busy}
+          >
+            Submit without WhatsApp
+          </button>
+        </>
       ) : (
         <p>
           Enquiries are available on the{" "}

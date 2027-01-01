@@ -4,6 +4,7 @@ import { sessionSeconds, validAdmin } from "../server/auth";
 import { sqlite, type Storage } from "./sql";
 
 interface Env {
+  CUSTOM_WHATSAPP?: string;
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;
   LOCAL_TEST?: string;
@@ -37,11 +38,13 @@ async function read(request: Request, max: number) {
 export class Studio {
   private service: ReturnType<typeof engine>;
   private testing: boolean;
+  private whatsapp?: string;
   private storage: Storage;
   private vault: ReturnType<typeof backups>;
   private budgets = new Map<string, { until: number; count: number }>();
   constructor(ctx: { storage: Storage }, env: Env) {
     this.storage = ctx.storage;
+    this.whatsapp = env.CUSTOM_WHATSAPP;
     const db = sqlite(ctx.storage);
     this.vault = backups(db);
     this.testing = env.LOCAL_TEST === "yes";
@@ -142,7 +145,18 @@ export class Studio {
           ? 4096
           : 6 * 1024 * 1024,
       );
-      if (path === "/market") return json(this.service.market(input));
+      if (path === "/market") {
+        const result = this.service.market(input);
+        if (
+          input &&
+          typeof input === "object" &&
+          "action" in input &&
+          input.action === "enquire" &&
+          this.whatsapp
+        )
+          return json({ ...result, whatsapp: this.whatsapp });
+        return json(result);
+      }
       // Reserve at least half the free object for orders and guest responses.
       if (path === "/vault") {
         if (
