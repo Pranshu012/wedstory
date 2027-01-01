@@ -53,7 +53,8 @@ async function main() {
     await expect(operator.getByLabel("One-time code")).toBeVisible();
     const invite = await operator.getByLabel("One-time code").inputValue();
     await agency.goto(root + "/partners");
-    await expect(agency.getByText(/Sandbox ·/)).toBeVisible();
+    const offline = process.env.OFFLINE_TEST === "yes";
+    if (!offline) await expect(agency.getByText(/Sandbox ·/)).toBeVisible();
     await shot(agency, "landing");
     await click(agency, "Use an invitation");
     await field(agency, "Invitation code", invite);
@@ -126,8 +127,65 @@ async function main() {
     await expect(agency.locator(".lkOpen")).toBeVisible();
     await shot(agency, "branded");
     await click(agency, "Back to order");
-    await click(agency, "Start test checkout");
-    await click(agency, "Simulate payment");
+    if (offline) {
+      const first = await browser.newPage({
+        viewport: { width: 390, height: 844 },
+      });
+      const site = root;
+      await first.goto(site + "/start?design=the-window-seat");
+      const submit = first.locator(".makeNav button[type=submit]");
+      await first.getByLabel("First partner’s name").fill("Ira");
+      await first.getByLabel("Second partner’s name").fill("Arjun");
+      await submit.click();
+      await first.getByLabel("Wedding date").fill("2030-10-12");
+      await first.getByLabel("Start time").fill("12:30");
+      await first.getByLabel("Venue").fill("The Orchard");
+      await first.getByLabel("Address").fill("Pune");
+      await submit.click();
+      await submit.click();
+      await first.getByText("Make it yours", { exact: true }).click();
+
+      await expect(first.locator("form.bfOffline")).toBeVisible();
+      await first.getByLabel("Your name", { exact: true }).fill("Retail Buyer");
+      await first
+        .getByLabel("Phone number", { exact: true })
+        .fill("0000000000");
+      await first.getByRole("button", { name: /Request activation/ }).click();
+      await expect(first.getByText("Request received")).toBeVisible();
+      await agency.getByRole("button", { name: /Request activation/ }).click();
+      await expect(agency.getByText("Request received")).toBeVisible();
+      await expect(first.locator(".upiBox,.buyerRsvp")).toHaveCount(0);
+      await expect(agency.locator(".upiBox,.buyerRsvp")).toHaveCount(0);
+      await operator.getByRole("button", { name: /^Activations/ }).click();
+      for (const [q, channel, rate] of [
+        ["Retail Buyer", "Retail", "₹999"],
+        ["Peony Studio", "Wholesale", "₹499"],
+      ]) {
+        const card = operator
+          .locator(".bfQueue article")
+          .filter({ hasText: q })
+          .first();
+        await expect(card).toContainText(channel);
+        await expect(card).toContainText(rate);
+        await card.getByRole("checkbox").check();
+        operator.once("dialog", (d) => d.accept());
+        await card.getByRole("button", { name: /Confirm receipt/ }).click();
+        await expect(
+          operator.getByText("Payment recorded. " + q + " can now publish."),
+        ).toBeVisible();
+      }
+      await click(first, "Check activation");
+      await expect(first.locator(".confirmGuest")).toBeVisible();
+      await first.locator(".confirmGuest input").check();
+      await click(first, "Publish invitation");
+      await expect(
+        first.getByLabel("Guest link", { exact: true }),
+      ).toBeVisible();
+      await click(agency, "Check activation");
+    } else {
+      await click(agency, "Start test checkout");
+      await click(agency, "Simulate payment");
+    }
     const hostLink = agency.getByRole("link", { name: "View RSVPs" });
     await expect(hostLink).toBeVisible();
     const privateUrl = await hostLink.getAttribute("href");

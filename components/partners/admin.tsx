@@ -329,3 +329,121 @@ export function UpiApprovals({
     </section>
   );
 }
+
+export function Activations({
+  orders,
+  act,
+}: {
+  orders: NonNullable<Overview["activations"]>;
+  act: Act;
+}) {
+  const [query, search] = useState("");
+  const [channel, choose] = useState("All");
+  const filtered = orders.filter(
+    (o) =>
+      (channel === "All" || (o.partner ? "Wholesale" : "Retail") === channel) &&
+      [o.name, o.reference, o.contact, getDesign(o.slug)?.name]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  return (
+    <section className="psPanel psForm bfQueue">
+      <div className="psTitle">
+        <h2>Offline activations ({orders.length})</h2>
+        <button className="link" onClick={() => void act({ action: "view" })}>
+          Refresh orders
+        </button>
+      </div>
+      <p>
+        Match the order reference and full amount with your offline receipt.
+        Activation lets the buyer publish when ready.
+      </p>
+      {orders.length > 0 && (
+        <div className="psInputs">
+          <label>
+            Find an order
+            <input
+              type="search"
+              placeholder="Name, contact or reference"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          <label>
+            Channel
+            <select value={channel} onChange={(e) => choose(e.target.value)}>
+              {["All", "Retail", "Wholesale"].map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      {!filtered.length && (
+        <p>
+          {orders.length
+            ? "No matching orders."
+            : "No payments awaiting confirmation."}
+        </p>
+      )}
+      {filtered.map((o) => (
+        <article key={o.reference}>
+          <div className="psKicker">
+            {o.partner ? "Wholesale" : "Retail"} ·{" "}
+            {new Date(o.created).toLocaleString("en-IN", {
+              timeZone: "Asia/Kolkata",
+            })}{" "}
+            IST
+          </div>
+          <h3>
+            {o.name} · {rupees(o.amount / 100)}
+          </h3>
+          <a
+            className="link"
+            href={(o.partner ? "mailto:" : "tel:") + o.contact}
+          >
+            {o.contact}
+          </a>
+          <span>{getDesign(o.slug)?.name}</span>
+          <code>{o.reference}</code>
+          <form
+            className="psForm"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (
+                !confirm(
+                  "Activate " +
+                    o.name +
+                    "’s " +
+                    (o.partner ? "wholesale" : "retail") +
+                    " order for " +
+                    rupees(o.amount / 100) +
+                    "? This records the payment as received.",
+                )
+              )
+                return;
+              void act(
+                {
+                  action: "activateOffline",
+                  reference: o.reference,
+                  amount: o.amount,
+                  received: true,
+                },
+                "Payment recorded. " + o.name + " can now publish.",
+              );
+            }}
+          >
+            <label className="psConsent bfConfirm">
+              <input type="checkbox" required />I received{" "}
+              {rupees(o.amount / 100)} offline for this order.
+            </label>
+            <button className="btn" type="submit">
+              Confirm receipt &amp; activate
+            </button>
+          </form>
+        </article>
+      ))}
+    </section>
+  );
+}

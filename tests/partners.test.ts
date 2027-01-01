@@ -404,3 +404,107 @@ test("Only an admin can issue a partner invite. Codes are email bound, replaceab
   );
   await assert.rejects(request("", { ...apply, invite }), /invalid or expired/);
 });
+test("Offline orders lock retail and wholesale quotes and require separate admin activation", async (t) => {
+  const service = publisher(
+    ":memory:",
+    {
+      mode: "offline",
+      async create() {
+        throw Error("No online checkout");
+      },
+      async check() {
+        throw Error("No gateway");
+      },
+    },
+    admin,
+  );
+  t.after(() => service.close());
+  const { operator, register } = await setup(service);
+  const { partner, customer, id } = await register("agency");
+  const key = "e".repeat(64);
+  const base = { slug: d.slug, revision: 0 };
+  const order = { ...base, action: "checkout", expectedAmount: 99900 };
+  const buyer = { name: "Buyer", phone: "+910000000000" };
+  await assert.rejects(service.run(key, order));
+  await assert.rejects(
+    service.run(key, { ...order, buyer, expectedAmount: 1 }),
+  );
+  const retail = await service.run(key, { ...order, buyer });
+  assert.equal(
+    (await service.run(key, { ...order, buyer })).reference,
+    retail.reference,
+  );
+  assert.equal(retail.responseKey, undefined);
+  assert.equal(retail.checkout, undefined);
+  assert.equal(retail.upi, undefined);
+  await assert.rejects(service.run(key, { ...base, action: "simulate" }));
+  await assert.rejects(
+    service.run(key, {
+      ...base,
+      action: "publish",
+      snapshot: draft,
+      consent: true,
+    }),
+  );
+  const p = (await partner({ action: "create", customer, draft })).project!;
+  const request = {
+    action: "order",
+    operation: "checkout",
+    id: p.id,
+    version: 1,
+    revision: 0,
+    expectedAmount: 49900,
+  };
+  const wholesale = await partner(request);
+  assert.equal(wholesale.project!.state, "pending");
+  assert.equal(wholesale.overview.monthly, 0);
+  assert.equal(wholesale.overview.activations, undefined);
+  const queue = (await operator({ action: "view" })).overview.activations!;
+  assert.equal(queue.length, 2);
+  assert.equal(
+    queue.find((o) => o.partner === id)?.contact,
+    "agency@example.test",
+  );
+  assert.equal(queue.find((o) => !o.partner)?.contact, buyer.phone);
+  const activate = {
+    action: "activateOffline",
+    reference: retail.reference,
+    amount: 99900,
+    received: true,
+  };
+  await assert.rejects(partner(activate));
+  await assert.rejects(service.partners.request("", activate));
+  await assert.rejects(operator({ ...activate, received: false }));
+  await assert.rejects(operator({ ...activate, amount: 1 }));
+  const retailPaid = await operator(activate);
+  assert.equal(retailPaid.overview.activations!.length, 1);
+  assert.deepEqual({ ...retailPaid.overview.totals }, { b2c: 99900, b2b: 0 });
+  await assert.rejects(operator(activate));
+  const paid = await service.run(key, { ...base, action: "status" });
+  assert.equal(paid.state, "paid");
+  assert.ok(paid.responseKey);
+  assert.equal(paid.guest, undefined);
+  const published = await service.run(key, {
+    ...base,
+    action: "publish",
+    snapshot: draft,
+    consent: true,
+  });
+  assert.ok(published.guest);
+  assert.ok(
+    !JSON.stringify(service.read(published.guest!)).includes(buyer.phone),
+  );
+  const confirm = {
+    ...activate,
+    reference: wholesale.project!.reference,
+    amount: 49900,
+  };
+  await operator({ action: "status", id, status: "suspended" });
+  await assert.rejects(operator(confirm));
+  await operator({ action: "status", id, status: "approved" });
+  const done = await operator(confirm);
+  assert.equal(done.overview.activations!.length, 0);
+  assert.deepEqual({ ...done.overview.totals }, { b2c: 99900, b2b: 49900 });
+  assert.equal(done.overview.partners[0].monthly, 1);
+  await assert.rejects(operator(confirm));
+});

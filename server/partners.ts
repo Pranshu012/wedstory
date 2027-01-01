@@ -24,6 +24,12 @@ const base = { id: z.uuid(), version: z.number().int().positive() };
 const money = z.number().int().min(0).max(100000000);
 const mutations = z.discriminatedUnion("action", [
   z.strictObject({
+    action: z.literal("activateOffline"),
+    reference: z.uuid(),
+    amount: money,
+    received: z.literal(true),
+  }),
+  z.strictObject({
     action: z.literal("status"),
     id: z.string().regex(/^[a-f0-9]{64}$/),
     status: z.enum(["approved", "suspended"]),
@@ -116,6 +122,15 @@ export function partnerService(
     result.role = user.admin ? "admin" : "partner";
     if (user.admin) {
       result.pricing = pricing;
+      if (mode === "offline")
+        result.activations = db
+          .prepare(
+            `SELECT o.reference,o.slug,o.amount,p.partner,coalesce(a.name,r.name) name,coalesce(a.email,r.phone) contact,r.created
+       FROM offline_requests r JOIN purchases o ON r.reference=o.reference
+       LEFT JOIN projects p ON p.id=o.project LEFT JOIN partners a ON a.id=p.partner
+       WHERE o.mode='offline' AND o.state='pending' ORDER BY r.created DESC`,
+          )
+          .all() as Overview["activations"];
       if (mode === "manual")
         result.pendingUpi = db
           .prepare(
@@ -260,6 +275,27 @@ export function partnerService(
         parsed.error.issues[0]?.message || "Please check your details.",
       );
     const m = parsed.data;
+    if (m.action === "activateOffline") {
+      if (!user.admin || mode !== "offline")
+        throw new RequestError(403, "Administrator access required.");
+      db.atomic(() => {
+        const update = db
+          .prepare(
+            `UPDATE purchases SET state='paid' WHERE mode='offline' AND state='pending' AND amount=? AND reference=? AND provider=reference
+       AND (project IS NULL OR project IN (SELECT p.id FROM projects p JOIN partners a ON a.id=p.partner WHERE a.status='approved'))`,
+          )
+          .run(m.amount, m.reference);
+        if (!update.changes)
+          throw new RequestError(
+            409,
+            "Refresh the orders and check the amount, partner and activation status.",
+          );
+        db.prepare("DELETE FROM offline_requests WHERE reference=?").run(
+          m.reference,
+        );
+      });
+      return { overview: overview(user) };
+    }
     if (m.action === "confirmUpi") {
       if (!user.admin || mode !== "manual")
         throw new RequestError(403, "Manual payment administrator required.");

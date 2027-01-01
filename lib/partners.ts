@@ -109,6 +109,15 @@ export type Overview = {
   month: string;
   tiers: Pricing["tiers"];
   pricing?: Pricing;
+  activations?: {
+    reference: string;
+    slug: string;
+    amount: number;
+    partner: string | null;
+    name: string;
+    contact: string;
+    created: number;
+  }[];
   pendingUpi?: { reference: string; slug: string; amount: number }[];
   totals?: { b2c: number; b2b: number };
   partners: Account[];

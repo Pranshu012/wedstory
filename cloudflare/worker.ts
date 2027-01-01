@@ -1,16 +1,12 @@
 import { backups } from "./backups";
 import { engine, RequestError } from "../server/engine";
-import { sessionSeconds } from "../server/auth";
+import { sessionSeconds, validAdmin } from "../server/auth";
 import { sqlite, type Storage } from "./sql";
 
 interface Env {
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;
   LOCAL_TEST?: string;
-  UPI_ID?: string;
-  UPI_NAME?: string;
-  UPI_WHATSAPP?: string;
-  ENABLE_UPI?: string;
 }
 const loopback = (u: URL) =>
   u.hostname === "127.0.0.1" || u.hostname === "localhost";
@@ -53,31 +49,21 @@ export class Studio {
       env.ADMIN_EMAIL && env.ADMIN_PASSWORD
         ? { email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD }
         : undefined;
-    const upi =
-      env.ENABLE_UPI === "yes" &&
-      admin &&
-      env.UPI_ID &&
-      /^[\w.-]{2,128}@[\w.-]{2,64}$/.test(env.UPI_ID) &&
-      !/@invalid$/i.test(env.UPI_ID) &&
-      env.UPI_NAME &&
-      env.UPI_WHATSAPP &&
-      /^[1-9]\d{7,14}$/.test(env.UPI_WHATSAPP) &&
-      env.UPI_WHATSAPP !== "910000000000"
-        ? { address: env.UPI_ID, name: env.UPI_NAME, phone: env.UPI_WHATSAPP }
-        : undefined;
     this.service = engine(
       db,
       {
-        mode: this.testing ? "sandbox" : "manual",
-        upi,
+        mode: this.testing ? "sandbox" : "offline",
         async create(reference) {
+          if (!env.LOCAL_TEST)
+            throw new RequestError(403, "Offline activation only.");
           return { id: reference };
         },
         async check() {
           throw new RequestError(403, "Admin verification required.");
         },
       },
-      admin,
+      // A misconfigured admin must pause checkout without taking guest links offline.
+      admin && validAdmin(admin) ? admin : undefined,
     );
   }
   async fetch(request: Request) {

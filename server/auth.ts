@@ -62,15 +62,18 @@ async function passwordKey(password: string, salt: string) {
     ),
   );
 }
+export function validAdmin(admin: Admin) {
+  return (
+    email.safeParse(admin.email).success &&
+    admin.password.length >= 16 &&
+    admin.password.length <= 128
+  );
+}
+
 export function auth(db: Store, admin?: Admin) {
   // A restart or credential rotation invalidates all operator sessions.
   const adminId = "admin:" + token();
-  if (
-    admin &&
-    (!email.safeParse(admin.email).success ||
-      admin.password.length < 16 ||
-      admin.password.length > 128)
-  )
+  if (admin && !validAdmin(admin))
     throw Error(
       "Use a valid admin email and a separate 16–128 character secret.",
     );

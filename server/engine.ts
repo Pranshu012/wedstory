@@ -34,12 +34,18 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
  owner TEXT PRIMARY KEY, mode TEXT NOT NULL, slug TEXT NOT NULL, reference TEXT UNIQUE NOT NULL,
  provider TEXT UNIQUE, url TEXT, state TEXT NOT NULL, guest TEXT UNIQUE, revision INTEGER NOT NULL DEFAULT 0, snapshot TEXT
  );`);
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS offline_requests(reference TEXT PRIMARY KEY REFERENCES purchases(reference),name TEXT,phone TEXT,created INTEGER NOT NULL);",
+  );
   const store = commerce(db, gateway.mode);
   const replies = responseStore(db, gateway.mode);
   const find = db.prepare(
     "SELECT owner,mode,slug,reference,provider,url,state,guest,revision,amount,project FROM purchases WHERE owner=?",
   );
   const lookup = (owner: string) => find.get(owner) as Purchase | undefined;
+  const paused =
+    (gateway.mode === "manual" && !gateway.upi) ||
+    (gateway.mode === "offline" && !admin);
   const active = new Set<string>();
   const summary = db.prepare(
     "SELECT json_extract(snapshot, '$.data.partner1.name') AS first,json_extract(snapshot, '$.data.partner2.name') AS second,json_extract(snapshot, '$.data.date') AS date,json_extract(snapshot,'$.data.enabled.rsvp') AS rsvp FROM purchases WHERE guest=?",
@@ -47,7 +53,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
   function receipt(p?: Purchase, scope?: Scope): Receipt {
     return {
       mode: gateway.mode,
-      checkoutPaused: (gateway.mode === "manual" && !gateway.upi) || undefined,
+      checkoutPaused: paused || undefined,
       upi: p?.state === "pending" ? gateway.upi : undefined,
       currency: offer.currency,
       ...store.quote(scope?.partner),
@@ -71,7 +77,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
     if (!parsed.success || !getDesign(parsed.data.slug))
       throw new RequestError(400, "Check the invitation details.");
     const { action, slug, snapshot, consent, revision } = parsed.data;
-    if (action === "checkout" && gateway.mode === "manual" && !gateway.upi)
+    if (action === "checkout" && paused)
       throw new RequestError(503, "Payments are not enabled.");
     let row = lookup(owner);
     if (
@@ -115,6 +121,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
       row?.provider &&
       gateway.mode !== "sandbox" &&
       gateway.mode !== "manual" &&
+      gateway.mode !== "offline" &&
       (row.state !== "paid" || action === "publish") &&
       ["pending", "paid"].includes(row.state)
     ) {
@@ -147,7 +154,9 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
       if (!row || row.state === "expired") {
         const { amount } = store.quote(scope?.partner);
         if (
-          (scope || parsed.data.expectedAmount !== undefined) &&
+          (scope ||
+            gateway.mode === "offline" ||
+            parsed.data.expectedAmount !== undefined) &&
           parsed.data.expectedAmount !== amount
         )
           throw new RequestError(
@@ -155,6 +164,26 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
             "The price changed. Refresh to review the new rate.",
           );
         const ref = randomUUID();
+        if (gateway.mode === "offline") {
+          const buyer = parsed.data.buyer;
+          if (!scope && !buyer)
+            throw new RequestError(
+              400,
+              "Enter your name and phone number for offline payment.",
+            );
+          db.atomic(() => {
+            db.prepare(
+              "INSERT INTO purchases(owner,slug,reference,mode,state,amount,project,provider) VALUES(?,?,?,'offline','pending',?,?,?)",
+            ).run(owner, slug, ref, amount, scope?.id ?? null, ref);
+            db.prepare("INSERT INTO offline_requests VALUES(?,?,?,?)").run(
+              ref,
+              scope ? null : buyer!.name,
+              scope ? null : buyer!.phone,
+              Date.now(),
+            );
+          });
+          return receipt(lookup(owner), scope);
+        }
         db.prepare(
           `INSERT INTO purchases(owner,slug,reference,mode,state,amount,project) VALUES(?,?,?,?,'pending',?,?)
  ON CONFLICT(owner) DO UPDATE SET amount=excluded.amount,reference=excluded.reference,provider=NULL,url=NULL,state='pending' WHERE purchases.state='expired'`,
@@ -233,7 +262,12 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
     replies,
     run: (key: string, input: unknown) => run(key, input),
     async reconcile() {
-      if (gateway.mode === "sandbox" || gateway.mode === "manual") return;
+      if (
+        gateway.mode === "sandbox" ||
+        gateway.mode === "manual" ||
+        gateway.mode === "offline"
+      )
+        return;
       const rows = db
         .prepare(
           "SELECT owner,slug FROM purchases WHERE state IN ('pending','paid') AND mode=? AND provider IS NOT NULL",

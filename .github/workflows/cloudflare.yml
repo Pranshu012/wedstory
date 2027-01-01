@@ -45,5 +45,5 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           test -n "$CLOUDFLARE_API_TOKEN"
           cli="$RUNNER_TEMP/release/node_modules/.bin/wrangler"
-          "$cli" deploy --config cloudflare/wrangler.jsonc
+          "$cli" deploy --keep-vars --config cloudflare/wrangler.jsonc
           "$cli" pages deploy out --project-name=beyondfolio-invites --branch=main

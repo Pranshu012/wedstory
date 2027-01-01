@@ -1,3 +1,4 @@
+import { OfflineOrder } from "../offline";
 import { UpiPanel } from "../upi";
 import { useState } from "react";
 import { getDesign } from "@/lib/catalogue";
@@ -175,7 +176,9 @@ export function Order({
             {paid ? "Purchase price" : "One invitation"} ·{" "}
             <strong>{rupees(order.amount / 100)}</strong> · {order.state}
           </p>
-          {order.reference && <small>Order {order.reference}</small>}
+          {order.reference && (order.mode !== "offline" || paid) && (
+            <small>Order {order.reference}</small>
+          )}
           {dirty && <p>Save your order details before continuing.</p>}
           {order.state === "refunded" ? (
             <p>
@@ -232,6 +235,14 @@ export function Order({
               </p>
               {order.checkoutPaused ? (
                 <p>Payments are currently disabled. Your draft is saved.</p>
+              ) : order.mode === "offline" ? (
+                <OfflineOrder
+                  wholesale
+                  order={order}
+                  busy={dirty}
+                  submit={() => void execute("checkout")}
+                  refresh={() => void execute("status")}
+                />
               ) : order.mode === "manual" && order.state === "pending" ? (
                 <UpiPanel order={order} />
               ) : (
@@ -257,13 +268,15 @@ export function Order({
               )}
             </>
           )}
-          <button
-            className="link"
-            disabled={dirty}
-            onClick={() => void execute("status")}
-          >
-            Refresh payment status
-          </button>
+          {(order.mode !== "offline" || paid) && (
+            <button
+              className="link"
+              disabled={dirty}
+              onClick={() => void execute("status")}
+            >
+              Refresh payment status
+            </button>
+          )}
         </section>
       </div>
       {order.guest && published && (

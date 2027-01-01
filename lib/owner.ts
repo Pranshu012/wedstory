@@ -29,6 +29,7 @@ export async function requestOrder(
   action: Command["action"],
   receipt?: Receipt,
   snapshot?: Snapshot,
+  buyer?: Command["buyer"],
 ) {
   const storageKey = ownerKey(draft.id);
   let secret = localStorage.getItem(storageKey);
@@ -43,6 +44,7 @@ export async function requestOrder(
   }
   const body: Command = {
     action,
+    ...(buyer ? { buyer } : {}),
     ...(action === "checkout" && receipt
       ? { expectedAmount: receipt.amount }
       : {}),

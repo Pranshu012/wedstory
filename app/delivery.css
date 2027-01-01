@@ -369,3 +369,77 @@
 .upiBox span:empty {
   display: none;
 }
+.bfOffline {
+  display: grid;
+  gap: 14px;
+  padding: clamp(15px, 3vw, 24px);
+  background: #fcf8ef;
+  border: 1px solid #dfceba;
+  border-radius: 16px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bfOffline .bfStage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.bfOffline p,
+.bfOffline small {
+  color: #604f46;
+  line-height: 1.55;
+  margin: 0;
+}
+.bfOffline label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.bfOffline label input {
+  font-size: 16px;
+  border: 1px solid #bfae9b;
+  border-radius: 10px;
+  padding: 11px 13px;
+  width: 100%;
+  min-width: 0;
+  background: white;
+}
+.bfOffline code,
+.bfQueue code {
+  user-select: all;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.bfOffline .link {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 42px;
+}
+.bfQueue .bfConfirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bfQueue .bfConfirm input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+}
+.bfQueue article {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.bfQueue article .btn {
+  justify-self: start;
+}

@@ -19,7 +19,7 @@ export const snapshotSchema = z
   });
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export const receiptSchema = z.object({
-  mode: z.enum(["sandbox", "test", "live", "manual"]),
+  mode: z.enum(["sandbox", "test", "live", "manual", "offline"]),
   state: z.enum(["new", "pending", "paid", "published", "expired", "refunded"]),
   amount: z.number().int().positive(),
   standard: z.number().int().positive().optional(),
@@ -58,6 +58,15 @@ export const commandSchema = z
     ]),
     slug: z.string().min(1).max(120),
     revision: z.number().int().nonnegative(),
+    buyer: z
+      .strictObject({
+        name: z.string().trim().min(2).max(80),
+        phone: z
+          .string()
+          .trim()
+          .regex(/^\+?[0-9]{8,15}$/),
+      })
+      .optional(),
     snapshot: snapshotSchema.optional(),
     consent: z.literal(true).optional(),
     expectedAmount: z.number().int().positive().optional(),

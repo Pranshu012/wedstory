@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { comparePath } from "@/lib/comparison";
 import { ResponseLink } from "./response-link";
+import { OfflineOrder } from "./offline";
 import { UpiPanel } from "./upi";
 import { Logo } from "./ornament";
 import Image from "./site-image";
@@ -264,7 +265,7 @@ export function Finish() {
       ? publishedUrl(order.guest, design.slug)
       : "";
   const trial = order?.mode === "sandbox";
-  async function act(action: Command["action"]) {
+  async function act(action: Command["action"], buyer?: Command["buyer"]) {
     if (!draft || busy) return;
     wait(true);
     warn("");
@@ -283,6 +284,7 @@ export function Finish() {
         action,
         order,
         action === "publish" ? guestSnapshot(draft, true) : undefined,
+        buyer,
       );
       put(next);
       if (next.checkout) {
@@ -301,7 +303,9 @@ export function Finish() {
         );
       if (action === "status" && next.state === "pending")
         say(
-          "No confirmed payment yet. If you’ve paid, wait a moment and check again.",
+          next.mode === "offline"
+            ? "Awaiting confirmation from the studio. Your request is saved."
+            : "No confirmed payment yet. If you’ve paid, wait a moment and check again.",
         );
       approve(false);
       edit(false);
@@ -327,7 +331,9 @@ export function Finish() {
       : shared
         ? "Invite your guests"
         : pending
-          ? "Check your payment"
+          ? order?.mode === "offline"
+            ? "Awaiting activation"
+            : "Check your payment"
           : "Make it yours";
   return (
     <main className="handoff">
@@ -360,9 +366,11 @@ export function Finish() {
             {example
               ? "Sharing demo"
               : paid
-                ? order?.mode === "live" || order?.mode === "manual"
-                  ? "Payment confirmed"
-                  : "Test order · No charge"
+                ? order?.mode === "offline"
+                  ? "Invitation activated"
+                  : order?.mode === "live" || order?.mode === "manual"
+                    ? "Payment confirmed"
+                    : "Test order · No charge"
                 : "Your wedding invitation"}
           </div>
           <h1>{title}</h1>
@@ -528,7 +536,12 @@ export function Finish() {
                   </span>
                   <strong>{price}</strong>
                 </div>
-                {!api || order?.checkoutPaused ? (
+                {order?.mode === "offline" && order.checkoutPaused ? (
+                  <p className="deliveryNote">
+                    Activation requests are temporarily paused. Your draft is
+                    saved on this device.
+                  </p>
+                ) : !api || order?.checkoutPaused ? (
                   <>
                     <UpiPanel />
                     <p className="deliveryNote">
@@ -554,6 +567,13 @@ export function Finish() {
                       See my guest view on this device
                     </a>
                   </>
+                ) : order?.mode === "offline" ? (
+                  <OfflineOrder
+                    order={order}
+                    busy={busy}
+                    submit={(buyer) => void act("checkout", buyer)}
+                    refresh={() => void act("status")}
+                  />
                 ) : order?.mode === "manual" ? (
                   pending ? (
                     <>

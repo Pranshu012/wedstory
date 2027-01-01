@@ -14,7 +14,13 @@ import { api } from "@/lib/owner";
 import { guestSnapshot, type Snapshot } from "@/lib/delivery";
 import { rupees } from "@/lib/brand";
 import type { Overview, Project, Customer } from "@/lib/partners";
-import { Accounts, History, Settings, UpiApprovals } from "./admin";
+import {
+  Accounts,
+  History,
+  Settings,
+  UpiApprovals,
+  Activations,
+} from "./admin";
 import { Earnings } from "./landing";
 import { Order } from "./order";
 
@@ -29,6 +35,7 @@ type Page =
   | "Customers"
   | "Templates"
   | "Transactions"
+  | "Activations"
   | "Partners"
   | "Pricing"
   | "Order"
@@ -273,7 +280,9 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
       );
   }
   const tabs: Page[] = operator
-    ? ["Partners", "Pricing", "Transactions"]
+    ? data.activations
+      ? ["Activations", "Partners", "Pricing", "Transactions"]
+      : ["Partners", "Pricing", "Transactions"]
     : ["Invitations", "Customers", "Templates", "Transactions"];
   return (
     <main className="ps">
@@ -319,12 +328,15 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
             {message}
           </div>
         )}
-        {data && data.mode !== "live" && data.mode !== "manual" && (
-          <p className="psNotice">
-            {data.mode === "sandbox" ? "Sandbox" : "Test payments"} · Fictional
-            clients only. No real charges.
-          </p>
-        )}
+        {data &&
+          data.mode !== "live" &&
+          data.mode !== "manual" &&
+          data.mode !== "offline" && (
+            <p className="psNotice">
+              {data.mode === "sandbox" ? "Sandbox" : "Test payments"} ·
+              Fictional clients only. No real charges.
+            </p>
+          )}
         <fieldset disabled={busy} aria-busy={busy}>
           {!logged ? (
             admin && !api ? (
@@ -468,7 +480,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                       <strong>{rupees((data.totals?.b2b ?? 0) / 100)}</strong>
                     </div>
                     <div>
-                      Awaiting approval
+                      Partner applications
                       <strong>
                         {
                           data.partners.filter((p) => p.status === "pending")
@@ -513,9 +525,15 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                     onClick={() => tab(t)}
                   >
                     {t}
+                    {t === "Activations" && data.activations?.length
+                      ? " (" + data.activations.length + ")"
+                      : ""}
                   </button>
                 ))}
               </nav>
+              {operator && data.activations && page === "Activations" && (
+                <Activations orders={data.activations} act={act} />
+              )}
               {operator && data.pendingUpi && (
                 <UpiApprovals orders={data.pendingUpi} act={act} />
               )}
