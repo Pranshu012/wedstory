@@ -15,6 +15,15 @@ const name = z.string().trim().min(1).max(35);
 const schema = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("prices") }),
   z.strictObject({
+    action: z.literal("enquire"),
+    id: z.uuid(),
+    name,
+    phone: z.string().regex(/^\+?[0-9]{8,15}$/),
+    date: z.union([z.literal(""), z.iso.date()]),
+    idea: z.string().trim().min(10).max(600),
+    consent: z.literal(true),
+  }),
+  z.strictObject({
     action: z.literal("count"),
     slug: z.union([z.literal(""), design]),
     event: z.enum([
@@ -38,14 +47,43 @@ const schema = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("read"), id: z.uuid() }),
 ]);
 export function market(db: Store, store: Commerce) {
-  db.exec(`CREATE TABLE IF NOT EXISTS activity(day TEXT,slug TEXT,event TEXT,n INTEGER,PRIMARY KEY(day,slug,event));
+  db.exec(`CREATE TABLE IF NOT EXISTS custom_requests(id TEXT PRIMARY KEY,name TEXT,phone TEXT,date TEXT,idea TEXT,created INTEGER);
+ CREATE TABLE IF NOT EXISTS activity(day TEXT,slug TEXT,event TEXT,n INTEGER,PRIMARY KEY(day,slug,event));
  CREATE TABLE IF NOT EXISTS family_previews(id TEXT PRIMARY KEY, payload TEXT,expires INTEGER);
  CREATE INDEX IF NOT EXISTS family_expiry ON family_previews(expires);`);
   return (raw: unknown) => {
     const result = schema.safeParse(raw);
-    if (!result.success)
-      throw new RequestError(400, "Check the preview details.");
+    if (!result.success) throw new RequestError(400, "Check your details.");
     const m = result.data;
+    if (m.action === "enquire") {
+      const now = Date.now();
+      db.prepare("DELETE FROM custom_requests WHERE created<?").run(
+        now - 90 * 86400000,
+      );
+      if (db.prepare("SELECT id FROM custom_requests WHERE id=?").get(m.id))
+        return { id: m.id };
+      if (
+        Number(
+          db
+            .prepare(
+              "SELECT count(*) n FROM custom_requests WHERE phone=? AND created>?",
+            )
+            .get(m.phone, now - 86400000)!.n,
+        ) >= 3 ||
+        Number(db.prepare("SELECT count(*) n FROM custom_requests").get()!.n) >=
+          500
+      )
+        throw new RequestError(429, "Please try again later.");
+      db.prepare("INSERT INTO custom_requests VALUES(?,?,?,?,?,?)").run(
+        m.id,
+        m.name,
+        m.phone,
+        m.date,
+        m.idea,
+        now,
+      );
+      return { id: m.id };
+    }
     if (m.action === "prices")
       return Object.fromEntries(bands.map((b) => [b, retail(store.prices(b))]));
     if (m.action === "count") {

@@ -1,4 +1,5 @@
 "use client";
+import { bandFor } from "@/lib/brand";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
@@ -137,7 +138,9 @@ export function ProductCard({
       <div className="reelMeta">
         <div className="reelTitleRow">
           <div className="reelTitleText">
-            <p>{d.listing?.caption ?? d.collections[0]}</p>
+            <p>
+              {bandFor(d.id)} · {d.listing?.caption ?? d.collections[0]}
+            </p>
             <h3>
               <Link prefetch={false} href={"/templates/" + d.slug}>
                 {d.name}

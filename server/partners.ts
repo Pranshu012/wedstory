@@ -26,6 +26,7 @@ export type Scope = {
 const base = { id: z.uuid(), version: z.number().int().positive() };
 const money = z.number().int().min(0).max(100000000);
 const mutations = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("closeEnquiry"), id: z.uuid() }),
   z.strictObject({
     action: z.literal("activateOffline"),
     reference: z.uuid(),
@@ -136,6 +137,14 @@ export function partnerService(
       result.cards = Object.fromEntries(
         bands.map((b) => [b, store.prices(b)]),
       ) as Overview["cards"];
+      db.prepare("DELETE FROM custom_requests WHERE created<?").run(
+        Date.now() - 90 * 86400000,
+      );
+      result.enquiries = db
+        .prepare(
+          "SELECT * FROM custom_requests WHERE created>=? ORDER BY created DESC",
+        )
+        .all(Date.now() - 90 * 86400000) as Overview["enquiries"];
       result.insights = db
         .prepare(
           `SELECT slug,event,sum(n) n,0 value FROM activity WHERE day>=? GROUP BY slug,event
@@ -300,6 +309,12 @@ UNION ALL SELECT slug,CASE WHEN project IS NULL THEN 'Retail ' ELSE 'Partner ' E
         parsed.error.issues[0]?.message || "Please check your details.",
       );
     const m = parsed.data;
+    if (m.action === "closeEnquiry") {
+      if (!user.admin)
+        throw new RequestError(403, "Administrator access required.");
+      db.prepare("DELETE FROM custom_requests WHERE id=?").run(m.id);
+      return { overview: overview(user) };
+    }
     if (m.action === "activateOffline") {
       if (!user.admin || mode !== "offline")
         throw new RequestError(403, "Administrator access required.");

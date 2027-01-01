@@ -33,7 +33,6 @@
 .sampleOpener .artScreen {
   display: block;
 }
-.sampleCaption,
 .tryCover {
   display: flex;
   align-items: center;
@@ -47,9 +46,6 @@
   font-weight: 700;
   padding: 10px 18px;
   min-height: 44px;
-}
-.sampleCaption {
-  margin-top: 16px;
 }
 .firstLook .heroPhone {
   width: clamp(216px, 16.5vw, 258px);
@@ -326,9 +322,6 @@
   .firstLook .showcase .heroPhone {
     width: clamp(130px, min(42vw, 18svh), 188px);
   }
-  .firstLook .sampleCaption {
-    margin-top: 12px;
-  }
   .firstLook .heroGrid .showcase {
     padding-top: 18px;
   }
@@ -433,17 +426,6 @@
   .previewNav.ownerPreview:has(.compareBack) > div:first-child a svg {
     display: none;
   }
-}
-
-.sampleCaption::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 30px;
-}
-.sampleOpener:hover .sampleCaption {
-  color: white;
-  background: var(--wine);
 }
 
 .coverTitle {

@@ -7,33 +7,19 @@ import { sample, type Design } from "@/lib/catalogue";
 import { ProductCard } from "./product-card";
 import { Demo } from "./demo";
 
-type FilterKey =
-  "all" | "hindu" | "jain" | "destination" | "heritage" | "christian";
-
+import { bands, bandFor, type Band } from "@/lib/brand";
+type FilterKey = "all" | Band;
 const filterDefs: {
   key: FilterKey;
   label: string;
-  match: (design: Design) => boolean;
+  match: (d: Design) => boolean;
 }[] = [
   { key: "all", label: "All", match: () => true },
-  { key: "hindu", label: "Hindu", match: (d) => d.tags.includes("Hindu") },
-  { key: "jain", label: "Jain", match: (d) => d.tags.includes("Jain") },
-  {
-    key: "destination",
-    label: "Destination",
-    match: (d) => d.collections.includes("Destination Weddings"),
-  },
-  {
-    key: "heritage",
-    label: "Heritage",
-    match: (d) =>
-      d.collections.includes("Royal Heritage") || d.tags.includes("Heritage"),
-  },
-  {
-    key: "christian",
-    label: "Christian",
-    match: (d) => d.tags.includes("Christian"),
-  },
+  ...bands.map((b) => ({
+    key: b,
+    label: b,
+    match: (d: Design) => bandFor(d.id) === b,
+  })),
 ];
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -290,7 +276,7 @@ export function ShowcaseReel() {
         <div
           className="reelFilters"
           role="group"
-          aria-label="Filter collection by style"
+          aria-label="Filter invitations by price band"
         >
           {chips.map((chip) => (
             <button

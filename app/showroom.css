@@ -125,13 +125,6 @@
 .sampleFan .sampleOpener {
   z-index: 1;
 }
-.salon .sampleCaption {
-  margin: -3px 0 -18px;
-  white-space: nowrap;
-}
-.salon .sampleCaption:after {
-  z-index: 2;
-}
 .sideSample {
   position: absolute;
   width: calc(var(--front) * 0.86);
@@ -590,12 +583,6 @@
   }
   .salon .phone:before {
     inset: 2px;
-  }
-  .salon .sampleCaption {
-    font-size: 12px;
-    min-height: 42px;
-    padding: 7px 15px;
-    margin-top: -10px;
   }
   .editHead h2,
   .homeReel .reelHead h2 {

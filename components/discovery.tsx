@@ -1,6 +1,6 @@
 "use client";
 import { bandFor } from "@/lib/brand";
-import { usePrices, useCouple, VisitCount } from "./market";
+import { Price, CustomLink, usePrices, useCouple, VisitCount } from "./market";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { edits, editFor } from "@/lib/showroom";
@@ -45,6 +45,8 @@ export function Discovery() {
       ? new URLSearchParams(window.location.search)
       : new URLSearchParams();
     if (key) {
+      if (key === "edit") next.delete("price");
+      if (key === "price") next.delete("edit");
       if (value) next.set(key, value);
       else next.delete(key);
       next.delete("page");
@@ -219,7 +221,9 @@ export function Discovery() {
         edits.map((e) => (
           <section className="editShelf" key={e.key}>
             <div className="shelfHead">
-              <h2>{e.name}</h2>
+              <h2>
+                {e.name} <Price compact id={e.items[0].id} />
+              </h2>
               <p>{e.line}</p>
             </div>
             <Cards listing items={e.items} />
@@ -245,6 +249,7 @@ export function Discovery() {
           </button>
         </div>
       )}
+      {grouped && <CustomLink />}
       {items.length > 0 && (
         <div className="tryBand">
           <h2>

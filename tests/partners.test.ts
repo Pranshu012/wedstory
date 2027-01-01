@@ -553,11 +553,11 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
   assert.deepEqual(service.market({ action: "prices" }), {
     Essential: 699,
     Signature: 999,
-    Cinematic: 1999,
+    Cinematic: 1499,
   });
   for (const [slug, amount, cost] of [
     ["two-keys-on-cloth", 69900, 39900],
-    ["the-first-rain", 199900, 99900],
+    ["the-first-rain", 149900, 99900],
     ["the-window-seat", 99900, 49900],
   ] as const) {
     const design = catalogue.find((d) => d.slug === slug)!;
@@ -595,7 +595,7 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
   assert.deepEqual(service.market({ action: "prices" }), {
     Essential: 749,
     Signature: 999,
-    Cinematic: 1999,
+    Cinematic: 1499,
   });
   const sampleLink = {
     action: "share",
@@ -617,4 +617,38 @@ test("Experience rates, minimal family links, aggregate counts and admin access"
   const later = Date.now() + 86400010;
   t.mock.method(Date, "now", () => later);
   assert.throws(() => service.market({ action: "read", id }), /expired/);
+});
+
+test("Exclusive design requests are private, validated, retry-safe and removable by admin", async (t) => {
+  const service = publisher(":memory:", sandbox, admin);
+  t.after(() => service.close());
+  const { operator, register } = await setup(service);
+  const { partner } = await register("Commission");
+  const id = randomUUID(),
+    body = {
+      action: "enquire",
+      id,
+      name: "Sample",
+      phone: "+910000000000",
+      date: "",
+      idea: "A memory of the mountains",
+      consent: true,
+    };
+  assert.throws(() => service.market({ ...body, consent: false }));
+  assert.throws(() => service.market({ ...body, phone: "bad" }));
+  assert.deepEqual(service.market(body), { id });
+  service.market(body);
+  assert.equal(
+    (await partner({ action: "view" })).overview.enquiries,
+    undefined,
+  );
+  assert.equal(
+    (await operator({ action: "view" })).overview.enquiries?.length,
+    1,
+  );
+  await assert.rejects(partner({ action: "closeEnquiry", id }));
+  assert.deepEqual(
+    (await operator({ action: "closeEnquiry", id })).overview.enquiries,
+    [],
+  );
 });

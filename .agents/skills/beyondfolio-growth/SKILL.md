@@ -5,7 +5,7 @@ description: Evaluate and merchandise BeyondFolio invitations, set or audit reta
 
 # BeyondFolio merchandising
 
-Read docs/product/merchandising.md and the current gallery before deciding. Owner direction from the five-phase launch is to give new visitors a personal experience early, keep guest utilities inclusive and distinguish genuinely different experiences. The owner approved the direction. The specific initial prices are an experiment.
+Read docs/product/merchandising.md and the current gallery before deciding. Owner direction from the five-phase launch is to give new visitors a personal experience early, keep guest utilities inclusive and distinguish genuinely different experiences. The owner approved the direction. Owner revision: group the storefront by retail price, keep the phone artwork tappable without a separate sample button, and offer exclusive custom commissions by quote. Cinematic is ₹1,499. Preserve existing locked orders.
 
 1. Review the rendered phone opening, interaction, date and practical guest path. Record a reason to choose it, a concern and a distinctly different alternative. Do not rank artwork by file size, release date or technical test results.
 2. Place once in lib/showroom.ts. Keep the first four highlights diverse. Assign the correct experience in lib/brand.ts and matching price in lib/catalogue.ts. Quiet scroll, bespoke interaction and sustained cinematic choreography are different benefits. Never charge by religion.

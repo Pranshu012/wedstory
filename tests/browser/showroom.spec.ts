@@ -7,10 +7,10 @@ test("Explore, save and personalise a shortlist without re-entering details", as
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
-  await page.locator(".art-grand").click();
+  await page.locator(".art-cinematic").click();
   const cards = page.locator(".galleryCard");
   await expect(cards.locator("h3")).toHaveText(
-    edits[0].items.map((d) => d.name),
+    edits[2].items.map((d) => d.name),
   );
   const art = page.locator(".galleryArt");
   const first = await art.first().boundingBox();
@@ -36,11 +36,11 @@ test("Explore, save and personalise a shortlist without re-entering details", as
   await expect(covers).toHaveCount(2);
   await expect(covers.first()).toContainText("Amar");
   await expect(page.locator(".personalGrid")).toContainText(
-    "Cinematic · ₹1,999",
+    "Cinematic · ₹1,499",
   );
   await covers.first().click();
   const title = page.locator(".comparePreview .previewNav > span");
-  const names = edits[0].items.slice(0, 2).map((d) => d.name);
+  const names = edits[2].items.slice(0, 2).map((d) => d.name);
   await expect(title).toHaveText(names[0]);
   for (const name of [names[1], names[0]]) {
     await page.locator(".nextView").click();
@@ -55,7 +55,7 @@ test("Explore, save and personalise a shortlist without re-entering details", as
   await expect
     .poll(() => page.locator(".personalGrid").evaluate((e) => e.scrollLeft))
     .toBeGreaterThan(10);
-  await page.getByRole("button", { name: "Indian heritage" }).click();
+  await page.getByRole("button", { name: "Signature" }).click();
   await expect(covers).toHaveCount(edits[1].items.length);
   await expect(covers.first()).toContainText("Tara");
 });
@@ -65,7 +65,7 @@ test("Collections support history and saved designs can be removed", async ({
 }) => {
   await page.goto("/templates");
   await expect(page.locator(".editShelf")).toHaveCount(edits.length);
-  await page.getByRole("button", { name: "Love stories" }).click();
+  await page.getByRole("button", { name: "Essential" }).click();
   await page.locator(".galleryCard .saveDesign").first().click();
   await page.getByRole("button", { name: "Saved 1" }).click();
   await expect(page.locator(".galleryCard")).toHaveCount(1);
@@ -73,7 +73,7 @@ test("Collections support history and saved designs can be removed", async ({
   await expect(page.locator(".empty")).toBeVisible();
   await page.goBack();
   await expect(
-    page.getByRole("heading", { name: "Love stories", exact: true }),
+    page.getByRole("heading", { name: "Essential", exact: true }),
   ).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "Saved 0" })).toHaveAttribute(

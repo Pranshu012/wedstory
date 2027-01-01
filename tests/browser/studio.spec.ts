@@ -58,7 +58,12 @@ test("Homepage setup, sample, keyboard and mobile navigation", async ({
   await expect(
     page.getByRole("link", { name: "Add wedding details" }),
   ).toHaveAttribute("href", "/start");
-  await page.getByRole("button", { name: "Open sample invitation" }).click();
+  await expect(page.locator(".hero")).not.toContainText(
+    "Open sample invitation",
+  );
+  await page
+    .getByRole("button", { name: "Try Palace Garden Original" })
+    .click();
   const modal = page.getByRole("dialog");
   await expect(
     modal
@@ -347,6 +352,8 @@ test("Automated WCAG A and AA scan", async ({ page }) => {
   for (const url of [
     "/",
     "/templates",
+    "/custom",
+    "/pricing",
     "/start",
     "/templates/the-window-seat",
     "/create/the-window-seat",

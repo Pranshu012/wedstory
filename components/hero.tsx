@@ -3,7 +3,7 @@ import { trySample, useCouple } from "./market";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "./site-image";
-import { ArrowDown, MoveRight, Play } from "lucide-react";
+import { ArrowDown, MoveRight } from "lucide-react";
 import { featured, type Design } from "@/lib/catalogue";
 import { edits } from "@/lib/showroom";
 import { thumbPath } from "@/lib/thumbs";
@@ -15,7 +15,8 @@ export function Hero() {
   const design = featured[0];
   const couple = useCouple();
   const sides = edits
-    .filter((g) => g.key === "grand" || g.key === "escapes")
+    .filter((g) => g.key !== "signature")
+    .reverse()
     .map((g) => g.items[0]);
   return (
     <section className="hero firstLook salon">
@@ -76,7 +77,14 @@ export function Hero() {
             </button>
           ))}
           <div className="sampleOpener">
-            <div className="heroPhone phone">
+            <button
+              className="heroPhone phone"
+              type="button"
+              onPointerEnter={() => preloadInvitation(design)}
+              onFocus={() => preloadInvitation(design)}
+              onClick={() => show(design)}
+            >
+              <span className="sr-only">Try {design.name}</span>
               <div className="artScreen">
                 <Cover
                   data={trySample(design, couple)}
@@ -85,16 +93,6 @@ export function Hero() {
                   thumb
                 />
               </div>
-            </div>
-            <button
-              className="sampleCaption"
-              aria-label="Open sample invitation"
-              onPointerEnter={() => preloadInvitation(design)}
-              onFocus={() => preloadInvitation(design)}
-              onClick={() => show(design)}
-            >
-              <Play size={13} fill="currentColor" />
-              Open sample invitation
             </button>
           </div>
         </div>

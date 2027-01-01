@@ -14,7 +14,7 @@ test("Show prices during discovery and keep intake free of prices, then share a 
     "/start?design=the-window-seat",
   ]) {
     await page.goto(url);
-    if (url === "/" || url.startsWith("/start"))
+    if (url.startsWith("/start"))
       await expect(page.locator("body")).not.toContainText(/₹/);
     else await expect(page.locator("body")).toContainText("₹999");
   }

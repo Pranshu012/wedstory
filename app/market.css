@@ -277,3 +277,202 @@
 .bfTall > button:first-child > span:last-child {
   z-index: 4;
 }
+.lookTile .bfTilePrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 13px;
+}
+.bfTilePrice .bfPrice,
+.editNav .bfPrice,
+.shelfHead .bfPrice {
+  display: inline;
+  font-style: normal;
+  margin: 0;
+  color: inherit;
+}
+.editNav .bfPrice {
+  font-size: 12px;
+  margin-left: 6px;
+}
+.shelfHead .bfPrice {
+  font-size: 18px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.bfCustomTab {
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 14px;
+  min-height: 44px;
+}
+.bfBespoke {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #4a1826;
+  color: #fff5e4;
+  padding: clamp(22px, 4vw, 52px);
+  border-radius: 12px;
+  margin: 40px 0;
+}
+.bfBespoke small {
+  color: #f2d5a2;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+.bfBespoke h2 {
+  margin: 10px 0;
+  font-size: clamp(32px, 3vw, 46px);
+}
+.bfBespoke strong {
+  color: #ffedcb;
+  white-space: nowrap;
+}
+.bfBespoke p {
+  color: #fae9d9;
+}
+.bfCommission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 100px);
+  margin-block: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+.bfCommission p {
+  line-height: 1.7;
+  color: var(--sub);
+}
+.bfCanvas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(420px, 42vw, 640px);
+  display: flex;
+  align-items: flex-end;
+  border-radius: 130px 130px 8px 8px;
+  padding: 8%;
+  margin: 22px 0;
+  background: #441321;
+}
+.bfCanvas img {
+  object-fit: cover;
+  z-index: -2;
+}
+.bfCanvas:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, #30101cf5);
+  z-index: -1;
+}
+.bfCanvas h1,
+.bfCanvas i,
+.bfCanvas .eyebrow {
+  color: #fff5e2;
+}
+.bfCanvas h1 {
+  margin-top: 14px;
+}
+.bfBrief {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 44px);
+  background: #fffcf6;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.bfBrief label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+.bfBrief input:not([type="checkbox"]),
+.bfBrief textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #bba896;
+  border-radius: 6px;
+  background: white;
+  font: 500 16px/1.5 var(--sans);
+  appearance: none;
+}
+.bfBrief .bfPermission {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  font-size: 13px;
+  font-weight: 500;
+}
+.bfPermission input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--wine);
+}
+@media (max-width: 800px) {
+  .bfCommission {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .bfCanvas {
+    min-height: 250px;
+    border-radius: 65px 65px 8px 8px;
+    margin: 12px 0;
+  }
+  .bfBespoke {
+    flex-direction: column;
+    align-items: start;
+  }
+  .editNav .bfPrice {
+    display: block;
+    margin: 0;
+  }
+  .editNav button {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .bfCustomTab {
+    font-size: 12px;
+  }
+  .lookTile .bfTilePrice {
+    font-size: 11px;
+  }
+  .editGrid .lookTile {
+    aspect-ratio: 1.04;
+  }
+  .lookTile:before {
+    background: linear-gradient(
+      0deg,
+      #1b1009fa,
+      #1b100999 36%,
+      transparent 80%
+    );
+  }
+}
+.edits .editHead .link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 740px) {
+  .editNav button:has(.bfPrice) {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 3px;
+  }
+  .editNav .bfCustomTab {
+    border: 1px solid var(--line);
+    border-radius: 30px;
+  }
+  .edits .editHead h2 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+}

@@ -10,7 +10,7 @@ The competitor sample covers Indian invitation websites, excluding video-only ca
 | [Cordially Yours](https://cordiallyyours.in/pricing/) | ₹999 invitation and ₹1,799 with guest responses and family tools | Include RSVP and the private dashboard even at entry. Demonstrate both. |
 | [Wedsaro](https://www.wedsaro.com/pricing) | ₹799 entry, ₹999, ₹1,599 and ₹2,999 design levels, with higher bespoke options | Three levels make the decision easier. Use the opening and storytelling to explain the upgrade. |
 
-Keep the existing ₹999 Signature and ₹499 starting partner quote. A ₹1,199 flagship price would introduce a price increase before establishing a baseline. The ₹699 entry is a complete wedding website. Cinematic earns ₹1,999 through full-screen choreography and illustrated scenes. No countdown promotion or invented comparison price. Wholesale rates are our own proposed economics, not verified competitor terms. Before staff time, taxes or other costs, the launch retail minus first wholesale rate leaves ₹300, ₹500 or ₹1,000 for a partner selling at retail. Partners set their own price.
+Keep the existing ₹999 Signature and ₹499 starting partner quote. A ₹1,199 flagship price would introduce a price increase before establishing a baseline. The ₹699 entry is a complete wedding website. Cinematic is now ₹1,499 through full-screen choreography and illustrated scenes. No countdown promotion or invented comparison price. Wholesale rates are our own proposed economics, not verified competitor terms. Before staff time, taxes or other costs, the launch retail minus first wholesale rate leaves ₹300, ₹500 or ₹500 for a partner selling at retail. Partners set their own price.
 
 ## Placement and audit
 
@@ -19,10 +19,10 @@ Reviewed mobile preview openings at 390 × 844, product descriptions, interactio
 | Design | Collection | Art / sales fit | Why it belongs here and what to watch |
 |---|---|---|---|
 | Palace Garden Original | Signature | 9 / 9 | Homepage centre. Burgundy curtains frame a name seal with an obvious tap. Keep a direct route around scratching. |
-| The First Rain | Cinematic | 9 / 9 | Lead grand openings. Kingfishers, the clasp and monsoon scene tell a coherent story. Show names beyond the initials. |
-| The Moonlit Baraat | Signature | 9 / 9 | Lead heritage. The wedding procession makes the ritual obvious. Keep names clear against the sky. |
-| Where the Tide Meets Us | Essential | 9 / 9 | Lead escapes. Aerial beach, long shadows and dress create a clear silhouette on a small screen. Watch sand contrast. |
-| The Two O’Clock Roofs | Signature | 9 / 8 | Lead love stories. The guests signal between rooftops. Preserve the lantern prompt. |
+| The First Rain | Cinematic | 9 / 9 | Lead Cinematic. Kingfishers, the clasp and monsoon scene tell a coherent story. Show names beyond the initials. |
+| The Moonlit Baraat | Signature | 9 / 9 | Signature heritage pick. The wedding procession makes the ritual obvious. Keep names clear against the sky. |
+| Where the Tide Meets Us | Essential | 9 / 9 | Lead Essential. Aerial beach, long shadows and dress create a clear silhouette on a small screen. Watch sand contrast. |
+| The Two O’Clock Roofs | Signature | 9 / 8 | Signature storytelling pick. The guests signal between rooftops. Preserve the lantern prompt. |
 | A Sea of Stars | Cinematic | 9 / 8 | Pearl and fan opening reads well in miniature. The underwater story appeals to couples seeking fantasy. |
 | The Sunday Show | Cinematic | 9 / 8 | Film slate offers a clear action and recognisable cinema setting. Watch long names on the slate. |
 | Wild at Heart | Cinematic | 9 / 8 | Tiger embroidery and a physical zipper invite discovery. Retain tap access. |
@@ -43,3 +43,9 @@ Reviewed mobile preview openings at 390 × 844, product descriptions, interactio
 - Admin → Insights shows monthly aggregate actions and recorded order transitions. The storefront honours Do Not Track and Global Privacy Control for activity events. No identity field is accepted. Counts can include repeats and automated requests. Financial decisions should use the separate Transactions record. A preview is not a sale.
 - First compare two complete, comparable periods. Review previews and saves by design, then offline requests, paid orders, refunds and confirmed revenue by channel. Use requests divided by previews as a directional ratio only. Investigate high requests with few approvals as a possible payment follow-up issue. Do not infer unique conversion, time on site or a causal lift.
 - Test one change at a time. First compare Rain with Sea of Stars in the lead slot. Retain a lower-view religious design if it supports a distinct group. Review fulfilment costs before adding paid concierge, AI images or stationery. Do not advertise these as available.
+
+## Price-led storefront revision
+
+The owner chose three price bands in place of themed shelves, a separate custom category by quotation and a clean tappable phone display. Existing payment requests keep their original quote. Cinematic now starts at ₹1,499 for new retail orders. Partner prices are unchanged. The price shown in production comes from the server.
+
+The custom form sends a private brief to Admin → Custom. Review the date and idea, call the customer, agree on scope, exclusive use, price and timing, then close and delete the request when handled. It does not trigger payment, publication or automated design work. Requests expire from the queue after 90 days and are purged on subsequent submissions or admin access.

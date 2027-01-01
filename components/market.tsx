@@ -52,7 +52,7 @@ export function trySample(d: Design, c?: Couple) {
     e.date = new Date(Date.parse(e.date) + delta).toISOString().slice(0, 10);
   return s;
 }
-async function call(body: object) {
+export async function call(body: object) {
   const res = await fetch(api + "/market", {
     method: "POST",
     credentials: "omit",
@@ -110,7 +110,13 @@ export function usePrices() {
   }, []);
   return values;
 }
-export function Price({ id }: { id: string }) {
+export function Price({
+  id,
+  compact = false,
+}: {
+  id: string;
+  compact?: boolean;
+}) {
   const band = bandFor(id);
   const values = usePrices();
   const amount = api
@@ -118,7 +124,8 @@ export function Price({ id }: { id: string }) {
     : packages.find((p) => p.name === band)?.price;
   return (
     <span className="bfPrice">
-      {band} {amount ? " · " + rupees(amount) : " · price at review"}
+      {!compact && band + " · "}
+      {amount ? rupees(amount) : "Price at review"}
     </span>
   );
 }
@@ -278,6 +285,7 @@ export function Plans() {
           );
         })}
       </div>
+      <CustomLink />
       <h2>
         Every design <i>includes</i>
       </h2>
@@ -403,4 +411,16 @@ export function useFamily(slug: string) {
     };
   }, [slug]);
   return family;
+}
+export function CustomLink() {
+  return (
+    <Link className="bfBespoke" href="/custom">
+      <div>
+        <small>Custom design · By quote</small>
+        <h2>An invitation only you could send.</h2>
+        <p>Commission original artwork and animation inspired by your story.</p>
+      </div>
+      <strong>Request a free quote →</strong>
+    </Link>
+  );
 }

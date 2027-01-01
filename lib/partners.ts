@@ -113,6 +113,14 @@ export type Overview = {
   cards?: Record<Band, Pricing>;
   schedule?: Record<Band, Pricing["tiers"]>;
 
+  enquiries?: {
+    id: string;
+    name: string;
+    phone: string;
+    date: string;
+    idea: string;
+    created: number;
+  }[];
   insights?: { slug: string; event: string; n: number; value: number }[];
   activations?: {
     reference: string;

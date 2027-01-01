@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Price } from "./market";
 import { Heart } from "lucide-react";
 import { edits } from "@/lib/showroom";
 export function CollectionNav({
@@ -26,8 +28,16 @@ export function CollectionNav({
             <Heart size={15} fill={count ? "currentColor" : "none"} />
           )}
           {name}
+          {edits.map((e) =>
+            e.key === key ? (
+              <Price key={key} compact id={e.items[0].id} />
+            ) : null,
+          )}
         </button>
       ))}
+      <Link className="link bfCustomTab" href="/custom">
+        Custom design
+      </Link>
     </div>
   );
 }

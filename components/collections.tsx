@@ -1,3 +1,4 @@
+import { Price } from "./market";
 import Link from "next/link";
 import { ArrowUpRight, MoveRight } from "lucide-react";
 import { catalogue } from "@/lib/catalogue";
@@ -13,7 +14,7 @@ export function Collections() {
     >
       <div className="editHead">
         <h2 id="editsHeading">
-          Find your <i>style</i>
+          Choose your <i>collection</i>
         </h2>
         <Link prefetch={false} className="link" href="/templates">
           View all {catalogue.length}
@@ -36,11 +37,27 @@ export function Collections() {
             />
             <div>
               <strong>{group.name}</strong>
-              <span>{group.items.length} designs</span>
+              <div className="bfTilePrice">
+                <Price compact id={group.items[0].id} /> · {group.items.length}{" "}
+                designs
+              </div>
             </div>
             <ArrowUpRight size={19} />
           </Link>
         ))}
+        <Link className="lookTile art-custom" href="/custom">
+          <Image
+            src="/art/hands.webp"
+            alt=""
+            fill
+            sizes="(max-width:640px) 46vw,23vw"
+          />
+          <div>
+            <strong>Custom design</strong>
+            <span>Exclusive · By quote</span>
+          </div>
+          <ArrowUpRight size={19} />
+        </Link>
       </div>
     </section>
   );

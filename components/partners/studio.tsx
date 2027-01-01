@@ -37,6 +37,7 @@ type Page =
   | "Transactions"
   | "Activations"
   | "Partners"
+  | "Custom"
   | "Insights"
   | "Pricing"
   | "Order"
@@ -303,8 +304,15 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
   }
   const tabs: Page[] = operator
     ? data.activations
-      ? ["Activations", "Partners", "Pricing", "Insights", "Transactions"]
-      : ["Partners", "Pricing", "Insights", "Transactions"]
+      ? [
+          "Activations",
+          "Partners",
+          "Pricing",
+          "Custom",
+          "Insights",
+          "Transactions",
+        ]
+      : ["Partners", "Pricing", "Custom", "Insights", "Transactions"]
     : ["Invitations", "Customers", "Templates", "Transactions"];
   return (
     <main className="ps">
@@ -547,6 +555,9 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                     onClick={() => tab(t)}
                   >
                     {t}
+                    {t === "Custom" && data.enquiries?.length
+                      ? " (" + data.enquiries.length + ")"
+                      : ""}
                     {t === "Activations" && data.activations?.length
                       ? " (" + data.activations.length + ")"
                       : ""}
@@ -640,6 +651,50 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                     act={act}
                   />
                 </>
+              )}
+              {page === "Custom" && operator && (
+                <section className="psPanel bfQueue">
+                  <h2>Custom design enquiries</h2>
+                  <p>
+                    Discuss the concept, delivery date, exclusivity and fee
+                    before accepting any payment. Requests leave this queue
+                    after 90 days.
+                  </p>
+                  <button className="link" onClick={() => tab("Custom")}>
+                    Refresh enquiries
+                  </button>
+                  {!data.enquiries?.length && <p>No open requests.</p>}
+                  {data.enquiries?.map((r) => (
+                    <article key={r.id} style={{ overflowWrap: "anywhere" }}>
+                      <small>
+                        #{r.id.slice(0, 8)} · Received{" "}
+                        {new Date(r.created).toLocaleDateString("en-IN")}
+                      </small>
+                      <h3>{r.name}</h3>
+                      <a className="link" href={"tel:" + r.phone}>
+                        {r.phone}
+                      </a>
+                      <p>Wedding date · {r.date || "To be decided"}</p>
+                      <p style={{ whiteSpace: "pre-wrap" }}>{r.idea}</p>
+                      <button
+                        className="link"
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              "Permanently remove this enquiry and its contact details?",
+                            )
+                          )
+                            void act(
+                              { action: "closeEnquiry", id: r.id },
+                              "Enquiry removed.",
+                            );
+                        }}
+                      >
+                        Close and delete
+                      </button>
+                    </article>
+                  ))}
+                </section>
               )}
               {page === "Insights" && operator && (
                 <section className="psPanel">

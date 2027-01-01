@@ -84,6 +84,9 @@ export function Header() {
                 <Link prefetch={false} href="/templates">
                   All invitations <ArrowUpRight size={16} />
                 </Link>
+                <Link prefetch={false} href="/custom">
+                  Custom design <ArrowUpRight size={16} />
+                </Link>
                 {edits.map((e) => (
                   <Link
                     prefetch={false}

@@ -3,7 +3,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brand } from "./brand";
 import { getDesign, getDraftDesign, catalogue, archived } from "./catalogue";
-export const pages = ["/", "/templates", "/how-it-works", "/about", "/contact"];
+export const pages = [
+  "/",
+  "/templates",
+  "/how-it-works",
+  "/about",
+  "/contact",
+  "/custom",
+];
 export function seo(
   title: string,
   description: string,

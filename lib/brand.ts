@@ -26,11 +26,11 @@ export const packages = [
     price: invitationPrice,
     description:
       "Give guests a part to play. Open a curtain, light a rooftop or develop a postcard.",
-    cover: "w7",
+    cover: "w15",
   },
   {
     name: "Cinematic",
-    price: 1999,
+    price: 1499,
     description:
       "Begin with a full-screen scene. Unlock the monsoon or dive beneath the stars.",
     cover: "w19",

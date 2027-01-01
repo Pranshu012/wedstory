@@ -75,6 +75,18 @@ export function commerce(db: Store, mode: string) {
         ),
       ),
     );
+  // Migrate only the original Cinematic retail rate, never stored quotes or wholesale tiers.
+  const cinematic = prices("Cinematic");
+  if (cinematic.standard === 1999 && cinematic.revision === 0) {
+    db.prepare("UPDATE pricing SET config=? WHERE id=?").run(
+      JSON.stringify({
+        ...cinematic,
+        standard: packages[2].price,
+        revision: 1,
+      }),
+      cardId("Cinematic"),
+    );
+  }
   const monthly = (partner: string) =>
     Number(
       db
