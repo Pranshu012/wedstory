@@ -235,12 +235,6 @@
   isolation: isolate;
 }
 
-/* Override hero .lake background rule (z-index: -2) on the Kashmir cover */
-.reelScreen .cover.lake {
-  z-index: 0;
-  animation: none;
-}
-
 .reelMeta {
   display: flex;
   flex-direction: column;

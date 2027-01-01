@@ -278,7 +278,7 @@ body:has(dialog[open]) {
   background: var(--ivory);
   border-bottom: 1px solid var(--line);
 }
-.lake {
+.hero > .lake {
   z-index: -2;
   object-fit: fill;
   animation: paint 0.5s both;
@@ -1197,7 +1197,7 @@ dialog::backdrop {
   .showcase {
     transform: translateX(-1%);
   }
-  .lake {
+  .hero > .lake {
     object-fit: cover;
     object-position: 70% center;
   }

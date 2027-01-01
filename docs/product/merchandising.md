@@ -51,3 +51,7 @@ The owner chose three price bands in place of themed shelves, a separate custom 
 The custom form sends a private brief to Admin → Custom. Review the date and idea, call the customer, agree on scope, exclusive use, price and timing, then close and delete the request when handled. It does not trigger payment, publication or automated design work. Requests expire from the queue after 90 days and are purged on subsequent submissions or admin access.
 
 Custom Design occupies the fourth pricing card, by quote. Configure CUSTOM_WHATSAPP on the Worker with international digits only. After Admin saves a brief, the customer can open a WhatsApp draft with the same request reference and details. Sending requires their confirmation in WhatsApp. Check Admin even when no message arrives. Its reply link opens a separate draft to the customer. WhatsApp copies are independent of the Admin retention period.
+
+## Owner feedback on Essential and Signature
+
+The owner found ₹699 and ₹999 too similar. Before expanding either band, compare their personalised gallery covers and actual guest journeys side by side. Identify a visible difference in storytelling or interaction beyond the palette. A single date reveal cannot define Signature because Essential already includes one. Additional Essential designs are under consideration. No change to existing entitlements or prices was requested.

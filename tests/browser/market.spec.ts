@@ -34,3 +34,31 @@ test("Custom Design is the fourth pricing option", async ({ page }) => {
   await cards.last().click();
   await expect(page.locator(".bfBrief [name=idea]")).toBeVisible();
 });
+
+test("Kashmir artwork stays above the personalised gallery background", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "bf.try.v1",
+      JSON.stringify({ first: "Diya", second: "Ved", date: "2030-03-12" }),
+    ),
+  );
+  await page.goto("/templates/");
+  const card = page.locator(".galleryArt .cover.lake");
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toContainText("Diya");
+  await expect
+    .poll(() =>
+      card
+        .locator("img")
+        .evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  for (const width of [360, 390, 430, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await card.evaluate((el) => parseInt(getComputedStyle(el).zIndex) || 0),
+    ).toBeGreaterThanOrEqual(0);
+  }
+});

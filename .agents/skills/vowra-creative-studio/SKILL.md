@@ -54,3 +54,5 @@ Product audits may inspect contracts and document gaps without starting producti
 - Take principles only. Change art, composition, interaction **and** narrative. Reject a reskin, a familiar reveal over ordinary cards, an interchangeable illustrated backdrop or a strong cover followed by a generic form.
 - Never pass prompts off as art, a text description as a phone study, or a test run as artistic approval. Missing capability means report exactly what remains unverified and stop that stage.
 - At each stop follow [memory conventions](references/memory.md). State the current stage and revision, evidence, unresolved decision and next action. Never self-approve, publish, send, push or deploy through this skill by default.
+
+**Price-band review.** The owner reported that Essential and Signature feel alike. Compare the proposed experience with an adjacent price band in the personalised gallery and after opening. Show what the guest experiences for the difference in price. See docs/product/merchandising.md in the repository. Verify that every cover is visible with saved names as well as without them.
