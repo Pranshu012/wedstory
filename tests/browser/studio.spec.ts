@@ -266,7 +266,7 @@ test("Mobile editor and reduced motion", async ({ page }) => {
   await expect(page.getByLabel("First partner’s name")).toBeVisible();
   await capture(page, "editor-mobile");
   await page.getByLabel("First partner’s name").fill("Riya");
-  await page.getByText("Preview", { exact: true }).first().click();
+  await page.locator(".reviewLive .journeyCaption").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator("h2")).toContainText("Riya");
   await dialog.getByText("Show cover").click();
@@ -296,7 +296,7 @@ test("Narrow-screen form steps, gallery removal and an uploaded cover portrait",
   await expect(page.getByLabel("Photo gallery")).toBeDisabled();
   await fit(page);
   await page.getByText("Next", { exact: true }).click();
-  await page.getByText("Preview", { exact: true }).first().click();
+  await page.locator(".reviewLive .journeyCaption").click();
   await expect(page.locator("dialog .cover img")).toHaveAttribute(
     "src",
     /^data:image/,

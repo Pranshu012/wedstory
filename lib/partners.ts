@@ -122,7 +122,9 @@ export type Overview = {
     created: number;
   }[];
   insights?: { slug: string; event: string; n: number; value: number }[];
+  codeCheckout?: boolean;
   activations?: {
+    activation?: string | null;
     reference: string;
     slug: string;
     amount: number;

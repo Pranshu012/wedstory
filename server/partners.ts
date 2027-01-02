@@ -1,6 +1,6 @@
 import { bands } from "../lib/brand";
 import { cardId } from "./commerce";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import type { Store } from "./store";
 import { z } from "zod";
 import { snapshotSchema, type Receipt, type Snapshot } from "../lib/delivery";
@@ -26,6 +26,13 @@ export type Scope = {
 const base = { id: z.uuid(), version: z.number().int().positive() };
 const money = z.number().int().min(0).max(100000000);
 const mutations = z.discriminatedUnion("action", [
+  z.strictObject({
+    action: z.literal("issueActivation"),
+    reference: z.uuid(),
+    amount: money,
+    utr: z.string().regex(/^\d{12}$/),
+    received: z.literal(true),
+  }),
   z.strictObject({ action: z.literal("closeEnquiry"), id: z.uuid() }),
   z.strictObject({
     action: z.literal("activateOffline"),
@@ -71,7 +78,9 @@ const mutations = z.discriminatedUnion("action", [
   z.strictObject({
     action: z.literal("order"),
     ...base,
+    activation: z.string().optional(),
     operation: z.enum([
+      "redeem",
       "status",
       "checkout",
       "publish",
@@ -104,6 +113,7 @@ export function partnerService(
   admin: Admin | undefined,
   run: (scope: Scope, input: unknown) => Promise<Receipt>,
   receipt: (scope: Scope) => Receipt,
+  codeCheckout: boolean,
 ) {
   const access = auth(db, admin);
   const listing = `SELECT p.id,p.customer,p.slug,p.title,p.date,p.updated,p.version,p.sale,p.collected,p.credit,
@@ -133,6 +143,7 @@ export function partnerService(
     result.name = user.name;
     result.role = user.admin ? "admin" : "partner";
     if (user.admin) {
+      result.codeCheckout = codeCheckout;
       result.pricing = pricing;
       result.cards = Object.fromEntries(
         bands.map((b) => [b, store.prices(b)]),
@@ -158,8 +169,9 @@ UNION ALL SELECT slug,CASE WHEN project IS NULL THEN 'Retail ' ELSE 'Partner ' E
       if (mode === "offline")
         result.activations = db
           .prepare(
-            `SELECT o.reference,o.slug,o.amount,p.partner,coalesce(a.name,r.name) name,coalesce(a.email,r.phone) contact,r.created
+            `SELECT o.reference,o.slug,o.amount,p.partner,coalesce(a.name,r.name) name,coalesce(a.email,r.phone) contact,r.created,c.code activation
        FROM offline_requests r JOIN purchases o ON r.reference=o.reference
+       LEFT JOIN activation_codes c ON c.reference=o.reference
        LEFT JOIN projects p ON p.id=o.project LEFT JOIN partners a ON a.id=p.partner
        WHERE o.mode='offline' AND o.state='pending' ORDER BY r.created DESC`,
           )
@@ -315,8 +327,30 @@ UNION ALL SELECT slug,CASE WHEN project IS NULL THEN 'Retail ' ELSE 'Partner ' E
       db.prepare("DELETE FROM custom_requests WHERE id=?").run(m.id);
       return { overview: overview(user) };
     }
+    if (m.action === "issueActivation") {
+      if (!user.admin || mode !== "offline" || !codeCheckout)
+        throw new RequestError(403, "Administrator access required.");
+      db.atomic(() => {
+        const result = db
+          .prepare(
+            `UPDATE OR IGNORE purchases SET provider=? WHERE mode='offline' AND state='pending' AND amount=? AND reference=? AND provider=reference
+        AND (project IS NULL OR project IN (SELECT p.id FROM projects p JOIN partners a ON a.id=p.partner WHERE a.status='approved'))`,
+          )
+          .run("upi:" + m.utr, m.amount, m.reference);
+        if (!result.changes)
+          throw new RequestError(
+            409,
+            "Check the order, amount and partner. A bank reference can only be used once.",
+          );
+        db.prepare("INSERT INTO activation_codes VALUES(?,?)").run(
+          m.reference,
+          randomBytes(6).toString("hex").toUpperCase(),
+        );
+      });
+      return { overview: overview(user) };
+    }
     if (m.action === "activateOffline") {
-      if (!user.admin || mode !== "offline")
+      if (!user.admin || mode !== "offline" || codeCheckout)
         throw new RequestError(403, "Administrator access required.");
       db.atomic(() => {
         const update = db
@@ -455,6 +489,7 @@ UNION ALL SELECT slug,CASE WHEN project IS NULL THEN 'Retail ' ELSE 'Partner ' E
       const order = await run(scope, {
         slug: value.slug,
         action: m.operation,
+        activation: m.activation,
         revision: m.revision,
         expectedAmount: m.expectedAmount,
         ...(m.operation === "publish"

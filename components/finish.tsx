@@ -266,7 +266,11 @@ export function Finish() {
       ? publishedUrl(order.guest, design.slug)
       : "";
   const trial = order?.mode === "sandbox";
-  async function act(action: Command["action"], buyer?: Command["buyer"]) {
+  async function act(
+    action: Command["action"],
+    buyer?: Command["buyer"],
+    activation?: string,
+  ) {
     if (!draft || busy) return;
     wait(true);
     warn("");
@@ -286,6 +290,7 @@ export function Finish() {
         order,
         action === "publish" ? guestSnapshot(draft, true) : undefined,
         buyer,
+        activation,
       );
       put(next);
       if (next.checkout) {
@@ -304,9 +309,11 @@ export function Finish() {
         );
       if (action === "status" && next.state === "pending")
         say(
-          next.mode === "offline"
-            ? "Awaiting confirmation from the studio. Your request is saved."
-            : "No confirmed payment yet. If you’ve paid, wait a moment and check again.",
+          next.codeIssued
+            ? "Your code is ready. Check your WhatsApp conversation."
+            : next.mode === "offline"
+              ? "Awaiting confirmation from the studio. Your request is saved."
+              : "No confirmed payment yet. If you’ve paid, wait a moment and check again.",
         );
       approve(false);
       edit(false);
@@ -585,6 +592,8 @@ export function Finish() {
                   <OfflineOrder
                     order={order}
                     busy={busy}
+                    redeem={(code) => void act("redeem", undefined, code)}
+                    template={design.name}
                     submit={(buyer) => void act("checkout", buyer)}
                     refresh={() => void act("status")}
                   />

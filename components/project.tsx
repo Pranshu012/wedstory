@@ -1,6 +1,6 @@
 "use client";
 import { trySample, useCouple, useFamily, VisitCount } from "./market";
-import { fullPreview } from "@/lib/full-preview";
+
 import Link from "next/link";
 import { useState, useEffect, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
@@ -278,22 +278,16 @@ export function Preview({ design }: { design: Design }) {
             {existing && design.status !== "archived" && (
               <Link
                 prefetch={false}
-                href={"/finish?draft=" + draft.id}
+                href={
+                  "/create/" + design.slug + "?draft=" + draft.id + "&review=1"
+                }
                 className="btn small"
               >
-                Make it yours <MoveRight size={17} />
+                Review details <MoveRight size={17} />
               </Link>
             )}
           </div>
-          <Invitation
-            design={design}
-            data={
-              existing && design.status !== "archived"
-                ? fullPreview(draft.data, design)
-                : draft.data
-            }
-            key={key}
-          />
+          <Invitation design={design} data={draft.data} key={key} />
         </main>
       )}
     </Project>

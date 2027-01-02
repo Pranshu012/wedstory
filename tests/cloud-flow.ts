@@ -21,7 +21,8 @@ async function main() {
     await first.getByLabel("Address").fill("Pune");
     await submit.click();
     await submit.click();
-    await first.getByText("Make it yours", { exact: true }).click();
+    await first.getByText("Compare designs", { exact: true }).click();
+    await first.locator(".personalGrid article button.btn").first().click();
     await first.goto(site + "/dashboard/");
     await first.locator(".bfCloud summary").click();
     await first.getByText("Create private account").click();

@@ -28,11 +28,12 @@ export function Order({
   const paid = !!order.guest || order.state === "paid";
   const [dirty, setDirty] = useState(false);
   const [consent, approve] = useState(false);
-  function execute(operation: string) {
+  function execute(operation: string, activation?: string) {
     return act(
       {
         action: "order",
         operation,
+        activation,
         id: p.id,
         version: p.version,
         revision: order.revision,
@@ -238,6 +239,8 @@ export function Order({
               ) : order.mode === "offline" ? (
                 <OfflineOrder
                   wholesale
+                  template={design.name}
+                  redeem={(code) => void execute("redeem", code)}
                   order={order}
                   busy={dirty}
                   submit={() => void execute("checkout")}

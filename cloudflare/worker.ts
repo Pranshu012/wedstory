@@ -1,9 +1,11 @@
+import { studioUpi } from "../lib/brand";
 import { backups } from "./backups";
 import { engine, RequestError } from "../server/engine";
 import { sessionSeconds, validAdmin } from "../server/auth";
 import { sqlite, type Storage } from "./sql";
 
 interface Env {
+  PAYMENT_WHATSAPP?: string;
   CUSTOM_WHATSAPP?: string;
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;
@@ -45,6 +47,7 @@ export class Studio {
   constructor(ctx: { storage: Storage }, env: Env) {
     this.storage = ctx.storage;
     this.whatsapp = env.CUSTOM_WHATSAPP;
+    const phone = env.PAYMENT_WHATSAPP ?? "919588823762";
     const db = sqlite(ctx.storage);
     this.vault = backups(db);
     this.testing = env.LOCAL_TEST === "yes";
@@ -56,6 +59,10 @@ export class Studio {
       db,
       {
         mode: this.testing ? "sandbox" : "offline",
+        upi:
+          !this.testing && /^[1-9]\d{7,14}$/.test(phone)
+            ? { address: studioUpi.address, name: studioUpi.name, phone }
+            : undefined,
         async create(reference) {
           if (!env.LOCAL_TEST)
             throw new RequestError(403, "Offline activation only.");

@@ -138,8 +138,10 @@ test("Enter once, edit all covers, preview and choose one invitation on mobile",
   ).toBeVisible();
   await page.getByText("All designs").click();
   await page
-    .getByRole("button", { name: "Make it yours · The Window Seat" })
+    .getByRole("button", { name: "Review & personalise · The Window Seat" })
     .click();
+  await page.getByText("Compare designs", { exact: true }).click();
+  await page.locator(".personalGrid article button.btn").first().click();
   await expect(page.locator(".offerTotal")).toContainText("799");
   await expect(
     page.getByText("The Window Seat", { exact: true }).first(),
@@ -160,12 +162,12 @@ test("Selecting another design from a saved single-design project preserves the 
   await start(page, "the-window-seat");
   await expect(page.locator(".wsPoster")).toContainText("Tara");
   const original = page.url();
-  await page.getByText("All designs", { exact: true }).click();
+  await page.getByText("Compare designs", { exact: true }).click();
   await page
     .getByRole("link", { name: "Preview The Two O’Clock Roofs" })
     .click();
   await expect(page.locator(".rtScene h1")).toContainText("Amar & Tara");
-  await page.getByRole("button", { name: "Make it yours" }).click();
+  await page.getByRole("button", { name: "Continue to payment" }).click();
   await expect(page.locator(".offerTotal")).toContainText("799");
   await page.goto("/dashboard");
   await expect(page.locator(".drafts article")).toHaveCount(2);
@@ -226,8 +228,7 @@ test("A saved wedding can add contacts once, change designs and remove contacts"
   await page.getByText("All designs", { exact: true }).click();
   await page.getByRole("link", { name: "Preview The Window Seat" }).click();
   await expect(page.locator(".wsPoster")).toBeVisible();
-  await expect(page.locator(".wsHelp")).toContainText("00000");
-  await expect(page.locator(".wsHelp")).not.toContainText("Ananya");
+  await expect(page.locator(".wsHelp")).toHaveCount(0);
   await expect(page.getByText("My details only")).toHaveCount(0);
   const projectId = new URL(page.url()).searchParams.get("draft");
   await page.goto("/invite?preview=" + projectId);

@@ -1,5 +1,11 @@
 import { Buffer } from "node:buffer";
-import { randomBytes, createHash, scrypt, timingSafeEqual } from "node:crypto";
+import {
+  randomBytes,
+  createHmac,
+  createHash,
+  scrypt,
+  timingSafeEqual,
+} from "node:crypto";
 import type { Store } from "./store";
 import { RequestError } from "./error";
 import { z } from "zod";
@@ -79,8 +85,16 @@ export function validAdmin(admin: Admin) {
 }
 
 export function auth(db: Store, admin?: Admin) {
-  // A restart or credential rotation invalidates all operator sessions.
-  const adminId = "admin:" + token();
+  // Bind each operator session to its secret cookie and current credentials.
+  // A cold start keeps the session. Credential rotation invalidates it.
+  const adminId = "admin";
+  const binding = (session: string) =>
+    "admin:" +
+    createHmac("sha256", session)
+      .update(
+        JSON.stringify([admin?.email.trim().toLowerCase(), admin?.password]),
+      )
+      .digest("hex");
   if (admin && !validAdmin(admin))
     throw Error(
       "Use a valid admin email and a separate 16–128 character secret.",
@@ -111,7 +125,7 @@ export function auth(db: Store, admin?: Admin) {
       .prepare("SELECT account FROM sessions WHERE token=? AND expires>?")
       .get(digest(session), Date.now());
     if (!row) return;
-    if (admin && row.account === adminId)
+    if (admin && row.account === binding(session))
       return {
         id: adminId,
         status: "approved",
@@ -229,7 +243,7 @@ export function auth(db: Store, admin?: Admin) {
       );
       db.prepare("INSERT INTO sessions VALUES(?,?,?)").run(
         digest(session),
-        id,
+        operator ? binding(session) : id,
         now + sessionSeconds * 1000,
       );
       return session;

@@ -13,15 +13,18 @@ import { catalogue, getDesign } from "@/lib/catalogue";
 import { weddingSchema, displayDate, zones, zoneLabel } from "@/lib/content";
 import { greetings, guestTime } from "@/lib/palace";
 import { createDraft, drafts } from "@/lib/drafts";
-import Image from "./site-image";
+import { Cover } from "./invitation/covers";
+import { Device } from "./invitation/viewer";
+import { Modal } from "./dialog";
+import type { WeddingContent } from "@/lib/content";
 import { Logo } from "./ornament";
 
 const titles = [
   "Who’s getting married?",
   "When and where?",
-  "Check your invitation",
+  "How will you invite guests?",
 ];
-const steps = ["Names", "Wedding", "Preview"];
+const steps = ["Names", "Wedding", "Message"];
 const guidance: Record<string, string> = {
   first: "Add the first partner’s name.",
   second: "Add the second partner’s name.",
@@ -196,10 +199,7 @@ export function Intake({
   }, [storageKey, step, entry, contacts, custom, ownBlessing, wrapDanda]);
   const original = design.renderer === "original";
   const showReply = design.sections.includes("rsvp");
-  const art =
-    original || design.renderer === "rooftops"
-      ? design.assets[0]
-      : design.thumbnail;
+  const [expanded, expand] = useState(false);
   const formattedOwnBlessing = formatCustomBlessing(ownBlessing, wrapDanda);
   const blessingField = (
     <>
@@ -225,51 +225,55 @@ export function Intake({
           ))}
         </select>
       </label>
-      <div className="makeCustomBlessing">
-        <div className="makeBlessingHead">
-          <label htmlFor="custom-blessing">Custom blessing</label>
-          <label className="makeReply makeWrapToggle">
-            <input
-              type="checkbox"
-              checked={wrapDanda}
-              onChange={(event) => {
-                const checked = event.target.checked;
-                setWrapDanda(checked);
-                if (custom || ownBlessing.trim()) {
-                  update({
-                    ...entry,
-                    blessing: formatCustomBlessing(ownBlessing, checked),
-                  });
-                }
-              }}
-            />
-            Show inside ॥ … ॥
-          </label>
+      {custom && (
+        <div className="makeCustomBlessing">
+          <div className="makeBlessingHead">
+            <label htmlFor="custom-blessing">Custom blessing</label>
+            <label className="makeReply makeWrapToggle">
+              <input
+                type="checkbox"
+                checked={wrapDanda}
+                onChange={(event) => {
+                  const checked = event.target.checked;
+                  setWrapDanda(checked);
+                  if (custom || ownBlessing.trim()) {
+                    update({
+                      ...entry,
+                      blessing: formatCustomBlessing(ownBlessing, checked),
+                    });
+                  }
+                }}
+              />
+              Show inside ॥ … ॥
+            </label>
+          </div>
+          <input
+            id="custom-blessing"
+            type="text"
+            maxLength={wrapDanda ? 176 : 180}
+            placeholder="Type your blessing (shown inside ॥ … ॥)"
+            value={ownBlessing}
+            onChange={(event) => {
+              const next = event.target.value;
+              setOwnBlessing(next);
+              const hasText = Boolean(next.trim());
+              setCustom(true);
+              update({
+                ...entry,
+                blessing: hasText ? formatCustomBlessing(next, wrapDanda) : "",
+              });
+            }}
+          />
+          {(ownBlessing.length > 0 || formattedOwnBlessing) && (
+            <small>
+              {ownBlessing.length} / {wrapDanda ? 176 : 180}
+              {formattedOwnBlessing
+                ? ` · Preview: ${formattedOwnBlessing}`
+                : ""}
+            </small>
+          )}
         </div>
-        <input
-          id="custom-blessing"
-          type="text"
-          maxLength={wrapDanda ? 176 : 180}
-          placeholder="Type your blessing (shown inside ॥ … ॥)"
-          value={ownBlessing}
-          onChange={(event) => {
-            const next = event.target.value;
-            setOwnBlessing(next);
-            const hasText = Boolean(next.trim());
-            setCustom(hasText);
-            update({
-              ...entry,
-              blessing: hasText ? formatCustomBlessing(next, wrapDanda) : "",
-            });
-          }}
-        />
-        {(ownBlessing.length > 0 || formattedOwnBlessing) && (
-          <small>
-            {ownBlessing.length} / {wrapDanda ? 176 : 180}
-            {formattedOwnBlessing ? ` · Preview: ${formattedOwnBlessing}` : ""}
-          </small>
-        )}
-      </div>
+      )}
     </>
   );
   function go(i: number, edit = false) {
@@ -327,59 +331,89 @@ export function Intake({
       </label>
     );
   }
+  const details: WeddingContent = {
+    partner1: { name: entry.first },
+    partner2: { name: entry.second },
+    date: entry.date,
+    timezone: zones.find((z) => z === entry.zone) ?? "Asia/Kolkata",
+    message: entry.message,
+    blessing: entry.blessing,
+    events: [
+      {
+        title: "Wedding",
+        date: entry.date,
+        time: entry.time,
+        venue: entry.venue,
+        address: entry.address,
+        map: "",
+      },
+    ],
+    gallery: [],
+    story: "",
+    contact: "",
+    contacts,
+    language: design.languages[0],
+    palette: 0,
+    ...((design.renderer === "cinema" ||
+      design.renderer === "ocean" ||
+      design.renderer === "wild" ||
+      design.renderer === "sun" ||
+      design.renderer === "rain" ||
+      design.renderer === "lake" ||
+      design.renderer === "stationery" ||
+      design.renderer === "bells" ||
+      design.renderer === "garba" ||
+      design.renderer === "baraat" ||
+      design.renderer === "jasmine" ||
+      design.renderer === "ivory" ||
+      design.renderer === "tide" ||
+      design.renderer === "windowSeat") && {
+      rooftops: { track: "none" },
+    }),
+    rsvp: { deadline: "", guestLimit: 2 },
+    enabled: {
+      story: false,
+      gallery: false,
+      countdown: design.sections.includes("countdown"),
+      rsvp: showReply && entry.reply,
+    },
+  };
+  const live = {
+    ...details,
+    partner1: { name: entry.first.trim() || "Your name" },
+    partner2: { name: entry.second.trim() || "Your partner" },
+  };
+  const preview =
+    step === 0 || !entry.date || !entry.time ? (
+      <div className="personalArt">
+        <Cover design={design} data={live} />
+      </div>
+    ) : (
+      <Device
+        design={design}
+        data={{
+          ...live,
+          events: [
+            {
+              ...live.events[0],
+              time: entry.time,
+              venue: entry.venue || "Your venue",
+              address: entry.address || "Your address",
+            },
+          ],
+        }}
+        editor
+        step={step === 1 ? 2 : 1}
+        key={step}
+      />
+    );
   async function finish() {
     if (busy) return;
     if (step < (compare ? 1 : 2)) {
       go(editing ? 2 : step + 1);
       return;
     }
-    const result = weddingSchema.safeParse({
-      partner1: { name: entry.first },
-      partner2: { name: entry.second },
-      date: entry.date,
-      timezone: entry.zone,
-      message: entry.message,
-      blessing: entry.blessing,
-      events: [
-        {
-          title: "Wedding",
-          date: entry.date,
-          time: entry.time,
-          venue: entry.venue,
-          address: entry.address,
-          map: "",
-        },
-      ],
-      gallery: [],
-      story: "",
-      contact: "",
-      contacts,
-      language: design.languages[0],
-      palette: 0,
-      ...((design.renderer === "cinema" ||
-        design.renderer === "ocean" ||
-        design.renderer === "wild" ||
-        design.renderer === "sun" ||
-        design.renderer === "rain" ||
-        design.renderer === "lake" ||
-        design.renderer === "stationery" ||
-        design.renderer === "bells" ||
-        design.renderer === "garba" ||
-        design.renderer === "baraat" ||
-        design.renderer === "jasmine" ||
-        design.renderer === "ivory" ||
-        design.renderer === "tide" ||
-        design.renderer === "windowSeat") && {
-        rooftops: { track: "none" },
-      }),
-      rsvp: { deadline: "", guestLimit: 2 },
-      enabled: {
-        story: false,
-        gallery: false,
-        countdown: design.sections.includes("countdown"),
-        rsvp: showReply && entry.reply,
-      },
-    });
+    const result = weddingSchema.safeParse(details);
     if (!result.success) {
       warn(result.error.issues[0].message);
       return;
@@ -400,7 +434,7 @@ export function Intake({
       router.replace(
         compare
           ? "/compare?draft=" + draft.id + (edit ? "&edit=" + edit : "")
-          : "/preview/" + design.slug + "?draft=" + draft.id,
+          : "/create/" + design.slug + "?draft=" + draft.id + "&review=1",
       );
     } catch (err) {
       lock(false);
@@ -428,36 +462,42 @@ export function Intake({
         )}
       </header>
       <div className="makeGrid">
-        <aside
-          className={"makeArt make-" + design.renderer}
-          aria-label="Invitation sketch"
-        >
-          <Image
-            src={art}
-            fill
-            sizes="(min-width:800px) 48vw, 100vw"
-            alt=""
-            preload
-          />
-          <div>
-            <small>THE WEDDING OF</small>
-            <p
-              className={
-                entry.first.length + entry.second.length > 18 ? "longNames" : ""
-              }
-            >
-              {entry.first.trim() || "Your name"} <em>&amp;</em>{" "}
-              {entry.second.trim() || "Your partner"}
-            </p>
-            <span>
-              {entry.date
-                ? displayDate(entry.date)
-                : compare
-                  ? "Your wedding"
-                  : design.name}
-            </span>
+        <aside className="journeyPreview" aria-label="Live invitation preview">
+          <div className="journeyStage" inert>
+            {preview}
           </div>
+          <button
+            type="button"
+            onClick={() => expand(true)}
+            className="journeyCaption"
+          >
+            <small>Live preview · {design.name}</small>
+            <strong>
+              {step === 0
+                ? live.partner1.name + " & " + live.partner2.name
+                : step === 1
+                  ? [
+                      entry.date && displayDate(entry.date),
+                      entry.time && guestTime(entry.time),
+                      entry.venue,
+                      entry.address,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "Your ceremony"
+                  : entry.blessing || entry.message}
+            </strong>
+            <u>Expand preview</u>
+          </button>
         </aside>
+        {expanded && (
+          <Modal
+            label="Live preview"
+            style="demoModal mobileStudio"
+            close={() => expand(false)}
+          >
+            <div className="intakeExpanded">{preview}</div>
+          </Modal>
+        )}
         <form
           noValidate
           onSubmit={(e) => {
@@ -486,6 +526,18 @@ export function Intake({
             void finish();
           }}
         >
+          <small className="journeyHint">
+            Step {step + 1} of {compare ? 2 : 3} ·{" "}
+            {step === 0
+              ? "Next: wedding details"
+              : compare
+                ? "Next: choose a design"
+                : step === 1
+                  ? "Next: invitation message"
+                  : business
+                    ? "Next: private draft"
+                    : "Next: review & personalise"}
+          </small>
           <ol aria-label="Invitation progress">
             {(compare ? ["Your names", "Wedding details"] : steps).map(
               (label, i) => (
@@ -542,14 +594,8 @@ export function Intake({
                       ? "Enter the bride’s name first, then the groom’s."
                       : "Use the names you want on your invitation."}
               </p>
-              {!compare && (
+              {!compare && !business && (
                 <div className="chosenArt">
-                  <Image
-                    src={design.listing?.image ?? design.thumbnail}
-                    width={76}
-                    height={62}
-                    alt=""
-                  />
                   <label>
                     Invitation design
                     <select
@@ -586,27 +632,33 @@ export function Intake({
                 {input("date", "Wedding date", "", 10, "date")}
                 {input("time", "Start time", "", 5, "time")}
               </div>
-              <label>
-                Time zone
-                <select
-                  value={entry.zone}
-                  onChange={(e) => update({ ...entry, zone: e.target.value })}
-                >
-                  {zones.map((z) => (
-                    <option key={z} value={z}>
-                      {zoneLabel(z)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <details>
+                <summary>Time zone · {zoneLabel(entry.zone)}</summary>
+                <label>
+                  Time zone
+                  <select
+                    value={entry.zone}
+                    onChange={(e) => update({ ...entry, zone: e.target.value })}
+                  >
+                    {zones.map((z) => (
+                      <option key={z} value={z}>
+                        {zoneLabel(z)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </details>
               {input("venue", "Venue", "Hall or venue name", 100)}
               {input("address", "Address", "Street, city and postcode", 240)}
               {compare && blessingField}
-              <ContactFields
-                value={contacts}
-                onChange={setContacts}
-                showErrors={invalid.startsWith("contacts.")}
-              />
+              <details open={!!contacts.length}>
+                <summary>Guest contacts · optional</summary>
+                <ContactFields
+                  value={contacts}
+                  onChange={setContacts}
+                  showErrors={invalid.startsWith("contacts.")}
+                />
+              </details>
             </>
           )}
           {step === 2 && (
@@ -702,8 +754,10 @@ export function Intake({
                     ? "Continue"
                     : [
                         "Continue",
-                        "Review details",
-                        business ? "Create private draft" : "Preview for free",
+                        "Continue",
+                        business
+                          ? "Create private draft"
+                          : "Review & personalise",
                       ][step]}
               <ArrowRight size={18} />
             </button>
@@ -715,7 +769,7 @@ export function Intake({
               : compare
                 ? "Saved privately in this browser. You can edit these details later."
                 : step === 2
-                  ? "Your draft saves in this browser. Tap “Continue editing” in the preview to add photos."
+                  ? "Next, choose sections, photos and music. Your draft stays in this browser."
                   : "Your preview is private. Nothing is sent to guests."}
           </small>
         </form>

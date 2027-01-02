@@ -101,12 +101,12 @@ async function main() {
       .click();
     await field(agency, "First partner’s name", "Maya");
     await field(agency, "Second partner’s name", "Kabir");
-    await agency.locator("form button[type=submit]").click();
+    await agency.locator(".makeNav button[type=submit]").click();
     await agency.locator("input[name=date]").fill("2031-05-12");
     await agency.locator("input[name=time]").fill("15:30");
     await field(agency, "Venue", "The Garden");
     await field(agency, "Address", "Srinagar");
-    await agency.locator("form button[type=submit]").click();
+    await agency.locator(".makeNav button[type=submit]").click();
     await click(agency, "Create private draft");
     await field(agency, "Selling price (₹)", "2400");
     await field(agency, "Received (₹)", "1800");
@@ -143,19 +143,34 @@ async function main() {
       await first.getByLabel("Address").fill("Pune");
       await submit.click();
       await submit.click();
-      await first.getByText("Make it yours", { exact: true }).click();
+      await first.getByText("Compare designs", { exact: true }).click();
+      await first.locator(".personalGrid article button.btn").first().click();
 
       await expect(first.locator("form.bfOffline")).toBeVisible();
       await first.getByLabel("Your name", { exact: true }).fill("Retail Buyer");
       await first
         .getByLabel("Phone number", { exact: true })
         .fill("0000000000");
-      await first.getByRole("button", { name: /Request activation/ }).click();
-      await expect(first.getByText("Request received")).toBeVisible();
-      await agency.getByRole("button", { name: /Request activation/ }).click();
-      await expect(agency.getByText("Request received")).toBeVisible();
-      await expect(first.locator(".upiBox,.buyerRsvp")).toHaveCount(0);
-      await expect(agency.locator(".upiBox,.buyerRsvp")).toHaveCount(0);
+      for (const buyer of [first, agency]) {
+        await buyer
+          .getByRole("button", { name: /Continue to payment/ })
+          .click();
+        await expect(buyer.getByAltText("UPI payment QR")).toHaveAttribute(
+          "src",
+          /^data:image/,
+        );
+        await expect(buyer.locator(".buyerRsvp")).toHaveCount(0);
+        await buyer
+          .getByPlaceholder("12 digits from payment receipt")
+          .fill(buyer === first ? "123456789012" : "123456789013");
+        const chat = await buyer
+          .getByText("Request code on WhatsApp")
+          .getAttribute("href");
+        expect(decodeURIComponent(chat!)).toContain(
+          buyer === first ? "123456789012" : "123456789013",
+        );
+        expect(chat).not.toMatch(/draft=|preview=|private@example/);
+      }
       await operator.getByRole("button", { name: /^Activations/ }).click();
       for (const [q, channel, rate] of [
         ["Retail Buyer", "Retail", "₹799"],
@@ -167,21 +182,25 @@ async function main() {
           .first();
         await expect(card).toContainText(channel);
         await expect(card).toContainText(rate);
+        const buyer = channel === "Retail" ? first : agency;
+        await card
+          .getByPlaceholder("12 digits from bank statement")
+          .fill(buyer === first ? "123456789012" : "123456789013");
         await card.getByRole("checkbox").check();
-        operator.once("dialog", (d) => d.accept());
-        await card.getByRole("button", { name: /Confirm receipt/ }).click();
-        await expect(
-          operator.getByText("Payment recorded. " + q + " can now publish."),
-        ).toBeVisible();
+        await card
+          .getByRole("button", { name: "Issue activation code" })
+          .click();
+        await expect(card.getByText("Copy WhatsApp reply")).toBeVisible();
+        const code = await card.locator("code").last().innerText();
+        await buyer.getByPlaceholder("12-character activation code").fill(code);
+        await click(buyer, "Activate invitation");
       }
-      await click(first, "Check activation");
       await expect(first.locator(".confirmGuest")).toBeVisible();
       await first.locator(".confirmGuest input").check();
       await click(first, "Publish invitation");
       await expect(
         first.getByLabel("Guest link", { exact: true }),
       ).toBeVisible();
-      await click(agency, "Check activation");
     } else {
       await click(agency, "Start test checkout");
       await click(agency, "Simulate payment");

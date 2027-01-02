@@ -38,6 +38,10 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
   db.exec(
     "CREATE TABLE IF NOT EXISTS offline_requests(reference TEXT PRIMARY KEY REFERENCES purchases(reference),name TEXT,phone TEXT,created INTEGER NOT NULL);",
   );
+  // Additive migration. Existing pending requests can also receive a code.
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS activation_codes(reference TEXT PRIMARY KEY REFERENCES purchases(reference), code TEXT NOT NULL)",
+  );
   const store = commerce(db, gateway.mode);
   const replies = responseStore(db, gateway.mode);
   const find = db.prepare(
@@ -58,6 +62,11 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
   ): Receipt {
     return {
       mode: gateway.mode,
+      codeIssued:
+        (gateway.mode === "offline" &&
+          p?.state === "pending" &&
+          p.provider?.startsWith("upi:")) ||
+        undefined,
       checkoutPaused: paused || undefined,
       upi: p?.state === "pending" ? gateway.upi : undefined,
       currency: offer.currency,
@@ -95,6 +104,35 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
         409,
         "This order belongs to a different design or environment.",
       );
+    if (action === "redeem") {
+      if (
+        gateway.mode !== "offline" ||
+        !row ||
+        row.state !== "pending" ||
+        !parsed.data.activation
+      )
+        throw new RequestError(
+          409,
+          "Check the order status before entering a code.",
+        );
+      const ref = row.reference;
+      db.atomic(() => {
+        const result = db
+          .prepare(
+            `UPDATE purchases SET state='paid' WHERE owner=? AND reference=? AND mode='offline' AND state='pending'
+          AND EXISTS(SELECT 1 FROM activation_codes WHERE reference=? AND code=?)`,
+          )
+          .run(owner, ref, ref, parsed.data.activation!);
+        if (!result.changes)
+          throw new RequestError(
+            400,
+            "This code does not match this order. Check the studio message.",
+          );
+        db.prepare("DELETE FROM activation_codes WHERE reference=?").run(ref);
+        db.prepare("DELETE FROM offline_requests WHERE reference=?").run(ref);
+      });
+      return receipt(lookup(owner), scope, slug);
+    }
     if (action === "rotateResponses") {
       if (row?.state !== "paid")
         throw new RequestError(403, "A paid invitation is required.");
@@ -261,6 +299,7 @@ export function engine(db: Store, gateway: Gateway, admin?: Admin) {
     admin,
     (scope, input) => run("", input, scope),
     (scope) => receipt(lookup("partner:" + scope.id), scope, scope.slug),
+    Boolean(gateway.upi),
   );
   return {
     market: market(db, store),

@@ -165,7 +165,7 @@ test("Window Seat guided setup omits every demo detail and accepts one wedding",
   await expect(page.getByLabel("Invitation design")).toHaveValue(
     "the-window-seat",
   );
-  const submit = page.locator("form button[type=submit]");
+  const submit = page.locator(".makeNav button[type=submit]");
   await submit.click();
   await expect(page.getByLabel("First partner’s name")).toBeFocused();
   await page.getByLabel("First partner’s name").fill("Isha");
@@ -186,11 +186,11 @@ test("Window Seat guided setup omits every demo detail and accepts one wedding",
   await blessings.selectOption("custom");
   await page.getByLabel("Include RSVP preview").uncheck();
   await submit.click();
-
+  await expect(page.locator(".reviewList")).toContainText("शुभ मंगल");
   await expect(page.locator(".wsPoster h1")).toContainText("Isha & Manav");
   await expect(page.locator(".wsPlace")).toHaveText("The Orchard");
-  await expect(page.locator(".wsStation")).toHaveCount(3);
-  await expect(page.locator(".wsGallery")).toHaveCount(1);
+  await expect(page.locator(".wsStation")).toHaveCount(1);
+  await expect(page.locator(".wsGallery")).toHaveCount(0);
   await expect(page.getByText("My details only")).toHaveCount(0);
   const projectId = new URL(page.url()).searchParams.get("draft");
   await page.goto("/invite?preview=" + projectId);

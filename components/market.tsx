@@ -326,7 +326,7 @@ export function Questions() {
         ],
         [
           "How do we pay?",
-          "Choose a design, review the amount and request activation. The studio contacts you to arrange offline payment. Keep the reference and return to My Projects in this browser to check activation. You decide when to publish.",
+          "Review your design and price. Follow the payment instructions, send your UPI reference to the studio on WhatsApp and enter the activation code in the same browser. You choose when to publish.",
         ],
         [
           "Can we change the details later?",

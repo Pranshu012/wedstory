@@ -65,6 +65,7 @@ async function request(body: object) {
   return result as ResponseData;
 }
 export function PartnerStudio({ admin = false }: { admin?: boolean }) {
+  const [checking, checkSession] = useState(Boolean(api));
   const [code, issue] = useState("");
   const [copied, copy] = useState(false);
   const [band, selectBand] = useState<Band>("Signature");
@@ -75,6 +76,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
   const [client, choose] = useState("");
   const [editing, change] = useState<Customer>();
   const [slug, design] = useState("");
+  const [filter, filterBy] = useState("");
   const [search, find] = useState("");
   const [message, say] = useState("");
   const [error, warn] = useState("");
@@ -89,8 +91,15 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
       .then(async (result) => {
         if (!active) return;
         set(result.overview);
-        if (result.overview.role === "admin") show("Partners");
-        if (id && result.overview.status === "approved") {
+        if (result.overview.role === "admin")
+          show(
+            result.overview.activations?.length ? "Activations" : "Partners",
+          );
+        if (
+          id &&
+          result.overview.role === "partner" &&
+          result.overview.status === "approved"
+        ) {
           const info = await request({ action: "view", id });
           if (!active || !info.project) return;
           select(info.project);
@@ -114,6 +123,9 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
       })
       .catch((e) => {
         if (active) warn(e.message || "Could not reach the partner service.");
+      })
+      .finally(() => {
+        if (active) checkSession(false);
       });
     const refresh = (e: PageTransitionEvent) => {
       if (e.persisted) location.reload();
@@ -134,6 +146,7 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
   function go(next: Page) {
     warn("");
     say("");
+    filterBy("");
     find("");
     show(next);
     window.scrollTo(0, 0);
@@ -170,7 +183,13 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
         choose("");
         change(undefined);
         turn(0);
-        go(result.overview.role === "admin" ? "Partners" : "Invitations");
+        go(
+          result.overview.role === "admin"
+            ? result.overview.activations?.length
+              ? "Activations"
+              : "Partners"
+            : "Invitations",
+        );
         if (result.overview.role !== "visitor" && location.search)
           location.reload();
       } else if (result.overview.role === "visitor") {
@@ -184,7 +203,9 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
       if (
         e instanceof Error &&
         "status" in e &&
-        (e.status === 401 || e.status === 403)
+        e.status === 401 &&
+        data &&
+        data.role !== "visitor"
       ) {
         set(undefined);
         select(undefined);
@@ -238,14 +259,35 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
   const searchBox = (
     <input
       type="search"
-      placeholder="Search by name"
-      aria-label="Search by name"
+      placeholder={
+        page === "Invitations"
+          ? "Name, design or order reference"
+          : "Search by name"
+      }
+      aria-label={
+        page === "Invitations"
+          ? "Search by name, design or order reference"
+          : "Search by name"
+      }
       value={search}
       onChange={(e) => find(e.target.value)}
     />
   );
   const matches = (text: string) =>
     text.toLowerCase().includes(search.toLowerCase());
+  const visibleProjects =
+    data?.projects.filter(
+      (p) =>
+        (!filter || p.state === filter) &&
+        matches(
+          [
+            clientName(p.customer),
+            p.title,
+            p.reference,
+            getDesign(p.slug)?.name,
+          ].join(" "),
+        ),
+    ) ?? [];
   async function saveDraft(action: "create" | "save", draft: Snapshot) {
     const result = await request(
       action === "create"
@@ -256,6 +298,12 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
     go("Order");
     say("Private draft saved.");
   }
+  if (checking)
+    return (
+      <main className="loading" role="status">
+        Checking your session…
+      </main>
+    );
   if (data?.status === "approved") {
     if (page === "Intake")
       return (
@@ -566,7 +614,11 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                 ))}
               </nav>
               {operator && data.activations && page === "Activations" && (
-                <Activations orders={data.activations} act={act} />
+                <Activations
+                  codeCheckout={data.codeCheckout}
+                  orders={data.activations}
+                  act={act}
+                />
               )}
               {operator && data.pendingUpi && (
                 <UpiApprovals orders={data.pendingUpi} act={act} />
@@ -781,32 +833,59 @@ export function PartnerStudio({ admin = false }: { admin?: boolean }) {
                         </button>
                       </>
                     ) : (
-                      searchBox
-                    )}
-                    {data.projects
-                      .filter((p) =>
-                        matches(clientName(p.customer) + " " + p.title),
-                      )
-                      .map((p) => (
-                        <div key={p.id} className="psRow">
-                          <div>
-                            <h3>{p.title}</h3>
-                            <p>
-                              {clientName(p.customer)} ·{" "}
-                              {getDesign(p.slug)?.name}
-                            </p>
-                          </div>
-                          <div>
-                            {p.date} · {p.state === "new" ? "draft" : p.state}
-                            <p>
-                              Received {rupees(p.collected)} of {rupees(p.sale)}
-                            </p>
-                          </div>
-                          <button className="link" onClick={() => open(p.id)}>
-                            Manage →
-                          </button>
+                      <>
+                        <div className="psActions">
+                          {searchBox}
+                          <label>
+                            Status{" "}
+                            <select
+                              value={filter}
+                              onChange={(e) => filterBy(e.target.value)}
+                            >
+                              <option value="">All invitations</option>
+                              <option value="new">Draft</option>
+                              <option value="pending">
+                                Awaiting activation
+                              </option>
+                              <option value="paid">Ready to publish</option>
+                              <option value="published">Published</option>
+                            </select>
+                          </label>
                         </div>
-                      ))}
+                        {!visibleProjects.length && (
+                          <p>
+                            No matches. Try another name or clear the status
+                            filter.
+                          </p>
+                        )}
+                      </>
+                    )}
+                    {visibleProjects.map((p) => (
+                      <div key={p.id} className="psRow">
+                        <div>
+                          <h3>{p.title}</h3>
+                          <p>
+                            {clientName(p.customer)} · {getDesign(p.slug)?.name}
+                          </p>
+                        </div>
+                        <div>
+                          {p.date} · {p.state === "new" ? "draft" : p.state}
+                          <p>
+                            Received {rupees(p.collected)} of {rupees(p.sale)}
+                          </p>
+                        </div>
+                        <button className="link" onClick={() => open(p.id)}>
+                          {p.state === "pending"
+                            ? "Complete activation"
+                            : p.state === "paid"
+                              ? "Review & publish"
+                              : p.state === "new"
+                                ? "Continue draft"
+                                : "Manage"}{" "}
+                          →
+                        </button>
+                      </div>
+                    ))}
                   </section>
                 </>
               )}

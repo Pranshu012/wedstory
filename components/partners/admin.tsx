@@ -340,13 +340,16 @@ export function UpiApprovals({
 }
 
 export function Activations({
+  codeCheckout,
   orders,
   act,
 }: {
+  codeCheckout?: boolean;
   orders: NonNullable<Overview["activations"]>;
   act: Act;
 }) {
   const [query, search] = useState("");
+  const [lastCopied, copied] = useState("");
   const [channel, choose] = useState("All");
   const filtered = orders.filter(
     (o) =>
@@ -365,7 +368,9 @@ export function Activations({
         </button>
       </div>
       <p>
-        Match the order reference and full amount with your offline receipt.
+        {codeCheckout
+          ? "Match the WhatsApp order with the actual bank credit. Send the code only to the buyer."
+          : "Verify the full amount before activating the order."}{" "}
         Activation lets the buyer publish when ready.
       </p>
       {orders.length > 0 && (
@@ -416,41 +421,106 @@ export function Activations({
           </a>
           <span>{getDesign(o.slug)?.name}</span>
           <code>{o.reference}</code>
-          <form
-            className="psForm"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (
-                !confirm(
-                  "Activate " +
-                    o.name +
-                    "’s " +
-                    (o.partner ? "wholesale" : "retail") +
-                    " order for " +
-                    rupees(o.amount / 100) +
-                    "? This records the payment as received.",
+          {o.activation ? (
+            <div className="psForm">
+              <strong>Verified · awaiting redemption</strong>
+              <code>{o.activation}</code>
+              <button
+                className="link"
+                onClick={async () => {
+                  const message =
+                    "BeyondFolio · Order " +
+                    o.reference +
+                    "\nYour activation code is " +
+                    o.activation +
+                    ". Enter it in the original checkout, then review and publish your invitation.";
+                  try {
+                    await navigator.clipboard.writeText(message);
+                    copied(o.reference);
+                  } catch {
+                    window.prompt("Copy this reply", message);
+                  }
+                }}
+              >
+                {lastCopied === o.reference
+                  ? "Reply copied"
+                  : "Copy WhatsApp reply"}
+              </button>
+            </div>
+          ) : !codeCheckout ? (
+            <form
+              className="psForm"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (
+                  !confirm(
+                    "Activate " +
+                      o.name +
+                      "’s " +
+                      (o.partner ? "wholesale" : "retail") +
+                      " order for " +
+                      rupees(o.amount / 100) +
+                      "? This records the payment as received.",
+                  )
                 )
-              )
-                return;
-              void act(
-                {
-                  action: "activateOffline",
-                  reference: o.reference,
-                  amount: o.amount,
-                  received: true,
-                },
-                "Payment recorded. " + o.name + " can now publish.",
-              );
-            }}
-          >
-            <label className="psConsent bfConfirm">
-              <input type="checkbox" required />I received{" "}
-              {rupees(o.amount / 100)} offline for this order.
-            </label>
-            <button className="btn" type="submit">
-              Confirm receipt &amp; activate
-            </button>
-          </form>
+                  return;
+                void act(
+                  {
+                    action: "activateOffline",
+                    reference: o.reference,
+                    amount: o.amount,
+                    received: true,
+                  },
+                  "Payment recorded. " + o.name + " can now publish.",
+                );
+              }}
+            >
+              <label className="psConsent bfConfirm">
+                <input type="checkbox" required />I received{" "}
+                {rupees(o.amount / 100)} offline for this order.
+              </label>
+              <button className="btn" type="submit">
+                Confirm receipt &amp; activate
+              </button>
+            </form>
+          ) : (
+            <form
+              className="psForm"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const utr = new FormData(e.currentTarget).get("utr");
+                void act(
+                  {
+                    action: "issueActivation",
+                    reference: o.reference,
+                    amount: o.amount,
+                    received: true,
+                    utr,
+                  },
+                  "Code ready. Copy the reply into the buyer’s WhatsApp chat.",
+                );
+              }}
+            >
+              <label>
+                Bank reference
+                <input
+                  name="utr"
+                  required
+                  pattern="[0-9]{12}"
+                  inputMode="numeric"
+                  maxLength={12}
+                  placeholder="12 digits from bank statement"
+                />
+              </label>
+              <label className="psConsent bfConfirm">
+                <input type="checkbox" required />I verified the credit of{" "}
+                {rupees(o.amount / 100)} in my account.
+              </label>
+              <button className="btn" type="submit">
+                Issue activation code
+              </button>
+            </form>
+          )}
         </article>
       ))}
     </section>

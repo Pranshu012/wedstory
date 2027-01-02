@@ -1,6 +1,8 @@
 # Owner preferences for Vowra
 
-Reviewed through D059
+Reviewed through D060
+
+- **Simplify personalisation (D060).** Keep the artwork, show a live preview during entry and let couples change optional sections and music at review. Compare the selected tier and higher tiers using only their own details.
 
 Use these defaults when directing an invitation. A later explicit request can override them within its scope. Preserve older decisions as evidence. The research hypotheses P01–P09 remain separate.
 

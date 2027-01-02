@@ -723,3 +723,108 @@ test("All Essential designs support offline activation, private RSVP and guest u
     assert.equal(rows[0].attending, false);
   }
 });
+
+test("An admin session survives a cold start, expires on schedule and rejects rotated credentials", async (t) => {
+  const { mkdtempSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { sessionSeconds } = await import("../server/auth");
+  const dir = mkdtempSync(tmpdir() + "/studio-");
+  const open = (credentials = admin) =>
+    publisher(dir + "/orders.sqlite", sandbox, credentials);
+  let service = open();
+  t.after(() => {
+    service.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  const session = (
+    await service.partners.request("", { action: "login", ...admin })
+  ).session!;
+  const role = async () =>
+    (await service.partners.request(session, { action: "view" })).overview.role;
+  service.close();
+  service = open();
+  assert.equal(await role(), "admin");
+  service.close();
+  service = open({ ...admin, password: randomUUID() });
+  assert.equal(await role(), "visitor");
+  service.close();
+  service = open();
+  const time = Date.now();
+  t.mock.method(Date, "now", () => time + (sessionSeconds + 1) * 1000);
+  assert.equal(await role(), "visitor");
+});
+test("Verified UPI codes belong to one order, work once and never publish automatically", async (t) => {
+  const service = publisher(
+    ":memory:",
+    {
+      ...sandbox,
+      mode: "offline",
+      upi: { address: "studio@invalid", name: "Test", phone: "910000000000" },
+    },
+    admin,
+  );
+  t.after(() => service.close());
+  const { operator, register } = await setup(service);
+  const { partner, customer } = await register("partner");
+  const base = { slug: d.slug, revision: 0 };
+  const key = "a".repeat(64);
+  const checkout = {
+    ...base,
+    action: "checkout",
+    expectedAmount: 79900,
+    buyer: { name: "Buyer", phone: "9000000000" },
+  };
+  const order = await service.run(key, checkout);
+  const other = await service.run("b".repeat(64), checkout);
+  const issue = {
+    action: "issueActivation",
+    reference: order.reference,
+    amount: order.amount,
+    received: true,
+    utr: "123456789012",
+  };
+  await assert.rejects(partner(issue));
+  await assert.rejects(operator({ ...issue, amount: 1 }));
+  await assert.rejects(operator({ ...issue, received: false }));
+  const code = (await operator(issue)).overview.activations!.find(
+    (a) => a.reference === order.reference,
+  )!.activation!;
+  assert.match(code, /^[0-9A-F]{12}$/);
+  await assert.rejects(operator({ ...issue, reference: other.reference }));
+  await assert.rejects(operator({ ...issue, utr: "123456789013" }));
+  const check = await service.run(key, { ...base, action: "status" });
+  assert.equal(check.state, "pending");
+  assert.equal(check.codeIssued, true);
+  assert.ok(!JSON.stringify(check).includes(code));
+  const redeem = { ...base, action: "redeem", activation: code };
+  await assert.rejects(service.run("b".repeat(64), redeem));
+  const paid = await service.run(key, redeem);
+  assert.equal(paid.state, "paid");
+  assert.equal(paid.guest, undefined);
+  await assert.rejects(service.run(key, redeem));
+  const p = (await partner({ action: "create", customer, draft })).project!;
+  const request = {
+    action: "order",
+    operation: "checkout",
+    id: p.id,
+    version: p.version,
+    revision: 0,
+    expectedAmount: 49900,
+  };
+  const wholesale = (await partner(request)).project!.order;
+  assert.equal(wholesale.amount, 49900);
+  const response = await operator({
+    ...issue,
+    amount: wholesale.amount,
+    reference: wholesale.reference,
+    utr: "111111111111",
+  });
+  const activation = response.overview.activations!.find(
+    (a) => a.reference === wholesale.reference,
+  )!.activation;
+  assert.equal(
+    (await partner({ ...request, operation: "redeem", activation })).project!
+      .order.state,
+    "paid",
+  );
+});

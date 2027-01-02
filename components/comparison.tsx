@@ -3,8 +3,8 @@ import { Price, VisitCount } from "./market";
 import { CollectionNav } from "./collection-nav";
 import { SaveDesign, useFavourites } from "./favourites";
 import { editFor } from "@/lib/showroom";
-import { fullPreview } from "@/lib/full-preview";
-import { useEffect, useRef, useState } from "react";
+import { bands, bandFor } from "@/lib/brand";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -85,9 +85,31 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   const filter = query.get("edit");
   const group = editFor(filter);
   const current = group?.key ?? (filter === "saved" ? "saved" : "");
-  const choices = current === "saved" ? saved : (group?.items ?? catalogue);
+  const reviewing = query.get("review") === "1";
+  const source = getDesign(draft.slug)!;
+  const tier = bands.indexOf(bandFor(source.id));
+  const choices = useMemo(
+    () =>
+      reviewing
+        ? [
+            source,
+            ...catalogue
+              .filter(
+                (d) =>
+                  d.slug !== source.slug &&
+                  bands.indexOf(bandFor(d.id)) >= tier,
+              )
+              .sort((a, b) => a.price - b.price),
+          ]
+        : current === "saved"
+          ? saved
+          : (group?.items ?? catalogue),
+    [current, group, reviewing, saved, source, tier],
+  );
   const linkTo = (slug?: string) =>
-    comparePath(draft.id, slug) + (current ? "&edit=" + current : "");
+    comparePath(draft.id, slug) +
+    (reviewing ? "&review=1" : "") +
+    (current ? "&edit=" + current : "");
   const [busy, wait] = useState(false),
     [error, warn] = useState("");
   const [selected, select] = useState(view?.slug);
@@ -112,7 +134,11 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
   const main = linkTo();
   const data = draft.data;
   const editPath =
-    "/create/" + draft.slug + "?draft=" + draft.id + "&compare=1";
+    "/create/" +
+    draft.slug +
+    "?draft=" +
+    draft.id +
+    (reviewing ? "&review=1" : "&compare=1");
   function slideTo(index: number, behavior: ScrollBehavior = "smooth") {
     const clamped = Math.max(0, Math.min(choices.length - 1, index));
     setSlide(clamped);
@@ -205,7 +231,11 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
             };
         await drafts.save(chosen);
       }
-      router.push("/finish?draft=" + chosen.id);
+      router.push(
+        reviewing
+          ? "/finish?draft=" + chosen.id
+          : "/create/" + chosen.slug + "?draft=" + chosen.id + "&review=1",
+      );
     } catch {
       warn(
         "Couldn’t save your choice. Check this browser’s storage and try again.",
@@ -256,7 +286,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
             className="btn small"
             onClick={() => choose(view)}
           >
-            Make it yours
+            {reviewing ? "Continue to payment" : "Review & personalise"}
           </button>
         </nav>
         {fallback && (
@@ -265,11 +295,7 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           </p>
         )}
         {alert}
-        <Invitation
-          key={view.slug}
-          design={view}
-          data={fullPreview(details, view)}
-        />
+        <Invitation key={view.slug} design={view} data={details} />
       </main>
     );
   }
@@ -312,22 +338,30 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
           Choose your <i>favourite</i>
         </h2>
         <p>
-          Preview every design with your details and samples for missing
-          sections.
+          {reviewing
+            ? "Your selected design comes first. Compare " +
+              bands.slice(tier).join(" · ") +
+              " with your details before payment."
+            : "Preview each design with your details, then choose sections and music."}
         </p>
       </div>
-      <CollectionNav
-        current={current}
-        count={saved.length}
-        choose={(key) => {
-          if (key === current) return;
-          select(undefined);
-          setSlide(0);
-          router.replace(comparePath(draft.id) + (key ? "&edit=" + key : ""), {
-            scroll: false,
-          });
-        }}
-      />
+      {!reviewing && (
+        <CollectionNav
+          current={current}
+          count={saved.length}
+          choose={(key) => {
+            if (key === current) return;
+            select(undefined);
+            setSlide(0);
+            router.replace(
+              comparePath(draft.id) + (key ? "&edit=" + key : ""),
+              {
+                scroll: false,
+              },
+            );
+          }}
+        />
+      )}
       {alert}
       {!choices.length ? (
         <div className="empty">
@@ -385,6 +419,9 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
                     </Link>
                     <div className="personalTitle">
                       <div>
+                        {design.slug === draft.slug && reviewing && (
+                          <small>Selected design</small>
+                        )}
                         <h3>{design.name}</h3>
                         <Price id={design.id} />
                       </div>
@@ -396,10 +433,19 @@ function Gallery({ draft, view }: { draft: Draft; view?: Design }) {
                     <button
                       disabled={busy}
                       className="btn"
-                      aria-label={"Make it yours · " + design.name}
+                      aria-label={
+                        (reviewing
+                          ? "Continue to payment"
+                          : "Review & personalise") +
+                        " · " +
+                        design.name
+                      }
                       onClick={() => choose(design)}
                     >
-                      Make it yours <ArrowRight size={16} />
+                      {reviewing
+                        ? "Continue to payment"
+                        : "Review & personalise"}{" "}
+                      <ArrowRight size={16} />
                     </button>
                   </article>
                 );

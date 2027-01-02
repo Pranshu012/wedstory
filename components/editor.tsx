@@ -20,7 +20,6 @@ import {
   Eye,
   Trash2,
   Plus,
-  Check,
   Upload,
   FolderHeart,
 } from "lucide-react";
@@ -198,7 +197,21 @@ export function Form({
     name: "events",
   });
   const data = useWatch({ control }) as WeddingContent;
-  const [step, jump] = useState(0),
+  const reviewFirst =
+    useSearchParams().get("review") === "1" &&
+    !business &&
+    existing &&
+    !focusContacts;
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 800px)");
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const [returning, returnToReview] = useState(false);
+  const [step, jump] = useState(reviewFirst ? 5 : 0),
     [mobile, preview] = useState(false),
     [photoError, photoFail] = useState(""),
     [photoTarget, setPhotoTarget] = useState<"portrait" | "gallery">("gallery"),
@@ -264,6 +277,8 @@ export function Form({
     });
   }, [subscribe, persist, business]);
   const go = (i: number) => {
+    if (i === 5) returnToReview(false);
+    else if (step === 5) returnToReview(true);
     jump(i);
     alert("");
     requestAnimationFrame(() => {
@@ -559,12 +574,18 @@ export function Form({
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            if (step < 5) void navigate(step + 1);
+            if (step < 5) void navigate(returning ? 5 : step + 1);
             else void save();
           }}
         >
           <div className="stepLine">
-            <span>Step {step + 1} of 6</span>
+            <span>
+              {step === 5
+                ? "Review"
+                : returning
+                  ? "Editing · " + stepLabels[step]
+                  : "Step " + (step + 1) + " of 6"}
+            </span>
             {business ? (
               <span>{design.name}</span>
             ) : comparing ? (
@@ -616,6 +637,97 @@ export function Form({
             {steps[step][0]}
           </h1>
           <div className="fields">
+            {step === 5 && (
+              <>
+                <p className="note">
+                  Choose what guests see. Hiding a section keeps its details in
+                  your draft.
+                </p>
+                <div className="reviewList">
+                  {[
+                    [
+                      data.partner1.name + " & " + data.partner2.name,
+                      [
+                        data.partner1.family,
+                        data.partner2.family,
+                        data.contact,
+                        ...(data.contacts ?? []).map(
+                          (c) => c.name + " · " + c.phone,
+                        ),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || "Add family or guest contacts",
+                    ],
+                    [
+                      displayDate(data.date) + " · " + zoneLabel(data.timezone),
+                      [data.blessing, data.message].filter(Boolean).join(" · "),
+                    ],
+                    [
+                      "Ceremonies · " + data.events.length,
+                      data.events
+                        .map((e) =>
+                          [
+                            e.title,
+                            displayDate(e.date),
+                            e.time,
+                            e.venue,
+                            e.address,
+                          ].join(" · "),
+                        )
+                        .join("\n"),
+                    ],
+                    [
+                      "Photos & story",
+                      [
+                        data.portrait ? "Portrait" : "",
+                        data.gallery.length + " photos",
+                        data.story || "Add your story",
+                      ]
+                        .filter(Boolean)
+                        .join(" · "),
+                    ],
+                    [
+                      "Style & replies",
+                      [
+                        design.palettes[data.palette]?.name,
+                        data.language,
+                        data.enabled.rsvp
+                          ? "RSVP · up to " +
+                            data.rsvp.guestLimit +
+                            (data.rsvp.deadline
+                              ? " by " + displayDate(data.rsvp.deadline)
+                              : "")
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" · "),
+                    ],
+                  ].map(([name, detail], i) => (
+                    <button
+                      className="journeyRow"
+                      type="button"
+                      key={i}
+                      onClick={() => go(i)}
+                    >
+                      <span>
+                        <strong>{name}</strong>
+                        <small>{detail}</small>
+                      </span>
+                      <u>Edit</u>
+                    </button>
+                  ))}
+                </div>
+                {!business && valid && design.status !== "archived" && (
+                  <Link
+                    className="link"
+                    href={"/preview/" + design.slug + "?draft=" + draft.id}
+                  >
+                    Open full preview <Eye size={18} />
+                  </Link>
+                )}
+              </>
+            )}
+
             {step === 0 && (
               <>
                 <p>
@@ -678,6 +790,12 @@ export function Form({
                   </select>
                 </label>
                 {field("message", "Invitation message", "textarea", 600)}
+                {design.sections.includes("countdown") && (
+                  <label className="checkbox">
+                    <input type="checkbox" {...register("enabled.countdown")} />
+                    Show wedding countdown
+                  </label>
+                )}
                 {(design.renderer === "ivory" ||
                   design.renderer === "jasmine" ||
                   design.renderer === "baraat" ||
@@ -1028,11 +1146,19 @@ export function Form({
                     )}
                   </>
                 )}
-                {field("story", "Your love story", "textarea", 1600)}
+
                 <label className="checkbox">
                   <input type="checkbox" {...register("enabled.story")} />
                   Include our story
                 </label>
+                {(data.enabled.story || data.story) &&
+                  field("story", "Your love story", "textarea", 1600)}
+                {data.gallery.length > 0 && (
+                  <label className="checkbox">
+                    <input type="checkbox" {...register("enabled.gallery")} />
+                    Include photo gallery
+                  </label>
+                )}
                 <p className="note">
                   JPEG, WebP or PNG up to 2 MB each.{" "}
                   {business
@@ -1108,9 +1234,9 @@ export function Form({
                 )}
               </>
             )}
-            {step === 4 && (
+            {(step === 4 || step === 5) && (
               <>
-                {design.renderer !== "original" && (
+                {step === 4 && design.renderer !== "original" && (
                   <>
                     <label className="field">
                       Colour palette
@@ -1201,6 +1327,66 @@ export function Form({
                         </label>
                       ))}
                     </fieldset>
+                  </>
+                )}
+                <fieldset className="optional">
+                  <legend>Optional sections</legend>
+                  {design.sections.map((s) => (
+                    <div className="choiceLine" key={s}>
+                      <label className="checkbox">
+                        <input
+                          type="checkbox"
+                          {...register(`enabled.${s}`)}
+                          disabled={
+                            (s === "gallery" && !data.gallery.length) ||
+                            (s === "story" && !data.story.trim())
+                          }
+                        />
+                        {sectionLabels[s]}
+                      </label>
+                      {((s === "gallery" && !data.gallery.length) ||
+                        (s === "story" && !data.story.trim())) && (
+                        <button
+                          type="button"
+                          className="link"
+                          onClick={() => {
+                            if (s === "story")
+                              setValue("enabled.story", true, {
+                                shouldDirty: true,
+                              });
+                            go(3);
+                            requestAnimationFrame(() =>
+                              document
+                                .querySelector<HTMLElement>(
+                                  s === "story"
+                                    ? 'textarea[name="story"]'
+                                    : ".fields .fileButton:last-of-type input",
+                                )
+                                ?.focus(),
+                            );
+                          }}
+                        >
+                          {s === "story" ? "Add story" : "Add photos"}
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </fieldset>
+                {design.sections.includes("rsvp") && data.enabled.rsvp && (
+                  <>
+                    {field("rsvp.deadline", "Reply by · optional", "date")}
+                    <label className="field">
+                      Maximum party size
+                      <select
+                        {...register("rsvp.guestLimit", {
+                          valueAsNumber: true,
+                        })}
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+                          <option key={n}>{n}</option>
+                        ))}
+                      </select>
+                    </label>
                   </>
                 )}
                 <fieldset className="event musicBlock">
@@ -1339,80 +1525,6 @@ export function Form({
                     )}
                   </div>
                 </fieldset>
-                <fieldset className="optional">
-                  <legend>Optional sections</legend>
-                  {design.sections.map((s) => (
-                    <label key={s} className="checkbox">
-                      <input
-                        type="checkbox"
-                        {...register(`enabled.${s}`)}
-                        disabled={
-                          (s === "gallery" && !data.gallery.length) ||
-                          (s === "story" && !data.story.trim())
-                        }
-                      />
-                      {sectionLabels[s]}
-                    </label>
-                  ))}
-                </fieldset>
-                {(!data.story.trim() || !data.gallery.length) && (
-                  <p className="note">
-                    Add a story or photos in step 4 to enable the corresponding
-                    section.
-                  </p>
-                )}
-                {design.sections.includes("rsvp") && data.enabled.rsvp && (
-                  <>
-                    {field("rsvp.deadline", "Reply by · optional", "date")}
-                    <label className="field">
-                      Maximum party size
-                      <select
-                        {...register("rsvp.guestLimit", {
-                          valueAsNumber: true,
-                        })}
-                      >
-                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                          <option key={n}>{n}</option>
-                        ))}
-                      </select>
-                    </label>
-                  </>
-                )}
-              </>
-            )}
-            {step === 5 && (
-              <>
-                <h2>
-                  {data.partner1.name} &amp; {data.partner2.name}
-                </h2>
-                <p>
-                  {displayDate(data.date)} · {data.events.length}{" "}
-                  {data.events.length === 1 ? "ceremony" : "ceremonies"}
-                </p>
-                <p className="note">
-                  Review your invitation as a guest. Your changes stay private
-                  until you publish.
-                </p>
-                {!business && valid && design.status !== "archived" && (
-                  <Link
-                    className="link"
-                    href={"/preview/" + design.slug + "?draft=" + draft.id}
-                  >
-                    Open full preview <Eye size={18} />
-                  </Link>
-                )}
-                {steps.slice(0, 5).map(([name], i) => (
-                  <button
-                    type="button"
-                    key={name}
-                    className="reviewRow"
-                    onClick={() => go(i)}
-                  >
-                    <Check size={15} />
-                    {name}
-                    <span>Edit</span>
-                  </button>
-                ))}
               </>
             )}
           </div>
@@ -1432,7 +1544,7 @@ export function Form({
             </button>
             {step < 5 ? (
               <button type="submit" disabled={uploading} className="btn small">
-                Next <ArrowRight size={16} />
+                {returning ? "Back to review" : "Next"} <ArrowRight size={16} />
               </button>
             ) : business ? (
               <button
@@ -1442,13 +1554,12 @@ export function Form({
               >
                 Save & return
               </button>
-            ) : valid && comparing ? (
-              <Link className="btn small" href={comparePath(draft.id)}>
-                See all designs <ArrowRight size={16} />
-              </Link>
             ) : valid && design.status !== "archived" ? (
-              <Link className="btn small" href={"/finish?draft=" + draft.id}>
-                Make it yours <ArrowRight size={16} />
+              <Link
+                className="btn small"
+                href={comparePath(draft.id) + "&review=1"}
+              >
+                Compare designs <ArrowRight size={16} />
               </Link>
             ) : valid ? (
               <Link
@@ -1468,7 +1579,32 @@ export function Form({
             )}
           </div>
         </form>
-        <aside aria-label="Live preview">{device}</aside>
+        <aside aria-label="Live preview" className="reviewLive">
+          <div className="liveDevice" inert={compact}>
+            {device}
+          </div>
+          <button
+            type="button"
+            className="journeyCaption"
+            onClick={() => preview(true)}
+          >
+            <small>Live preview · {stepLabels[step]}</small>
+            <strong>
+              {
+                [
+                  data.partner1.name + " & " + data.partner2.name,
+                  data.message,
+                  data.events.map((e) => e.title + " · " + e.venue).join(" / "),
+                  (data.enabled.story && data.story) ||
+                    data.gallery.length + " photos",
+                  data.language + " · " + (data.rooftops?.track ?? "library"),
+                  design.name,
+                ][step]
+              }
+            </strong>
+            <u>Expand preview</u>
+          </button>
+        </aside>
       </div>
       {picking && (
         <DesignPicker

@@ -29,7 +29,8 @@ test("Show prices during discovery and keep intake free of prices, then share a 
   await submit.click();
   await expect(page.locator("body")).not.toContainText("₹");
   await submit.click();
-  await page.getByText("Make it yours", { exact: true }).click();
+  await page.getByText("Compare designs", { exact: true }).click();
+  await page.locator(".personalGrid article button.btn").first().click();
   await expect(page.locator(".offerTotal")).toContainText("₹799");
   await expect(page.getByAltText("Demo UPI QR")).toHaveAttribute(
     "src",

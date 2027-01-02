@@ -39,6 +39,7 @@ export const receiptSchema = z.object({
     })
     .optional(),
   revision: z.number().int().nonnegative(),
+  codeIssued: z.boolean().optional(),
   checkoutPaused: z.boolean().optional(),
   upi: z
     .object({ address: z.string(), name: z.string(), phone: z.string() })
@@ -51,6 +52,7 @@ export const commandSchema = z
     action: z.enum([
       "status",
       "checkout",
+      "redeem",
       "simulate",
       "publish",
       "withdraw",
@@ -58,6 +60,12 @@ export const commandSchema = z
     ]),
     slug: z.string().min(1).max(120),
     revision: z.number().int().nonnegative(),
+    activation: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-F0-9]{12}$/)
+      .optional(),
     buyer: z
       .strictObject({
         name: z.string().trim().min(2).max(80),

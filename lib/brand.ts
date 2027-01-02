@@ -10,6 +10,12 @@ export const brand = {
   description:
     "Discover and personalise digital Indian wedding invitations with illustrated openings, ceremony schedules, venue directions and a live preview.",
 };
+// Payment details decoded from the studio's Google Pay QR.
+export const studioUpi = {
+  address: "pranshuj012@okicici",
+  name: "Pranshu Jain",
+  aid: "uGICAgICg-fLnSg",
+};
 export const invitationPrice = 799;
 export const bands = ["Essential", "Signature", "Cinematic"] as const;
 export type Band = (typeof bands)[number];

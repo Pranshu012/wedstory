@@ -2,9 +2,20 @@
 import { useState, useEffect } from "react";
 import type { Receipt } from "@/lib/delivery";
 import Image from "next/image";
-import { rupees } from "@/lib/brand";
+import { rupees, studioUpi } from "@/lib/brand";
 
-export function UpiPanel({ order }: { order?: Receipt }) {
+export function UpiPanel({
+  order,
+  template,
+  wholesale,
+}: {
+  order?: Receipt;
+  template?: string;
+  wholesale?: boolean;
+}) {
+  const [utr, setUtr] = useState("");
+  const offline = order?.mode === "offline";
+  const ready = /^\d{12}$/.test(utr);
   const payee = order?.upi;
   const reference = order?.reference;
   const address = payee?.address ?? "beyondfolio@invalid";
@@ -16,6 +27,7 @@ export function UpiPanel({ order }: { order?: Receipt }) {
         new URLSearchParams({
           pa: address,
           pn: payee.name,
+          ...(address === studioUpi.address ? { aid: studioUpi.aid } : {}),
           am: (order.amount / 100).toFixed(2),
           cu: "INR",
           tr: reference.replaceAll("-", ""),
@@ -46,7 +58,11 @@ export function UpiPanel({ order }: { order?: Receipt }) {
   }, [text]);
   return (
     <div className="upiBox">
-      <strong>{payee ? "Pay by UPI" : "UPI checkout preview"}</strong>
+      <strong>
+        {payee
+          ? "1 · Pay " + rupees(order.amount / 100) + " by UPI"
+          : "UPI checkout preview"}
+      </strong>
       <p>
         {payee
           ? "Scan in your UPI app and check the recipient and amount."
@@ -67,6 +83,9 @@ export function UpiPanel({ order }: { order?: Receipt }) {
       <code>{address}</code>
       {payee && reference && (
         <>
+          <a className="link" href={text}>
+            Open UPI app
+          </a>
           <button
             type="button"
             className="link"
@@ -84,29 +103,77 @@ export function UpiPanel({ order }: { order?: Receipt }) {
           <p>
             Order <code>{reference}</code>
           </p>
-          <p>
-            After paying, send the order and your 12-digit UPI reference on
-            WhatsApp. Return here to check approval.
-          </p>
-          <a
-            className="btn"
-            target="_blank"
-            rel="noopener noreferrer"
-            href={
-              "https://wa.me/" +
-              payee.phone +
-              "?text=" +
-              encodeURIComponent(
-                "BeyondFolio order " +
-                  reference +
-                  " · " +
-                  rupees(order.amount / 100) +
-                  " · UPI reference ",
-              )
-            }
-          >
-            Send payment details
-          </a>
+          {offline ? (
+            <>
+              <label>
+                2 · Your UPI transaction reference
+                <input
+                  inputMode="numeric"
+                  maxLength={12}
+                  placeholder="12 digits from payment receipt"
+                  value={utr}
+                  onChange={(e) =>
+                    setUtr(e.target.value.replace(/\D/g, "").slice(0, 12))
+                  }
+                />
+              </label>
+              <small>
+                Already paid? Don’t pay again. Send the order, design, amount
+                and reference to the studio. We’ll check the credit before
+                replying with your code.
+              </small>
+              <a
+                className="btn"
+                aria-disabled={!ready}
+                href={
+                  ready
+                    ? "https://wa.me/" +
+                      payee.phone +
+                      "?text=" +
+                      encodeURIComponent(
+                        [
+                          "Hello BeyondFolio, please verify my payment and send my activation code.",
+                          (wholesale ? "Partner" : "Retail") + " · " + template,
+                          "Order " + reference,
+                          "Amount " + rupees(order.amount / 100),
+                          "UPI reference " + utr,
+                        ].join("\n"),
+                      )
+                    : undefined
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Request code on WhatsApp
+              </a>
+            </>
+          ) : (
+            <>
+              <p>
+                After paying, send the order and your 12-digit UPI reference on
+                WhatsApp. Return here to check approval.
+              </p>
+              <a
+                className="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={
+                  "https://wa.me/" +
+                  payee.phone +
+                  "?text=" +
+                  encodeURIComponent(
+                    "BeyondFolio order " +
+                      reference +
+                      " · " +
+                      rupees(order.amount / 100) +
+                      " · UPI reference ",
+                  )
+                }
+              >
+                Send payment details
+              </a>
+            </>
+          )}
         </>
       )}
       {!payee && (
